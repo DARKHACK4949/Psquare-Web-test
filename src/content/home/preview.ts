@@ -123,8 +123,14 @@ export const whatWeDo = {
       name: ["Brand &", "growth"],
       line: "Brand strategy, design and marketing",
       chips: ["Brand strategy", "Identity design", "Websites", "Launch and marketing"],
-      // Draft copy: to confirm. Media to come with real brand work.
+      // Draft copy: to confirm.
       text: "A clear position, an identity people remember, and the site and launch that put the product in front of the right people.",
+      media: {
+        src: "/media/capabilities/brand.webp",
+        alt: "The Sline Technologies website on a studio display, with its mobile version on an iPhone",
+        product: "Sline",
+        anchor: "sline",
+      },
     },
   ],
   industries: {
