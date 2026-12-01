@@ -178,7 +178,7 @@
 }
 .img {
   object-fit: cover;
-  object-position: 0 0;
+  object-position: 50% 50%;
 }
 .violet {
   display: flex;
