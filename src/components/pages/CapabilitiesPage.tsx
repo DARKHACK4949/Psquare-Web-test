@@ -40,7 +40,7 @@ export function CapabilitiesPage({ region }: { region: Region }) {
       <main id="main" tabIndex={-1}>
         <WorkHero hero={capabilitiesHero} label="01 Capabilities hero" />
         <ScrollStatement text={whatWeDo.statement} label="02 Statement" />
-        <CapabilityIndex what={whatWeDo} />
+        <CapabilityIndex what={whatWeDo} region={region} />
         <IndustryRow industries={whatWeDo.industries} />
         <Faq faq={c.faq} tone="night" />
         <CloseCinema nextStep={c.nextStep} join="night" />

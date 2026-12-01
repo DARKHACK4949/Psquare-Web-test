@@ -47,7 +47,12 @@ export const workThemes: Record<string, string> = {
 
 export const whatWeDo = {
   statement: "From problem to production.",
-  /** Three disciplines, each shown through one real screen until product footage lands. */
+  /** Before the product name in each scene's credit line. */
+  onScreen: "On screen",
+  /**
+   * Three disciplines, each shown through a product of ours where that
+   * discipline mattered most, on a device in the brand light.
+   */
   capabilities: [
     {
       name: "Strategy & Consulting",
@@ -69,9 +74,12 @@ export const whatWeDo = {
           d: "Where AI saves real hours in your operations, and where it does not.",
         },
       ],
-      image: "/images/home/capabilities/strategy.webp",
-      w: 1800,
-      h: 1012,
+      shot: {
+        src: "/media/capabilities/strategy.webp",
+        small: "/media/capabilities/strategy-sm.webp",
+        alt: "Two hands holding a tablet showing the Suryacon construction dashboard",
+      },
+      product: { name: "Suryacon", line: "Construction operations", anchor: "suryacon" },
     },
     {
       name: "Design",
@@ -93,9 +101,12 @@ export const whatWeDo = {
           d: "Clickable versions your team can try before a line of production code.",
         },
       ],
-      image: "/images/home/capabilities/design.webp",
-      w: 1800,
-      h: 1125,
+      shot: {
+        src: "/media/capabilities/design.webp",
+        small: "/media/capabilities/design-sm.webp",
+        alt: "A laptop showing ArcGrow's project gallery for an architecture studio",
+      },
+      product: { name: "ArcGrow", line: "Architecture studio platform", anchor: "arcgrow" },
     },
     {
       name: "Engineering",
@@ -117,9 +128,12 @@ export const whatWeDo = {
           d: "Your systems talking to each other, with data you can trust.",
         },
       ],
-      image: "/images/home/capabilities/engineering.webp",
-      w: 1800,
-      h: 1125,
+      shot: {
+        src: "/media/capabilities/engineering.webp",
+        small: "/media/capabilities/engineering-sm.webp",
+        alt: "A hand holding a phone with the Sline Services app, an SOS service call in progress",
+      },
+      product: { name: "Sline Services", line: "Elevator field service", anchor: "sline-services" },
     },
   ],
   industries: {
