@@ -1,0 +1,156 @@
+/*
+ * The dark close. The two films are composed differently, so the layout
+ * follows each one:
+ * - Desktop (16:9 cut): the mark settles on the right, about 75% across;
+ *   the text sits on the left, centred against it.
+ * - Phones and portrait tablets (9:16 cut): the mark settles near the top,
+ *   about 30% down; the text sits at the bottom.
+ */
+.section {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  background: var(--night);
+  color: var(--night-text);
+  overflow: hidden;
+}
+/* Tablet and up: the same section gap above it as every other section, so the light chapter breathes before the cut. */
+@media (min-width: 640px) {
+  .section {
+    margin-top: var(--section);
+  }
+}
+@media (min-width: 900px) {
+  .section {
+    align-items: center;
+    /*
+     * The film always fills the width. On very wide, short windows the
+     * section grows a little so at least 80% of the frame's height shows and
+     * the mark (about 15% to 90% down) is never cropped.
+     */
+    min-height: max(100svh, 45vw);
+  }
+}
+
+/* Its own stacking context, so the vignette layers stay under the text. */
+.film {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Crop from the left, never from the mark. */
+  object-position: 80% 50%;
+}
+@media (max-width: 899px) and (orientation: portrait) {
+  .video {
+    object-position: 45% 30%;
+  }
+}
+
+/*
+ * The vignette: the middle stays clear and the corners sink into the night,
+ * hiding the glow's banding near the frame's edges. The film stays full width.
+ */
+.film::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 80% 85% at 50% 50%,
+    transparent 48%,
+    color-mix(in srgb, var(--night) 32%, transparent) 72%,
+    color-mix(in srgb, var(--night) 70%, transparent) 90%,
+    color-mix(in srgb, var(--night) 88%, transparent) 100%
+  );
+}
+/* Melts the film into the footer below, and keeps the text readable on phones. */
+.film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, transparent 0%, transparent 60%, var(--night) 100%);
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--section) var(--gutter) clamp(64px, 8vw, 128px);
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 24px;
+}
+.h2 {
+  margin: 0;
+  max-width: 11ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  text-wrap: balance;
+}
+.lead {
+  margin: 0;
+  max-width: 40ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--night-body);
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 8px;
+}
+/* Scoped to the link: its underline reads these, and the light button keeps plum text. */
+.section .link {
+  --border: var(--night-border);
+  --plum: var(--night-accent);
+  color: var(--night-text);
+}
+
+/*
+ * Preview landing: the light chapter dims into the close instead of cutting to
+ * it, like house lights going down. Eased stops keep the middle from turning grey.
+ */
+.fade {
+  height: clamp(280px, 42vh, 480px);
+  margin-top: var(--section);
+  background: linear-gradient(
+    to bottom,
+    var(--paper) 0%,
+    color-mix(in oklab, var(--night) 8%, var(--paper)) 22%,
+    color-mix(in oklab, var(--night) 28%, var(--paper)) 42%,
+    color-mix(in oklab, var(--night) 58%, var(--paper)) 62%,
+    color-mix(in oklab, var(--night) 86%, var(--paper)) 82%,
+    var(--night) 100%
+  );
+}
+.section.joined {
+  margin-top: 0;
+}
+/* The film's top edge sinks below the night; lift it back so the fade meets it without a seam. */
+.section.joined::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 32%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--night), transparent);
+}
+.section.joined .inner {
+  z-index: 2;
+}

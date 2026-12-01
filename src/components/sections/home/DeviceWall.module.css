@@ -1,0 +1,404 @@
+/*
+ * Device wall. Nothing is pinned: the tiles scroll at the page's own pace,
+ * the headline is held mid-screen with CSS sticky, and scroll only drives
+ * fades (see DeviceWall.tsx).
+ */
+.wall {
+  /* How far the fog block overlaps the bottom of the tiles, and how far it runs past them. */
+  --fog-overlap: 50svh;
+  --fog-tail: 12svh;
+  position: relative;
+  padding-top: 8svh;
+  /* Phones widen the bento past the screen edges; clip without a scroll box (sticky keeps working). */
+  overflow-x: clip;
+}
+
+/* The page's dark phase: fixed behind the content, faded by scroll. */
+.night {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--night);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+/*
+ * Covers the scroll range where the night layer is past half: from the
+ * section top at 65% of the viewport until the fog's top is 42% down.
+ */
+.navDark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-65vh + 40px);
+  /* Night is half gone when the fog's top is 42% down the screen. */
+  bottom: calc(var(--fog-overlap) + var(--fog-tail) + 42vh - 40px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/*
+ * The stage holds the sticky headline layer and the tiles, which are pulled
+ * up underneath it. Sticky is bounded by the stage, so the headline leaves
+ * with the last tiles instead of lingering over the fog.
+ */
+.stage {
+  position: relative;
+}
+.stick {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 100svh;
+  pointer-events: none;
+}
+.veil {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: opacity;
+  background: radial-gradient(
+    ellipse 75% 55% at 50% 50%,
+    rgba(15, 14, 19, 0.4) 0%,
+    rgba(15, 14, 19, 0.2) 50%,
+    rgba(15, 14, 19, 0) 100%
+  );
+}
+.head {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 20px;
+}
+.h2 {
+  margin: 0;
+  max-width: 18ch;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(38px, 4.6vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: var(--night-text);
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45);
+}
+.word {
+  position: relative;
+  display: inline-block;
+}
+.accent {
+  color: var(--wall-accent);
+}
+.sharp {
+  opacity: 0;
+  will-change: opacity;
+}
+/* A blurred copy, cross-faded with the sharp word (only opacity animates). */
+.soft {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  filter: blur(12px);
+  will-change: opacity;
+}
+
+/* Full-bleed three-column bento (31% / 38% / 31%), in normal flow. */
+.bento {
+  /* Bento width: the viewport, or wider on phones so the sides run off the edges. */
+  --bw: 100vw;
+  --g: clamp(20px, 2vw, 32px);
+  --r: var(--r-card);
+  --cw: calc((var(--bw) - 2 * var(--g)) * 0.31);
+  --cw2: calc(var(--bw) - 2 * var(--g) - 2 * var(--cw));
+  position: relative;
+  z-index: 1;
+  width: var(--bw);
+  margin-top: -100svh;
+  margin-left: calc((100% - var(--bw)) / 2);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--g);
+  /* Rests at 80% so the white headline reads over bright clips. */
+  opacity: 0.8;
+}
+.col {
+  flex: none;
+  width: var(--cw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--g);
+  will-change: opacity;
+}
+/* Staggered column tops. */
+.col1 {
+  padding-top: 7vh;
+}
+.col2 {
+  width: var(--cw2);
+}
+.col3 {
+  padding-top: 13vh;
+}
+
+.tile {
+  position: relative;
+  flex: none;
+  width: 100%;
+  border-radius: var(--r);
+  overflow: hidden;
+  /* The page's own dark, so the tiles melt into it. */
+  background: var(--night);
+  isolation: isolate;
+}
+/*
+ * Devices are never cropped. "Lighten" keeps the brighter of film and tile,
+ * so the films' pure black becomes the page's dark and the device stays as it is.
+ */
+.tile video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: lighten;
+}
+.cover video {
+  object-fit: cover;
+}
+/* Soft vignette tames bright clips, toward the page dark (never darker than it). */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 90% at 50% 40%,
+    color-mix(in srgb, var(--night) 8%, transparent) 0%,
+    color-mix(in srgb, var(--night) 34%, transparent) 100%
+  );
+}
+.rPortrait {
+  aspect-ratio: 608 / 1080;
+}
+.r43 {
+  aspect-ratio: 4 / 3;
+}
+.r45 {
+  aspect-ratio: 4 / 5;
+}
+.r916 {
+  aspect-ratio: 9 / 16;
+}
+
+/*
+ * Tiles per column by screen shape. The bento scales with the screen's width,
+ * so wider screens show fewer tiles: the headline then stays readable for
+ * about one screen of scrolling everywhere. Hidden tiles never load a clip.
+ */
+@media (min-aspect-ratio: 3/4) {
+  .col > :nth-child(n + 7) {
+    display: none;
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  .col > :nth-child(n + 6) {
+    display: none;
+  }
+}
+@media (min-aspect-ratio: 13/10) {
+  .col > :nth-child(n + 5) {
+    display: none;
+  }
+}
+@media (min-aspect-ratio: 3/2) {
+  .col > :nth-child(n + 4) {
+    display: none;
+  }
+}
+@media (min-aspect-ratio: 11/5) {
+  .col > :nth-child(n + 3) {
+    display: none;
+  }
+}
+
+/*
+ * The fog: a block after the tiles, pulled up over their bottom, that turns
+ * from clear to paper over most of its height. It moves with the scroll, so
+ * the light arrives at the page's pace.
+ */
+.fog {
+  position: relative;
+  z-index: 3;
+  height: calc(var(--fog-overlap) + var(--fog-tail));
+  margin-top: calc(var(--fog-overlap) * -1);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--paper) 0%, transparent) 0%,
+    color-mix(in srgb, var(--paper) 30%, transparent) 20%,
+    color-mix(in srgb, var(--paper) 75%, transparent) 42%,
+    color-mix(in srgb, var(--paper) 95%, transparent) 58%,
+    var(--paper) 70%
+  );
+}
+/* Soft glows along the fog's leading edge (wide screens only). */
+.fog > div {
+  position: absolute;
+  border-radius: 50%;
+}
+.fogA {
+  left: -10%;
+  top: 4%;
+  width: 70%;
+  height: 40%;
+  background: radial-gradient(closest-side, oklch(0.93 0.03 318 / 0.7), oklch(0.96 0.015 318 / 0));
+}
+.fogB {
+  right: -12%;
+  top: 12%;
+  width: 75%;
+  height: 36%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--paper) 95%, transparent),
+    color-mix(in srgb, var(--paper) 0%, transparent)
+  );
+}
+.fogC {
+  left: 25%;
+  top: 0;
+  width: 55%;
+  height: 30%;
+  background: radial-gradient(closest-side, oklch(0.95 0.02 318 / 0.8), oklch(0.97 0.01 318 / 0));
+}
+
+/*
+ * Dark exit (the dark-chapter preview): the block after the tiles fades to the
+ * night colour instead of paper, so the wall dissolves into the dark section
+ * that follows. It runs only a little past the tiles, and the nav stays light
+ * on dark to the end of the section, where the next section's marker takes over.
+ */
+/* Dark entry: the section before is dark, so the wall starts on night and the nav stays light from its top. */
+.darkIn {
+  /* The site's section gap after the hero, so the wall doesn't sit tight against it. */
+  padding-top: var(--section);
+  background: var(--night);
+}
+.darkIn .navDark {
+  top: 0;
+}
+/* Its background sits under the bento; the night layer covers it with motion on. */
+@media (prefers-reduced-motion: no-preference) {
+  .darkIn {
+    background: transparent;
+  }
+}
+.dark {
+  --fog-tail: 8svh;
+}
+.dark .navDark {
+  bottom: 0;
+}
+.fade {
+  position: relative;
+  z-index: 3;
+  height: calc(var(--fog-overlap) + var(--fog-tail));
+  margin-top: calc(var(--fog-overlap) * -1);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--night) 0%, transparent) 0%,
+    color-mix(in srgb, var(--night) 60%, transparent) 30%,
+    color-mix(in srgb, var(--night) 92%, transparent) 55%,
+    var(--night) 70%
+  );
+}
+
+/*
+ * Studio wall (landing preview): each film is a device rendered on the card's
+ * own grey at the tile's exact shape, so the card shows it as is (no vignette,
+ * no blend), and the bento is cut at its shortest column (see DeviceWall.tsx).
+ */
+.studio .bento {
+  overflow: clip;
+}
+/* A wider pause after the section before (the showreel), so the wall arrives as its own chapter. */
+.studio.darkIn {
+  padding-top: calc(var(--section) * 1.8);
+}
+.studio .tile {
+  background: var(--wall-card);
+}
+.studio .tile video {
+  mix-blend-mode: normal;
+}
+.studio .tile::after {
+  display: none;
+}
+/* A darker curtain behind the headline so it reads over bright screens. */
+.studio .veil {
+  background: radial-gradient(
+    ellipse 70% 50% at 50% 50%,
+    color-mix(in srgb, var(--night) 72%, transparent) 0%,
+    color-mix(in srgb, var(--night) 45%, transparent) 45%,
+    color-mix(in srgb, var(--night) 0%, transparent) 100%
+  );
+}
+
+/*
+ * Phones: the same three-column wall, scaled down. It is 150% of the screen
+ * wide and centred, so the side columns run off both edges.
+ */
+@media (max-width: 639px) {
+  .wall {
+    --fog-overlap: 35svh;
+    --fog-tail: 10svh;
+  }
+  .wall.dark {
+    --fog-tail: 6svh;
+  }
+  .bento {
+    --bw: 150vw;
+    --g: 8px;
+    --r: var(--r-item);
+  }
+  .h2 {
+    max-width: 14ch;
+  }
+  /* On a narrow screen the glows turn into tall blotches: the fog stays one smooth gradient. */
+  .fogA,
+  .fogB,
+  .fogC {
+    display: none;
+  }
+}
+
+/*
+ * Reduced motion: no fades. The wall is a static dark band with a readable
+ * headline; sticky and the fog block need no animation and stay as they are.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .wall {
+    background: var(--night);
+  }
+  .night,
+  .soft,
+  .veil {
+    display: none;
+  }
+  .navDark {
+    top: 0;
+  }
+  .sharp {
+    opacity: 1;
+  }
+  .bento {
+    opacity: 0.5;
+  }
+}

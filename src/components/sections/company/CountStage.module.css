@@ -1,0 +1,89 @@
+/* The numbers: a chapter on the page's grid, title left, line right, the figures in a row. */
+.section {
+  position: relative;
+  background: var(--night);
+  color: var(--night-text);
+}
+.inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--section) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 8vw, 120px);
+}
+.top {
+  display: grid;
+  gap: 20px;
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+    column-gap: var(--hero-gap);
+  }
+}
+.h2 {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h2);
+  line-height: 1.02;
+  letter-spacing: var(--ls-h2);
+}
+.lead {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--night-body);
+}
+
+.stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+@media (min-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 48px);
+  }
+}
+.stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: clamp(20px, 2.4vw, 32px);
+}
+/* A fine rule over each figure; it draws across as the row arrives. */
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--night-border);
+  transform-origin: left center;
+}
+.figure {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(56px, 6.4vw, 112px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.suffix {
+  color: var(--night-accent);
+}
+.label {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--night-body);
+}

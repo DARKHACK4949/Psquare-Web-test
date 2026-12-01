@@ -1,0 +1,113 @@
+/*
+ * The close: the hero's moving gradient again, turned round, with the same
+ * frame as the hero (title bottom left, line and action bottom right).
+ */
+.section {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--night-text);
+}
+.light {
+  position: absolute;
+  left: -25%;
+  top: -25%;
+  width: 150%;
+  height: 150%;
+  rotate: 180deg;
+}
+.stream {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .top {
+    animation: drift-top 19s ease-in-out infinite alternate;
+  }
+  .bottom {
+    animation: drift-bottom 24s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift-top {
+  from {
+    transform: translate3d(2%, -2%, 0) rotate(2deg);
+  }
+  to {
+    transform: translate3d(-5%, 4%, 0) rotate(-4deg);
+  }
+}
+@keyframes drift-bottom {
+  from {
+    transform: translate3d(-2%, 2%, 0) rotate(-2deg);
+  }
+  to {
+    transform: translate3d(5%, -4%, 0) rotate(3deg);
+  }
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  background: url("/media/company/hero-grain.webp") repeat;
+  background-size: 256px 256px;
+  opacity: 0.075;
+  pointer-events: none;
+}
+/* The top edge rises out of the night, and the foot settles into the footer. */
+.fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--night) 0%, transparent 28%),
+    linear-gradient(to top, var(--night) 0%, transparent 22%);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--hero-top) var(--gutter) clamp(64px, 8vw, 120px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px var(--hero-gap);
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+  }
+}
+.h2 {
+  margin: 0;
+  max-width: 13ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  text-wrap: balance;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 8px;
+}
+.lead {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--night-text);
+  text-wrap: pretty;
+}

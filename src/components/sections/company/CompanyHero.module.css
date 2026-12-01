@@ -1,0 +1,174 @@
+/*
+ * The Company hero: a held screen (CSS sticky) of the moving brand gradient,
+ * laid out like the landing hero. The
+ * section is taller than the screen so the title change has room to play out.
+ */
+.section {
+  position: relative;
+  height: 230svh;
+  background: var(--night);
+  color: var(--night-text);
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+/*
+ * The light: two pre-blurred streams, each an image of the gradient with a
+ * quarter of margin on every side, so they can drift without showing an edge.
+ */
+.light {
+  position: absolute;
+  left: -25%;
+  top: -25%;
+  width: 150%;
+  height: 150%;
+  will-change: opacity;
+}
+.stream {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  /* Soft light stretches without looking stretched, so the composition holds at any shape of screen. */
+  object-fit: fill;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .top {
+    animation: drift-top 18s ease-in-out infinite alternate;
+  }
+  .bottom {
+    animation: drift-bottom 23s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift-top {
+  from {
+    transform: translate3d(2%, -2%, 0) rotate(2deg);
+  }
+  to {
+    transform: translate3d(-5%, 4%, 0) rotate(-4deg);
+  }
+}
+@keyframes drift-bottom {
+  from {
+    transform: translate3d(-2%, 2%, 0) rotate(-2deg);
+  }
+  to {
+    transform: translate3d(5%, -4%, 0) rotate(3deg);
+  }
+}
+/* Fine grain over everything, as in the gradient; it also smooths any banding. */
+.grain {
+  position: absolute;
+  inset: 0;
+  background: url("/media/company/hero-grain.webp") repeat;
+  background-size: 256px 256px;
+  opacity: 0.075;
+  pointer-events: none;
+}
+/* The very foot settles into the night, so the next chapter follows without a seam. */
+.floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: linear-gradient(to top, var(--night) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* The same frame as the landing hero: title bottom left, lead and link bottom right. */
+.inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--hero-top) var(--gutter) clamp(48px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px var(--hero-gap);
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+  }
+}
+.title {
+  margin: 0;
+  display: grid;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
+.lineA,
+.lineB {
+  display: block;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 8px;
+}
+.lead {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--night-text);
+  text-wrap: pretty;
+}
+.section .link {
+  --border: var(--night-border);
+  --plum: var(--night-accent);
+  color: var(--night-text);
+}
+
+/* With motion: the two lines share one place (their foot), and the second replaces the first. */
+@media (prefers-reduced-motion: no-preference) {
+  .lineA,
+  .lineB {
+    grid-area: 1 / 1;
+    align-self: end;
+  }
+  /*
+   * The arrival's starting state, set from the first paint so nothing flashes
+   * before the script takes over: the light, the first line's words, the
+   * second line and the side all start hidden, and the arrival brings them in.
+   */
+  .light,
+  .side,
+  .lineA [data-w="sharp"],
+  .lineB [data-w="sharp"] {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .section {
+    height: 200svh;
+  }
+}
+
+/* Reduced motion: the light holds still and both lines simply sit together. */
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    min-height: 100svh;
+    height: auto;
+  }
+}

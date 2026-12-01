@@ -1,0 +1,278 @@
+/*
+ * The journey: a held screen (CSS sticky) on the page's grid. Wide screens:
+ * the chapter title and the years on the left, the mark on the right with the
+ * brand light behind it. Phones: title, mark, then the year and its story.
+ */
+.section {
+  position: relative;
+  height: 420svh;
+  background: var(--night);
+  color: var(--night-text);
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.inner {
+  position: relative;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 16px) var(--gutter) 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 5svh, 56px);
+}
+
+/* The chapter title, at the size of every other chapter's. */
+.h2 {
+  margin: 0;
+  display: grid;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h2);
+  line-height: 1.02;
+  letter-spacing: var(--ls-h2);
+}
+.line {
+  display: block;
+  max-width: 12ch;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .line {
+    grid-area: 1 / 1;
+  }
+}
+
+/* The years and their story. Phones: the years in a row, the story under it. */
+.caps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ticks {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 18px;
+  font-family: var(--font-display);
+  font-size: var(--fs-item);
+  letter-spacing: var(--ls-title);
+  font-variant-numeric: tabular-nums;
+  color: var(--night-text);
+}
+.ticksWrap {
+  position: relative;
+  font-size: var(--fs-item);
+}
+.marker {
+  display: none;
+}
+.capStack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.cap {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.capTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  letter-spacing: var(--ls-title);
+  color: var(--night-accent);
+}
+.capCopy {
+  margin: 0;
+  max-width: 36ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--night-body);
+  text-wrap: pretty;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The mark and its light. */
+.visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: visible;
+  width: min(78vw, 36svh);
+  height: auto;
+}
+.strokeLine,
+.glowLine {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.strokeLine {
+  stroke: var(--night-text);
+  stroke-width: 1.6;
+}
+.glowLine {
+  stroke: var(--night-accent);
+  stroke-width: 7;
+  opacity: 0.28;
+}
+.markGlow {
+  opacity: 0;
+}
+.markSoft {
+  opacity: 0;
+  filter: blur(14px);
+}
+.dot {
+  fill: var(--night-text);
+}
+
+/*
+ * The light: the hero's two streams, gathered into an aura around the mark.
+ * A radial mask fades it out well before its edges, so there is no box.
+ */
+.light {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* Never taller than the screen, so its soft edge has fully faded before the top or bottom cuts it. */
+  width: min(150%, 92svh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+  pointer-events: none;
+}
+.stream {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  background: url("/media/company/hero-grain.webp") repeat;
+  background-size: 256px 256px;
+  opacity: 0.09;
+}
+
+/* Wide screens: two columns; the years stand in a list with a marker at the current one. */
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--hero-gap);
+    padding-top: var(--nav-h);
+    padding-bottom: 0;
+  }
+  .caps {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: clamp(32px, 4vw, 64px);
+  }
+  .ticks {
+    flex-direction: column;
+    gap: 0;
+    padding-left: 22px;
+    font-size: var(--fs-item);
+  }
+  .tick {
+    height: 1.9em;
+    line-height: 1.9em;
+  }
+  .marker {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 14px;
+    height: 1.9em;
+  }
+  .marker::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 14px;
+    height: 1px;
+    background: var(--night-accent);
+  }
+  .capStack {
+    flex: 1;
+    padding-top: 0.35em;
+  }
+  .svg {
+    width: min(100%, 64svh);
+  }
+}
+
+@media (max-width: 899px) {
+  .section {
+    height: 380svh;
+  }
+}
+
+/* Reduced motion: the mark stands finished, both lines and every year in place. */
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    min-height: 100svh;
+    height: auto;
+    padding: 96px 0;
+  }
+  .stream,
+  .markGlow {
+    opacity: 1;
+  }
+  .dot,
+  .ticksWrap {
+    display: none;
+  }
+  .capStack {
+    gap: 24px;
+  }
+  .cap {
+    grid-area: auto;
+  }
+}

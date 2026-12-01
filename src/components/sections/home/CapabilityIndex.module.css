@@ -1,0 +1,211 @@
+/*
+ * What we do on night. Wide screens: the still holds mid-screen on the left
+ * while the disciplines scroll past on the right, each tall enough to own the
+ * moment it crosses the middle of the screen.
+ */
+.section {
+  position: relative;
+  background: var(--night);
+  color: var(--night-text);
+  padding: 0 var(--gutter) var(--section);
+}
+.grid {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.stage {
+  display: none;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(72px, 12vw, 120px);
+}
+.cap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.still {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 14px;
+  border-radius: var(--r-media);
+  overflow: hidden;
+  background: var(--night-surface);
+}
+.img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.num {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--night-muted);
+  font-variant-numeric: tabular-nums;
+}
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h2);
+  line-height: 1.05;
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
+}
+.items {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--night-body);
+}
+.item {
+  display: flex;
+  flex-direction: column;
+}
+.toggle {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--t-color) var(--ease);
+}
+.toggle:focus-visible {
+  outline: 2px solid var(--night-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.item[data-open] .toggle {
+  color: var(--night-text);
+  font-weight: 500;
+}
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover {
+    color: var(--night-text);
+  }
+}
+/* A small solid triangle that turns down as its point opens. */
+.marker {
+  flex: none;
+  width: 6px;
+  height: 7px;
+  background: var(--night-muted);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform: translateY(-1px);
+  transition:
+    transform var(--t-move) var(--ease),
+    background-color var(--t-color) var(--ease);
+}
+.item[data-open] .marker {
+  transform: translateY(-1px) rotate(90deg);
+  background: var(--night-accent);
+}
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s var(--ease);
+}
+.item[data-open] .more {
+  grid-template-rows: 1fr;
+}
+.more > div {
+  overflow: hidden;
+}
+.more p {
+  margin: 4px 0 12px 2px;
+  padding: 2px 0 2px 16px;
+  border-left: 1px solid var(--night-border);
+  max-width: 44ch;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--night-body);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.4s var(--ease);
+}
+.item[data-open] .more p {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .more,
+  .more p,
+  .marker {
+    transition: none;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    column-gap: var(--hero-gap);
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    align-self: start;
+    display: flex;
+    align-items: center;
+  }
+  .frame {
+    position: relative;
+    width: 100%;
+    height: min(84svh, 56vw);
+    border-radius: var(--r-media);
+    overflow: hidden;
+    background: var(--night-surface);
+  }
+  .shot {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.9s var(--ease);
+  }
+  .shot[data-on] {
+    opacity: 1;
+  }
+  /* The active still pushes in slowly, like a camera settling on it. */
+  .shot .img {
+    transform: scale(1.04);
+    transition: transform 1.2s var(--ease);
+  }
+  .shot[data-on] .img {
+    transform: scale(1.12);
+    transition: transform 12s linear;
+  }
+  .list {
+    gap: 0;
+    padding: 34svh 0;
+  }
+  .cap {
+    min-height: 66svh;
+    justify-content: center;
+    opacity: 0.18;
+    transition: opacity var(--t-reveal) var(--ease);
+  }
+  .cap[data-on] {
+    opacity: 1;
+  }
+  .still {
+    display: none;
+  }
+}

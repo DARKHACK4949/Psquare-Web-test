@@ -1,0 +1,254 @@
+.footer {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 clamp(12px, 1.6vw, 24px) clamp(12px, 1.6vw, 24px);
+}
+
+/*
+ * Night tone: re-points this footer's colour tokens to their night
+ * counterparts, so every rule below reads light-on-dark without a rewrite.
+ * The footer goes full width so its dark background spans the page; the card
+ * inside keeps the container width.
+ */
+.night {
+  --ink: var(--night-text);
+  --body: var(--night-body);
+  --muted: var(--night-muted);
+  --plum: var(--night-accent);
+  --border: var(--night-border);
+  --line: var(--night-line);
+  --chip: color-mix(in srgb, var(--night-text) 10%, transparent);
+  --plum-tint: color-mix(in srgb, var(--night-text) 8%, transparent);
+  max-width: none;
+  background: var(--night);
+  /* Same margin as the sections above, so the footer's edge lines up with the closing text. */
+  padding: 0 var(--gutter) clamp(20px, 2.4vw, 32px);
+}
+.night .card {
+  max-width: calc(var(--container) - 2 * var(--gutter));
+  margin: 0 auto;
+  padding-left: 0;
+  padding-right: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-top: 1px solid var(--night-line);
+  border-radius: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 4.5vw, 64px);
+  padding: clamp(32px, 4vw, 64px) clamp(24px, 3.6vw, 64px) clamp(24px, 2.4vw, 32px);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid rgba(15, 14, 19, 0.06);
+  box-shadow: 0 30px 60px -36px rgba(51, 1, 82, 0.16);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px clamp(40px, 6vw, 120px);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 440px;
+}
+.brand {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.brand img {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+.tag {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--body);
+  text-wrap: pretty;
+}
+.email {
+  align-self: flex-start;
+  padding: 4px 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+  transition:
+    color var(--t-color) ease,
+    border-color var(--t-color) ease;
+}
+.email:hover {
+  color: var(--plum);
+  border-bottom-color: var(--plum);
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(32px, 4vw, 72px);
+}
+@media (min-width: 560px) {
+  .nav {
+    grid-template-columns: repeat(3, max-content);
+  }
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.colTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  padding-bottom: 8px;
+}
+.link {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px 0;
+  font-size: 16px;
+  color: var(--body);
+  transition: color var(--t-color) ease;
+}
+.link:hover {
+  color: var(--plum);
+}
+
+.socials {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.social {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 16px;
+  color: var(--body);
+  transition:
+    color var(--t-color) ease,
+    border-color var(--t-color) ease,
+    background-color var(--t-color) ease,
+    transform var(--t-move) var(--ease);
+}
+.social:hover {
+  color: var(--plum);
+}
+.socialIcon {
+  display: none;
+}
+
+/* Mobile: Follow becomes a full-width row of 48px icon buttons. */
+@media (max-width: 639px) {
+  .follow {
+    grid-column: 1 / -1;
+  }
+  .socials {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .social {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+  .social:hover {
+    border-color: var(--plum);
+    background-color: var(--plum-tint);
+  }
+  .social:active {
+    transform: scale(0.97);
+  }
+  .socialIcon {
+    display: block;
+  }
+  .socialLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.regions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.regions svg {
+  margin-right: 4px;
+}
+.regions a,
+.regionOn {
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  color: var(--body);
+  transition:
+    color var(--t-color) ease,
+    background-color var(--t-color) ease;
+}
+.regions a:hover {
+  color: var(--plum);
+}
+.regionOn {
+  background: var(--chip);
+  color: var(--ink);
+  font-weight: 500;
+}
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.legal a {
+  padding: 8px 0;
+  color: var(--body);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--border);
+  transition: color var(--t-color) ease;
+}
+.legal a:hover {
+  color: var(--plum);
+}

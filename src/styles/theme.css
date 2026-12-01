@@ -1,0 +1,112 @@
+/*
+ * PSQUARE COMPANY design tokens.
+ * Source of truth: design/PSquare Design System.dc.html. Use only these values.
+ */
+:root {
+  /* Color */
+  --plum: #330152;
+  --ink: #0f0e13;
+  --body: #4b4a52;
+  --muted: #6a6870;
+  --paper: #fafaf8;
+  --surface: #fff;
+  --chip: #efedf2;
+  --plum-tint: oklch(0.95 0.02 318);
+  --line: rgba(15, 14, 19, 0.1);
+  --border: rgba(15, 14, 19, 0.14);
+
+  /* Dark sections (Company page): night surface and its type colours. */
+  --night: #0f0e13;
+  --night-surface: #1c1a22;
+  --night-text: #fafaf8;
+  --night-body: oklch(0.8 0.008 300);
+  --night-muted: oklch(0.7 0.008 300);
+  --night-accent: oklch(0.82 0.06 318);
+  --night-line: rgba(250, 250, 248, 0.14);
+  --night-border: rgba(250, 250, 248, 0.24);
+  /*
+   * Landing preview: each project's own dark background in the work section,
+   * a deep tint of the product's colour. The hero gradient's light sources.
+   */
+  --work-tathasthu: oklch(0.23 0.035 60);
+  --work-sline: oklch(0.21 0.05 262);
+  --work-arcgrow: oklch(0.2 0.012 285);
+  --work-suryacon: oklch(0.23 0.045 205);
+  --work-sline-services: oklch(0.19 0.07 295);
+  --aurora-a: oklch(0.42 0.2 305);
+  --aurora-b: oklch(0.32 0.16 290);
+  --aurora-c: oklch(0.5 0.2 318);
+  /* Homepage device wall: tile backing that blends with the clips' black, and the night accent for its headline. */
+  --video-black: #000;
+  /* Studio device wall (landing preview): the flat grey every tile film is rendered on. */
+  --wall-card: #121619;
+  --wall-accent: oklch(0.82 0.07 318);
+  /* Deep plum gradient for feature cards. */
+  --plum-deep: linear-gradient(
+    160deg,
+    oklch(0.34 0.13 318) 0%,
+    #330152 48%,
+    oklch(0.19 0.08 318) 100%
+  );
+
+  /* Type */
+  --font-display: var(--font-funnel-display), "Funnel Display", sans-serif;
+  --font-sans: var(--font-funnel-sans), "Funnel Sans", system-ui, sans-serif;
+  /* Homepage redesign: one display size for the big moments (hero, work, close), one for statements. */
+  --fs-display: clamp(42px, 5.6vw, 96px);
+  --fs-statement: clamp(32px, 3.8vw, 64px);
+  --lh-display: 0.98;
+  --ls-display: -0.05em;
+  --fs-h1: clamp(40px, 4.6vw, 80px);
+  --fs-h2: clamp(36px, 4vw, 64px);
+  --fs-h3: clamp(26px, 2.2vw, 32px);
+  --fs-lead: clamp(18px, 1.4vw, 21px);
+  /* Item titles: capability cards, steps, outcomes, questions. */
+  --fs-item: clamp(20px, 1.8vw, 28px);
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-caption: 12px;
+  --ls-h2: -0.045em;
+  --ls-title: -0.025em;
+  --lh-lead: 1.46;
+  --lh-body: 1.6;
+
+  /* Layout */
+  --container: 1680px;
+  --gutter: clamp(20px, 3.2vw, 56px);
+  --section: clamp(120px, 14vw, 208px);
+  --nav-h: 80px;
+  --hero-top: calc(80px + clamp(48px, 7vw, 112px));
+  --aside-w: clamp(320px, 30vw, 440px);
+  --hero-gap: clamp(32px, 7.5vw, 128px);
+
+  /* Shape */
+  --r-pill: 999px;
+  --r-card: 20px;
+  --r-media: 16px;
+  --r-item: 12px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-color: 0.25s;
+  --t-move: 0.5s;
+  --t-reveal: 0.65s;
+  --lift-shadow: 0 12px 28px rgba(51, 1, 82, 0.24);
+  --card-shadow: 0 30px 60px -36px rgba(51, 1, 82, 0.24);
+}
+
+/* Phones: one consistent section rhythm (desktop keeps the design's clamp). */
+@media (max-width: 639px) {
+  :root {
+    --section: 96px;
+    --section-tight: 96px;
+    /* Homepage sections become alternating bands: equal space above and below. */
+    --band-y: 72px;
+    --band: color-mix(in oklch, var(--chip) 70%, var(--paper));
+  }
+}
+@media (min-width: 640px) {
+  :root {
+    --section-tight: clamp(72px, 9vw, 128px);
+  }
+}

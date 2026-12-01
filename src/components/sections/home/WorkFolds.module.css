@@ -1,0 +1,337 @@
+.root {
+  position: relative;
+  color: var(--night-text);
+}
+
+/* Fixed behind the content; each project's layer fades in over the night base. */
+.themes {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Off until the night intro covers the screen (the script fades it on). */
+  opacity: 0;
+  will-change: opacity;
+  overflow: hidden;
+}
+.base {
+  position: absolute;
+  inset: 0;
+  background: var(--night);
+}
+.theme {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: opacity;
+}
+/* The film fills the screen (wide screens only; below that the colour alone). */
+.media {
+  position: absolute;
+  inset: 0;
+  display: none;
+  will-change: transform;
+}
+.film {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Keeps the copy readable over bright films too: the left edge and the bottom sink into the dark. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--night) 80%, transparent) 0%,
+      color-mix(in srgb, var(--night) 58%, transparent) 30%,
+      color-mix(in srgb, var(--night) 22%, transparent) 52%,
+      transparent 70%
+    ),
+    linear-gradient(to top, color-mix(in srgb, var(--night) 62%, transparent) 0%, transparent 36%),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--night) 70%, transparent) 0%,
+      color-mix(in srgb, var(--night) 28%, transparent) 14%,
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse 72% 80% at 55% 50%,
+      transparent 52%,
+      color-mix(in srgb, var(--night) 42%, transparent) 78%,
+      color-mix(in srgb, var(--night) 82%, transparent) 100%
+    );
+}
+
+/* Words: a sharp copy over a blurred one; motion crossfades them. */
+.word {
+  position: relative;
+  display: inline-block;
+}
+.soft {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+/*
+ * "Built for real work.": held mid-screen with CSS sticky for a screen of
+ * scrolling while it resolves, then leaves.
+ */
+.intro {
+  position: relative;
+  height: 220svh;
+  background: var(--night);
+}
+.introStick {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--gutter);
+  overflow: hidden;
+}
+.introLine {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  text-align: center;
+  text-wrap: balance;
+  will-change: transform;
+}
+
+/* One fold per project: copy on the left, film on the right (split layout). */
+.fold {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) {
+  .fold {
+    grid-template-columns: minmax(0, 0.83fr) minmax(0, 1fr);
+  }
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: calc(var(--nav-h) + clamp(32px, 6vw, 96px)) var(--gutter) clamp(48px, 6vw, 88px);
+}
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.n {
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--night-muted);
+}
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
+.bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 40ch;
+}
+.line {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--night-body);
+  text-wrap: pretty;
+}
+
+.stage {
+  position: relative;
+  min-height: 60svh;
+  overflow: hidden;
+  background: var(--video-black);
+}
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* A soft vignette pulls the corners of the film into the page. */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--night) 55%, transparent) 0%, transparent 28%),
+    linear-gradient(to top, color-mix(in srgb, var(--night) 55%, transparent) 0%, transparent 28%),
+    radial-gradient(
+      ellipse 80% 80% at 50% 50%,
+      transparent 60%,
+      color-mix(in srgb, var(--night) 55%, transparent) 100%
+    );
+}
+
+/*
+ * Wide screens with motion: scenes. Each fold is a screen and a half tall; its
+ * copy is held for the extra half-screen with CSS sticky while the film (in
+ * the fixed layer) plays, then scrolls away as the next name rises.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .media,
+  .scrim {
+    display: block;
+  }
+  .fold {
+    min-height: 0;
+    height: 160svh;
+    display: block;
+  }
+  .copy {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    max-width: min(60%, 760px);
+  }
+  .stage {
+    display: none;
+  }
+  .name {
+    text-shadow: 0 2px 40px color-mix(in srgb, var(--night) 40%, transparent);
+  }
+}
+
+/* Phones and narrow tablets: a shorter intro hold and a smaller line. */
+@media (max-width: 899px) {
+  .intro {
+    height: 160svh;
+  }
+  .introLine {
+    font-size: var(--fs-h2);
+    letter-spacing: var(--ls-h2);
+    line-height: 1.05;
+  }
+}
+
+/*
+ * Phones with motion: the same scene as wide screens, the film behind the
+ * whole screen and the copy over it. The wide film is cropped to portrait
+ * around the device, which sits right of centre in every film, and the dark
+ * falls from the top and rises from the bottom so the name and line read.
+ */
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .film {
+    object-position: 70% 50%;
+  }
+  .scrim {
+    background:
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--night) 78%, transparent) 0%,
+        color-mix(in srgb, var(--night) 52%, transparent) 26%,
+        transparent 50%
+      ),
+      linear-gradient(
+        to top,
+        color-mix(in srgb, var(--night) 88%, transparent) 0%,
+        color-mix(in srgb, var(--night) 55%, transparent) 26%,
+        transparent 52%
+      ),
+      radial-gradient(
+        ellipse 90% 70% at 60% 50%,
+        transparent 55%,
+        color-mix(in srgb, var(--night) 60%, transparent) 100%
+      ),
+      color-mix(in srgb, var(--night) 22%, transparent);
+  }
+  .copy {
+    max-width: none;
+    padding-top: calc(var(--nav-h) + 40px);
+    padding-bottom: 56px;
+  }
+  .name {
+    text-shadow:
+      0 1px 2px color-mix(in srgb, var(--night) 45%, transparent),
+      0 4px 28px color-mix(in srgb, var(--night) 75%, transparent);
+  }
+}
+
+/* Phones without motion: name, film, then the line, stacked. */
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .fold {
+    min-height: auto;
+    padding-bottom: var(--section);
+  }
+  .copy {
+    display: contents;
+  }
+  .top {
+    order: 1;
+    padding: var(--section) var(--gutter) 28px;
+  }
+  .stage {
+    order: 2;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    margin: 0 var(--gutter);
+    border-radius: var(--r-card);
+  }
+  .bottom {
+    order: 3;
+    padding: 28px var(--gutter) 0;
+  }
+}
+
+/* Reduced motion: no crossfades; the intro is one screen and the folds sit on night. */
+@media (prefers-reduced-motion: reduce) {
+  .themes {
+    display: none;
+  }
+  .intro {
+    height: auto;
+  }
+  .work {
+    background: var(--night);
+  }
+}
+
+/* A held slot for a case study still in production: a quiet plate where the film will go. */
+.hold {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(
+      70% 60% at 65% 45%,
+      color-mix(in oklab, var(--night-text) 7%, transparent),
+      transparent 70%
+    ),
+    var(--night-surface);
+  color: var(--night-muted);
+  font-size: var(--fs-small);
+  letter-spacing: 0.02em;
+}
+.soon {
+  font-size: var(--fs-small);
+  color: var(--night-muted);
+}

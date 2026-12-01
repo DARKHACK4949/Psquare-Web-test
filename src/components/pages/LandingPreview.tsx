@@ -1,0 +1,59 @@
+import { SiteNav } from "@/components/layout/SiteNav";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { OrganizationJsonLd } from "@/components/pages/HomePage";
+import { PageReveal } from "@/components/providers/PageReveal";
+import { HeroAurora } from "@/components/sections/home/HeroAurora";
+import { ReelReveal } from "@/components/sections/home/ReelReveal";
+import { DeviceWall } from "@/components/sections/home/DeviceWall";
+import { WorkFolds } from "@/components/sections/home/WorkFolds";
+import { CapabilityIndex } from "@/components/sections/home/CapabilityIndex";
+import { ScrollStatement } from "@/components/sections/home/ScrollStatement";
+import { LogoMoment } from "@/components/sections/home/LogoMoment";
+import { CloseCinema } from "@/components/sections/home/CloseCinema";
+import { homeContent } from "@/content/home";
+import {
+  previewHero,
+  showreel,
+  studioWall,
+  whatWeDo,
+  workIntro,
+  workThemes,
+} from "@/content/home/preview";
+import type { Region } from "@/lib/region";
+
+/**
+ * The homepage (/ and /ca), in the dark design: dark aurora hero, the
+ * showreel opening to full screen, the device wall running straight into the
+ * dark work chapter (one screen per project, each in its own colour), then
+ * What we do, Trusted by and the dark close.
+ */
+export function LandingPreview({ region }: { region: Region }) {
+  const c = homeContent(region);
+  return (
+    <>
+      <OrganizationJsonLd region={region} />
+      <div id="psq-page" className="page">
+        <SiteNav region={region} current="home" startDark />
+        <main id="main" tabIndex={-1}>
+          <HeroAurora
+            hero={c.hero}
+            lead={previewHero.lead}
+            look={previewHero.look}
+            film={previewHero.film}
+          />
+          <ReelReveal reel={showreel} />
+          <DeviceWall wall={studioWall} enter="dark" exit="dark" studio />
+          <WorkFolds work={c.work} intro={workIntro} themes={workThemes} exit="dark" />
+          <ScrollStatement text={whatWeDo.statement} label="05a What we do" />
+          <CapabilityIndex what={whatWeDo} />
+          <ScrollStatement text={c.trusted.title} label="06 Trusted by">
+            <LogoMoment logos={c.trusted.logos} />
+          </ScrollStatement>
+          <CloseCinema nextStep={c.nextStep} join="night" />
+        </main>
+        <SiteFooter region={region} path="/" tone="night" />
+        <PageReveal />
+      </div>
+    </>
+  );
+}
