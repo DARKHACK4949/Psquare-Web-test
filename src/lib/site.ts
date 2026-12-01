@@ -58,6 +58,9 @@ const BUILT = new Set<string>([
   "/privacy",
   "/terms",
   "/sitemap",
+  "/work",
+  "/capabilities",
+  "/industries",
   "/ca",
   "/ca/start-a-project",
   "/ca/about",
@@ -65,6 +68,9 @@ const BUILT = new Set<string>([
   "/ca/privacy",
   "/ca/terms",
   "/ca/sitemap",
+  "/ca/work",
+  "/ca/capabilities",
+  "/ca/industries",
 ]);
 
 export function isBuilt(href: string) {

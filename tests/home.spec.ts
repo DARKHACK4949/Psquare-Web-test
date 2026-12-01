@@ -66,7 +66,7 @@ for (const [base, label] of [
     }
     await page.getByRole("main").getByRole("link", { name: label }).first().click();
     await expect(page).toHaveURL(new RegExp(`${base}/start-a-project$`));
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Let’s talk about");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(/Let’s talk about/);
   });
 }
 
@@ -82,7 +82,10 @@ test("footer region switcher links to the same page in the other edition", async
 test("unknown URLs get the 404 page", async ({ page }) => {
   const res = await page.goto("/no-such-page");
   expect(res?.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("a different route");
+  // The visible title is decorative (each word also has a blurred copy); its accessible name is the text.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+    "This page took a different route.",
+  );
 });
 
 test("What we do points open one at a time", async ({ page }) => {
@@ -201,3 +204,19 @@ test("device wall scrolls at the page's pace on the dark page", async ({ page })
   const [y2, t2] = [await page.evaluate(() => scrollY), await tileTop()];
   expect(Math.abs(t1 - t2 - (y2 - y1))).toBeLessThan(2);
 });
+
+for (const [base, first] of [
+  ["", "Elevator services"],
+  ["/ca", "Field service management"],
+] as const) {
+  test(`${base || "global"} industries page lists every industry with its workflow`, async ({
+    page,
+  }) => {
+    await page.goto(`${base}/industries`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+      "Every business has its own moving parts.",
+    );
+    await expect(page.getByRole("heading", { level: 2, name: first })).toBeAttached();
+    await expect(page.locator("section[id] ol li").first()).toBeAttached();
+  });
+}

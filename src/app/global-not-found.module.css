@@ -1,5 +1,188 @@
-.body {
+/*
+ * The 404: one screen of night with the brand's moving light (the Company
+ * hero's two streams and grain), laid out like the heroes.
+ */
+.section {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--night-text);
+}
+.light {
+  position: absolute;
+  left: -25%;
+  top: -25%;
+  width: 150%;
+  height: 150%;
+  rotate: 90deg;
+}
+.stream {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .light {
+    animation: arrive 2.2s var(--ease) both;
+  }
+  .top {
+    animation: drift-top 19s ease-in-out infinite alternate;
+  }
+  .bottom {
+    animation: drift-bottom 24s ease-in-out infinite alternate;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes drift-top {
+  from {
+    transform: translate3d(2%, -2%, 0) rotate(2deg);
+  }
+  to {
+    transform: translate3d(-5%, 4%, 0) rotate(-4deg);
+  }
+}
+@keyframes drift-bottom {
+  from {
+    transform: translate3d(-2%, 2%, 0) rotate(-2deg);
+  }
+  to {
+    transform: translate3d(5%, -4%, 0) rotate(3deg);
+  }
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  background: url("/media/company/hero-grain.webp") repeat;
+  background-size: 256px 256px;
+  opacity: 0.075;
+  pointer-events: none;
+}
+/* The foot settles into the night so the footer follows without a seam. */
+.fade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: linear-gradient(to top, var(--night), transparent);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 var(--gutter) var(--section);
+  padding: var(--hero-top) var(--gutter) clamp(48px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px var(--hero-gap);
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+  }
+}
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.code {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--night-accent);
+  font-variant-numeric: tabular-nums;
+}
+.h1 {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
+.line {
+  display: block;
+}
+.word {
+  position: relative;
+  display: inline-block;
+}
+/* A blurred copy over the sharp word; the two cross-fade on arrival. */
+.soft {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  filter: blur(14px);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sharp {
+    animation: fade 0.9s var(--ease) backwards;
+    animation-delay: calc(0.5s + var(--i, 0) * 0.09s);
+  }
+  .soft {
+    animation: soft-in 1.1s var(--ease) both;
+    animation-delay: calc(0.35s + var(--i, 0) * 0.09s);
+  }
+  .code,
+  .side {
+    animation: fade 0.9s var(--ease) 1.1s backwards;
+  }
+}
+@keyframes soft-in {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 8px;
+}
+.lead {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--night-text);
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+.section .link {
+  --border: var(--night-border);
+  --plum: var(--night-accent);
+  color: var(--night-text);
 }

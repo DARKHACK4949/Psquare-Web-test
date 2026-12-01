@@ -52,12 +52,23 @@ export const products = [
 ] as const;
 
 export const teamSizes = ["1-10", "11-50", "51-200", "200+"] as const;
+/** The industry chips on the form, per edition (the same sectors as the Industries page). */
+export const regionIndustries = {
+  global: [
+    "Elevator services",
+    "Construction",
+    "Architecture",
+    "Interior design",
+    "Automobile service",
+    "Gym & lifestyle",
+    "Something else",
+  ],
+  ca: ["Field service management", "Architecture", "Realtors & real estate", "Something else"],
+} as const;
+/** Every industry either edition offers (what the form accepts). */
 export const contactIndustries = [
-  "Field service management",
-  "Architecture",
-  "Realtors & real estate",
-  "Something else",
-] as const;
+  ...new Set([...regionIndustries.global, ...regionIndustries.ca]),
+] as [string, ...string[]];
 export const MESSAGE_MAX = 500;
 export const FILE_MAX_BYTES = 10 * 1024 * 1024;
 export const FILE_ACCEPT = ".pdf,.doc,.docx,.ppt,.pptx,.key,.png,.jpg,.jpeg";

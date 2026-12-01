@@ -18,7 +18,7 @@ import {
   LinkedinLogo,
   YoutubeLogo,
 } from "@phosphor-icons/react/dist/ssr";
-import { routesFor, social } from "@/lib/site";
+import { isBuilt, routesFor, social } from "@/lib/site";
 import { REGIONS, regionPath, regions, type Region } from "@/lib/region";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import styles from "./SiteNav.module.css";
@@ -55,7 +55,13 @@ export function SiteNav({
   startDark?: boolean;
 }) {
   const routes = routesFor(region);
-  const menus = FULL_NAV ? megaMenus(region) : [];
+  // The minimal nav keeps the Industries and Capabilities menus (their pages
+  // exist), and drops any aside link to a page that is not built yet.
+  const menus = FULL_NAV
+    ? megaMenus(region)
+    : megaMenus(region)
+        .filter((m) => m.key !== "sol")
+        .map((m) => ({ ...m, aside: m.aside.filter((a) => isBuilt(a.href)) }));
   const [solid, setSolid] = useState(false);
   // True while the bar sits over a section marked [data-nav-dark].
   const [dark, setDark] = useState(startDark);
@@ -168,7 +174,8 @@ export function SiteNav({
   };
 
   const showSolid = (solid || !!open) && !menuOpen;
-  const onDark = dark && !open && !menuOpen;
+  // An open menu keeps the tone of the page under it: night menus on dark pages.
+  const onDark = dark && !menuOpen;
   // Region-neutral path of this page, so the menu's region switch lands on its twin.
   const pathname = usePathname() ?? "/";
   const neutralPath = pathname.replace(/^\/ca(?=\/|$)/, "") || "/";
@@ -199,9 +206,14 @@ export function SiteNav({
                 Work
               </NavLink>
             ) : (
-              <NavLink href={routes.home} on={current === "home"}>
-                Home
-              </NavLink>
+              <>
+                <NavLink href={routes.home} on={current === "home"}>
+                  Home
+                </NavLink>
+                <NavLink href={routes.work} on={current === "work"}>
+                  Work
+                </NavLink>
+              </>
             )}
             {menus.map((m) => (
               <button
@@ -337,6 +349,20 @@ export function SiteNav({
           >
             {FULL_NAV ? "Work" : "Home"}
           </Link>
+          {!FULL_NAV &&
+            [
+              { href: routes.work, label: "Work" },
+            ].map((l, i) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => setMenuOpen(false)}
+                className={styles.mItem}
+                style={{ "--d": `${0.13 + i * 0.03}s` } as CSSProperties}
+              >
+                {l.label}
+              </Link>
+            ))}
           {menus.map((m, i) => {
             const on = mx === m.key;
             return (

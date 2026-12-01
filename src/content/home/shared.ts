@@ -219,6 +219,9 @@ const projects = {
   },
 } satisfies Record<string, Project>;
 
+/** One project as a work item (its film and case-study link), by key. */
+export const projectFor = (r: Routes, key: keyof typeof projects): WorkItem => project(r, projects[key]);
+
 export const work = (r: Routes, keys: (keyof typeof projects)[]): HomeContent["work"] => ({
   ...workIntro,
   items: keys.map((k) => project(r, projects[k])),

@@ -13,9 +13,18 @@ import styles from "./CareersClose.module.css";
  * the hero), the invitation resolves on the left, the line and the one call to
  * action sit on the right, and the footer follows in the same night.
  */
-export function CareersClose({ href }: { href: string }) {
+export function CareersClose({
+  href,
+  content = careersCta,
+  label = "08 Careers",
+}: {
+  href: string;
+  /** The words; the Company page's invitation to join by default. */
+  content?: { title: string[]; lead: string; cta: string };
+  label?: string;
+}) {
   const root = useRef<HTMLElement>(null);
-  const title = careersCta.title.join(" ");
+  const title = content.title.join(" ");
 
   useGSAP(
     () => {
@@ -40,7 +49,7 @@ export function CareersClose({ href }: { href: string }) {
   return (
     <section
       ref={root}
-      data-screen-label="08 Careers"
+      data-screen-label={label}
       data-noband=""
       data-nav-dark=""
       className={styles.section}
@@ -58,10 +67,10 @@ export function CareersClose({ href }: { href: string }) {
           <BlurWords text={title} />
         </h2>
         <div data-k="side" className={styles.side}>
-          <p className={styles.lead}>{careersCta.lead}</p>
+          <p className={styles.lead}>{content.lead}</p>
           <div>
             <ButtonLink href={href} tone="light">
-              {careersCta.cta}
+              {content.cta}
             </ButtonLink>
           </div>
         </div>

@@ -1,31 +1,78 @@
+/*
+ * The cookie prompt: a small frosted night card, in the same glass as the
+ * Company page's cards, at the bottom left. It rises in on arrival and slides
+ * back down once answered.
+ */
 .banner {
   position: fixed;
   left: clamp(12px, 1.6vw, 24px);
   bottom: clamp(12px, 1.6vw, 24px);
   z-index: 90;
-  width: min(420px, calc(100vw - 24px));
+  width: min(400px, calc(100vw - 24px));
   padding: 20px 20px 16px;
   border-radius: var(--r-card);
-  background: var(--surface);
-  border: 1px solid rgba(15, 14, 19, 0.06);
-  box-shadow:
-    var(--card-shadow),
-    0 1px 2px rgba(15, 14, 19, 0.06);
   display: flex;
   flex-direction: column;
   gap: 16px;
+  color: var(--night-text);
+  border: 1px solid color-mix(in srgb, var(--night-text) 14%, transparent);
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--night-text) 10%, transparent) 0%,
+      color-mix(in srgb, var(--night-text) 3%, transparent) 45%,
+      transparent 100%
+    ),
+    color-mix(in srgb, var(--night) 90%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--night-text) 20%, transparent),
+    0 24px 60px -20px color-mix(in srgb, var(--night) 80%, transparent);
+  transition:
+    opacity 240ms var(--ease),
+    transform 240ms var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .banner {
+    animation: rise 520ms var(--ease) both;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.banner[data-leaving] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .banner {
+    background: var(--night-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .text {
   margin: 0;
   font-size: var(--fs-small);
-  line-height: 1.5;
-  color: var(--body);
+  line-height: 1.55;
+  color: var(--night-body);
 }
 .text a {
-  color: var(--body);
+  color: var(--night-text);
   text-decoration: underline;
+  text-decoration-color: var(--night-border);
   text-underline-offset: 3px;
+  transition: text-decoration-color var(--t-color) ease;
+}
+@media (hover: hover) {
+  .text a:hover {
+    text-decoration-color: var(--night-text);
+  }
 }
 
 .actions {
@@ -39,32 +86,35 @@
   font-size: var(--fs-small);
   font-weight: 500;
   padding: 8px 0;
-  border-bottom: 1px solid var(--border);
+  color: var(--night-body);
+  border-bottom: 1px solid var(--night-border);
   transition:
     color var(--t-color) ease,
     border-color var(--t-color) ease;
 }
-.decline:hover {
-  color: var(--plum);
-  border-bottom-color: var(--plum);
+@media (hover: hover) {
+  .decline:hover {
+    color: var(--night-text);
+    border-bottom-color: var(--night-text);
+  }
 }
 
 .accept {
   height: 40px;
   padding: 0 18px;
   border-radius: var(--r-pill);
-  background: var(--plum);
-  color: #fff;
+  background: var(--night-text);
+  color: var(--night);
   font-size: var(--fs-small);
   font-weight: 500;
-  transition:
-    box-shadow 0.35s ease,
-    transform 0.35s var(--ease);
-}
-.accept:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(51, 1, 82, 0.24);
+  transition: transform 160ms var(--ease);
 }
 .accept:active {
   transform: scale(0.97);
+}
+.decline:focus-visible,
+.accept:focus-visible,
+.text a:focus-visible {
+  outline: 2px solid var(--night-accent);
+  outline-offset: 3px;
 }

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  contactIndustries,
+  regionIndustries,
   enquiryTypes,
   FILE_ACCEPT,
   FILE_MAX_BYTES,
@@ -283,7 +283,7 @@ export function ContactForm({ region }: { region: Region }) {
                 Your industry <span className={styles.opt}>(optional)</span>
               </span>
               <div className={styles.pills}>
-                {contactIndustries.map((z) => (
+                {regionIndustries[region].map((z) => (
                   <button
                     key={z}
                     type="button"

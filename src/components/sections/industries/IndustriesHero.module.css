@@ -1,0 +1,153 @@
+/*
+ * The Industries hero: one screen. Title bottom left, the lead, the index of
+ * industries and the action bottom right; each industry's picture takes its
+ * turn behind them, deep in the dark.
+ */
+.section {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--night-text);
+}
+
+.backs {
+  position: absolute;
+  inset: 0;
+}
+.back {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease);
+}
+.back[data-on] {
+  opacity: 1;
+}
+.still {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 70% 50%;
+  display: block;
+  opacity: 0.55;
+}
+.glow {
+  position: absolute;
+  left: -20%;
+  top: -10%;
+  width: 140%;
+  height: 130%;
+  max-width: none;
+  object-fit: fill;
+  opacity: 0.5;
+}
+/* The pictures stay deep in the dark: the left and the foot fall away so the words read. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--night) 88%, transparent) 0%,
+      color-mix(in srgb, var(--night) 55%, transparent) 45%,
+      color-mix(in srgb, var(--night) 35%, transparent) 100%
+    ),
+    linear-gradient(to top, var(--night) 0%, transparent 55%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--night) 70%, transparent) 0%, transparent 30%);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  background: url("/media/company/hero-grain.webp") repeat;
+  background-size: 256px 256px;
+  opacity: 0.075;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--hero-top) var(--gutter) clamp(48px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px var(--hero-gap);
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+  }
+}
+.title {
+  margin: 0;
+  max-width: 12ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  text-wrap: balance;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 8px;
+}
+.lead {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--night-text);
+  text-wrap: pretty;
+}
+
+/* The index: a quiet list; the industry on screen is the bright one. */
+.index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--night-line);
+}
+.index li {
+  border-bottom: 1px solid var(--night-line);
+}
+.index a {
+  display: block;
+  padding: 11px 0;
+  font-size: var(--fs-body);
+  color: var(--night-muted);
+  text-decoration: none;
+  transition: color 0.4s var(--ease);
+}
+.index a[data-on],
+.index a:hover,
+.index a:focus-visible {
+  color: var(--night-text);
+}
+.index a:focus-visible {
+  outline: 2px solid var(--night-accent);
+  outline-offset: 2px;
+}
+
+/* The arrival's starting state, from the first paint, so nothing flashes before the script. */
+@media (prefers-reduced-motion: no-preference) {
+  .backs,
+  .side > *,
+  .title [data-w="sharp"] {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .back {
+    transition: none;
+  }
+}

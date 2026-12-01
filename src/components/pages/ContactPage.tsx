@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { SiteNav } from "@/components/layout/SiteNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ContactForm } from "@/components/sections/contact/ContactForm";
@@ -26,30 +26,54 @@ export function contactMetadata(region: Region): Metadata {
 }
 
 /**
- * Start a project: one night section. The intro sits on the left (sticky on
- * desktop); the enquiry form sits on the right in a frosted glass card.
+ * Start a project, in the dark design: the brand's moving light rises behind
+ * the page, the title resolves out of a blur (its second line a step quieter),
+ * and the enquiry form sits on the right in a frosted night card. The intro
+ * stays beside the form on wide screens while it scrolls.
  */
 export function ContactPage({ region }: { region: Region }) {
   let w = 0;
   return (
-    <>
-      <SiteNav region={region} current="none" />
+    <div id="psq-page" className="page" data-night-page="">
+      <SiteNav region={region} current="none" startDark />
       <main id="main" tabIndex={-1}>
-        <section data-screen-label="01 Contact" data-nav-dark="" className={styles.section}>
-          <div aria-hidden="true" className={styles.glow} />
+        <section
+          data-screen-label="01 Contact"
+          data-noband=""
+          data-nav-dark=""
+          className={styles.section}
+        >
+          <div aria-hidden="true" className={styles.glowBox}>
+            <div className={styles.light}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/media/company/hero-light-top.webp"
+                alt=""
+                className={`${styles.stream} ${styles.top}`}
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/media/company/hero-light-bottom.webp"
+                alt=""
+                className={`${styles.stream} ${styles.bottom}`}
+              />
+            </div>
+          </div>
+          <div aria-hidden="true" className={styles.grain} />
+          <div aria-hidden="true" className={styles.fade} />
           <div className={styles.grid}>
             <div className={styles.intro}>
-              <span className={styles.eyebrow}>{contactHero.eyebrow}</span>
               <h1 className={styles.h1} aria-label={contactHero.title.join(" ")}>
                 {contactHero.title.map((part, p) => (
-                  <span key={part} aria-hidden="true" className={p > 0 ? styles.accent : undefined}>
+                  <span key={part} aria-hidden="true" className={styles.line}>
                     {part.split(" ").map((word, j, arr) => (
-                      <span key={j}>
+                      <Fragment key={j}>
                         <span className={styles.word} style={{ "--i": w++ } as CSSProperties}>
-                          {word}
+                          <span className={styles.sharp}>{word}</span>
+                          <span className={styles.soft}>{word}</span>
                         </span>
                         {j < arr.length - 1 ? " " : null}
-                      </span>
+                      </Fragment>
                     ))}
                     {p < contactHero.title.length - 1 ? " " : null}
                   </span>
@@ -66,7 +90,7 @@ export function ContactPage({ region }: { region: Region }) {
           </div>
         </section>
       </main>
-      <SiteFooter region={region} path={PATH} />
-    </>
+      <SiteFooter region={region} path={PATH} tone="night" />
+    </div>
   );
 }

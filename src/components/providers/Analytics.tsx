@@ -6,10 +6,13 @@ import styles from "./Analytics.module.css";
 
 /**
  * Wires declarative tracking (`data-track="cta_book_demo_click"` on any link)
- * and shows the cookie consent prompt until the visitor answers.
+ * and shows the cookie consent prompt until the visitor answers: a small
+ * frosted night card that rises into place, and slides back down once answered.
  */
 export function Analytics() {
   const [ask, setAsk] = useState(false);
+  // True while the card slides away after an answer (it unmounts once that ends).
+  const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
     // Read consent after mount so the server render never depends on storage.
@@ -28,11 +31,17 @@ export function Analytics() {
   if (!ask) return null;
   const answer = (v: "granted" | "denied") => {
     setConsent(v);
-    setAsk(false);
+    setLeaving(true);
+    setTimeout(() => setAsk(false), 240);
   };
 
   return (
-    <div role="dialog" aria-label="Cookie preferences" className={styles.banner}>
+    <div
+      role="dialog"
+      aria-label="Cookie preferences"
+      className={styles.banner}
+      data-leaving={leaving || undefined}
+    >
       <p className={styles.text}>
         We use analytics cookies to understand how the site is used.{" "}
         <a href="/privacy">Privacy policy</a>

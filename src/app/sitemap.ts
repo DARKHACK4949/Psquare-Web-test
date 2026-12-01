@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1 },
     { path: "/start-a-project", priority: 0.8 },
     { path: "/about", priority: 0.7 },
+    { path: "/industries", priority: 0.7 },
   ];
   const single: MetadataRoute.Sitemap = globalOnly.map((p) => ({
     url: abs(p.path),

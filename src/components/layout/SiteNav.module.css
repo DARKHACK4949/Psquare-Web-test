@@ -664,3 +664,70 @@
     transition-delay: 0s !important;
   }
 }
+
+/*
+ * An open menu always gets a solid surface, so its words read over anything:
+ * paper on light pages, night on dark ones (a whisper of translucency only).
+ */
+.ddOpen,
+.ddOpen.solid {
+  background-color: color-mix(in srgb, var(--paper) 72%, transparent);
+  backdrop-filter: blur(48px) saturate(180%);
+}
+/*
+ * On dark pages the open menu is night glass: what is behind shows through as
+ * soft colour (heavy blur, so it never competes with the words), a fine bright
+ * edge catches the light at the foot, and the page beneath dims.
+ */
+.dark.ddOpen,
+.dark.ddOpen.solid {
+  background-color: color-mix(in srgb, var(--night) 66%, transparent);
+  backdrop-filter: blur(56px) saturate(170%);
+  box-shadow:
+    inset 0 -1px 0 rgba(250, 250, 248, 0.1),
+    0 40px 80px -30px rgba(0, 0, 0, 0.55);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ddOpen,
+  .ddOpen.solid {
+    background-color: var(--paper);
+    backdrop-filter: none;
+  }
+  .dark.ddOpen,
+  .dark.ddOpen.solid {
+    background-color: var(--night);
+  }
+}
+.dark .dd {
+  box-shadow: inset 0 1px 0 var(--night-line);
+}
+.dark .item:hover,
+.dark .item:focus-visible {
+  background-color: rgba(250, 250, 248, 0.06);
+}
+.dark .itemNum,
+.dark .itemDesc,
+.dark .asideTitle,
+.dark .asideDesc {
+  color: var(--night-muted);
+}
+.dark .itemLabel,
+.dark .asideLabel {
+  color: var(--night-text);
+}
+.dark .all,
+.dark .asideLabel span {
+  color: var(--night-accent);
+}
+.dark .all:hover {
+  color: var(--night-text);
+}
+.dark .aside {
+  border-left-color: var(--night-line);
+}
+.dark .plus span {
+  background: currentColor;
+}
+.scrimOn {
+  background: rgba(8, 6, 12, 0.4);
+}

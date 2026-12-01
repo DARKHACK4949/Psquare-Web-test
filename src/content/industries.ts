@@ -1,0 +1,181 @@
+import type { Region } from "@/lib/region";
+import { routesFor } from "@/lib/site";
+import { projectFor, industriesIntro } from "@/content/home/shared";
+import type { WorkItem } from "@/content/home/types";
+
+/**
+ * The Industries page (/industries). Every line here comes from the site's
+ * existing industry copy: the homepage industry tabs (the problem and its
+ * four steps), the landing's industry lines, and the projects' own films.
+ */
+
+export type IndustryChapter = {
+  /** The anchor the nav's industry links point at. */
+  id: string;
+  name: string;
+  line: string;
+  problem: [string, string];
+  steps: [string, string][];
+  /** The project film that plays behind the chapter, when we have one. */
+  project?: WorkItem;
+  /** Background colour token when there is no film. */
+  plate: string;
+};
+
+export const industriesMeta = {
+  title: "Industries | PSQUARE COMPANY",
+  description:
+    "Software built around how each industry actually runs: elevator services, construction, architecture, interiors, automobile service, gyms and more.",
+};
+
+export function industriesContent(region: Region) {
+  const r = routesFor(region);
+  const p = (k: Parameters<typeof projectFor>[1]) => projectFor(r, k);
+
+  const architecture: IndustryChapter = {
+    id: "architecture",
+    name: "Architecture",
+    line: "Many drawings, one version of the truth.",
+    problem: ["Many drawings.", "One version of the truth."],
+    steps: [
+      ["Brief", "Client requirements in one record"],
+      ["Design", "Every revision tracked"],
+      ["Coordinate", "Consultants and site in sync"],
+      ["Hand over", "Drawings and approvals archived"],
+    ],
+    project: p("arcgrow"),
+    plate: "var(--work-arcgrow)",
+  };
+
+  const chapters: IndustryChapter[] =
+    region === "ca"
+      ? [
+          {
+            id: "field-service",
+            name: "Field service management",
+            line: "Service calls, technicians and history.",
+            problem: ["The call comes in.", "Then the chasing starts."],
+            steps: [
+              ["Request", "Log the job once"],
+              ["Dispatch", "Send the right technician, with context"],
+              ["Resolve", "Record the work on site"],
+              ["Review", "Keep a traceable service history"],
+            ],
+            project: p("slineServices"),
+            plate: "var(--work-sline-services)",
+          },
+          architecture,
+          {
+            id: "real-estate",
+            name: "Realtors & real estate",
+            line: "Leads, listings and deals in one view.",
+            problem: ["Every lead, listing and deal.", "One shared view."],
+            steps: [
+              ["Capture", "Leads from every channel in one place"],
+              ["Match", "Clients paired with the right properties"],
+              ["Close", "Offers, documents and deadlines tracked"],
+              ["Follow up", "Relationships that last past the sale"],
+            ],
+            plate: "var(--work-sline)",
+          },
+          {
+            id: "custom-software",
+            name: "Custom software",
+            line: "Built around how your business runs.",
+            problem: ["No fit off the shelf?", "We build the one that is."],
+            steps: [
+              ["Map", "How your business actually runs"],
+              ["Design", "Screens shaped around your workflow"],
+              ["Build", "Shipped in focused releases"],
+              ["Evolve", "Improved as you grow"],
+            ],
+            plate: "var(--night-surface)",
+          },
+        ]
+      : [
+          {
+            id: "elevator",
+            name: "Elevator services",
+            line: "From the breakdown call to the signed service report.",
+            problem: ["The call comes in.", "Then the chasing starts."],
+            steps: [
+              ["Request", "Log the issue once"],
+              ["Dispatch", "Send the nearest technician, with context"],
+              ["Resolve", "Record the work on site"],
+              ["Review", "Keep a traceable service history"],
+            ],
+            project: p("slineServices"),
+            plate: "var(--work-sline-services)",
+          },
+          {
+            id: "construction",
+            name: "Construction",
+            line: "Sites, stock and spend in one picture.",
+            problem: ["Many sites.", "No single picture."],
+            steps: [
+              ["Plan", "Milestones agreed up front"],
+              ["Assign", "Crews and materials per site"],
+              ["Update", "Progress logged from the field"],
+              ["Review", "Delays visible before they cost"],
+            ],
+            project: p("suryacon"),
+            plate: "var(--work-suryacon)",
+          },
+          architecture,
+          {
+            id: "interior-design",
+            name: "Interior design",
+            line: "Describe a room and see it designed.",
+            problem: ["Describe a room.", "See it designed."],
+            steps: [
+              ["Describe", "The room in plain words"],
+              ["Generate", "Three design takes"],
+              ["Refine", "Adjust the one you like"],
+            ],
+            project: p("tathasthu"),
+            plate: "var(--work-tathasthu)",
+          },
+          {
+            id: "automobile",
+            name: "Automobile service",
+            line: "Car in the bay, status where everyone can see it.",
+            problem: ["Car in the bay.", "Status in someone’s head."],
+            steps: [
+              ["Check in", "Vehicle and job card in seconds"],
+              ["Diagnose", "Findings shared with the customer"],
+              ["Repair", "Parts and technician time tracked"],
+              ["Deliver", "Customer told the moment it’s ready"],
+            ],
+            plate: "var(--night-surface)",
+          },
+          {
+            id: "gym",
+            name: "Gym & lifestyle",
+            line: "Members who join, and stay.",
+            problem: ["Members join.", "Then they drift."],
+            steps: [
+              ["Join", "Sign-up and plans in minutes"],
+              ["Book", "Classes and trainers in one schedule"],
+              ["Track", "Progress members can see"],
+              ["Renew", "Reminders before a plan lapses"],
+            ],
+            plate: "var(--night-surface)",
+          },
+        ];
+
+  return {
+    hero: {
+      title: [industriesIntro.title],
+      lead: "We sit with your team and map how work actually moves today, before anything is built.",
+      cta: { label: "Start a project", href: r.contact },
+    },
+    chapters,
+    projectLink: "See the project",
+    close: {
+      title: ["Working in", "another sector?"],
+      lead: "We start by mapping how it runs. Tell us what your team does every day, and we’ll show you how we would approach it.",
+      cta: "Start a project",
+      href: r.contact,
+    },
+  };
+}

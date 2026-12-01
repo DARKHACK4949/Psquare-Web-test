@@ -175,7 +175,8 @@ function industryItems(region: Region, routes: Routes): MegaItem[] {
 /**
  * Which primary navigation to show.
  * - "full": the design's nav (Work, Solutions/Industries/Capabilities mega menus, Company).
- * - "minimal": Home + Company only, while the other pages are being built.
+ * - "minimal": plain links (Home, Work, Capabilities, Company) while the
+ *   remaining pages are being built.
  * Everything for "full" stays in place above; switch this back to restore it.
  */
 export const NAV_MODE: "full" | "minimal" = "minimal";
