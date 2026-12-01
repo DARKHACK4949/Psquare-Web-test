@@ -62,7 +62,7 @@ export const whatWeDo = {
       chips: ["Process mapping", "ERP and IT consultancy", "Product strategy", "AI strategy"],
       text: "We sit with your team and map how work actually moves today, before anything is built. Then we decide what to build first, what to keep, and how you will know it is working.",
       media: {
-        src: "/media/capabilities/strategy.webp",
+        src: "/media/capabilities/strategy-v2.webp",
         alt: "An iPad on a stand showing the Suryacon construction dashboard: sites on a map, inventory, approvals and orders",
         product: "Suryacon",
         anchor: "suryacon",
@@ -75,7 +75,7 @@ export const whatWeDo = {
       chips: ["Experience design", "Design systems", "Interface and interaction", "Prototyping"],
       text: "Flows shaped around the people who use them every day, on site and in the office, built on one set of components so every screen feels part of the same product.",
       media: {
-        src: "/media/capabilities/design.webp",
+        src: "/media/capabilities/design-v2.webp",
         alt: "A studio display showing ArcGrow's project gallery for an architecture studio",
         product: "ArcGrow",
         anchor: "arcgrow",
@@ -93,7 +93,7 @@ export const whatWeDo = {
       ],
       text: "Fast, dependable software for the office, the field and your customers, with your systems talking to each other and data you can trust.",
       media: {
-        src: "/media/capabilities/engineering.webp",
+        src: "/media/capabilities/engineering-v2.webp",
         alt: "An iPhone showing the Sline Services app with an SOS service call in progress",
         product: "Sline Services",
         anchor: "sline-services",
@@ -112,7 +112,7 @@ export const whatWeDo = {
       // Draft copy: to confirm.
       text: "Assistants and automation wired into the tools your team already uses, used where they save real hours. In Tathasthu, a room described in plain words comes back as three designs.",
       media: {
-        src: "/media/capabilities/ai.webp",
+        src: "/media/capabilities/ai-v2.webp",
         alt: "A MacBook showing Tathasthu: the prompt \"A calm bedroom, beige and white, warm lights\" and three bedrooms designed by AI",
         product: "Tathasthu",
         anchor: "tathasthu",
@@ -126,7 +126,7 @@ export const whatWeDo = {
       // Draft copy: to confirm.
       text: "A clear position, an identity people remember, and the site and launch that put the product in front of the right people.",
       media: {
-        src: "/media/capabilities/brand.webp",
+        src: "/media/capabilities/brand-v2.webp",
         alt: "The Sline Technologies website on a studio display, with its mobile version on an iPhone",
         product: "Sline",
         anchor: "sline",
