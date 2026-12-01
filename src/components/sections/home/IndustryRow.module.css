@@ -4,10 +4,61 @@
   color: var(--night-text);
   padding: 0 0 var(--section);
 }
-.statement {
+/* The statement on the left; on wide screens the row's two buttons sit at its foot, on the right. */
+.head {
   max-width: var(--container);
   margin: 0 auto clamp(40px, 5vw, 72px);
   padding: 0 var(--gutter);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.controls {
+  display: none;
+  gap: 10px;
+  flex: none;
+}
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .controls {
+    display: flex;
+  }
+}
+.ctrl {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--night-border);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--night-text);
+  cursor: pointer;
+  transition:
+    background-color var(--t-color) var(--ease),
+    border-color var(--t-color) var(--ease),
+    opacity var(--t-color) var(--ease),
+    transform 0.12s var(--ease);
+}
+.ctrl:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--night-text) 10%, transparent);
+  border-color: color-mix(in srgb, var(--night-text) 40%, transparent);
+}
+/* A small press, so the click is felt. */
+.ctrl:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.ctrl:focus-visible {
+  outline: 2px solid var(--night-accent);
+  outline-offset: 3px;
+}
+.ctrl:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.statement {
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-statement);

@@ -1,11 +1,13 @@
 "use client";
 
-import { useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import type { whatWeDo } from "@/content/home/preview";
 import { routesFor } from "@/lib/site";
 import type { Region } from "@/lib/region";
+import { prefersReducedMotion } from "@/lib/motion";
 import styles from "./IndustryRow.module.css";
 
 type Industries = (typeof whatWeDo)["industries"];
@@ -14,7 +16,8 @@ type Industries = (typeof whatWeDo)["industries"];
  * The industries we build for, as a horizontal row after the disciplines: a
  * two-line statement, then cards that run off the right edge. Touch and
  * trackpads scroll it natively; a mouse can also grab and drag it, 1:1 from the
- * point it took hold of. Each card is the industry's photograph (someone at
+ * point it took hold of; on wide screens two buttons beside the statement
+ * move it one card at a time (as on Apple's pages). Each card is the industry's photograph (someone at
  * work, our product on the device), its name and one line, and opens its
  * chapter on the Industries page.
  */
@@ -28,6 +31,29 @@ export function IndustryRow({
   const base = routesFor(region).industries;
   const row = useRef<HTMLUListElement>(null);
   const drag = useRef({ on: false, x: 0, left: 0, moved: false });
+  // Whether the row can move back or forward (each button dims at its end).
+  const [ends, setEnds] = useState({ start: true, end: false });
+  const measure = useCallback(() => {
+    const r = row.current;
+    if (!r) return;
+    setEnds({ start: r.scrollLeft < 4, end: r.scrollLeft + r.clientWidth > r.scrollWidth - 4 });
+  }, []);
+  useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure]);
+  /** One card (and its gap) back or forward. */
+  const step = (dir: 1 | -1) => {
+    const r = row.current;
+    const card = r?.querySelector<HTMLElement>("li");
+    if (!r || !card) return;
+    const gap = parseFloat(getComputedStyle(r).columnGap) || 0;
+    r.scrollBy({
+      left: dir * (card.offsetWidth + gap),
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  };
 
   const down = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || !row.current) return;
@@ -56,10 +82,32 @@ export function IndustryRow({
       data-nav-dark=""
       className={styles.section}
     >
-      <h2 className={styles.statement} data-reveal="">
-        <span>{industries.statement[0]}</span>{" "}
-        <span className={styles.dim}>{industries.statement[1]}</span>
-      </h2>
+      <div className={styles.head}>
+        <h2 className={styles.statement} data-reveal="">
+          <span>{industries.statement[0]}</span>{" "}
+          <span className={styles.dim}>{industries.statement[1]}</span>
+        </h2>
+        <div className={styles.controls}>
+          <button
+            type="button"
+            className={styles.ctrl}
+            onClick={() => step(-1)}
+            disabled={ends.start}
+            aria-label="Previous industries"
+          >
+            <CaretLeft size={18} weight="bold" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className={styles.ctrl}
+            onClick={() => step(1)}
+            disabled={ends.end}
+            aria-label="More industries"
+          >
+            <CaretRight size={18} weight="bold" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
       <ul
         ref={row}
         className={styles.row}
@@ -67,6 +115,7 @@ export function IndustryRow({
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={up}
+        onScroll={measure}
         // A drag that ends over a card does not open it.
         onClickCapture={(e) => {
           if (drag.current.moved) {
@@ -86,7 +135,8 @@ export function IndustryRow({
                     src={it.image}
                     alt=""
                     fill
-                    sizes="340px"
+                    // A 16:9 photo filling a square card is shown ~1.8x the card's width.
+                    sizes="(min-width: 900px) 620px, 130vw"
                     className={styles.img}
                     draggable={false}
                   />
