@@ -2,15 +2,14 @@
 
 import { useRef } from "react";
 import { ButtonLink } from "@/components/ui/Button";
-import { LoopVideo } from "@/components/sections/about/LoopVideo";
 import type { IndustryChapter } from "@/content/industries";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import { BlurWords, resolveWords } from "@/components/sections/company/BlurText";
 import styles from "./IndustryChapters.module.css";
 
 /**
- * One held screen per industry. Its film (or its colour) comes up out of the
- * dark, the problem resolves from a blur, and then, as the page scrolls on,
+ * One held screen per industry. Its photograph (someone at work in that
+ * industry, device in hand) comes up out of the dark and drifts slowly, the problem resolves from a blur, and then, as the page scrolls on,
  * the way the work should run fills in step by step along the foot of the
  * screen: the scroll walks the visitor through the workflow we would build.
  */
@@ -29,6 +28,7 @@ export function IndustryChapters({
       mm.add(FULL, () => {
         gsap.utils.toArray<HTMLElement>("[data-c=chapter]", root.current).forEach((ch) => {
           const back = ch.querySelector<HTMLElement>("[data-c=back]")!;
+          const photo = ch.querySelector<HTMLElement>("[data-c=photo]")!;
           const problem = ch.querySelector<HTMLElement>("[data-c=problem]")!;
           const top = ch.querySelectorAll<HTMLElement>("[data-c=top]");
           const fills = ch.querySelectorAll<HTMLElement>("[data-c=fill]");
@@ -44,6 +44,18 @@ export function IndustryChapters({
           arrive.fromTo(back, { opacity: 0 }, { opacity: 1, duration: 1 }, 0);
           arrive.fromTo(top, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3 }, 0.35);
           resolveWords(arrive, problem, 0.45, 0.06, 0.3);
+
+          // Across the whole chapter the photograph drifts up a touch (a
+          // translate only), so the held screen never feels frozen.
+          gsap.fromTo(
+            photo,
+            { yPercent: 3 },
+            {
+              yPercent: -3,
+              ease: "none",
+              scrollTrigger: { trigger: ch, start: "top bottom", end: "bottom top", scrub: true },
+            },
+          );
 
           // The hold: each step lights and its line fills, in order.
           const walk = gsap.timeline({
@@ -77,14 +89,13 @@ export function IndustryChapters({
           className={styles.chapter}
         >
           <div className={styles.stage}>
-            <div aria-hidden="true" data-c="back" className={styles.back} style={{ background: c.plate }}>
-              {c.project ? (
-                <LoopVideo src={c.project.video} className={styles.film} />
-              ) : (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src="/media/company/hero-light-bottom.webp" alt="" className={styles.glow} />
-              )}
-              <div className={styles.scrim} />
+            <div data-c="back" className={styles.back} style={{ background: c.plate }}>
+              <picture data-c="photo" className={styles.photo}>
+                <source media="(max-width: 899px)" srcSet={c.image.small} />
+                { }
+                <img src={c.image.src} alt={c.image.alt} loading="lazy" decoding="async" />
+              </picture>
+              <div aria-hidden="true" className={styles.scrim} />
             </div>
 
             <div className={styles.inner}>

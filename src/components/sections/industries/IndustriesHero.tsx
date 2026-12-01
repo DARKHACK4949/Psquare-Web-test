@@ -10,7 +10,7 @@ import styles from "./IndustriesHero.module.css";
 /**
  * The opening: the title at the bottom left resolves out of a blur, and an
  * index of the industries sits at the bottom right. Behind them, each
- * industry's own film still (or its colour) comes up in turn, slowly; pointing
+ * industry's photograph comes up in turn, slowly; pointing
  * at a name in the index brings its picture forward.
  */
 export function IndustriesHero({
@@ -75,13 +75,11 @@ export function IndustriesHero({
             data-on={i === on ? "" : undefined}
             style={{ background: c.plate }}
           >
-            {c.project ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={c.project.video.poster} alt="" className={styles.still} />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src="/media/company/hero-light-bottom.webp" alt="" className={styles.glow} />
-            )}
+            <picture>
+              <source media="(max-width: 899px)" srcSet={c.image.small} />
+              { }
+              <img src={c.image.src} alt="" className={styles.still} />
+            </picture>
           </div>
         ))}
         <div className={styles.scrim} />

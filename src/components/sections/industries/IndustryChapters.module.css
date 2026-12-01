@@ -22,35 +22,22 @@
   inset: 0;
   will-change: opacity;
 }
-.film {
+/* The photograph, a little taller than the screen so it can drift without showing an edge. */
+.photo {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: -4%;
+  height: 108%;
+  will-change: transform;
+}
+.photo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-}
-.glow {
-  position: absolute;
-  left: -20%;
-  top: 0;
-  width: 140%;
-  height: 120%;
   max-width: none;
-  object-fit: fill;
-  opacity: 0.85;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .glow {
-    animation: drift 22s ease-in-out infinite alternate;
-  }
-}
-@keyframes drift {
-  from {
-    transform: translate3d(-3%, 2%, 0) rotate(-2deg);
-  }
-  to {
-    transform: translate3d(4%, -3%, 0) rotate(3deg);
-  }
+  object-fit: cover;
+  object-position: 70% 50%;
+  display: block;
 }
 /* The words always read: the left side and the foot sink into the dark. */
 .scrim {
@@ -195,8 +182,8 @@
   .chapter {
     height: 200svh;
   }
-  .film {
-    object-position: 70% 50%;
+  .photo img {
+    object-position: 74% 50%;
   }
   .scrim {
     background:

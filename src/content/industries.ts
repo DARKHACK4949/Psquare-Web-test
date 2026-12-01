@@ -18,9 +18,17 @@ export type IndustryChapter = {
   steps: [string, string][];
   /** The project film that plays behind the chapter, when we have one. */
   project?: WorkItem;
-  /** Background colour token when there is no film. */
+  /** Background colour token, under the photograph. */
   plate: string;
+  /** The chapter's photograph: someone at work in this industry, device in hand. */
+  image: { src: string; small: string; alt: string };
 };
+
+const img = (name: string, alt: string) => ({
+  src: `/media/industries/${name}.webp`,
+  small: `/media/industries/${name}-sm.webp`,
+  alt,
+});
 
 export const industriesMeta = {
   title: "Industries | PSQUARE COMPANY",
@@ -45,6 +53,10 @@ export function industriesContent(region: Region) {
     ],
     project: p("arcgrow"),
     plate: "var(--work-arcgrow)",
+    image: img(
+      "architecture",
+      "An architect at a desk at night, studying a white building model beside a laptop",
+    ),
   };
 
   const chapters: IndustryChapter[] =
@@ -63,6 +75,10 @@ export function industriesContent(region: Region) {
             ],
             project: p("slineServices"),
             plate: "var(--work-sline-services)",
+            image: img(
+              "elevator",
+              "A service technician in a lift lobby at night, checking a job on his phone",
+            ),
           },
           architecture,
           {
@@ -77,6 +93,10 @@ export function industriesContent(region: Region) {
               ["Follow up", "Relationships that last past the sale"],
             ],
             plate: "var(--work-sline)",
+            image: img(
+              "real-estate",
+              "An agent with a tablet at the door of a modern home at dusk",
+            ),
           },
           {
             id: "custom-software",
@@ -90,6 +110,10 @@ export function industriesContent(region: Region) {
               ["Evolve", "Improved as you grow"],
             ],
             plate: "var(--night-surface)",
+            image: img(
+              "custom-software",
+              "Two people mapping a workflow on a wall of sticky notes at night",
+            ),
           },
         ]
       : [
@@ -106,6 +130,10 @@ export function industriesContent(region: Region) {
             ],
             project: p("slineServices"),
             plate: "var(--work-sline-services)",
+            image: img(
+              "elevator",
+              "A service technician in a lift lobby at night, checking a job on his phone",
+            ),
           },
           {
             id: "construction",
@@ -120,6 +148,10 @@ export function industriesContent(region: Region) {
             ],
             project: p("suryacon"),
             plate: "var(--work-suryacon)",
+            image: img(
+              "construction",
+              "A site engineer with a tablet on an unfinished floor at dusk, cranes behind",
+            ),
           },
           architecture,
           {
@@ -134,6 +166,10 @@ export function industriesContent(region: Region) {
             ],
             project: p("tathasthu"),
             plate: "var(--work-tathasthu)",
+            image: img(
+              "interior",
+              "An interior designer with a tablet in a half-furnished living room",
+            ),
           },
           {
             id: "automobile",
@@ -147,6 +183,10 @@ export function industriesContent(region: Region) {
               ["Deliver", "Customer told the moment it’s ready"],
             ],
             plate: "var(--night-surface)",
+            image: img(
+              "automobile",
+              "A technician checking his phone in a service bay, a car raised on the lift behind",
+            ),
           },
           {
             id: "gym",
@@ -160,6 +200,7 @@ export function industriesContent(region: Region) {
               ["Renew", "Reminders before a plan lapses"],
             ],
             plate: "var(--night-surface)",
+            image: img("gym", "A gym member checking her phone after a session"),
           },
         ];
 
