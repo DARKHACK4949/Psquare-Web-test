@@ -300,15 +300,19 @@
 
 /* Phones and narrow tablets: the device stays in view at the top, the words below. */
 @media (max-width: 899px) {
+  .shot {
+    inset: 0 0 auto;
+    height: 52%;
+  }
   .shot img {
-    object-position: 74% 50%;
+    object-position: 66% 50%;
   }
   .scrim {
     background: linear-gradient(
       to top,
       var(--night) 0%,
-      color-mix(in srgb, var(--night) 88%, transparent) 42%,
-      transparent 70%
+      var(--night) 48%,
+      transparent 62%
     );
   }
   .copy > * {
