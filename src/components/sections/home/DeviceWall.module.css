@@ -332,8 +332,13 @@
 .studio.darkIn {
   padding-top: calc(var(--section) * 1.8);
 }
+/*
+ * No card colour of its own: each film and poster already carries the card's
+ * grey, so a tile appears with its device, never as an empty block while the
+ * poster is still loading.
+ */
 .studio .tile {
-  background: var(--wall-card);
+  background: transparent;
 }
 .studio .tile video {
   mix-blend-mode: normal;
