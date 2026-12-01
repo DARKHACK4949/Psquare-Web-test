@@ -41,9 +41,7 @@ export function CapabilitiesPage({ region }: { region: Region }) {
       <main id="main" tabIndex={-1}>
         <WorkHero
           hero={capabilitiesHero}
-          backdrop={
-            <CapabilityMarks names={whatWeDo.capabilities.map((c) => c.name.join(" ").trim())} />
-          }
+          backdrop={<CapabilityMarks />}
           label="01 Capabilities hero"
         />
         <ScrollStatement text={whatWeDo.statement} label="02 Statement" />

@@ -79,34 +79,12 @@
   opacity: 0.075;
   pointer-events: none;
 }
-/* The name of the one on screen, top right, clear of the title and its line. */
-.labels {
-  position: absolute;
-  right: var(--gutter);
-  top: calc(var(--nav-h) + 24px);
-  width: var(--aside-w);
-}
-.label {
-  position: absolute;
-  inset: 0 0 auto;
-  margin: 0;
-  display: flex;
-  gap: 14px;
-  font-size: var(--fs-small);
-  color: var(--night-text);
-}
-.count {
-  font-variant-numeric: tabular-nums;
-  color: var(--night-muted);
-}
 /* Before the script (and under reduced motion) only the first shows. */
-.shot:not([data-first]),
-.label:not([data-first]) {
+.shot:not([data-first]) {
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .shot[data-first],
-  .label[data-first] {
+  .shot[data-first] {
     opacity: 0;
   }
 }
@@ -121,9 +99,5 @@
     /* The whole sculpture, never cropped, whatever the phone's shape. */
     object-fit: contain;
     object-position: 50% 50%;
-  }
-  .labels {
-    left: var(--gutter);
-    width: auto;
   }
 }
