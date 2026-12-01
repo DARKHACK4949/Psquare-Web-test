@@ -77,10 +77,12 @@
   object-position: 70% 50%;
   transition: transform 0.8s var(--ease);
 }
-.link {
+.link,
+.link:hover {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  /* Stays light on hover (the site-wide plum link hover is for light pages); the photo answers instead. */
   color: inherit;
   text-decoration: none;
 }

@@ -1,4 +1,7 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useRef, type ReactNode } from "react";
+import { gsap, useGSAP, FULL } from "@/lib/motion";
 import { LoopVideo } from "@/components/sections/about/LoopVideo";
 import { Words } from "@/components/ui/Words";
 import type { VideoSrc } from "@/content/about";
@@ -7,8 +10,11 @@ import styles from "./WorkHero.module.css";
 /**
  * An index page (Work, Capabilities) opens on its own backdrop filling the
  * screen (a film, or what the page is about), the page's one word set very
- * large at the bottom left and a single line beside it. The backdrop sinks
- * into the night at the bottom so the page follows on.
+ * large at the bottom left and a single line beside it.
+ *
+ * As the page scrolls, the backdrop holds still (CSS sticky) while the title
+ * and line travel up and out over it; then the backdrop fades to night just
+ * as the next section arrives (opacity, scrubbed).
  */
 export function WorkHero({
   hero,
@@ -24,9 +30,39 @@ export function WorkHero({
   backdrop?: ReactNode;
   label?: string;
 }) {
+  const root = useRef<HTMLElement>(null);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(FULL, () => {
+        // As the words start to rise the backdrop dims, so they read over
+        // the brightest screens; once they are leaving it fades to night.
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: root.current,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: true,
+            },
+          })
+          .to(root.current!.querySelector("[data-hero=film]"), { opacity: 0.45, duration: 0.6 })
+          .to(root.current!.querySelector("[data-hero=film]"), { opacity: 0, duration: 0.4 });
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
   return (
-    <section data-screen-label={label} data-noband="" data-nav-dark="" className={styles.hero}>
-      <div aria-hidden={backdrop ? undefined : true} className={styles.film}>
+    <section
+      ref={root}
+      data-screen-label={label}
+      data-noband=""
+      data-nav-dark=""
+      className={styles.hero}
+    >
+      <div aria-hidden={backdrop ? undefined : true} data-hero="film" className={styles.film}>
         {backdrop ??
           (hero.film ? <LoopVideo src={hero.film} className={styles.video} eager /> : null)}
       </div>

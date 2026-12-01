@@ -1,17 +1,22 @@
+/*
+ * A screen and a bit: the backdrop is pinned (sticky) for the extra scroll
+ * while the words travel up and out over it, then the section ends.
+ * overflow: clip (not hidden) so the sticky backdrop still works.
+ */
 .hero {
   position: relative;
-  min-height: 100svh;
-  display: flex;
-  align-items: flex-end;
+  height: 185svh;
   background: var(--night);
   color: var(--night-text);
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
 }
 .film {
-  position: absolute;
-  inset: 0;
+  position: sticky;
+  top: 0;
   z-index: -1;
+  height: 100svh;
+  will-change: opacity;
 }
 .video {
   width: 100%;
@@ -38,15 +43,24 @@
     ),
     linear-gradient(to right, color-mix(in srgb, var(--night) 50%, transparent), transparent 55%);
 }
+/* The words sit over the first screen, the title at its foot, and scroll away normally. */
 .inner {
   width: 100%;
   max-width: var(--container);
-  margin: 0 auto;
+  min-height: 100svh;
+  margin: -100svh auto 0;
   padding: var(--hero-top) var(--gutter) clamp(40px, 6vw, 88px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  align-content: end;
   gap: 20px var(--hero-gap);
   align-items: end;
+}
+/* Reduced motion: one still screen, nothing pinned. */
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: auto;
+  }
 }
 /*
  * Wide screens: the same frame as the site's other heroes, the title at the
