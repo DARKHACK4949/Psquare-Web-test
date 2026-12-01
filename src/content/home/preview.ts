@@ -47,93 +47,84 @@ export const workThemes: Record<string, string> = {
 
 export const whatWeDo = {
   statement: "From problem to production.",
-  /** Before the product name in each scene's credit line. */
+  /** Before the product name on a card's evidence image. */
   onScreen: "On screen",
   /**
-   * Three disciplines, each shown through a product of ours where that
-   * discipline mattered most, on a device in the brand light.
+   * The five capabilities, named as in the Capabilities menu, as stacked
+   * cards. Each card's evidence is real work of ours for that discipline;
+   * `media` is left out until the material is ready.
    */
   capabilities: [
     {
-      name: "Strategy & Consulting",
-      items: [
-        {
-          t: "Process mapping",
-          d: "We sit with your team and map how work actually moves today, before anything is built.",
-        },
-        {
-          t: "ERP and IT consultancy",
-          d: "Which systems fit, what to replace, what to keep, and in what order.",
-        },
-        {
-          t: "Product strategy",
-          d: "What to build first, for whom, and how you will know it is working.",
-        },
-        {
-          t: "AI strategy",
-          d: "Where AI saves real hours in your operations, and where it does not.",
-        },
-      ],
-      shot: {
-        src: "/media/capabilities/strategy.webp",
-        small: "/media/capabilities/strategy-sm.webp",
-        alt: "Two hands holding a tablet showing the Suryacon construction dashboard",
+      id: "strategy",
+      name: ["Strategy &", "consulting"],
+      line: "Field research, process and transformation",
+      chips: ["Process mapping", "ERP and IT consultancy", "Product strategy", "AI strategy"],
+      text: "We sit with your team and map how work actually moves today, before anything is built. Then we decide what to build first, what to keep, and how you will know it is working.",
+      media: {
+        src: "/images/work/suryacon/wide.webp",
+        alt: "The Suryacon construction dashboard: sites on a map, inventory, approvals and orders",
+        product: "Suryacon",
+        anchor: "suryacon",
       },
-      product: { name: "Suryacon", line: "Construction operations", anchor: "suryacon" },
     },
     {
-      name: "Design",
-      items: [
-        {
-          t: "Experience design",
-          d: "Flows shaped around the people who use them every day, on site and in the office.",
-        },
-        {
-          t: "Design systems",
-          d: "One set of components and rules, so every screen feels part of the same product.",
-        },
-        {
-          t: "Interface and interaction",
-          d: "Clear screens and small, honest details that make daily work faster.",
-        },
-        {
-          t: "Prototyping",
-          d: "Clickable versions your team can try before a line of production code.",
-        },
-      ],
-      shot: {
-        src: "/media/capabilities/design.webp",
-        small: "/media/capabilities/design-sm.webp",
-        alt: "A laptop showing ArcGrow's project gallery for an architecture studio",
+      id: "design",
+      name: ["Product", "design"],
+      line: "UX, UI and system architecture",
+      chips: ["Experience design", "Design systems", "Interface and interaction", "Prototyping"],
+      text: "Flows shaped around the people who use them every day, on site and in the office, built on one set of components so every screen feels part of the same product.",
+      media: {
+        src: "/images/work/arcgrow/wide.webp",
+        alt: "ArcGrow's project gallery for an architecture studio",
+        product: "ArcGrow",
+        anchor: "arcgrow",
       },
-      product: { name: "ArcGrow", line: "Architecture studio platform", anchor: "arcgrow" },
     },
     {
-      name: "Engineering",
-      items: [
-        {
-          t: "Web and mobile apps",
-          d: "Fast, dependable apps for the office, the field and your customers.",
-        },
-        {
-          t: "ERP and custom platforms",
-          d: "Systems built around your processes, not the other way round.",
-        },
-        {
-          t: "AI and LLM integration",
-          d: "Assistants and automation wired into the tools your team already uses.",
-        },
-        {
-          t: "Integrations and data",
-          d: "Your systems talking to each other, with data you can trust.",
-        },
+      id: "engineering",
+      name: ["Engineering", ""],
+      line: "Web platforms, mobile apps and testing",
+      chips: [
+        "Web and mobile apps",
+        "ERP and custom platforms",
+        "Integrations and data",
+        "Testing",
       ],
-      shot: {
-        src: "/media/capabilities/engineering.webp",
-        small: "/media/capabilities/engineering-sm.webp",
-        alt: "A hand holding a phone with the Sline Services app, an SOS service call in progress",
+      text: "Fast, dependable software for the office, the field and your customers, with your systems talking to each other and data you can trust.",
+      media: {
+        src: "/images/work/sline-services/wide.webp",
+        alt: "The Sline Services dashboard: technicians, a live service map and an SOS call",
+        product: "Sline Services",
+        anchor: "sline-services",
       },
-      product: { name: "Sline Services", line: "Elevator field service", anchor: "sline-services" },
+    },
+    {
+      id: "ai",
+      name: ["AI &", "automation"],
+      line: "AI, IoT and predictive systems",
+      chips: [
+        "AI and LLM integration",
+        "Workflow automation",
+        "IoT and connected devices",
+        "Predictive systems",
+      ],
+      // Draft copy: to confirm.
+      text: "Assistants and automation wired into the tools your team already uses, used where they save real hours. In Tathasthu, a room described in plain words comes back as three designs.",
+      media: {
+        src: "/images/work/tathasthu/wide.webp",
+        alt: "Tathasthu, where a room described in words is designed by AI",
+        product: "Tathasthu",
+        anchor: "tathasthu",
+      },
+    },
+    {
+      id: "brand",
+      name: ["Brand &", "growth"],
+      line: "Brand strategy, design and marketing",
+      chips: ["Brand strategy", "Identity design", "Websites", "Launch and marketing"],
+      // Draft copy: to confirm. Media to come with real brand work.
+      text: "A clear position, an identity people remember, and the site and launch that put the product in front of the right people.",
     },
   ],
   industries: {

@@ -88,17 +88,23 @@ test("unknown URLs get the 404 page", async ({ page }) => {
   );
 });
 
-test("What we do points open one at a time", async ({ page }) => {
+test("What we do shows the five capabilities from the menu", async ({ page }) => {
   await page.goto("/");
   const section = page.locator('[data-screen-label="05 What we do"]');
-  const p1 = section.getByRole("button", { name: "Process mapping" });
-  const p2 = section.getByRole("button", { name: "ERP and IT consultancy" });
-  await p1.scrollIntoViewIfNeeded();
-  await p1.click();
-  await expect(p1).toHaveAttribute("aria-expanded", "true");
-  await p2.click();
-  await expect(p2).toHaveAttribute("aria-expanded", "true");
-  await expect(p1).toHaveAttribute("aria-expanded", "false");
+  for (const name of [
+    "Strategy & consulting",
+    "Product design",
+    "Engineering",
+    "AI & automation",
+    "Brand & growth",
+  ])
+    await expect(section.getByRole("heading", { level: 3, name })).toBeAttached();
+});
+
+test("Capabilities menu links land on their capability", async ({ page }) => {
+  await page.goto("/capabilities");
+  for (const id of ["strategy", "design", "engineering", "ai", "brand"])
+    await expect(page.locator(`#${id}`)).toBeAttached();
 });
 
 test("desktop mega menu opens, closes on Escape", async ({ page, isMobile }) => {

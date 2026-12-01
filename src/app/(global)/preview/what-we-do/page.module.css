@@ -1,0 +1,14 @@
+.label {
+  padding: calc(var(--nav-h) + 64px) var(--gutter) 48px;
+  max-width: var(--container);
+  margin: 0 auto;
+  background: var(--night);
+  color: var(--night-muted);
+}
+.label h1,
+.label h2 {
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0;
+}

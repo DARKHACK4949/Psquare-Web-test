@@ -1,22 +1,22 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { whatWeDo } from "@/content/home/preview";
 import { routesFor } from "@/lib/site";
 import type { Region } from "@/lib/region";
-import { ScrollTrigger, useGSAP, gsap, FULL } from "@/lib/motion";
+import { gsap, useGSAP, FULL } from "@/lib/motion";
 import styles from "./CapabilityIndex.module.css";
 
 /**
- * What we do: one held screen per discipline, each told through a product of
- * ours where that discipline mattered most (Suryacon, ArcGrow, Sline Services),
- * on a device in the brand light. The scene is held with CSS sticky; as the
- * page scrolls on, the next device comes up through the dark and the
- * discipline's name resolves out of a blur. Its points open one at a time. The
- * scenes change with interruptible CSS transitions (opacity and transform), so
- * scrolling back mid-change simply reverses it. Reduced motion: the scenes
- * stack, each picture above its words.
+ * What we do: the five capabilities (as named in the Capabilities menu) as a
+ * stack of cards. Each card holds at the top of the screen with CSS sticky,
+ * a little lower than the one before, so the cards beneath stay visible as a
+ * stack of edges; the next card rises over it, and the one beneath eases back
+ * and dims (transform and opacity only, scrubbed with scroll). Each card is a
+ * step lighter than the one before. On the right, the evidence: real work of
+ * ours for that discipline, credited and linked to its case study.
  */
 export function CapabilityIndex({
   what,
@@ -28,38 +28,34 @@ export function CapabilityIndex({
   const caps = what.capabilities;
   const work = routesFor(region).work;
   const root = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(0);
-  // One point open at a time, keyed "capability-point".
-  const [open, setOpen] = useState<string | null>(null);
-  const [held, setHeld] = useState(false);
 
-  // The held scene follows the scroll through the section.
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(FULL, () => {
-        setHeld(true);
-        const st = ScrollTrigger.create({
-          trigger: root.current,
-          start: "top top",
-          end: "bottom bottom",
-          onUpdate: (self) => {
-            const i = Math.min(caps.length - 1, Math.floor(self.progress * caps.length));
-            setActive((a) => {
-              // Changing scene closes any open point.
-              if (a !== i) setOpen(null);
-              return i;
-            });
-          },
+        const cards = gsap.utils.toArray<HTMLElement>("[data-c=card]", root.current);
+        cards.forEach((card, i) => {
+          const next = cards[i + 1];
+          if (!next) return;
+          // While the next card rises from the foot of the screen to its
+          // resting place, this one eases back and dims beneath it.
+          gsap
+            .timeline({
+              defaults: { ease: "none" },
+              scrollTrigger: {
+                trigger: next,
+                start: "top bottom",
+                end: "top top+=120",
+                scrub: true,
+              },
+            })
+            .to(card.querySelector("[data-c=body]"), { scale: 0.94, duration: 1 }, 0)
+            .to(card.querySelector("[data-c=dim]"), { opacity: 0.55, duration: 1 }, 0);
         });
-        return () => {
-          st.kill();
-          setHeld(false);
-        };
       });
       return () => mm.revert();
     },
-    { scope: root, dependencies: [caps.length] },
+    { scope: root },
   );
 
   return (
@@ -70,100 +66,69 @@ export function CapabilityIndex({
       data-nav-dark=""
       aria-label={what.statement}
       className={styles.section}
-      style={{ "--n": caps.length } as CSSProperties}
     >
-      <div className={styles.stage}>
-        {caps.map((c, i) => {
-          const on = !held || active === i;
-          return (
-            <article
-              key={c.name}
-              className={styles.scene}
-              data-on={(held ? active === i : i === 0) ? "" : undefined}
-              data-past={held && i < active ? "" : undefined}
-              aria-labelledby={`cap-${i}`}
-              inert={!on}
-            >
-              <picture className={styles.shot}>
-                <source media="(max-width: 899px)" srcSet={c.shot.small} />
-                <img
-                  src={c.shot.src}
-                  alt={c.shot.alt}
-                  loading={i === 0 ? "eager" : "lazy"}
-                  decoding="async"
-                />
-              </picture>
-              <div aria-hidden="true" className={styles.scrim} />
-
+      <ol className={styles.stack}>
+        {caps.map((c, i) => (
+          <li
+            key={c.id}
+            id={c.id}
+            data-c="card"
+            className={styles.slot}
+            style={{ "--i": i } as CSSProperties}
+            aria-labelledby={`cap-${c.id}`}
+          >
+            <div data-c="body" className={styles.card}>
+              <div aria-hidden="true" className={styles.edge} />
               <div className={styles.copy}>
-                <p className={styles.count}>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  <span aria-hidden="true" className={styles.of}>
-                    {" "}
-                    / {String(caps.length).padStart(2, "0")}
-                  </span>
-                </p>
-                <h3 id={`cap-${i}`} className={styles.name} aria-label={c.name}>
-                  {c.name.split(" ").map((w, j, all) => (
-                    <span key={j} aria-hidden="true">
-                      <span className={styles.word} style={{ "--w": j } as CSSProperties}>
-                        <span className={styles.sharp}>{w}</span>
-                        <span className={styles.soft}>{w}</span>
-                      </span>
-                      {j < all.length - 1 ? " " : null}
-                    </span>
-                  ))}
+                <h3 id={`cap-${c.id}`} className={styles.name}>
+                  <span className={styles.lead}>{c.name[0]}</span>
+                  {c.name[1] ? (
+                    <>
+                      {" "}
+                      <span className={styles.rest}>{c.name[1]}</span>
+                    </>
+                  ) : null}
                 </h3>
-                <ul className={styles.items}>
-                  {c.items.map((it, j) => {
-                    const key = `${i}-${j}`;
-                    const isOpen = open === key;
-                    return (
-                      <li
-                        key={it.t}
-                        className={styles.item}
-                        data-open={isOpen || undefined}
-                        style={{ "--k": j } as CSSProperties}
-                      >
-                        <button
-                          type="button"
-                          className={styles.toggle}
-                          aria-expanded={isOpen}
-                          aria-controls={`cap-${key}`}
-                          onClick={() => setOpen(isOpen ? null : key)}
-                        >
-                          <span aria-hidden="true" className={styles.marker} />
-                          {it.t}
-                        </button>
-                        <div
-                          id={`cap-${key}`}
-                          role="region"
-                          className={styles.more}
-                          inert={!isOpen}
-                        >
-                          <div>
-                            <p>{it.d}</p>
-                          </div>
-                        </div>
-                      </li>
-                    );
-                  })}
+                <p className={styles.line}>{c.line}</p>
+                <ul
+                  className={styles.chips}
+                  aria-label={`${c.name.join(" ").trim()}: what it covers`}
+                >
+                  {c.chips.map((t) => (
+                    <li key={t} className={styles.chip}>
+                      {t}
+                    </li>
+                  ))}
                 </ul>
-                <Link href={`${work}/${c.product.anchor}`} className={styles.credit}>
-                  <span className={styles.creditLabel}>{what.onScreen}</span>
-                  <span className={styles.creditName}>
-                    {c.product.name}
-                    <span className={styles.creditLine}>{c.product.line}</span>
-                  </span>
-                  <span aria-hidden="true" className={styles.arrow}>
-                    →
-                  </span>
-                </Link>
+                <p className={styles.text}>{c.text}</p>
               </div>
-            </article>
-          );
-        })}
-      </div>
+              {c.media ? (
+                <figure className={styles.media}>
+                  <div className={styles.screen}>
+                    <Image
+                      src={c.media.src}
+                      alt={c.media.alt}
+                      fill
+                      sizes="(min-width: 900px) 46vw, 92vw"
+                      className={styles.img}
+                    />
+                  </div>
+                  <figcaption>
+                    <Link href={`${work}/${c.media.anchor}`} className={styles.credit}>
+                      <span className={styles.creditLabel}>{what.onScreen}</span>
+                      <span>{c.media.product}</span>
+                      <span aria-hidden="true" className={styles.arrow}>
+                        →
+                      </span>
+                    </Link>
+                  </figcaption>
+                </figure>
+              ) : null}
+              <div aria-hidden="true" data-c="dim" className={styles.dim} />
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
