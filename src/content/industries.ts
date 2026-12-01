@@ -55,7 +55,7 @@ export function industriesContent(region: Region) {
     plate: "var(--work-arcgrow)",
     image: img(
       "architecture",
-      "An architect at a desk at night, studying a white building model beside a laptop",
+      "An architect at a desk at night, studying a white building model beside a laptop open on ArcGrow",
     ),
   };
 
@@ -112,7 +112,7 @@ export function industriesContent(region: Region) {
             plate: "var(--night-surface)",
             image: img(
               "custom-software",
-              "Two people mapping a workflow on a wall of sticky notes at night",
+              "Two people mapping a workflow on a wall of sticky notes, a Sline Services dashboard open on the laptop",
             ),
           },
         ]
@@ -150,7 +150,7 @@ export function industriesContent(region: Region) {
             plate: "var(--work-suryacon)",
             image: img(
               "construction",
-              "A site engineer with a tablet on an unfinished floor at dusk, cranes behind",
+              "A site engineer on an unfinished floor at dusk, the Suryacon dashboard on his tablet",
             ),
           },
           architecture,
