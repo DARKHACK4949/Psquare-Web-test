@@ -77,7 +77,7 @@ export function industriesContent(region: Region) {
             plate: "var(--work-sline-services)",
             image: img(
               "elevator",
-              "A service technician in a lift lobby at night, checking a job on his phone",
+              "A service technician in a lift lobby at night, the Sline Services app open on his phone",
             ),
           },
           architecture,
@@ -132,7 +132,7 @@ export function industriesContent(region: Region) {
             plate: "var(--work-sline-services)",
             image: img(
               "elevator",
-              "A service technician in a lift lobby at night, checking a job on his phone",
+              "A service technician in a lift lobby at night, the Sline Services app open on his phone",
             ),
           },
           {
@@ -168,7 +168,7 @@ export function industriesContent(region: Region) {
             plate: "var(--work-tathasthu)",
             image: img(
               "interior",
-              "An interior designer with a tablet in a half-furnished living room",
+              "An interior designer in a half-furnished living room, Tathasthu open on her tablet",
             ),
           },
           {
