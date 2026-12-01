@@ -113,7 +113,7 @@ export const whatWeDo = {
       text: "Assistants and automation wired into the tools your team already uses, used where they save real hours. In Tathasthu, a room described in plain words comes back as three designs.",
       media: {
         src: "/media/capabilities/ai.webp",
-        alt: "A MacBook showing Tathasthu, where a room described in words is designed by AI",
+        alt: "A MacBook showing Tathasthu: the prompt \"A calm bedroom, beige and white, warm lights\" and three bedrooms designed by AI",
         product: "Tathasthu",
         anchor: "tathasthu",
       },
