@@ -10,12 +10,11 @@ export const workMeta = {
 export const workHero = {
   title: "Work",
   lead: "Products we designed and built around how our clients' businesses actually run.",
-  /** The showreel loop plays behind the title. */
-  film: {
-    webm: "/media/home/showreel-3.webm",
-    mp4: "/media/home/showreel-3.mp4",
-    poster: "/media/home/showreel-3-poster.jpg",
-    phone: { webm: "/media/home/showreel-3-m.webm", mp4: "/media/home/showreel-3-m.mp4" },
+  /** Behind the title: our products together in the studio, real screens on every device. */
+  shelf: {
+    src: "/media/work/shelf-v2.webp",
+    small: "/media/work/shelf-v2-m.webp",
+    alt: "Our products in the studio: the Sline Sales dashboard on a studio display, Tathasthu on a MacBook, Suryacon on an iPad and Sline Services on an iPhone",
   },
 };
 

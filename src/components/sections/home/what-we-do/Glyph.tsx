@@ -1,3 +1,5 @@
+import { gsap } from "@/lib/motion";
+
 /**
  * The line drawing for each capability, in thin strokes. Each one moves with
  * a meaning when its card arrives (transform only), driven by the card:
@@ -91,4 +93,54 @@ export function Glyph({ id }: { id: string }) {
       ))}
     </svg>
   );
+}
+
+type Timeline = ReturnType<typeof gsap.timeline>;
+
+/**
+ * Each drawing's movement, added to a timeline at `at`: the squares turn into
+ * line, the circles meet, the layers settle, the rings move out, the bars grow.
+ */
+export function animateGlyph(tl: Timeline, id: string, shapes: SVGElement[], at: number) {
+  if (id === "strategy")
+    tl.fromTo(
+      shapes,
+      {
+        rotation: (i, el) => Number((el as Element).getAttribute("data-from")),
+        opacity: 0.3,
+      },
+      { rotation: 0, opacity: 1, duration: 1.4, stagger: 0.08 },
+      at,
+    );
+  else if (id === "design")
+    tl.fromTo(
+      shapes,
+      {
+        x: (i, el) => Number((el as Element).getAttribute("data-dx")) * 1.6,
+        y: (i, el) => Number((el as Element).getAttribute("data-dy")) * 1.6,
+      },
+      { x: 0, y: 0, duration: 1.4 },
+      at,
+    );
+  else if (id === "engineering")
+    tl.fromTo(
+      shapes.slice().reverse(),
+      { y: (i, el) => Number((el as Element).getAttribute("data-dy")), opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.9, stagger: 0.12 },
+      at,
+    );
+  else if (id === "ai")
+    tl.fromTo(
+      shapes.slice().reverse(),
+      { scale: 0.2, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 1.1, stagger: 0.12 },
+      at,
+    );
+  else
+    tl.fromTo(
+      shapes,
+      { scaleY: 0.1, opacity: 0.4 },
+      { scaleY: 1, opacity: 1, duration: 1, stagger: 0.1 },
+      at,
+    );
 }

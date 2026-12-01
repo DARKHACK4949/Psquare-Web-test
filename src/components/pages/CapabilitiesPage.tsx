@@ -3,6 +3,7 @@ import { SiteNav } from "@/components/layout/SiteNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageReveal } from "@/components/providers/PageReveal";
 import { WorkHero } from "@/components/sections/work/WorkHero";
+import { CapabilityMarks } from "@/components/sections/work/HeroBackdrops";
 import { ScrollStatement } from "@/components/sections/home/ScrollStatement";
 import { CapabilityBento } from "@/components/sections/home/what-we-do/CapabilityBento";
 import { IndustryRow } from "@/components/sections/home/IndustryRow";
@@ -38,10 +39,14 @@ export function CapabilitiesPage({ region }: { region: Region }) {
     <div id="psq-page" className="page">
       <SiteNav region={region} current="cap" startDark />
       <main id="main" tabIndex={-1}>
-        <WorkHero hero={capabilitiesHero} label="01 Capabilities hero" />
+        <WorkHero
+          hero={capabilitiesHero}
+          backdrop={<CapabilityMarks />}
+          label="01 Capabilities hero"
+        />
         <ScrollStatement text={whatWeDo.statement} label="02 Statement" />
         <CapabilityBento what={whatWeDo} region={region} />
-        <IndustryRow industries={whatWeDo.industries} />
+        <IndustryRow industries={whatWeDo.industries} region={region} />
         <Faq faq={c.faq} tone="night" />
         <CloseCinema nextStep={c.nextStep} join="night" />
       </main>

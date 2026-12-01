@@ -1,0 +1,161 @@
+/* Backdrops for the index heroes (Work, Capabilities). Both fill the hero. */
+
+/* Work: the studio shelf. */
+.shelf {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.shelfPic {
+  position: absolute;
+  inset: -3% -2%;
+  display: block;
+  will-change: transform;
+}
+.shelfPic img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 70% 40%;
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shelfPic {
+    animation:
+      shelf-in 1.6s var(--ease) both,
+      shelf-drift 26s ease-in-out 1.6s infinite alternate;
+  }
+}
+@keyframes shelf-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 2%, 0);
+  }
+}
+@keyframes shelf-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-1.5%, -1.5%, 0);
+  }
+}
+
+/* Capabilities: the five marks in the brand light. */
+.marks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.light {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(150vw, 150vh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  rotate: 200deg;
+  opacity: 0.8;
+}
+.stream {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .top {
+    animation: drift-top 19s ease-in-out infinite alternate;
+  }
+  .bottom {
+    animation: drift-bottom 24s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift-top {
+  from {
+    transform: translate3d(2%, -2%, 0) rotate(2deg);
+  }
+  to {
+    transform: translate3d(-5%, 4%, 0) rotate(-4deg);
+  }
+}
+@keyframes drift-bottom {
+  from {
+    transform: translate3d(-2%, 2%, 0) rotate(-2deg);
+  }
+  to {
+    transform: translate3d(5%, -4%, 0) rotate(3deg);
+  }
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  background: url("/media/company/hero-grain.webp") repeat;
+  background-size: 256px 256px;
+  opacity: 0.075;
+}
+/* The set: five marks across the upper right, like a row of instruments. */
+.set {
+  position: absolute;
+  inset: calc(var(--nav-h) + 4vh) var(--gutter) auto 30%;
+  height: 52%;
+  color: var(--night-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .set {
+    animation: set-drift 22s ease-in-out 2.6s infinite alternate;
+  }
+}
+@keyframes set-drift {
+  to {
+    transform: translate3d(-1.2%, 1.6%, 0);
+  }
+}
+.mark {
+  position: absolute;
+  width: clamp(110px, 13vw, 230px);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--night-accent) 40%, transparent));
+}
+.mark svg {
+  overflow: visible;
+}
+.m0 {
+  left: 0;
+  top: 34%;
+}
+.m1 {
+  left: 19%;
+  top: 4%;
+}
+.m2 {
+  left: 39%;
+  top: 40%;
+}
+.m3 {
+  left: 59%;
+  top: 2%;
+}
+.m4 {
+  left: 79%;
+  top: 30%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mark {
+    opacity: 0;
+  }
+}
+/* Phones: the marks sit higher and smaller, over the top half. */
+@media (max-width: 899px) {
+  .set {
+    inset: calc(var(--nav-h) + 2vh) var(--gutter) auto var(--gutter);
+    height: 42%;
+  }
+  .mark {
+    width: clamp(64px, 20vw, 110px);
+  }
+}

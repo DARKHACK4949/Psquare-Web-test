@@ -8,7 +8,7 @@ import { routesFor } from "@/lib/site";
 import type { Region } from "@/lib/region";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import { BlurWords, resolveWords } from "@/components/sections/company/BlurText";
-import { Glyph } from "./Glyph";
+import { Glyph, animateGlyph } from "./Glyph";
 import styles from "./CapabilityBento.module.css";
 
 /**
@@ -79,47 +79,7 @@ export function CapabilityBento({
           gsap.set(title.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
           resolveWords(tl, title, 0.25, 0.1, 0.6);
           const at = 0.35;
-          if (id === "strategy")
-            tl.fromTo(
-              shapes,
-              {
-                rotation: (i, el) => Number((el as Element).getAttribute("data-from")),
-                opacity: 0.3,
-              },
-              { rotation: 0, opacity: 1, duration: 1.4, stagger: 0.08 },
-              at,
-            );
-          else if (id === "design")
-            tl.fromTo(
-              shapes,
-              {
-                x: (i, el) => Number((el as Element).getAttribute("data-dx")) * 1.6,
-                y: (i, el) => Number((el as Element).getAttribute("data-dy")) * 1.6,
-              },
-              { x: 0, y: 0, duration: 1.4 },
-              at,
-            );
-          else if (id === "engineering")
-            tl.fromTo(
-              shapes.slice().reverse(),
-              { y: (i, el) => Number((el as Element).getAttribute("data-dy")), opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.9, stagger: 0.12 },
-              at,
-            );
-          else if (id === "ai")
-            tl.fromTo(
-              shapes.slice().reverse(),
-              { scale: 0.2, opacity: 0 },
-              { scale: 1, opacity: 1, duration: 1.1, stagger: 0.12 },
-              at,
-            );
-          else
-            tl.fromTo(
-              shapes,
-              { scaleY: 0.1, opacity: 0.4 },
-              { scaleY: 1, opacity: 1, duration: 1, stagger: 0.1 },
-              at,
-            );
+          animateGlyph(tl, id ?? "", shapes, at);
         });
       });
       return () => mm.revert();

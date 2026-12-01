@@ -18,12 +18,18 @@
   height: 100%;
   object-fit: cover;
 }
-/* The bottom and the left sink into the night, under the title. */
+/* The bottom and the left sink into the night, under the title; the top darkens a touch under the nav. */
 .film::after {
   content: "";
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--night) 70%, transparent) 0%,
+      transparent 18%
+    ),
     linear-gradient(
       to top,
       var(--night) 0%,

@@ -3,6 +3,7 @@ import { SiteNav } from "@/components/layout/SiteNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageReveal } from "@/components/providers/PageReveal";
 import { WorkHero } from "@/components/sections/work/WorkHero";
+import { WorkShelf } from "@/components/sections/work/HeroBackdrops";
 import { WorkFolds } from "@/components/sections/home/WorkFolds";
 import { CloseCinema } from "@/components/sections/home/CloseCinema";
 import { homeContent } from "@/content/home";
@@ -35,7 +36,7 @@ export function WorkPage({ region }: { region: Region }) {
     <div id="psq-page" className="page">
       <SiteNav region={region} current="work" startDark />
       <main id="main" tabIndex={-1}>
-        <WorkHero hero={workHero} />
+        <WorkHero hero={workHero} backdrop={<WorkShelf {...workHero.shelf} />} />
         <WorkFolds work={work} intro={workIntroLine} themes={workThemes} exit="dark" />
         <CloseCinema nextStep={c.nextStep} join="night" />
       </main>

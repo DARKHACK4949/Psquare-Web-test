@@ -113,7 +113,7 @@ export const whatWeDo = {
       text: "Assistants and automation wired into the tools your team already uses, used where they save real hours. In Tathasthu, a room described in plain words comes back as three designs.",
       media: {
         src: "/media/capabilities/ai-v2.webp",
-        alt: "A MacBook showing Tathasthu: the prompt \"A calm bedroom, beige and white, warm lights\" and three bedrooms designed by AI",
+        alt: 'A MacBook showing Tathasthu: the prompt "A calm bedroom, beige and white, warm lights" and three bedrooms designed by AI',
         product: "Tathasthu",
         anchor: "tathasthu",
       },
@@ -135,44 +135,54 @@ export const whatWeDo = {
   ],
   industries: {
     statement: ["Built around how each industry", "actually runs."],
-    /** `plate` is a theme token; `image` takes an object render when one is ready. */
+    /**
+     * The same industries as the Industries page, each with its photograph and
+     * the anchor of its chapter there. `plate` shows while the photo loads.
+     */
     items: [
       {
         name: "Elevator services",
         line: "From the breakdown call to the signed service report.",
         plate: "var(--work-sline-services)",
+        image: "/media/industries/elevator-sm.webp",
+        anchor: "elevator",
       },
       {
         name: "Construction",
         line: "Sites, stock and spend in one picture.",
         plate: "var(--work-suryacon)",
+        image: "/media/industries/construction-sm.webp",
+        anchor: "construction",
       },
       {
         name: "Architecture",
         line: "Many drawings, one version of the truth.",
         plate: "var(--work-arcgrow)",
+        image: "/media/industries/architecture-sm.webp",
+        anchor: "architecture",
       },
       {
         name: "Interior design",
         line: "Describe a room and see it designed.",
         plate: "var(--work-tathasthu)",
-      },
-      {
-        name: "Sales teams",
-        line: "Every lead and every deal, straight to site.",
-        plate: "var(--work-sline)",
+        image: "/media/industries/interior-sm.webp",
+        anchor: "interior-design",
       },
       {
         name: "Automobile service",
         line: "Car in the bay, status where everyone can see it.",
         plate: "var(--night-surface)",
+        image: "/media/industries/automobile-sm.webp",
+        anchor: "automobile",
       },
       {
         name: "Gym & lifestyle",
         line: "Members who join, and stay.",
         plate: "var(--night-surface)",
+        image: "/media/industries/gym-sm.webp",
+        anchor: "gym",
       },
-    ] as { name: string; line: string; plate: string; image?: string }[],
+    ] as { name: string; line: string; plate: string; image?: string; anchor: string }[],
   },
 };
 
