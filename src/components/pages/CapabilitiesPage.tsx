@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageReveal } from "@/components/providers/PageReveal";
 import { WorkHero } from "@/components/sections/work/WorkHero";
 import { ScrollStatement } from "@/components/sections/home/ScrollStatement";
-import { CapabilityIndex } from "@/components/sections/home/CapabilityIndex";
+import { CapabilityBento } from "@/components/sections/home/what-we-do/CapabilityBento";
 import { IndustryRow } from "@/components/sections/home/IndustryRow";
 import { Faq } from "@/components/sections/home/Faq";
 import { CloseCinema } from "@/components/sections/home/CloseCinema";
@@ -40,7 +40,7 @@ export function CapabilitiesPage({ region }: { region: Region }) {
       <main id="main" tabIndex={-1}>
         <WorkHero hero={capabilitiesHero} label="01 Capabilities hero" />
         <ScrollStatement text={whatWeDo.statement} label="02 Statement" />
-        <CapabilityIndex what={whatWeDo} region={region} />
+        <CapabilityBento what={whatWeDo} region={region} />
         <IndustryRow industries={whatWeDo.industries} />
         <Faq faq={c.faq} tone="night" />
         <CloseCinema nextStep={c.nextStep} join="night" />

@@ -1,6 +1,7 @@
 /*
- * What we do, option B: one card per capability, three materials side by
- * side (brand light, paper, night), with a hairline gap between panels.
+ * What we do: one card per capability, three materials side by side (the
+ * brand light, plum paper, night) with a hairline of night between them. The
+ * cards stack: each sticks a little lower than the one before.
  */
 .section {
   position: relative;
@@ -13,11 +14,22 @@
   margin: 0 auto;
   padding: 0;
   max-width: var(--container);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(20px, 2.4vw, 36px);
+}
+.slot {
+  position: sticky;
+  top: calc(var(--nav-h) + 16px + var(--i) * 14px);
+  /* Each card holds for a while before the next covers it. */
+  margin-bottom: 26svh;
+}
+.slot:last-child {
+  margin-bottom: 0;
 }
 .card {
+  position: relative;
+  transform-origin: 50% 0;
+  will-change: transform;
+  background: var(--night);
+  box-shadow: 0 -30px 60px -30px rgba(0, 0, 0, 0.7);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2px;
@@ -39,15 +51,58 @@
   justify-content: space-between;
   gap: 48px;
   padding: clamp(28px, 3vw, 48px);
-  background:
-    radial-gradient(90% 70% at 20% 110%, var(--aurora-c) 0%, transparent 70%),
-    radial-gradient(
-      70% 60% at 100% 0%,
-      color-mix(in srgb, var(--aurora-a) 60%, transparent) 0%,
-      transparent 70%
-    ),
-    linear-gradient(160deg, var(--aurora-b) 0%, var(--aurora-a) 100%);
+  overflow: hidden;
+  background: var(--night);
   isolation: isolate;
+}
+/*
+ * The brand's own light: the Company hero's two streams, on a square far
+ * larger than the panel (so no edge shows at any turn), turned a little
+ * differently on each card and drifting slowly.
+ */
+.streams {
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  top: 50%;
+  width: 165%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  rotate: calc(150deg + var(--i) * 40deg);
+  pointer-events: none;
+}
+.stream {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .top {
+    animation: drift-top 19s ease-in-out infinite alternate;
+  }
+  .bottom {
+    animation: drift-bottom 24s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift-top {
+  from {
+    transform: translate3d(2%, -2%, 0) rotate(2deg);
+  }
+  to {
+    transform: translate3d(-5%, 4%, 0) rotate(-4deg);
+  }
+}
+@keyframes drift-bottom {
+  from {
+    transform: translate3d(-2%, 2%, 0) rotate(-2deg);
+  }
+  to {
+    transform: translate3d(5%, -4%, 0) rotate(3deg);
+  }
 }
 .light::after {
   content: "";
@@ -60,12 +115,16 @@
 }
 .name {
   margin: 0;
+  display: grid;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h1);
   line-height: 1;
   letter-spacing: var(--ls-h2);
   color: var(--night-text);
+}
+.nameLine {
+  display: block;
 }
 .line {
   margin: 0;
@@ -82,14 +141,14 @@
   justify-content: space-between;
   gap: 32px;
   padding: clamp(24px, 2.4vw, 36px);
-  background: var(--paper);
+  background: var(--plum-tint);
   color: var(--ink);
 }
 .glyph {
   width: min(100%, 168px);
   aspect-ratio: 1;
   margin: 8px auto 0;
-  color: var(--ink);
+  color: var(--plum);
 }
 .covers {
   list-style: none;
@@ -190,9 +249,54 @@
   border-radius: 4px;
 }
 
+/* Dims as the next card covers it (opacity, scrubbed). */
+.dim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--night);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Phones: the panels stack inside each card; cards still stack, a little tighter. */
+@media (max-width: 899px) {
+  /* A card here is taller than the screen: no stacking, the cards follow one another. */
+  .slot {
+    position: relative;
+    top: auto;
+    margin-bottom: 20px;
+  }
+  .light {
+    min-height: 260px;
+  }
+  .name {
+    font-size: var(--fs-h2);
+  }
+  .paper {
+    flex-direction: row;
+    align-items: center;
+  }
+  .glyph {
+    width: 96px;
+    margin: 0;
+    flex: none;
+  }
+}
+
+/* Reduced motion: no stacking, the cards follow one another. */
+@media (prefers-reduced-motion: reduce) {
+  .slot {
+    position: relative;
+    top: auto;
+    margin-bottom: 24px;
+  }
+}
+
 /* The arrival's starting state, from the first paint (the script brings them in). */
 @media (prefers-reduced-motion: no-preference) {
-  .card [data-b="panel"] {
+  .card [data-b="panel"],
+  .name [data-w="sharp"] {
     opacity: 0;
   }
 }
