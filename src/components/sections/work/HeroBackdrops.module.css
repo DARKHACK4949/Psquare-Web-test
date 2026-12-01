@@ -42,54 +42,34 @@
   }
 }
 
-/* Capabilities: the five marks in the brand light. */
+/* Capabilities: the five glass marks, one at a time. */
 .marks {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  background: var(--night);
 }
-.light {
+/* Each sculpture lives in the upper right, clear of the title row below. */
+.shot {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: max(150vw, 150vh);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  rotate: 200deg;
-  opacity: 0.8;
+  top: calc(var(--nav-h) - 2%);
+  right: 0;
+  width: 78%;
+  height: 70%;
+  display: block;
+  will-change: transform, opacity;
+  /* The render's black is never perfectly flat: its edges fade out so no box shows. */
+  mask-image: radial-gradient(closest-side at 64% 50%, #000 62%, transparent 100%);
 }
-.stream {
-  position: absolute;
-  inset: 0;
+.shot img {
   width: 100%;
   height: 100%;
   max-width: none;
-  object-fit: fill;
-  will-change: transform;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .top {
-    animation: drift-top 19s ease-in-out infinite alternate;
-  }
-  .bottom {
-    animation: drift-bottom 24s ease-in-out infinite alternate;
-  }
-}
-@keyframes drift-top {
-  from {
-    transform: translate3d(2%, -2%, 0) rotate(2deg);
-  }
-  to {
-    transform: translate3d(-5%, 4%, 0) rotate(-4deg);
-  }
-}
-@keyframes drift-bottom {
-  from {
-    transform: translate3d(-2%, 2%, 0) rotate(-2deg);
-  }
-  to {
-    transform: translate3d(5%, -4%, 0) rotate(3deg);
-  }
+  object-fit: cover;
+  object-position: 80% 40%;
+  display: block;
+  /* The studio's black becomes the page's night: only the light shows. */
+  mix-blend-mode: lighten;
 }
 .grain {
   position: absolute;
@@ -97,65 +77,50 @@
   background: url("/media/company/hero-grain.webp") repeat;
   background-size: 256px 256px;
   opacity: 0.075;
+  pointer-events: none;
 }
-/* The set: five marks across the upper right, like a row of instruments. */
-.set {
+/* The name of the one on screen, top right, clear of the title and its line. */
+.labels {
   position: absolute;
-  inset: calc(var(--nav-h) + 4vh) var(--gutter) auto 30%;
-  height: 52%;
-  color: var(--night-accent);
+  right: var(--gutter);
+  top: calc(var(--nav-h) + 24px);
+  width: var(--aside-w);
+}
+.label {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: 0;
+  display: flex;
+  gap: 14px;
+  font-size: var(--fs-small);
+  color: var(--night-text);
+}
+.count {
+  font-variant-numeric: tabular-nums;
+  color: var(--night-muted);
+}
+/* Before the script (and under reduced motion) only the first shows. */
+.shot:not([data-first]),
+.label:not([data-first]) {
+  opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .set {
-    animation: set-drift 22s ease-in-out 2.6s infinite alternate;
-  }
-}
-@keyframes set-drift {
-  to {
-    transform: translate3d(-1.2%, 1.6%, 0);
-  }
-}
-.mark {
-  position: absolute;
-  width: clamp(110px, 13vw, 230px);
-  aspect-ratio: 1;
-  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--night-accent) 40%, transparent));
-}
-.mark svg {
-  overflow: visible;
-}
-.m0 {
-  left: 0;
-  top: 34%;
-}
-.m1 {
-  left: 19%;
-  top: 4%;
-}
-.m2 {
-  left: 39%;
-  top: 40%;
-}
-.m3 {
-  left: 59%;
-  top: 2%;
-}
-.m4 {
-  left: 79%;
-  top: 30%;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .mark {
+  .shot[data-first],
+  .label[data-first] {
     opacity: 0;
   }
 }
-/* Phones: the marks sit higher and smaller, over the top half. */
 @media (max-width: 899px) {
-  .set {
-    inset: calc(var(--nav-h) + 2vh) var(--gutter) auto var(--gutter);
-    height: 42%;
+  .shot {
+    top: var(--nav-h);
+    width: 100%;
+    height: 52%;
   }
-  .mark {
-    width: clamp(64px, 20vw, 110px);
+  .shot img {
+    object-position: 50% 30%;
+  }
+  .labels {
+    left: var(--gutter);
+    width: auto;
   }
 }

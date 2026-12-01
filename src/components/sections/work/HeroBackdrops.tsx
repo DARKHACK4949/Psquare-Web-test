@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
-import { Glyph, animateGlyph } from "@/components/sections/home/what-we-do/Glyph";
 import styles from "./HeroBackdrops.module.css";
 
 /**
@@ -15,7 +14,7 @@ export function WorkShelf({ src, small, alt }: { src: string; small: string; alt
     <div className={styles.shelf}>
       <picture className={styles.shelfPic}>
         <source media="(max-width: 899px)" srcSet={small} />
-        { }
+        {}
         <img src={src} alt={alt} fetchPriority="high" decoding="async" />
       </picture>
     </div>
@@ -25,27 +24,35 @@ export function WorkShelf({ src, small, alt }: { src: string; small: string; alt
 const MARKS = ["strategy", "design", "engineering", "ai", "brand"] as const;
 
 /**
- * Capabilities: the five marks from the capability cards, large in the brand
- * light. On arrival they come in one after another, each moving as it does on
- * its card (the squares turn into line, the circles meet, the layers settle,
- * the rings move out, the bars grow); then the set drifts slowly.
+ * Capabilities: the five capability marks as glass sculptures in the brand's
+ * violet light (the squares, the three rings, the stacked layers, the rings
+ * rising from one point, the rising bars). One at a time, each comes up out
+ * of the dark while it drifts a little, holds, and gives way to the next; a
+ * quiet label names the one on screen. Their black studio blends into the
+ * night (lighten), so no edge shows. Reduced motion: the first, still.
  */
-export function CapabilityMarks() {
+export function CapabilityMarks({ names }: { names: string[] }) {
   const root = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(FULL, () => {
-        const tl = gsap.timeline({ delay: 0.3, defaults: { ease: "psq" } });
-        gsap.utils.toArray<HTMLElement>("[data-mark]", root.current).forEach((m, i) => {
-          const at = i * 0.28;
-          tl.fromTo(m, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1 }, at);
-          animateGlyph(
-            tl,
-            m.dataset.mark!,
-            gsap.utils.toArray<SVGElement>("[data-g]", m),
-            at + 0.1,
-          );
+        const shots = gsap.utils.toArray<HTMLElement>("[data-mark]", root.current);
+        const labels = gsap.utils.toArray<HTMLElement>("[data-label]", root.current);
+        const hold = 3.6;
+        const tl = gsap.timeline({ delay: 0.3, repeat: -1 });
+        shots.forEach((m, i) => {
+          const at = i * hold;
+          tl.fromTo(m, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.4, ease: "psq" }, at)
+            .to(m, { y: -12, duration: hold, ease: "none" }, at)
+            .fromTo(
+              labels[i],
+              { opacity: 0, y: 8 },
+              { opacity: 1, y: 0, duration: 0.8, ease: "psq" },
+              at + 0.4,
+            )
+            .to(m, { opacity: 0, duration: 1.2, ease: "power1.inOut" }, at + hold - 0.4)
+            .to(labels[i], { opacity: 0, duration: 0.5 }, at + hold - 0.4);
         });
         return () => tl.kill();
       });
@@ -55,26 +62,33 @@ export function CapabilityMarks() {
   );
   return (
     <div ref={root} className={styles.marks}>
-      <div aria-hidden="true" className={styles.light}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/media/company/hero-light-top.webp"
-          alt=""
-          className={`${styles.stream} ${styles.top}`}
-        />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/media/company/hero-light-bottom.webp"
-          alt=""
-          className={`${styles.stream} ${styles.bottom}`}
-        />
-      </div>
+      {MARKS.map((id, i) => (
+        <picture
+          key={id}
+          data-mark={id}
+          className={styles.shot}
+          data-first={i === 0 ? "" : undefined}
+        >
+          <source media="(max-width: 899px)" srcSet={`/media/capabilities/glass/${id}-m.webp`} />
+          { }
+          <img
+            src={`/media/capabilities/glass/${id}.webp`}
+            alt=""
+            loading={i === 0 ? "eager" : "lazy"}
+            fetchPriority={i === 0 ? "high" : undefined}
+            decoding="async"
+          />
+        </picture>
+      ))}
       <div aria-hidden="true" className={styles.grain} />
-      <div aria-hidden="true" className={styles.set}>
-        {MARKS.map((id, i) => (
-          <div key={id} data-mark={id} className={`${styles.mark} ${styles[`m${i}`]}`}>
-            <Glyph id={id} />
-          </div>
+      <div aria-hidden="true" className={styles.labels}>
+        {names.map((n, i) => (
+          <p key={n} data-label="" className={styles.label} data-first={i === 0 ? "" : undefined}>
+            <span className={styles.count}>
+              {String(i + 1).padStart(2, "0")} / {String(names.length).padStart(2, "0")}
+            </span>
+            {n}
+          </p>
         ))}
       </div>
     </div>
