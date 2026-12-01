@@ -15,14 +15,27 @@
   padding: 0;
   max-width: var(--container);
 }
+/*
+ * Room after the last card, inside the list (a sticky card's own margin does
+ * not count), so it lands in the stack like the others and rests there
+ * before the whole stack leaves together.
+ */
+.list::after {
+  content: "";
+  display: block;
+  height: 26svh;
+}
 .slot {
   position: sticky;
   top: calc(var(--nav-h) + 16px + var(--i) * 14px);
-  /* Each card holds for a while before the next covers it. */
-  margin-bottom: 26svh;
 }
-.slot:last-child {
-  margin-bottom: 0;
+/*
+ * The hold between cards sits above each card, not below: a sticky card's
+ * own bottom margin counts as part of it and would push the stack apart
+ * before the last card lands.
+ */
+.slot + .slot {
+  margin-top: 26svh;
 }
 .card {
   position: relative;
@@ -265,10 +278,15 @@
 /* Phones: the panels stack inside each card; cards still stack, a little tighter. */
 @media (max-width: 899px) {
   /* A card here is taller than the screen: no stacking, the cards follow one another. */
+  .list::after {
+    display: none;
+  }
   .slot {
     position: relative;
     top: auto;
-    margin-bottom: 20px;
+  }
+  .slot + .slot {
+    margin-top: 20px;
   }
   .light {
     min-height: 260px;
@@ -289,10 +307,15 @@
 
 /* Reduced motion: no stacking, the cards follow one another. */
 @media (prefers-reduced-motion: reduce) {
+  .list::after {
+    display: none;
+  }
   .slot {
     position: relative;
     top: auto;
-    margin-bottom: 24px;
+  }
+  .slot + .slot {
+    margin-top: 24px;
   }
 }
 
