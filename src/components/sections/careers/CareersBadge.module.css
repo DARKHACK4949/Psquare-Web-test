@@ -143,7 +143,6 @@
   pointer-events: none;
 }
 /* The end cap, ring and clasp: a photograph, placed and turned each frame. */
-.hw,
 .hwFront {
   position: absolute;
   left: 0;
@@ -153,10 +152,7 @@
   will-change: transform;
   filter: drop-shadow(0 6px 6px var(--night));
 }
-.hw {
-  z-index: 1;
-}
-/* Its hook again, in front of the card, where it comes through the slot. */
+/* In front of the card: the loop goes down into the slot. */
 .hwFront {
   z-index: 3;
 }
@@ -272,4 +268,14 @@
   border-top: 1px solid var(--night-line);
   font-size: var(--fs-caption);
   color: var(--night-muted);
+}
+
+/* Once the 3D badge is up, the flat drawing steps aside; the DOM card stays,
+   invisible, as the thing you grab (and what screen readers read). */
+.stage[data-three] .card {
+  opacity: 0;
+}
+.stage[data-three] .strap,
+.stage[data-three] .hwFront {
+  visibility: hidden;
 }

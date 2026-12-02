@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { prefersReducedMotion } from "@/lib/motion";
+import type { Badge3D } from "./badge3d";
 import styles from "./CareersBadge.module.css";
 
 type P = { x: number; y: number; px: number; py: number };
@@ -36,8 +37,14 @@ export function CareersBadge({
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const card = useRef<HTMLDivElement>(null);
-  const hardware = useRef<HTMLImageElement>(null);
   const hardwareFront = useRef<HTMLImageElement>(null);
+  const teamNow = useRef(teams[0]);
+  const words = useRef({ nameLine, place });
+  const api = useRef<{ team: (t: string) => void } | null>(null);
+  useEffect(() => {
+    teamNow.current = team;
+    api.current?.team(team);
+  }, [team]);
 
   useEffect(() => {
     const st = stage.current!;
@@ -58,17 +65,17 @@ export function CareersBadge({
     const HW = BAND / 105;
     const HW_W = 130 * HW,
       HW_H = 336 * HW;
-    const CLASP = 325 * HW; // strap end to the hook in the card's slot
+    let CLASP = 325 * HW; // strap end to the hook in the card's slot (3D: its own)
     const SLOT = 17; // where the card's slot sits below its top edge
-    const hw = hardware.current!,
-      hwFront = hardwareFront.current!;
-    for (const im of [hw, hwFront]) {
+    const hwFront = hardwareFront.current!;
+    for (const im of [hwFront]) {
       im.style.width = `${HW_W}px`;
       im.style.height = `${HW_H}px`;
       im.style.transformOrigin = `${HW_W / 2}px 0`;
     }
-    // In front of the card, only the hook's tip below the slot's top edge.
-    hwFront.style.clipPath = `inset(${CLASP - 4}px 0 0 0)`;
+    // The clasp hangs in front of the card and its loop drops into the slot:
+    // everything below the middle of the slot is through it, out of sight.
+    hwFront.style.clipPath = `inset(0 0 ${HW_H - CLASP - 3}px 0)`;
 
     let W = 0,
       H = 0,
@@ -82,6 +89,9 @@ export function CareersBadge({
     // t: how far down the card it was grabbed (0 = the clip, 1 = the foot).
     let drag: { t: number; id: number } | null = null;
     let target = { x: 0, y: 0 };
+    let view: Badge3D | null = null;
+    let viewSize = "";
+    let disposed = false;
     let raf = 0,
       awake = false,
       calm = 0,
@@ -96,6 +106,7 @@ export function CareersBadge({
       cv.height = H * dpr;
       cardW = el.offsetWidth;
       cardH = el.offsetHeight;
+      view?.resize(W, H);
       seg = Math.max(12, ((H - cardH) * 0.62 - CLASP) / (N - 1));
       el.style.transformOrigin = `50% ${SLOT}px`;
       const x0 = W / 2;
@@ -317,25 +328,38 @@ export function CareersBadge({
       const e = pts[N - 1];
       const ang = Math.atan2(a.y - e.y, a.x - e.x) - Math.PI / 2;
       const t = `translate3d(${e.x - HW_W / 2}px, ${e.y}px, 0) rotate(${ang}rad)`;
-      hw.style.transform = t;
       hwFront.style.transform = t;
     };
 
     const draw = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
-      drawStrap();
-      placeHardware();
+      if (!view) {
+        drawStrap();
+        placeHardware();
+      }
 
       const ang = Math.atan2(b.y - a.y, b.x - a.x) - Math.PI / 2;
       const vx = (a.x - a.px + b.x - b.px) / 2;
       const tilt = Math.max(-28, Math.min(28, vx * 2.2));
       el.style.transform = `translate3d(${a.x - cardW / 2}px, ${a.y - SLOT}px, 0) rotate(${ang}rad) rotateY(${tilt}deg)`;
+      view?.render({ line: centreLine(), e: pts[N - 1], a, angle: ang, tilt });
       return Math.abs(b.x - b.px) + Math.abs(b.y - b.py) + Math.abs(a.x - a.px) + Math.abs(a.y - a.py);
     };
 
-    const frame = () => {
-      simulate();
+    // The physics steps at a fixed 60 per second whatever the screen's
+    // refresh rate, catching up (a few steps at most) on slow frames.
+    const STEP = 1000 / 60;
+    let last = 0,
+      acc = 0;
+    const frame = (now: number) => {
+      acc += Math.min(100, now - (last || now - STEP));
+      last = now;
+      for (let n = 0; acc >= STEP && n < 6; n++) {
+        simulate();
+        acc -= STEP;
+      }
+      if (acc > STEP) acc = 0;
       const motion = draw();
       calm = motion < 0.05 && !drag ? calm + 1 : 0;
       if (calm > 40 || !inView) {
@@ -348,7 +372,64 @@ export function CareersBadge({
       if (still || awake) return;
       awake = true;
       calm = 0;
+      last = 0;
+      acc = 0;
       raf = requestAnimationFrame(frame);
+    };
+
+    // The real 3D badge loads when the section comes near; until then (or
+    // without WebGL) the flat drawing stands in.
+    const palette = () => ({
+      night: tok("--night"),
+      surface: tok("--night-surface"),
+      line: tok("--night-line"),
+      text: tok("--night-text"),
+      body: tok("--night-body"),
+      muted: tok("--night-muted"),
+      plum: tok("--plum"),
+      displayFont: tok("--font-display"),
+      sansFont: tok("--font-sans"),
+    });
+    let loading = false;
+    const mount3d = async () => {
+      if (loading || disposed) return;
+      loading = true;
+      try {
+        if (!document.createElement("canvas").getContext("webgl2")) return;
+        const m = await import("./badge3d");
+        const size = `${el.offsetWidth}x${el.offsetHeight}`;
+        const v = await m.createBadge3D(st, {
+          cardW: el.offsetWidth,
+          cardH: el.offsetHeight,
+          slot: SLOT,
+          team: teamNow.current,
+          nameLine: words.current.nameLine,
+          place: words.current.place,
+          colors: palette(),
+        });
+        if (disposed) {
+          v.dispose();
+          return;
+        }
+        view?.dispose();
+        view = v;
+        viewSize = size;
+        CLASP = m.CLASP_3D;
+        layout();
+        st.dataset.three = "";
+        if (still) draw();
+        else wake();
+      } catch {
+        // Stay with the flat drawing.
+      } finally {
+        loading = false;
+      }
+    };
+    api.current = {
+      team: (t: string) => {
+        view?.setTeam(t);
+        if (still || !awake) draw();
+      },
     };
 
     layout();
@@ -387,16 +468,22 @@ export function CareersBadge({
     el.addEventListener("pointercancel", up);
     const ro = new ResizeObserver(() => {
       layout();
+      if (view && viewSize !== `${el.offsetWidth}x${el.offsetHeight}`) void mount3d();
       if (still) draw();
       else wake();
     });
     ro.observe(st);
     const io = new IntersectionObserver(([en]) => {
       inView = en.isIntersecting;
-      if (inView) wake();
-    });
+      if (inView) {
+        if (!view) void mount3d();
+        wake();
+      }
+    }, { rootMargin: "600px 0px" });
     io.observe(st);
     return () => {
+      disposed = true;
+      view?.dispose();
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
@@ -435,8 +522,6 @@ export function CareersBadge({
 
         <div ref={stage} className={styles.stage}>
           <canvas ref={canvas} aria-hidden="true" className={styles.strap} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img ref={hardware} src="/media/careers/clasp.webp" alt="" aria-hidden="true" className={styles.hw} />
           <div
             ref={card}
             className={styles.card}
