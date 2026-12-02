@@ -1,0 +1,249 @@
+/*
+ * The badge moment: words on the left, and on the right a stage the full
+ * height of the section where the card hangs from the top edge on its strap.
+ */
+.section {
+  position: relative;
+  overflow: clip;
+  margin-top: var(--section);
+  background: var(--night);
+  color: var(--night-text);
+}
+/* A low glow of the brand light behind the card, so it has a room to hang in. */
+.section::before {
+  content: "";
+  position: absolute;
+  right: -10%;
+  bottom: -30%;
+  width: 70%;
+  height: 90%;
+  background: radial-gradient(closest-side, var(--aurora-b), transparent);
+  opacity: 0.16;
+  pointer-events: none;
+}
+.inner {
+  position: relative;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--hero-gap);
+}
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: clamp(32px, 6vw, 96px) 0;
+  order: 2;
+}
+@media (min-width: 900px) {
+  .copy {
+    order: 0;
+  }
+}
+.h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h2);
+  line-height: 1.05;
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
+}
+.dim {
+  color: var(--night-muted);
+}
+.lead {
+  margin: 0;
+  max-width: 40ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--night-body);
+  text-wrap: pretty;
+}
+.teams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.team {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--night-border);
+  background: transparent;
+  color: var(--night-body);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--t-color) ease,
+    color var(--t-color) ease,
+    border-color var(--t-color) ease,
+    transform var(--t-move) var(--ease);
+}
+.team:hover {
+  color: var(--night-text);
+  border-color: var(--night-text);
+}
+.team:active {
+  transform: scale(0.97);
+}
+.team[aria-pressed="true"] {
+  background: var(--night-text);
+  border-color: var(--night-text);
+  color: var(--night);
+}
+.team:focus-visible,
+.cta:focus-visible {
+  outline: 2px solid var(--night-accent);
+  outline-offset: 3px;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 0;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--night-text);
+  background: linear-gradient(var(--night-border), var(--night-border)) no-repeat 0 100% / 100% 1px;
+  transition: color var(--t-color) ease;
+}
+.cta:hover {
+  color: var(--night-accent);
+}
+
+/* The stage: the strap hangs from its top edge, the card from the strap. */
+.stage {
+  position: relative;
+  height: clamp(560px, 92svh, 860px);
+  touch-action: pan-y;
+  perspective: 1400px;
+}
+@media (max-width: 899px) {
+  .stage {
+    height: 600px;
+  }
+}
+.strap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(230px, 22vw, 300px);
+  aspect-ratio: 5 / 7.4;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.card[data-grab] {
+  cursor: grabbing;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--night-surface);
+  border: 1px solid var(--night-line);
+  box-shadow:
+    inset 0 1px 0 var(--night-line),
+    0 40px 80px -20px var(--night),
+    0 12px 24px -8px var(--night);
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  padding: 22px;
+  color: var(--night-text);
+}
+/* The brand light, held in the top of the card like a photograph of it. */
+.art {
+  position: absolute;
+  inset: 0 0 38% 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  opacity: 0.9;
+}
+.artImg {
+  object-fit: cover;
+  transform: scale(1.4);
+}
+/* The punched slot the clip goes through. */
+.slot {
+  position: relative;
+  justify-self: center;
+  width: 44px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--night);
+  box-shadow: inset 0 1px 2px var(--night);
+}
+.brand {
+  position: relative;
+  align-self: start;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.mark {
+  width: 18px;
+  height: 18px;
+  filter: invert(1);
+}
+.who {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 18px;
+}
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.8vw, 40px);
+  line-height: 0.98;
+  letter-spacing: var(--ls-h2);
+}
+.role {
+  align-self: flex-start;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--plum);
+  color: var(--night-text);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+.foot {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--night-line);
+  font-size: var(--fs-caption);
+  color: var(--night-muted);
+}

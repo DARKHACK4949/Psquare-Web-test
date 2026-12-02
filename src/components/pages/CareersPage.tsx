@@ -1,18 +1,20 @@
 import { SiteNav } from "@/components/layout/SiteNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageReveal } from "@/components/providers/PageReveal";
-import { InnerHero } from "@/components/sections/InnerHero";
-import { LoopVideo } from "@/components/sections/about/LoopVideo";
+import { WorkHero } from "@/components/sections/work/WorkHero";
+import { CareersBadge } from "@/components/sections/careers/CareersBadge";
 import { OpenRoles } from "@/components/sections/careers/OpenRoles";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { Words } from "@/components/ui/Words";
 import { careersCta } from "@/content/about";
 import {
+  badge,
   careersEnd,
   careersHero,
   careersMeta,
   hiring,
   life,
+  openRoles,
   roleHref,
   roles,
 } from "@/content/careers";
@@ -76,7 +78,7 @@ export function CareersPage({ region }: { region: Region }) {
   const routes = routesFor(region);
   const hasRoles = roles.length > 0;
   return (
-    <>
+    <div id="psq-page" className="page" data-night-page="">
       {hasRoles && (
         <script
           type="application/ld+json"
@@ -85,13 +87,12 @@ export function CareersPage({ region }: { region: Region }) {
           }}
         />
       )}
-      <SiteNav region={region} current="co" />
-      <main id="main" tabIndex={-1}>
-        <InnerHero
-          tone="night"
-          eyebrow={careersHero.eyebrow}
-          title={careersHero.title}
-          lead={careersHero.lead}
+      <SiteNav region={region} current="co" startDark />
+      <main id="main" tabIndex={-1} className={styles.night}>
+        <WorkHero
+          hero={{ title: careersHero.title.join(" "), lead: careersHero.lead, film: careersCta.video }}
+          label="01 Careers hero"
+          long
         >
           <a
             href="#roles"
@@ -101,7 +102,7 @@ export function CareersPage({ region }: { region: Region }) {
             {hasRoles ? careersHero.linkRoles : careersHero.linkIntro}
             <span aria-hidden="true">↓</span>
           </a>
-        </InnerHero>
+        </WorkHero>
 
         <section data-screen-label="02 Life at PSQUARE" className={styles.section}>
           <div className={styles.split}>
@@ -110,9 +111,6 @@ export function CareersPage({ region }: { region: Region }) {
               <p className={styles.lead}>{life.lead}</p>
               <TextLink href={routes.about}>{life.link}</TextLink>
             </div>
-          </div>
-          <div className={styles.media} data-reveal="">
-            <LoopVideo src={careersCta.video} label={life.videoLabel} className={styles.video} />
           </div>
           <ul className={styles.grid}>
             {life.why.map((w) => (
@@ -123,6 +121,16 @@ export function CareersPage({ region }: { region: Region }) {
             ))}
           </ul>
         </section>
+
+        <CareersBadge
+          title={badge.title as [string, string]}
+          lead={badge.lead}
+          teams={openRoles.teams}
+          cta={badge.cta}
+          href={badge.href}
+          nameLine={badge.nameLine as [string, string]}
+          place={badge.place}
+        />
 
         <OpenRoles />
 
@@ -150,7 +158,7 @@ export function CareersPage({ region }: { region: Region }) {
               <SplitTitle parts={careersEnd.title} className={styles.h2} />
               <div className={styles.aside} data-reveal="">
                 <p className={styles.lead}>{careersEnd.lead}</p>
-                <ButtonLink href={careersEnd.href} arrow>
+                <ButtonLink href={careersEnd.href} arrow tone="light">
                   {careersEnd.cta}
                 </ButtonLink>
               </div>
@@ -160,8 +168,8 @@ export function CareersPage({ region }: { region: Region }) {
           <div aria-hidden="true" className={styles.spacer} />
         )}
       </main>
-      <SiteFooter region={region} path={careersMeta.path} />
+      <SiteFooter region={region} path={careersMeta.path} tone="night" />
       <PageReveal />
-    </>
+    </div>
   );
 }

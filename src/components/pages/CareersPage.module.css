@@ -1,3 +1,19 @@
+/*
+ * Careers is a night page: the light theme's colour names point at their
+ * night equivalents here, so every section on it (open roles included) reads
+ * on the dark ground without its own dark copy.
+ */
+.night {
+  --ink: var(--night-text);
+  --body: var(--night-body);
+  --muted: var(--night-muted);
+  --line: var(--night-line);
+  --border: var(--night-border);
+  --surface: var(--night-surface);
+  --chip: var(--night-surface);
+  background: var(--night);
+  color: var(--night-text);
+}
 /* Hero "Introduce yourself ↓": the text link on the night band. */
 .heroLink {
   display: inline-flex;
@@ -64,7 +80,7 @@
   text-wrap: balance;
 }
 .accent {
-  color: var(--plum);
+  color: var(--night-muted);
 }
 .aside {
   display: flex;
@@ -120,7 +136,7 @@
   font-size: var(--fs-caption);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--plum);
+  color: var(--night-accent);
 }
 .h3 {
   margin: 0;

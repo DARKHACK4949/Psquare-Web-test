@@ -40,6 +40,16 @@ export const life = {
   ],
 };
 
+/** The badge moment: an ID card on a lanyard, waiting for a name. */
+export const badge = {
+  title: ["Your name,", "on our badge."],
+  lead: "Pick the team you’d join and grab the card. Swing it, throw it, it always comes back. Then tell us who you are.",
+  nameLine: ["Your name", "here"],
+  place: "Mohali, India",
+  cta: "Send your CV",
+  href: mail("Careers at PSQUARE"),
+};
+
 export const openRoles = {
   title: "Open roles",
   all: "All",

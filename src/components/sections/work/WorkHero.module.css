@@ -90,3 +90,33 @@
   color: var(--night-body);
   text-wrap: pretty;
 }
+
+/* A sentence for a title (Careers): smaller, and balanced over its lines. */
+.long {
+  font-size: clamp(52px, 6.2vw, 116px);
+  line-height: 0.94;
+  text-wrap: balance;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+@media (min-width: 900px) {
+  .side {
+    padding-bottom: 0.6em;
+  }
+}
+/* A sentence over a busy film (Careers): the whole film sits further back. */
+.dim .film::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--night) 42%, transparent);
+}
+.dim .film::after {
+  z-index: 1;
+}

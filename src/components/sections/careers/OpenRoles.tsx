@@ -92,7 +92,7 @@ export function OpenRoles() {
           </div>
           <div className={styles.emptyAside}>
             <p className={styles.lead}>{e.lead}</p>
-            <ButtonLink href={e.href} arrow data-track="careers_introduce_click">
+            <ButtonLink href={e.href} arrow tone="light" data-track="careers_introduce_click">
               {e.cta}
             </ButtonLink>
           </div>
