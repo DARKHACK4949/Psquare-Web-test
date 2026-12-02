@@ -12,6 +12,7 @@ import { REGIONS, regionPath, regions, type Region } from "@/lib/region";
 import { ButtonLink } from "@/components/ui/Button";
 import { homeContent } from "@/content/home";
 import { FooterReveal } from "./FooterReveal";
+import { LocalTime } from "./LocalTime";
 import styles from "./SiteFooter.module.css";
 
 const SOCIAL_ICONS = {
@@ -57,16 +58,38 @@ export function SiteFooter({
   return (
     <footer className={tone === "night" ? `${styles.footer} ${styles.night}` : styles.footer}>
       <div aria-hidden="true" data-f="shade" className={styles.shade} />
+      {tone === "night" && (
+        <div aria-hidden="true" className={styles.glow}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/media/company/hero-light-top.webp"
+            alt=""
+            className={`${styles.stream} ${styles.streamA}`}
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/media/company/hero-light-bottom.webp"
+            alt=""
+            className={`${styles.stream} ${styles.streamB}`}
+          />
+        </div>
+      )}
       <FooterReveal className={styles.card}>
         {/* Every page ends on the same invitation. */}
         <div className={styles.invite}>
           <h2 className={styles.inviteTitle} aria-label={invite.title.join(" ")}>
-            <span>{invite.title[0]}</span> <span className={styles.inviteQuiet}>{invite.title[1]}</span>
+            <span>{invite.title[0]}</span>{" "}
+            <span className={styles.inviteQuiet}>{invite.title[1]}</span>
           </h2>
           <div className={styles.inviteSide}>
             <p className={styles.inviteLead}>{invite.lead}</p>
             <div>
-              <ButtonLink href={invite.cta.href} tone="light" arrow data-track="cta_book_demo_click">
+              <ButtonLink
+                href={invite.cta.href}
+                tone="light"
+                arrow
+                data-track="cta_book_demo_click"
+              >
                 {invite.cta.label}
               </ButtonLink>
             </div>
@@ -91,6 +114,7 @@ export function SiteFooter({
             <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>
               {CONTACT_EMAIL}
             </a>
+            <LocalTime zone="Asia/Kolkata" place="Mohali, India" className={styles.time} />
           </div>
           <nav aria-label="Footer" className={styles.nav}>
             <Column title="Explore" links={explore} />
@@ -145,6 +169,12 @@ export function SiteFooter({
             <Link href={routes.sitemap}>Sitemap</Link>
           </div>
         </div>
+        {/* The name, very large and faint, cut by the foot of the page. */}
+        {tone === "night" && (
+          <span aria-hidden="true" className={styles.mark}>
+            PSQUARE
+          </span>
+        )}
       </FooterReveal>
     </footer>
   );

@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { ButtonLink } from "@/components/ui/Button";
+import Image from "next/image";
+import { AppLink as Link } from "@/components/ui/AppLink";
 import type { IndustryChapter } from "@/content/industries";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import { BlurWords, resolveWords } from "@/components/sections/company/BlurText";
@@ -16,9 +17,11 @@ import styles from "./IndustryChapters.module.css";
 export function IndustryChapters({
   chapters,
   projectLink,
+  projectLabel,
 }: {
   chapters: IndustryChapter[];
   projectLink: string;
+  projectLabel: string;
 }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -136,9 +139,26 @@ export function IndustryChapters({
                 </ol>
                 {c.project && (
                   <div data-c="after" className={styles.after}>
-                    <ButtonLink href={c.project.href} tone="light" size="nav" arrow>
-                      {projectLink}
-                    </ButtonLink>
+                    {/* The project built for this industry, as a small preview of it. */}
+                    <Link href={c.project.href} className={styles.project}>
+                      <span className={styles.pThumb}>
+                        <Image
+                          src={c.project.video.poster}
+                          alt=""
+                          fill
+                          sizes="144px"
+                          className={styles.pImg}
+                        />
+                      </span>
+                      <span className={styles.pText}>
+                        <span className={styles.pLabel}>{projectLabel}</span>
+                        <span className={styles.pName}>{c.project.name}</span>
+                        <span className={styles.pGo}>
+                          {projectLink}
+                          <span aria-hidden="true">→</span>
+                        </span>
+                      </span>
+                    </Link>
                   </div>
                 )}
               </div>

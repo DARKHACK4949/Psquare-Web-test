@@ -10,6 +10,7 @@ import { CapabilityBento } from "@/components/sections/home/what-we-do/Capabilit
 import { ScrollStatement } from "@/components/sections/home/ScrollStatement";
 import { LogoMoment } from "@/components/sections/home/LogoMoment";
 import { homeContent } from "@/content/home";
+import { projectIndustries } from "@/content/industries";
 import {
   previewHero,
   showreel,
@@ -42,7 +43,13 @@ export function LandingPreview({ region }: { region: Region }) {
           />
           <ReelReveal reel={showreel} />
           <DeviceWall wall={studioWall} enter="dark" exit="dark" studio />
-          <WorkFolds work={c.work} intro={workIntro} themes={workThemes} exit="dark" />
+          <WorkFolds
+            work={c.work}
+            intro={workIntro}
+            themes={workThemes}
+            industries={projectIndustries(region, c.work.items)}
+            exit="dark"
+          />
           <ScrollStatement text={whatWeDo.statement} label="05a What we do" />
           <CapabilityBento what={whatWeDo} region={region} />
           <ScrollStatement text={c.trusted.title} label="06 Trusted by">

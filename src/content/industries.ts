@@ -212,6 +212,7 @@ export function industriesContent(region: Region) {
     },
     chapters,
     projectLink: "See the project",
+    projectLabel: "Built for this industry",
     close: {
       title: ["Working in", "another sector?"],
       lead: "We start by mapping how it runs. Tell us what your team does every day, and we’ll show you how we would approach it.",
@@ -219,4 +220,22 @@ export function industriesContent(region: Region) {
       href: r.contact,
     },
   };
+}
+
+/**
+ * For each project, the industry it was built for, as a link to that
+ * industry's chapter: the chapter that shows the project, or else the one
+ * the project's sector names (Sline Sales sells into elevator services).
+ */
+export function projectIndustries(region: Region, items: { key: string; sector: string }[]) {
+  const r = routesFor(region);
+  const { chapters } = industriesContent(region);
+  const out: Record<string, { label: string; href: string }> = {};
+  for (const it of items) {
+    const ch =
+      chapters.find((c) => c.project?.key === it.key) ??
+      chapters.find((c) => it.sector.toLowerCase().startsWith(c.name.split(" ")[0].toLowerCase()));
+    if (ch) out[it.key] = { label: ch.name, href: `${r.industries}#${ch.id}` };
+  }
+  return out;
 }

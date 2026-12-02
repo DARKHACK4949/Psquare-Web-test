@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { LoopVideo } from "@/components/sections/about/LoopVideo";
 import type { HomeContent } from "@/content/home";
 import { gsap, ScrollTrigger, useGSAP, FULL } from "@/lib/motion";
+import { AppLink as Link } from "@/components/ui/AppLink";
 import styles from "./WorkFolds.module.css";
 
 /** Wide screens with motion: each project fills the screen behind its copy. */
@@ -44,11 +45,14 @@ export function WorkFolds({
   work,
   intro,
   themes,
+  industries = {},
   exit = "light",
 }: {
   work: HomeContent["work"];
   intro: string;
   themes: Record<string, string>;
+  /** Per project, the industry it was built for, linking to its chapter. */
+  industries?: Record<string, { label: string; href: string }>;
   /**
    * "light": the colours hand back to the light page as the last project leaves.
    * "dark": a night section follows, so the colours stay until it covers the
@@ -292,9 +296,16 @@ export function WorkFolds({
           >
             <div className={styles.copy}>
               <div className={styles.top}>
-                <span data-w="meta" className={styles.n}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+                <div data-w="meta" className={styles.meta}>
+                  <span className={styles.n}>{String(i + 1).padStart(2, "0")}</span>
+                  {industries[it.key] && (
+                    <Link href={industries[it.key].href} className={styles.tag}>
+                      <span aria-hidden="true" className={styles.tagDot} />
+                      <span className={styles.tagLabel}>Industry</span>
+                      {industries[it.key].label}
+                    </Link>
+                  )}
+                </div>
                 <h3
                   id={`fold-${it.key}`}
                   data-w="name"

@@ -6,6 +6,7 @@ import { WorkHero } from "@/components/sections/work/WorkHero";
 import { WorkShelf } from "@/components/sections/work/HeroBackdrops";
 import { WorkFolds } from "@/components/sections/home/WorkFolds";
 import { homeContent } from "@/content/home";
+import { projectIndustries } from "@/content/industries";
 import { workThemes } from "@/content/home/preview";
 import { workHero, workIntroLine, workMeta, workPlaceholders } from "@/content/work";
 import { regions, type Region } from "@/lib/region";
@@ -36,7 +37,13 @@ export function WorkPage({ region }: { region: Region }) {
       <SiteNav region={region} current="work" startDark />
       <main id="main" tabIndex={-1}>
         <WorkHero hero={workHero} backdrop={<WorkShelf {...workHero.shelf} />} />
-        <WorkFolds work={work} intro={workIntroLine} themes={workThemes} exit="dark" />
+        <WorkFolds
+          work={work}
+          intro={workIntroLine}
+          themes={workThemes}
+          industries={projectIndustries(region, work.items)}
+          exit="dark"
+        />
       </main>
       <SiteFooter region={region} path="/work" tone="night" />
       <PageReveal />

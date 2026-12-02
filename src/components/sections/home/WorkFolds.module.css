@@ -134,6 +134,49 @@
   flex-direction: column;
   gap: 16px;
 }
+/* The number, and the industry the project was built for. */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px 0 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--night-border);
+  background: color-mix(in srgb, var(--night) 40%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--night-text);
+  transition:
+    border-color var(--t-color) ease,
+    background-color var(--t-color) ease;
+}
+.tag:hover {
+  color: var(--night-text);
+  border-color: var(--night-text);
+}
+.tagDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--night-accent);
+}
+.tagLabel {
+  color: var(--night-muted);
+  font-weight: 400;
+}
+.tag:focus-visible {
+  outline: 2px solid var(--night-accent);
+  outline-offset: 3px;
+}
 .n {
   font-size: var(--fs-small);
   font-variant-numeric: tabular-nums;

@@ -40,8 +40,17 @@ export function IndustriesPage({ region }: { region: Region }) {
     <div id="psq-page" className="page" data-night-page="">
       <SiteNav region={region} current="ind" startDark />
       <main id="main" tabIndex={-1}>
-        <IndustriesHero title={c.hero.title.join(" ")} lead={c.hero.lead} cta={c.hero.cta} chapters={c.chapters} />
-        <IndustryChapters chapters={c.chapters} projectLink={c.projectLink} />
+        <IndustriesHero
+          title={c.hero.title.join(" ")}
+          lead={c.hero.lead}
+          cta={c.hero.cta}
+          chapters={c.chapters}
+        />
+        <IndustryChapters
+          chapters={c.chapters}
+          projectLink={c.projectLink}
+          projectLabel={c.projectLabel}
+        />
         <CareersClose href={c.close.href} content={c.close} label="Industries close" />
       </main>
       <SiteFooter region={region} path={PATH} tone="night" />
