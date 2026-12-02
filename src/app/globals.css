@@ -316,6 +316,10 @@ main:focus {
     background: var(--night);
     border-radius: 0 0 calc(var(--r-card) * 2) calc(var(--r-card) * 2);
     overflow: clip;
+    /* Fixed layers inside the page (the project films) escape overflow, so the
+       layer's own shape clips them too: they lift away with the page instead of
+       covering the footer. The extra pixel below keeps the hairline. */
+    clip-path: inset(0 0 -1px 0 round 0 0 calc(var(--r-card) * 2) calc(var(--r-card) * 2));
     box-shadow: 0 1px 0 var(--night-line);
   }
   #psq-page > footer[data-fits] {
