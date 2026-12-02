@@ -134,45 +134,17 @@
     height: 600px;
   }
 }
-.strap {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-/* The end cap, ring and clasp: a photograph, placed and turned each frame. */
-.hwFront {
-  position: absolute;
-  left: 0;
-  top: 0;
-  max-width: none;
-  pointer-events: none;
-  will-change: transform;
-  filter: drop-shadow(0 6px 6px var(--night));
-}
-/* In front of the card: the loop goes down into the slot. */
-.hwFront {
-  z-index: 3;
-}
+/* The printed card, hanging still where the 3D one will hang. */
 .card {
   position: absolute;
   z-index: 2;
-  left: 0;
-  top: 0;
+  left: 50%;
+  top: 22%;
+  translate: -50% 0;
   width: clamp(220px, 19vw, 272px);
   aspect-ratio: 5 / 7.4;
-  transform-origin: 50% 0;
-  transform-style: preserve-3d;
-  will-change: transform;
-  cursor: grab;
-  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-}
-.card[data-grab] {
-  cursor: grabbing;
 }
 .face {
   position: absolute;
@@ -270,12 +242,23 @@
   color: var(--night-muted);
 }
 
-/* Once the 3D badge is up, the flat drawing steps aside; the DOM card stays,
-   invisible, as the thing you grab (and what screen readers read). */
-.stage[data-three] .card {
+
+/* Once the 3D badge is up it is the one you see and hold; the printed card
+   stays in the page, unseen, for screen readers. */
+.section[data-three] .card,
+.section[data-pending] .card {
   opacity: 0;
+  pointer-events: none;
 }
-.stage[data-three] .strap,
-.stage[data-three] .hwFront {
-  visibility: hidden;
+.section[data-three] {
+  touch-action: pan-y;
+}
+.section[data-over] {
+  cursor: grab;
+}
+.section[data-grab] {
+  cursor: grabbing;
+}
+.inner {
+  z-index: 1;
 }
