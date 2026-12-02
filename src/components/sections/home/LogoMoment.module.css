@@ -2,8 +2,9 @@
 .wall {
   position: relative;
   width: min(100%, 1120px);
-  overflow: hidden;
   isolation: isolate;
+  /* The lines between the cells: present, but quieter than the marks. */
+  --rule: 1px solid color-mix(in srgb, var(--night-line) 55%, transparent);
 }
 /* The light sits over the grid and screens onto it, so it lifts marks and lines alike. */
 .light {
@@ -28,15 +29,12 @@
   }
 }
 
-/* Hairlines between the cells: the grid's own colour showing through 1px gaps. */
 .logos {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(var(--cols-m), minmax(0, 1fr));
-  gap: 1px;
-  background: var(--night-line);
 }
 @media (min-width: 900px) {
   .logos {
@@ -48,7 +46,27 @@
   place-items: center;
   height: clamp(92px, 9vw, 132px);
   padding: 0 clamp(16px, 2vw, 32px);
-  background: var(--night);
+}
+/* Lines only where a cell has a neighbour: none on the outer edges. */
+.cell[data-rm] {
+  border-right: var(--rule);
+}
+.cell[data-bm] {
+  border-bottom: var(--rule);
+}
+@media (min-width: 900px) {
+  .cell[data-rm] {
+    border-right: 0;
+  }
+  .cell[data-bm] {
+    border-bottom: 0;
+  }
+  .cell[data-r] {
+    border-right: var(--rule);
+  }
+  .cell[data-b] {
+    border-bottom: var(--rule);
+  }
 }
 .img {
   width: auto;

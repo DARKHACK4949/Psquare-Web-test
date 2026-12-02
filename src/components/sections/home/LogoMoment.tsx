@@ -36,8 +36,16 @@ export function LogoMoment({ logos }: { logos: Logo[] }) {
     >
       <span ref={light} aria-hidden="true" className={styles.light} />
       <ul className={styles.logos} aria-label="Clients">
-        {logos.map((l) => (
-          <li key={l.src} className={styles.cell}>
+        {logos.map((l, i) => (
+          <li
+            key={l.src}
+            className={styles.cell}
+            // Which edges have a neighbour, wide and on phones: lines only between cells.
+            data-r={(i + 1) % cols !== 0 || undefined}
+            data-b={i < n - cols || undefined}
+            data-rm={(i + 1) % colsM !== 0 || undefined}
+            data-bm={i < n - colsM || undefined}
+          >
             <Image
               src={l.src}
               alt={l.alt}
