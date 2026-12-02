@@ -7,7 +7,6 @@ import { Hero } from "@/components/sections/home/Hero";
 import { DeviceWall } from "@/components/sections/home/DeviceWall";
 import { WhatWeDo } from "@/components/sections/home/WhatWeDo";
 import { SelectedWork } from "@/components/sections/home/SelectedWork";
-import { CloseCinema } from "@/components/sections/home/CloseCinema";
 import { HowWeWork } from "@/components/sections/home/HowWeWork";
 import { Industries } from "@/components/sections/home/Industries";
 import { TrustedBy } from "@/components/sections/home/TrustedBy";
@@ -73,7 +72,6 @@ export function HomePage({ region }: { region: Region }) {
           <Industries industries={c.industries} />
           <TrustedBy trusted={c.trusted} />
           <Faq faq={c.faq} />
-          <CloseCinema nextStep={c.nextStep} />
         </main>
         <SiteFooter region={region} path="/" tone="night" />
       </div>

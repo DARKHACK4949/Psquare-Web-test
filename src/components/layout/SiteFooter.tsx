@@ -9,6 +9,9 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { CONTACT_EMAIL, isBuilt, routesFor, social } from "@/lib/site";
 import { REGIONS, regionPath, regions, type Region } from "@/lib/region";
+import { ButtonLink } from "@/components/ui/Button";
+import { homeContent } from "@/content/home";
+import { FooterReveal } from "./FooterReveal";
 import styles from "./SiteFooter.module.css";
 
 const SOCIAL_ICONS = {
@@ -50,9 +53,25 @@ export function SiteFooter({
   tone?: "light" | "night";
 }) {
   const { routes, explore, company } = footerLinks(region);
+  const invite = homeContent(region).nextStep;
   return (
     <footer className={tone === "night" ? `${styles.footer} ${styles.night}` : styles.footer}>
-      <div className={styles.card}>
+      <div aria-hidden="true" data-f="shade" className={styles.shade} />
+      <FooterReveal className={styles.card}>
+        {/* Every page ends on the same invitation. */}
+        <div className={styles.invite}>
+          <h2 className={styles.inviteTitle} aria-label={invite.title.join(" ")}>
+            <span>{invite.title[0]}</span> <span className={styles.inviteQuiet}>{invite.title[1]}</span>
+          </h2>
+          <div className={styles.inviteSide}>
+            <p className={styles.inviteLead}>{invite.lead}</p>
+            <div>
+              <ButtonLink href={invite.cta.href} tone="light" arrow data-track="cta_book_demo_click">
+                {invite.cta.label}
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
         <div className={styles.top}>
           <div className={styles.brandCol}>
             <Link href={routes.home} aria-label="PSQUARE COMPANY home" className={styles.brand}>
@@ -126,7 +145,7 @@ export function SiteFooter({
             <Link href={routes.sitemap}>Sitemap</Link>
           </div>
         </div>
-      </div>
+      </FooterReveal>
     </footer>
   );
 }

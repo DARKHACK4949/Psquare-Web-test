@@ -5,7 +5,6 @@ import { PageReveal } from "@/components/providers/PageReveal";
 import { WorkHero } from "@/components/sections/work/WorkHero";
 import { WorkShelf } from "@/components/sections/work/HeroBackdrops";
 import { WorkFolds } from "@/components/sections/home/WorkFolds";
-import { CloseCinema } from "@/components/sections/home/CloseCinema";
 import { homeContent } from "@/content/home";
 import { workThemes } from "@/content/home/preview";
 import { workHero, workIntroLine, workMeta, workPlaceholders } from "@/content/work";
@@ -38,7 +37,6 @@ export function WorkPage({ region }: { region: Region }) {
       <main id="main" tabIndex={-1}>
         <WorkHero hero={workHero} backdrop={<WorkShelf {...workHero.shelf} />} />
         <WorkFolds work={work} intro={workIntroLine} themes={workThemes} exit="dark" />
-        <CloseCinema nextStep={c.nextStep} join="night" />
       </main>
       <SiteFooter region={region} path="/work" tone="night" />
       <PageReveal />

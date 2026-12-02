@@ -8,7 +8,6 @@ import { ScrollStatement } from "@/components/sections/home/ScrollStatement";
 import { CapabilityBento } from "@/components/sections/home/what-we-do/CapabilityBento";
 import { IndustryRow } from "@/components/sections/home/IndustryRow";
 import { Faq } from "@/components/sections/home/Faq";
-import { CloseCinema } from "@/components/sections/home/CloseCinema";
 import { capabilitiesHero, capabilitiesMeta } from "@/content/capabilities";
 import { homeContent } from "@/content/home";
 import { whatWeDo } from "@/content/home/preview";
@@ -48,7 +47,6 @@ export function CapabilitiesPage({ region }: { region: Region }) {
         <CapabilityBento what={whatWeDo} region={region} />
         <IndustryRow industries={whatWeDo.industries} region={region} />
         <Faq faq={c.faq} tone="night" />
-        <CloseCinema nextStep={c.nextStep} join="night" />
       </main>
       <SiteFooter region={region} path="/capabilities" tone="night" />
       <PageReveal />

@@ -9,7 +9,6 @@ import { WorkFolds } from "@/components/sections/home/WorkFolds";
 import { CapabilityBento } from "@/components/sections/home/what-we-do/CapabilityBento";
 import { ScrollStatement } from "@/components/sections/home/ScrollStatement";
 import { LogoMoment } from "@/components/sections/home/LogoMoment";
-import { CloseCinema } from "@/components/sections/home/CloseCinema";
 import { homeContent } from "@/content/home";
 import {
   previewHero,
@@ -49,7 +48,6 @@ export function LandingPreview({ region }: { region: Region }) {
           <ScrollStatement text={c.trusted.title} label="06 Trusted by">
             <LogoMoment logos={c.trusted.logos} />
           </ScrollStatement>
-          <CloseCinema nextStep={c.nextStep} join="night" />
         </main>
         <SiteFooter region={region} path="/" tone="night" />
         <PageReveal />

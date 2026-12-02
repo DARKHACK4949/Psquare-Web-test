@@ -1,4 +1,5 @@
 .footer {
+  position: relative;
   max-width: var(--container);
   margin: 0 auto;
   padding: 0 clamp(12px, 1.6vw, 24px) clamp(12px, 1.6vw, 24px);
@@ -32,8 +33,12 @@
   background: transparent;
   border: 0;
   box-shadow: none;
-  border-top: 1px solid var(--night-line);
   border-radius: 0;
+  padding-top: 0;
+}
+.night .top {
+  padding-top: clamp(32px, 4vw, 56px);
+  border-top: 1px solid var(--night-line);
 }
 
 .card {
@@ -251,4 +256,59 @@
 }
 .legal a:hover {
   color: var(--plum);
+}
+
+/* The shade the footer rises out of as the page lifts away (FooterReveal). */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--night);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The invitation every page ends on. */
+.invite {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px var(--hero-gap);
+  align-items: end;
+  padding: clamp(56px, 6vw, 104px) 0 clamp(36px, 4vw, 64px);
+}
+@media (min-width: 900px) {
+  .invite {
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+  }
+}
+.inviteTitle {
+  margin: 0;
+  max-width: 12ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  color: var(--ink);
+}
+.inviteQuiet {
+  color: var(--muted);
+}
+.inviteSide {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 6px;
+}
+/* The light button keeps dark ink here (this footer re-points plum to its pale accent). */
+.inviteSide a,
+.inviteSide a:hover {
+  color: var(--night);
+}
+.inviteLead {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--body);
 }

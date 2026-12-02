@@ -302,3 +302,25 @@ main:focus {
     background-color: transparent;
   }
 }
+
+/*
+ * The ending (with FooterReveal): on screens with room for the footer, the
+ * page is a layer over it. Its foot is rounded and edged with a hairline;
+ * the footer waits underneath, held to the bottom of the screen (sticky), and
+ * is uncovered as the page lifts away.
+ */
+@media (min-width: 900px) and (min-height: 640px) {
+  #psq-page > main {
+    position: relative;
+    z-index: 1;
+    background: var(--night);
+    border-radius: 0 0 calc(var(--r-card) * 2) calc(var(--r-card) * 2);
+    overflow: clip;
+    box-shadow: 0 1px 0 var(--night-line);
+  }
+  #psq-page > footer[data-fits] {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+  }
+}
