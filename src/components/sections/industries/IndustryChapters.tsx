@@ -70,7 +70,12 @@ export function IndustryChapters({
               .fromTo(s, { opacity: 0.35 }, { opacity: 1, duration: 0.25 }, i)
               .fromTo(fills[i], { scaleX: 0 }, { scaleX: 1, duration: 1 }, i);
           });
-          walk.fromTo(after, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, steps.length - 0.6);
+          walk.fromTo(
+            after,
+            { opacity: 0, y: 12 },
+            { opacity: 1, y: 0, duration: 0.4 },
+            steps.length - 0.6,
+          );
         });
       });
       return () => mm.revert();
@@ -95,31 +100,57 @@ export function IndustryChapters({
             <div data-c="back" className={styles.back} style={{ background: c.plate }}>
               <picture data-c="photo" className={styles.photo}>
                 <source media="(max-width: 899px)" srcSet={c.image.small} />
-                { }
+                {}
                 <img src={c.image.src} alt={c.image.alt} loading="lazy" decoding="async" />
               </picture>
               <div aria-hidden="true" className={styles.scrim} />
             </div>
 
             <div className={styles.inner}>
-              <div className={styles.head}>
-                <p data-c="top" className={styles.count}>
-                  <span>{String(n + 1).padStart(2, "0")}</span>
-                  <span aria-hidden="true" className={styles.of}>
-                    / {String(chapters.length).padStart(2, "0")}
-                  </span>
-                </p>
-                <h2 id={`ind-${c.id}`} data-c="top" className={styles.name}>
-                  {c.name}
-                </h2>
-                <p data-c="problem" className={styles.problem} aria-label={c.problem.join(" ")}>
-                  <span className={styles.problemLine}>
-                    <BlurWords text={c.problem[0]} />
-                  </span>
-                  <span className={styles.problemLine}>
-                    <BlurWords text={c.problem[1]} />
-                  </span>
-                </p>
+              <div className={styles.top}>
+                <div className={styles.head}>
+                  <p data-c="top" className={styles.count}>
+                    <span>{String(n + 1).padStart(2, "0")}</span>
+                    <span aria-hidden="true" className={styles.of}>
+                      / {String(chapters.length).padStart(2, "0")}
+                    </span>
+                  </p>
+                  <h2 id={`ind-${c.id}`} data-c="top" className={styles.name}>
+                    {c.name}
+                  </h2>
+                  <p data-c="problem" className={styles.problem} aria-label={c.problem.join(" ")}>
+                    <span className={styles.problemLine}>
+                      <BlurWords text={c.problem[0]} />
+                    </span>
+                    <span className={styles.problemLine}>
+                      <BlurWords text={c.problem[1]} />
+                    </span>
+                  </p>
+                  {c.project && (
+                    <div data-c="after" className={styles.after}>
+                      {/* The project built for this industry, as a small preview of it. */}
+                      <Link href={c.project.href} className={styles.project}>
+                        <span className={styles.pThumb}>
+                          <Image
+                            src={c.project.video.poster}
+                            alt=""
+                            fill
+                            sizes="168px"
+                            className={styles.pImg}
+                          />
+                        </span>
+                        <span className={styles.pText}>
+                          <span className={styles.pLabel}>{projectLabel}</span>
+                          <span className={styles.pName}>{c.project.name}</span>
+                          <span className={styles.pGo}>
+                            {projectLink}
+                            <span aria-hidden="true">→</span>
+                          </span>
+                        </span>
+                      </Link>
+                    </div>
+                  )}
+                </div>
               </div>
 
               <div className={styles.foot}>
@@ -137,30 +168,6 @@ export function IndustryChapters({
                     </li>
                   ))}
                 </ol>
-                {c.project && (
-                  <div data-c="after" className={styles.after}>
-                    {/* The project built for this industry, as a small preview of it. */}
-                    <Link href={c.project.href} className={styles.project}>
-                      <span className={styles.pThumb}>
-                        <Image
-                          src={c.project.video.poster}
-                          alt=""
-                          fill
-                          sizes="144px"
-                          className={styles.pImg}
-                        />
-                      </span>
-                      <span className={styles.pText}>
-                        <span className={styles.pLabel}>{projectLabel}</span>
-                        <span className={styles.pName}>{c.project.name}</span>
-                        <span className={styles.pGo}>
-                          {projectLink}
-                          <span aria-hidden="true">→</span>
-                        </span>
-                      </span>
-                    </Link>
-                  </div>
-                )}
               </div>
             </div>
           </div>

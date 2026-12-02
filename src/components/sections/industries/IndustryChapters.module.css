@@ -68,6 +68,13 @@
   gap: 40px;
 }
 
+/* The title and the problem on the left; the project built for it on the right. */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px var(--hero-gap);
+  align-items: end;
+}
 .head {
   display: flex;
   flex-direction: column;
@@ -165,13 +172,18 @@
 .after {
   display: flex;
 }
-/* The project built for the industry: a glass card with a still of it. */
+/* The project built for the industry, right under the problem it answers:
+   a glass card, a still of it beside its name. */
+.after {
+  margin-top: clamp(12px, 2vw, 28px);
+}
 .project {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 10px 22px 10px 10px;
-  border-radius: var(--r-card);
+  gap: 18px;
+  width: min(100%, 420px);
+  padding: 8px 22px 8px 8px;
+  border-radius: calc(var(--r-card) + 4px);
   border: 1px solid var(--night-border);
   background: color-mix(in srgb, var(--night) 55%, transparent);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
@@ -195,14 +207,15 @@
 .pThumb {
   position: relative;
   flex: none;
-  width: 144px;
+  width: 168px;
   aspect-ratio: 16 / 10;
-  border-radius: var(--r-item);
+  border-radius: var(--r-card);
   overflow: hidden;
   background: var(--night-surface);
 }
 .pImg {
   object-fit: cover;
+  transform: scale(1.12);
   transition: transform 0.9s var(--ease);
 }
 .pText {
@@ -224,7 +237,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: var(--fs-small);
   font-weight: 500;
   color: var(--night-body);
@@ -235,7 +248,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .project:hover .pImg {
-    transform: scale(1.06);
+    transform: scale(1.18);
   }
   .project:hover .pGo {
     color: var(--night-accent);
@@ -245,10 +258,16 @@
   }
 }
 @media (max-width: 599px) {
+  .project {
+    width: 100%;
+    padding-right: 16px;
+  }
   .pThumb {
-    width: 104px;
+    width: 112px;
   }
 }
+
+
 
 /* The starting state from the first paint, so nothing shows before the script. */
 @media (prefers-reduced-motion: no-preference) {
