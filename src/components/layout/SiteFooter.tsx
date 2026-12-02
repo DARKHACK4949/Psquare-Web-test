@@ -12,7 +12,6 @@ import { REGIONS, regionPath, regions, type Region } from "@/lib/region";
 import { ButtonLink } from "@/components/ui/Button";
 import { homeContent } from "@/content/home";
 import { FooterReveal } from "./FooterReveal";
-import { LocalTime } from "./LocalTime";
 import styles from "./SiteFooter.module.css";
 
 const SOCIAL_ICONS = {
@@ -114,7 +113,6 @@ export function SiteFooter({
             <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>
               {CONTACT_EMAIL}
             </a>
-            <LocalTime zone="Asia/Kolkata" place="Mohali, India" className={styles.time} />
           </div>
           <nav aria-label="Footer" className={styles.nav}>
             <Column title="Explore" links={explore} />
@@ -169,12 +167,6 @@ export function SiteFooter({
             <Link href={routes.sitemap}>Sitemap</Link>
           </div>
         </div>
-        {/* The name, very large and faint, cut by the foot of the page. */}
-        {tone === "night" && (
-          <span aria-hidden="true" className={styles.mark}>
-            PSQUARE
-          </span>
-        )}
       </FooterReveal>
     </footer>
   );

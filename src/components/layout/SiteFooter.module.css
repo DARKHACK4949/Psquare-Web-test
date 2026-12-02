@@ -373,35 +373,3 @@
   position: relative;
   z-index: 1;
 }
-
-/* The name as a watermark across the foot, cut by the bottom edge. */
-.night .card > .mark {
-  position: absolute;
-  z-index: 0;
-  left: 50%;
-  bottom: 0;
-  translate: -50% 30%;
-  font-family: var(--font-display);
-  font-size: clamp(120px, 21vw, 380px);
-  line-height: 0.8;
-  letter-spacing: var(--ls-display);
-  white-space: nowrap;
-  color: transparent;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--night-text) 9%, transparent), transparent 85%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  pointer-events: none;
-  user-select: none;
-}
-
-/* The time in the studio's city. */
-.time {
-  display: inline-flex;
-  gap: 10px;
-  font-size: var(--fs-small);
-  color: var(--muted);
-}
-.time time {
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
