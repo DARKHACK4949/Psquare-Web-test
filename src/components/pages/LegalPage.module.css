@@ -1,3 +1,20 @@
+/*
+ * A night page: the light theme's colour names point at their night
+ * equivalents here (plum, the light theme's accent, at the night accent), so
+ * the sections on it read on the dark ground without a dark copy of each.
+ */
+.night {
+  --ink: var(--night-text);
+  --body: var(--night-body);
+  --muted: var(--night-muted);
+  --line: var(--night-line);
+  --border: var(--night-border);
+  --surface: var(--night-surface);
+  --chip: var(--night-surface);
+  --plum: var(--night-accent);
+  background: var(--night);
+  color: var(--night-text);
+}
 .updated {
   font-size: var(--fs-small);
   color: var(--muted);

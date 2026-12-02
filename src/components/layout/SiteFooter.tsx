@@ -7,7 +7,7 @@ import {
   LinkedinLogo,
   YoutubeLogo,
 } from "@phosphor-icons/react/dist/ssr";
-import { CONTACT_EMAIL, routesFor, social } from "@/lib/site";
+import { CONTACT_EMAIL, isBuilt, routesFor, social } from "@/lib/site";
 import { REGIONS, regionPath, regions, type Region } from "@/lib/region";
 import styles from "./SiteFooter.module.css";
 
@@ -25,7 +25,7 @@ function footerLinks(region: Region) {
     { label: "Solutions", href: routes.solutions },
     { label: "Industries", href: routes.industries },
     { label: "Capabilities", href: routes.capabilities },
-  ];
+  ].filter((l) => isBuilt(l.href)); // a page that hasn't shipped isn't linked yet
 
   const company = [
     { label: "About", href: routes.about },

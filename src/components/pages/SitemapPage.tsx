@@ -1,7 +1,7 @@
 import { SiteNav } from "@/components/layout/SiteNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageReveal } from "@/components/providers/PageReveal";
-import { InnerHero } from "@/components/sections/InnerHero";
+import { NightHero } from "@/components/sections/NightHero";
 import { AppLink as Link } from "@/components/ui/AppLink";
 import { sitemapGroups, sitemapPage as page } from "@/content/sitemap";
 import type { Region } from "@/lib/region";
@@ -15,11 +15,11 @@ export function sitemapMetadata(region: Region) {
 /** HTML sitemap: one row per section, its pages in a two-column grid. */
 export function SitemapPage({ region }: { region: Region }) {
   return (
-    <>
-      <SiteNav region={region} current="none" />
-      <main id="main" tabIndex={-1}>
-        <InnerHero eyebrow={page.eyebrow} title={page.heading} lead={page.lead} />
-        <section data-screen-label="02 Pages" aria-label="All pages" className={styles.list}>
+    <div id="psq-page" className="page" data-night-page="">
+      <SiteNav region={region} current="none" startDark />
+      <main id="main" tabIndex={-1} className={styles.night}>
+        <NightHero title={page.heading} lead={page.lead} label="01 Sitemap hero" />
+        <section data-screen-label="02 Pages" data-noband="" data-nav-dark="" aria-label="All pages" className={styles.list}>
           {sitemapGroups(region).map((g, i) => (
             <div key={g.title} className={styles.row} data-reveal="">
               <h2 className={styles.head}>
@@ -46,8 +46,8 @@ export function SitemapPage({ region }: { region: Region }) {
           ))}
         </section>
       </main>
-      <SiteFooter region={region} path={page.path} />
+      <SiteFooter region={region} path={page.path} tone="night" />
       <PageReveal />
-    </>
+    </div>
   );
 }

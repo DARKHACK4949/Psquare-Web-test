@@ -51,7 +51,7 @@ export function LegalDoc({ doc, routes }: { doc: Doc; routes: Pick<Routes, "priv
   }, []);
 
   return (
-    <section data-screen-label="02 Document" className={styles.doc}>
+    <section data-screen-label="02 Document" data-noband="" data-nav-dark="" className={styles.doc}>
       <nav aria-label="Sections" className={styles.index}>
         {doc.sections.map((s, i) => (
           <a

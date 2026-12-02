@@ -187,7 +187,7 @@
   padding: clamp(24px, 2.4vw, 36px);
   border-radius: var(--r-card);
   background: var(--surface);
-  border: 1px solid rgba(15, 14, 19, 0.06);
+  border: 1px solid var(--line);
 }
 .cardLinks {
   display: flex;
