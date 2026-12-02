@@ -36,6 +36,8 @@ export function CareersBadge({
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const card = useRef<HTMLDivElement>(null);
+  const hardware = useRef<HTMLImageElement>(null);
+  const hardwareFront = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const st = stage.current!;
@@ -46,9 +48,27 @@ export function CareersBadge({
     // The strap's colours come from the theme tokens.
     const css = getComputedStyle(st);
     const tok = (n: string) => css.getPropertyValue(n).trim();
-    const edge = tok("--night-border"),
-      band = tok("--night-surface"),
-      ring = tok("--night-body");
+    const satin = tok("--night-surface"),
+      light = tok("--night-text"),
+      shade = tok("--night");
+    // The hardware (end cap, ring, clasp) is a photograph, 130 × 336 px, whose
+    // top centre is where the strap goes in and whose hook bottoms out at
+    // y = 325. Everything is scaled from the strap's width (105 px in it).
+    const BAND = 48; // strap width
+    const HW = BAND / 105;
+    const HW_W = 130 * HW,
+      HW_H = 336 * HW;
+    const CLASP = 325 * HW; // strap end to the hook in the card's slot
+    const SLOT = 17; // where the card's slot sits below its top edge
+    const hw = hardware.current!,
+      hwFront = hardwareFront.current!;
+    for (const im of [hw, hwFront]) {
+      im.style.width = `${HW_W}px`;
+      im.style.height = `${HW_H}px`;
+      im.style.transformOrigin = `${HW_W / 2}px 0`;
+    }
+    // In front of the card, only the hook's tip below the slot's top edge.
+    hwFront.style.clipPath = `inset(${CLASP - 4}px 0 0 0)`;
 
     let W = 0,
       H = 0,
@@ -76,12 +96,13 @@ export function CareersBadge({
       cv.height = H * dpr;
       cardW = el.offsetWidth;
       cardH = el.offsetHeight;
-      seg = Math.max(12, (H - cardH) * 0.62 / (N - 1));
+      seg = Math.max(12, ((H - cardH) * 0.62 - CLASP) / (N - 1));
+      el.style.transformOrigin = `50% ${SLOT}px`;
       const x0 = W / 2;
       pts = Array.from({ length: N }, (_, i) => ({ x: x0, y: i * seg, px: x0, py: i * seg }));
-      const top = (N - 1) * seg;
+      const top = (N - 1) * seg + CLASP;
       a = { x: x0, y: top, px: x0, py: top };
-      b = { x: x0, y: top + cardH, px: x0, py: top + cardH };
+      b = { x: x0, y: top + cardH - SLOT, px: x0, py: top + cardH - SLOT };
       // A little sway to start, so it arrives alive.
       if (!still) {
         b.px -= 10;
@@ -111,9 +132,9 @@ export function CareersBadge({
     // Where the grabbed spot should be: the pointer, but never further from
     // the anchor than the strap and the card allow.
     const reach = () => {
-      const max = (N - 1) * seg + seg * 0.6 + cardH * (drag ? drag.t : 0);
+      const max = (N - 1) * seg + CLASP + cardH * (drag ? drag.t : 0);
       const dx = target.x - W / 2,
-        dy = target.y;
+        dy = Math.max(target.y, 140);
       const d = Math.hypot(dx, dy) || 1;
       return d <= max ? target : { x: W / 2 + (dx / d) * max, y: (dy / d) * max };
     };
@@ -147,50 +168,169 @@ export function CareersBadge({
         pts[0].y = 0;
         for (let i = 0; i < N - 1; i++) link(pts[i], pts[i + 1], seg, i === 0 ? 0 : 1, 1);
         // Held, the card leads and the strap follows; let go, they share.
-        link(pts[N - 1], a, seg * 0.6, 1, drag ? 0 : 1);
-        link(a, b, cardH, 1, 1);
+        link(pts[N - 1], a, CLASP, 1, drag ? 0 : 1);
+        link(a, b, cardH - SLOT, 1, 1);
         hold();
+      }
+      // A soft ceiling: thrown up, the card bounces off the top of the
+      // stage instead of leaving it.
+      for (const p of [a, b]) {
+        const top = 36;
+        if (p.y < top) {
+          const vy = p.y - p.py;
+          p.y = top;
+          p.py = top + vy * 0.4;
+        }
       }
       // A hard throw still reads as a throw, not a teleport.
       for (const p of [a, b]) cap(p, 46);
       for (let i = 1; i < N; i++) cap(pts[i], 46);
     };
 
+    // The strap's centre line as a dense polyline, from above the stage to
+    // the fold at the clasp: the rope's points smoothed with quadratic curves.
+    // The strap's centre line as a dense polyline, from above the stage to
+    // the end cap: the rope's points smoothed with quadratic curves.
+    const centreLine = () => {
+      const out: { x: number; y: number }[] = [{ x: pts[0].x, y: pts[0].y - 40 }];
+      let sx = pts[0].x,
+        sy = pts[0].y;
+      out.push({ x: sx, y: sy });
+      for (let i = 0; i < N - 1; i++) {
+        const ex = i === N - 2 ? pts[N - 1].x : (pts[i].x + pts[i + 1].x) / 2;
+        const ey = i === N - 2 ? pts[N - 1].y : (pts[i].y + pts[i + 1].y) / 2;
+        const cx = i === 0 ? sx : pts[i].x,
+          cy = i === 0 ? sy : pts[i].y;
+        for (let k = 1; k <= 10; k++) {
+          const t = k / 10,
+            u = 1 - t;
+          out.push({ x: u * u * sx + 2 * u * t * cx + t * t * ex, y: u * u * sy + 2 * u * t * cy + t * t * ey });
+        }
+        sx = ex;
+        sy = ey;
+      }
+      return out;
+    };
+
+    // The satin strap, woven once into a long straight strip: graphite with
+    // large tonal diagonals, a fine weave, a sheen down the middle and darker
+    // rolled edges. It is then laid along the curve slice by slice, so the
+    // pattern stays on the fabric as it bends.
+    let tex: HTMLCanvasElement | null = null;
+    const TEX_SCALE = 2;
+    const weave = (len: number) => {
+      const c = document.createElement("canvas");
+      c.width = Math.ceil(BAND * TEX_SCALE);
+      c.height = Math.ceil(len * TEX_SCALE);
+      const g = c.getContext("2d")!;
+      g.scale(TEX_SCALE, TEX_SCALE);
+      g.fillStyle = satin;
+      g.fillRect(0, 0, BAND, len);
+      // Tonal diagonals, like the slashes of the mark, two tones, alternating.
+      const step = BAND * 2.6;
+      for (let y = -BAND * 2, i = 0; y < len + BAND; y += step, i++) {
+        g.save();
+        g.globalAlpha = i % 2 ? 0.1 : 0.055;
+        g.fillStyle = light;
+        g.beginPath();
+        g.moveTo(0, y);
+        g.lineTo(BAND, y + BAND * 0.75);
+        g.lineTo(BAND, y + BAND * 0.75 + BAND * 0.9);
+        g.lineTo(0, y + BAND * 0.9);
+        g.closePath();
+        g.fill();
+        g.restore();
+      }
+      // The weave: fine cross threads.
+      g.save();
+      for (let y = 0; y < len; y += 1.5) {
+        g.globalAlpha = 0.16;
+        g.fillStyle = shade;
+        g.fillRect(0, y, BAND, 0.5);
+      }
+      g.restore();
+      // Rolled edges darker, a satin sheen just off centre.
+      const across = g.createLinearGradient(0, 0, BAND, 0);
+      across.addColorStop(0, shade);
+      across.addColorStop(0.12, "transparent");
+      across.addColorStop(0.88, "transparent");
+      across.addColorStop(1, shade);
+      g.save();
+      g.globalAlpha = 0.7;
+      g.fillStyle = across;
+      g.fillRect(0, 0, BAND, len);
+      g.restore();
+      const sheen = g.createLinearGradient(0, 0, BAND, 0);
+      sheen.addColorStop(0.2, "transparent");
+      sheen.addColorStop(0.42, light);
+      sheen.addColorStop(0.62, "transparent");
+      g.save();
+      g.globalAlpha = 0.06;
+      g.fillStyle = sheen;
+      g.fillRect(0, 0, BAND, len);
+      g.restore();
+      // A fine bright selvedge on each edge.
+      g.save();
+      g.globalAlpha = 0.16;
+      g.fillStyle = light;
+      g.fillRect(0.5, 0, 0.75, len);
+      g.fillRect(BAND - 1.25, 0, 0.75, len);
+      g.restore();
+      return c;
+    };
+
+    const drawStrap = () => {
+      const line = centreLine();
+      let total = 0;
+      for (let i = 1; i < line.length; i++) total += Math.hypot(line[i].x - line[i - 1].x, line[i].y - line[i - 1].y);
+      if (!tex || tex.height < (total + 80) * TEX_SCALE) tex = weave(total + 200);
+      // Its shadow on the night behind.
+      ctx.save();
+      ctx.globalAlpha = 0.55;
+      ctx.translate(8, 12);
+      ctx.beginPath();
+      ctx.moveTo(line[0].x, line[0].y);
+      for (const q of line) ctx.lineTo(q.x, q.y);
+      ctx.strokeStyle = shade;
+      ctx.lineWidth = BAND + 4;
+      ctx.filter = "blur(6px)";
+      ctx.stroke();
+      ctx.restore();
+      // The fabric, slice by slice. Each slice is a sliver of the strip,
+      // turned to its own direction, overlapping the next a little.
+      let walked = 0;
+      for (let i = 1; i < line.length; i++) {
+        const p0 = line[i - 1],
+          p1 = line[i];
+        const l = Math.hypot(p1.x - p0.x, p1.y - p0.y);
+        if (l < 0.01) continue;
+        ctx.save();
+        ctx.translate(p0.x, p0.y);
+        ctx.rotate(Math.atan2(p1.y - p0.y, p1.x - p0.x) - Math.PI / 2);
+        ctx.drawImage(tex, 0, walked * TEX_SCALE, tex.width, (l + 1) * TEX_SCALE, -BAND / 2, 0, BAND, l + 1);
+        ctx.restore();
+        walked += l;
+      }
+    };
+
+    const placeHardware = () => {
+      const e = pts[N - 1];
+      const ang = Math.atan2(a.y - e.y, a.x - e.x) - Math.PI / 2;
+      const t = `translate3d(${e.x - HW_W / 2}px, ${e.y}px, 0) rotate(${ang}rad)`;
+      hw.style.transform = t;
+      hwFront.style.transform = t;
+    };
+
     const draw = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
-      // The strap: a dark band with a fine light edge, through the rope's points.
-      const path = () => {
-        ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y - 20);
-        for (let i = 0; i < N - 1; i++) {
-          const mx = (pts[i].x + pts[i + 1].x) / 2,
-            my = (pts[i].y + pts[i + 1].y) / 2;
-          ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
-        }
-        ctx.lineTo(a.x, a.y);
-      };
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      path();
-      ctx.strokeStyle = edge;
-      ctx.lineWidth = 18;
-      ctx.stroke();
-      path();
-      ctx.strokeStyle = band;
-      ctx.lineWidth = 16;
-      ctx.stroke();
-      // The clip: a small steel ring at the card's top.
-      ctx.beginPath();
-      ctx.arc(a.x, a.y, 9, 0, Math.PI * 2);
-      ctx.strokeStyle = ring;
-      ctx.lineWidth = 3;
-      ctx.stroke();
+      drawStrap();
+      placeHardware();
 
       const ang = Math.atan2(b.y - a.y, b.x - a.x) - Math.PI / 2;
       const vx = (a.x - a.px + b.x - b.px) / 2;
       const tilt = Math.max(-28, Math.min(28, vx * 2.2));
-      el.style.transform = `translate3d(${a.x - cardW / 2}px, ${a.y}px, 0) rotate(${ang}rad) rotateY(${tilt}deg)`;
+      el.style.transform = `translate3d(${a.x - cardW / 2}px, ${a.y - SLOT}px, 0) rotate(${ang}rad) rotateY(${tilt}deg)`;
       return Math.abs(b.x - b.px) + Math.abs(b.y - b.py) + Math.abs(a.x - a.px) + Math.abs(a.y - a.py);
     };
 
@@ -295,6 +435,8 @@ export function CareersBadge({
 
         <div ref={stage} className={styles.stage}>
           <canvas ref={canvas} aria-hidden="true" className={styles.strap} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img ref={hardware} src="/media/careers/clasp.webp" alt="" aria-hidden="true" className={styles.hw} />
           <div
             ref={card}
             className={styles.card}
@@ -326,6 +468,8 @@ export function CareersBadge({
               </div>
             </div>
           </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img ref={hardwareFront} src="/media/careers/clasp.webp" alt="" aria-hidden="true" className={styles.hwFront} />
         </div>
       </div>
     </section>
