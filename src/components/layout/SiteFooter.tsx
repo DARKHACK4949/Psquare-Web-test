@@ -11,8 +11,21 @@ import { CONTACT_EMAIL, isBuilt, routesFor, social } from "@/lib/site";
 import { REGIONS, regionPath, regions, type Region } from "@/lib/region";
 import { ButtonLink } from "@/components/ui/Button";
 import { homeContent } from "@/content/home";
+import { LoopVideo } from "@/components/sections/about/LoopVideo";
 import { FooterReveal } from "./FooterReveal";
 import styles from "./SiteFooter.module.css";
+
+/** The glass film: the PSQUARE mark assembling in light, behind the invitation. */
+const glass = {
+  webm: "/media/home/close-film-2.webm",
+  mp4: "/media/home/close-film-2.mp4",
+  poster: "/media/home/close-film-2-poster.jpg",
+  // Phones and portrait tablets: the 9:16 cut of the same film.
+  phone: {
+    webm: "/media/home/close-film-2-m.webm",
+    mp4: "/media/home/close-film-2-m.mp4",
+  },
+};
 
 const SOCIAL_ICONS = {
   linkedin: LinkedinLogo,
@@ -55,27 +68,23 @@ export function SiteFooter({
   const { routes, explore, company } = footerLinks(region);
   const invite = homeContent(region).nextStep;
   return (
-    <footer className={tone === "night" ? `${styles.footer} ${styles.night}` : styles.footer}>
+    <footer
+      data-nav-dark={tone === "night" ? "" : undefined}
+      className={tone === "night" ? `${styles.footer} ${styles.night}` : styles.footer}
+    >
       <div aria-hidden="true" data-f="shade" className={styles.shade} />
-      {tone === "night" && (
-        <div aria-hidden="true" className={styles.glow}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/media/company/hero-light-top.webp"
-            alt=""
-            className={`${styles.stream} ${styles.streamA}`}
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/media/company/hero-light-bottom.webp"
-            alt=""
-            className={`${styles.stream} ${styles.streamB}`}
-          />
-        </div>
-      )}
       <FooterReveal className={styles.card}>
         {/* Every page ends on the same invitation. */}
         <div className={styles.invite}>
+          {tone === "night" && (
+            <div aria-hidden="true" className={styles.film}>
+              <LoopVideo
+                src={glass}
+                phoneQuery="(max-width: 899px) and (orientation: portrait)"
+                className={styles.video}
+              />
+            </div>
+          )}
           <h2 className={styles.inviteTitle} aria-label={invite.title.join(" ")}>
             <span>{invite.title[0]}</span>{" "}
             <span className={styles.inviteQuiet}>{invite.title[1]}</span>

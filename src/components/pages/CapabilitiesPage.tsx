@@ -35,7 +35,7 @@ export function capabilitiesMetadata(region: Region): Metadata {
 export function CapabilitiesPage({ region }: { region: Region }) {
   const c = homeContent(region);
   return (
-    <div id="psq-page" className="page">
+    <div id="psq-page" className="page" data-night-page="">
       <SiteNav region={region} current="cap" startDark />
       <main id="main" tabIndex={-1}>
         <WorkHero

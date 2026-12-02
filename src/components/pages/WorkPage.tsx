@@ -33,7 +33,7 @@ export function WorkPage({ region }: { region: Region }) {
   const c = homeContent(region);
   const work = { ...c.work, items: [...c.work.items, ...workPlaceholders] };
   return (
-    <div id="psq-page" className="page">
+    <div id="psq-page" className="page" data-night-page="">
       <SiteNav region={region} current="work" startDark />
       <main id="main" tabIndex={-1}>
         <WorkHero hero={workHero} backdrop={<WorkShelf {...workHero.shelf} />} />

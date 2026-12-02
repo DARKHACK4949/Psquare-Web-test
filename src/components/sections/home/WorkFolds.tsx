@@ -299,11 +299,12 @@ export function WorkFolds({
                 <div data-w="meta" className={styles.meta}>
                   <span className={styles.n}>{String(i + 1).padStart(2, "0")}</span>
                   {industries[it.key] && (
-                    <Link href={industries[it.key].href} className={styles.tag}>
-                      <span aria-hidden="true" className={styles.tagDot} />
-                      <span className={styles.tagLabel}>Industry</span>
-                      {industries[it.key].label}
-                    </Link>
+                    <>
+                      <span aria-hidden="true" className={styles.sep} />
+                      <Link href={industries[it.key].href} className={styles.tag}>
+                        {industries[it.key].label}
+                      </Link>
+                    </>
                   )}
                 </div>
                 <h3

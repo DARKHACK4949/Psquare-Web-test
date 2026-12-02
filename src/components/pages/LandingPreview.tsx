@@ -32,7 +32,7 @@ export function LandingPreview({ region }: { region: Region }) {
   return (
     <>
       <OrganizationJsonLd region={region} />
-      <div id="psq-page" className="page">
+      <div id="psq-page" className="page" data-night-page="">
         <SiteNav region={region} current="home" startDark />
         <main id="main" tabIndex={-1}>
           <HeroAurora

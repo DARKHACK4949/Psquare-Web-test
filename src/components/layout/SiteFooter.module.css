@@ -41,14 +41,14 @@
   padding-top: 0;
 }
 .night .top {
-  padding-top: clamp(32px, 4vw, 56px);
+  padding-top: clamp(28px, 3vw, 44px);
   border-top: 1px solid var(--night-line);
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: clamp(40px, 4.5vw, 64px);
+  gap: clamp(28px, 3vw, 48px);
   padding: clamp(32px, 4vw, 64px) clamp(24px, 3.6vw, 64px) clamp(24px, 2.4vw, 32px);
   border-radius: var(--r-card);
   background: var(--surface);
@@ -272,17 +272,66 @@
   pointer-events: none;
 }
 
-/* The invitation every page ends on. */
+/*
+ * The invitation every page ends on: the words on the left, and behind them,
+ * the full width of the screen, the glass film assembling the PSQUARE mark on
+ * the right. The film melts into the night at every edge.
+ */
 .invite {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 28px var(--hero-gap);
-  align-items: end;
-  padding: clamp(56px, 6vw, 104px) 0 clamp(36px, 4vw, 64px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  /* Tall enough for the film, short enough that the whole footer fits the screen. */
+  min-height: min(36vw, 46svh);
+  justify-content: flex-end;
+  padding: clamp(40px, 4vw, 72px) 0 clamp(28px, 3vw, 48px);
 }
-@media (min-width: 900px) {
+.night .card > .invite {
+  z-index: 1;
+}
+.film {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* The film fades in at its top and out at its foot, leaving no edge. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 92%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 92%);
+}
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 80% 50%;
+}
+.film::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -1px 0;
+  background: linear-gradient(
+    to right,
+    var(--night) 10%,
+    color-mix(in srgb, var(--night) 60%, transparent) 40%,
+    transparent 70%
+  );
+}
+@media (max-width: 899px) {
   .invite {
-    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+    min-height: 120svw;
+  }
+  .video {
+    object-position: 50% 30%;
+  }
+  .film::after {
+    background: linear-gradient(to bottom, var(--night) 0%, transparent 25%, color-mix(in srgb, var(--night) 70%, transparent) 70%, var(--night) 100%);
   }
 }
 .inviteTitle {
@@ -290,7 +339,7 @@
   max-width: 12ch;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: var(--fs-display);
+  font-size: var(--fs-h1);
   line-height: var(--lh-display);
   letter-spacing: var(--ls-display);
   color: var(--ink);
@@ -301,8 +350,7 @@
 .inviteSide {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding-bottom: 6px;
+  gap: 20px;
 }
 /* The light button keeps dark ink here (this footer re-points plum to its pale accent). */
 .inviteSide a,
@@ -311,64 +359,12 @@
 }
 .inviteLead {
   margin: 0;
-  max-width: 34ch;
+  max-width: 46ch;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
   color: var(--body);
 }
 
-/* The brand light, rising behind the invitation: the page ends in the light it opened with. */
-.glow {
-  position: absolute;
-  z-index: 0;
-  left: -10%;
-  top: -30%;
-  width: 90%;
-  height: 110%;
-  opacity: 0.55;
-  pointer-events: none;
-  -webkit-mask-image: radial-gradient(60% 55% at 40% 45%, #000 20%, transparent 75%);
-  mask-image: radial-gradient(60% 55% at 40% 45%, #000 20%, transparent 75%);
-}
-.stream {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: fill;
-  will-change: transform;
-}
-.streamA {
-  transform: rotate(160deg);
-}
-.streamB {
-  transform: rotate(200deg);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .streamA {
-    animation: footer-drift-a 21s ease-in-out infinite alternate;
-  }
-  .streamB {
-    animation: footer-drift-b 26s ease-in-out infinite alternate;
-  }
-}
-@keyframes footer-drift-a {
-  from {
-    transform: rotate(160deg) translate3d(2%, -2%, 0);
-  }
-  to {
-    transform: rotate(150deg) translate3d(-4%, 3%, 0);
-  }
-}
-@keyframes footer-drift-b {
-  from {
-    transform: rotate(200deg) translate3d(-2%, 2%, 0);
-  }
-  to {
-    transform: rotate(208deg) translate3d(4%, -3%, 0);
-  }
-}
 .night .card > * {
   position: relative;
   z-index: 1;
