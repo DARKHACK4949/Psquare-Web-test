@@ -113,7 +113,7 @@ export function CareersBadge({
   }, []);
 
   return (
-    <section ref={section} data-screen-label="03 Your badge" data-noband="" data-nav-dark="" className={styles.section}>
+    <section ref={section} data-screen-label="04 Your badge" data-noband="" data-nav-dark="" className={styles.section}>
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h2 className={styles.h2}>

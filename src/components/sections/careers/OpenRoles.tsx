@@ -22,7 +22,9 @@ export function OpenRoles() {
   return (
     <section
       id="roles"
-      data-screen-label="03 Open roles"
+      data-screen-label="05 Open roles"
+      data-noband=""
+      data-nav-dark=""
       aria-labelledby="roles-title"
       className={styles.section}
     >
@@ -72,31 +74,44 @@ export function OpenRoles() {
           ))}
         </ul>
       ) : (
-        <div className={styles.empty} data-reveal="">
-          <div className={styles.emptyMain}>
-            <span className={styles.status}>
-              <span aria-hidden="true" className={styles.statusDot} />
-              {e.status}
-            </span>
-            <h3 className={styles.h3}>{e.title}</h3>
-            <div className={styles.chips}>
-              <span className={styles.chipsLabel}>{e.teamsLabel}</span>
-              <ul className={styles.chipList}>
-                {openRoles.teams.map((t) => (
-                  <li key={t} className={styles.chip}>
-                    {t}
-                  </li>
-                ))}
-              </ul>
+        <>
+          <div className={styles.empty} data-reveal="">
+            <div className={styles.emptyMain}>
+              <span className={styles.status}>
+                <span aria-hidden="true" className={styles.statusDot} />
+                {e.status}
+              </span>
+              <h3 className={styles.h3}>{e.title}</h3>
+            </div>
+            <div className={styles.emptyAside}>
+              <p className={styles.lead}>{e.lead}</p>
+              <ButtonLink href={e.href} arrow tone="light" data-track="careers_introduce_click">
+                {e.cta}
+              </ButtonLink>
             </div>
           </div>
-          <div className={styles.emptyAside}>
-            <p className={styles.lead}>{e.lead}</p>
-            <ButtonLink href={e.href} arrow tone="light" data-track="careers_introduce_click">
-              {e.cta}
-            </ButtonLink>
+          <div className={styles.indexWrap}>
+            <h3 className={styles.indexLabel}>{e.teamsLabel}</h3>
+            <ul className={styles.index}>
+              {openRoles.teamIndex.map((t) => (
+                <li key={t.name}>
+                  <a
+                    href={openRoles.teamHref(t.name)}
+                    className={styles.team}
+                    onClick={() => track("careers_introduce_click", { team: t.name })}
+                  >
+                    <span className={styles.teamName}>{t.name}</span>
+                    <span className={styles.teamD}>{t.d}</span>
+                    <span className={styles.teamGo}>
+                      {openRoles.writeTo}
+                      <span aria-hidden="true">→</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        </>
       )}
     </section>
   );

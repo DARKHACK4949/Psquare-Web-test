@@ -24,18 +24,35 @@ export const careersHero = {
   linkIntro: "Introduce yourself",
 };
 
+/** Held mid-screen after the hero, resolving word by word as the page scrolls. */
+export const careersStatement =
+  "We hire for craft and keep for character: small teams, real products, and the people who use them close enough to visit.";
+
 export const life = {
   title: ["Real ownership,", "from your first week"],
   lead: "You’ll work on products people use every day, alongside the people who use them.",
   link: "Inside PSQUARE",
   videoLabel: "The PSQUARE team at work",
   why: [
-    { t: "Flexible hours", d: "Do your best work when you do it best. We care about outcomes." },
-    { t: "Honest feedback", d: "Clear, kind and frequent, in both directions." },
-    { t: "Work you can see", d: "Ship to real users and visit the people who rely on it." },
+    {
+      t: "Flexible hours",
+      d: "Do your best work when you do it best. We care about outcomes.",
+      image: { src: "/images/about/day-1.webp", alt: "The team at work in the studio", w: 1288, h: 946 },
+    },
+    {
+      t: "Honest feedback",
+      d: "Clear, kind and frequent, in both directions.",
+      image: { src: "/images/about/habits-1.webp", alt: "A Monday Motivation session", w: 1080, h: 794 },
+    },
+    {
+      t: "Work you can see",
+      d: "Ship to real users and visit the people who rely on it.",
+      image: { src: "/images/about/golive-smile.webp", alt: "The team at the Tathasthu go-live", w: 1620, h: 1191 },
+    },
     {
       t: "Grow across disciplines",
       d: "Engineers in workshops, designers on site, everyone learning.",
+      image: { src: "/images/about/habits-2.webp", alt: "A team learning session", w: 1080, h: 522 },
     },
   ],
 };
@@ -46,7 +63,7 @@ export const badge = {
   lead: "Pick the team you’d join and grab the card. Swing it, throw it, it always comes back. Then tell us who you are.",
   nameLine: ["Your name", "here"],
   place: "Mohali, India",
-  cta: "Send your CV",
+  cta: "Write to us",
   href: mail("Careers at PSQUARE"),
 };
 
@@ -54,6 +71,15 @@ export const openRoles = {
   title: "Open roles",
   all: "All",
   teams: ["Engineering", "Design", "Strategy", "Growth"],
+  /** The teams as an index under the empty state: what each does, and a line to it. */
+  teamIndex: [
+    { name: "Engineering", d: "Web and mobile products, and the systems behind them." },
+    { name: "Design", d: "Product, interface and brand, from the first sketch to the shipped screen." },
+    { name: "Strategy", d: "Mapping how a business really works, before anything is built." },
+    { name: "Growth", d: "Telling the story of the work, and finding the next people to do it for." },
+  ],
+  writeTo: "Write to us",
+  teamHref: (team: string) => mail(`Introduction — ${team} — Careers at PSQUARE`),
   empty: {
     status: "No open roles right now",
     title: "We’re not hiring for a specific role, but we’re always glad to meet good people.",
@@ -68,15 +94,23 @@ export const hiring = {
   title: ["How we", "hire"],
   lead: "Four steps, usually within two weeks. You’ll hear back at every stage.",
   steps: [
-    { t: "Apply", d: "Send your CV or portfolio. We reply within a few days." },
-    { t: "Intro call", d: "A short conversation about you, the role and the team." },
-    { t: "Craft round", d: "A practical task or review, close to the real work." },
-    { t: "Meet the team", d: "Time with the people you’ll work with, then an offer." },
+    { t: "Apply", when: "Day 1", d: "Send your CV or portfolio. We reply within a few days." },
+    { t: "Intro call", when: "Within days", d: "A short conversation about you, the role and the team." },
+    { t: "Craft round", when: "Week 1", d: "A practical task or review, close to the real work." },
+    { t: "Meet the team", when: "Week 2", d: "Time with the people you’ll work with, then an offer." },
   ],
 };
 
 export const careersEnd = {
   title: ["Don’t see your role?", "Write to us anyway."],
+  lead: "Send your CV and a line about what you’d like to work on. We read every one.",
+  cta: "Send your CV",
+  href: mail("Careers at PSQUARE"),
+};
+
+/** The close while no roles are open (careersEnd takes over when there are). */
+export const careersClose = {
+  title: ["Tell us what you’d", "like to build."],
   lead: "Send your CV and a line about what you’d like to work on. We read every one.",
   cta: "Send your CV",
   href: mail("Careers at PSQUARE"),

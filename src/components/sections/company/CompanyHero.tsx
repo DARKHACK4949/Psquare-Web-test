@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { TextLink } from "@/components/ui/Button";
 import { aboutHero } from "@/content/about";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
@@ -16,9 +16,21 @@ import styles from "./CompanyHero.module.css";
  * words melt away and "It’s a mindset." resolves in their place. The lead
  * and the link stay beside it throughout.
  */
-export function CompanyHero() {
+export function CompanyHero({
+  title = aboutHero.title as [string, string],
+  lead = aboutHero.lead,
+  label = "01 Company hero",
+  children,
+}: {
+  /** Two lines: the first resolves on arrival, the second replaces it on scroll. */
+  title?: [string, string];
+  lead?: string;
+  label?: string;
+  /** Under the lead, instead of the Company page's link. */
+  children?: ReactNode;
+} = {}) {
   const root = useRef<HTMLElement>(null);
-  const [a, b] = aboutHero.title;
+  const [a, b] = title;
 
   useGSAP(
     () => {
@@ -58,7 +70,7 @@ export function CompanyHero() {
   return (
     <section
       ref={root}
-      data-screen-label="01 Company hero"
+      data-screen-label={label}
       data-noband=""
       data-nav-dark=""
       className={styles.section}
@@ -84,11 +96,13 @@ export function CompanyHero() {
             </span>
           </h1>
           <div data-h="after" className={styles.side}>
-            <p className={styles.lead}>{aboutHero.lead}</p>
+            <p className={styles.lead}>{lead}</p>
             <div>
-              <TextLink href={aboutHero.link.href} className={styles.link}>
-                {aboutHero.link.label}
-              </TextLink>
+              {children ?? (
+                <TextLink href={aboutHero.link.href} className={styles.link}>
+                  {aboutHero.link.label}
+                </TextLink>
+              )}
             </div>
           </div>
         </div>

@@ -1,0 +1,152 @@
+.section {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--section) var(--gutter) 0;
+  color: var(--night-text);
+}
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--hero-gap);
+  row-gap: 20px;
+  align-items: end;
+  padding-bottom: clamp(48px, 6vw, 96px);
+}
+@media (min-width: 900px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+  }
+}
+.h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h2);
+  line-height: 1.05;
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
+}
+.dim {
+  color: var(--night-muted);
+}
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+}
+.lead {
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--night-body);
+  text-wrap: pretty;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) {
+  .body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(40px, 6vw, 112px);
+  }
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+@media (min-width: 900px) {
+  /* Each reason gets most of a screen, so they pass the middle one at a time. */
+  .list {
+    gap: 0;
+    padding: 18svh 0 30svh;
+  }
+  .item {
+    min-height: 52svh;
+    justify-content: center;
+    opacity: 0.28;
+    transition: opacity var(--t-move) var(--ease);
+  }
+  .item[data-on] {
+    opacity: 1;
+  }
+}
+.h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-statement);
+  line-height: 1.04;
+  letter-spacing: var(--ls-h2);
+}
+.p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--night-body);
+}
+
+/* Phones: each reason carries its own picture. */
+.inline {
+  border-radius: var(--r-media);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 8px;
+}
+.inlineImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Wider: one frame, held still beside the reasons. */
+.stage {
+  display: none;
+}
+@media (min-width: 900px) {
+  .inline {
+    display: none;
+  }
+  .stage {
+    display: block;
+  }
+  .frame {
+    position: sticky;
+    top: calc(var(--nav-h) + 8svh);
+    height: min(72svh, 760px);
+    border-radius: var(--r-media);
+    overflow: hidden;
+    background: var(--night-surface);
+  }
+  .shot {
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+      opacity 0.7s var(--ease),
+      transform 1.6s var(--ease);
+  }
+  .shot[data-on] {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot {
+    transform: none;
+    transition: opacity var(--t-color) ease;
+  }
+}
