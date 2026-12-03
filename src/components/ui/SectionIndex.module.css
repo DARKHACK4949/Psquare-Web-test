@@ -1,8 +1,7 @@
 /*
  * In-section navigation, part of the section's own layout: solid type on the
- * section's ground, no floating glass. The chapter on screen is bright with a
- * short line beside (rail) or under (tabs) it; the rest stay quiet until
- * pointed at.
+ * section's ground, no floating glass. The chapter on screen is bright and
+ * underlined; the rest stay quiet until pointed at.
  */
 .list {
   list-style: none;
@@ -60,43 +59,6 @@
 .item[aria-current] .mark {
   opacity: 1;
   transform: none;
-}
-
-/*
- * Rail: held at mid-screen down the work section's left side, between the
- * project's name above and its line below. Zero height, so it moves nothing.
- */
-.rail {
-  position: sticky;
-  z-index: 2;
-  top: 50svh;
-  height: 0;
-}
-.rail .list {
-  position: absolute;
-  left: var(--gutter);
-  transform: translateY(-50%);
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-}
-.rail .item {
-  padding: 6px 0;
-}
-.rail .mark {
-  width: 20px;
-  height: 1px;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-}
-/* Inactive names line up under the active one: the line's room is kept. */
-.rail .item:not([aria-current]) .mark {
-  opacity: 0;
-}
-@media (max-width: 899px), (max-height: 699px) {
-  .rail {
-    display: none;
-  }
 }
 
 /*

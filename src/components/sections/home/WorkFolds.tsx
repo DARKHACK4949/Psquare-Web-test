@@ -293,7 +293,7 @@ export function WorkFolds({
       >
         {index && (
           <SectionIndex
-            variant="rail"
+            className={styles.tabs}
             label={index}
             within="work"
             items={work.items.map((it) => ({ id: `project-${it.key}`, label: it.name }))}

@@ -110,6 +110,7 @@ export function ReelReveal({ reel }: { reel: typeof ShowreelContent }) {
       data-screen-label="02 Showreel"
       data-noband=""
       data-nav-dark="always"
+      data-keep-night=""
       aria-label={reel.eyebrow}
       className={styles.root}
     >

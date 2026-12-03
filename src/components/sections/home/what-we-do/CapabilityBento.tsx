@@ -103,7 +103,6 @@ export function CapabilityBento({
     >
       {index && (
         <SectionIndex
-          variant="tabs"
           label={index}
           within="what-we-do"
           stacked

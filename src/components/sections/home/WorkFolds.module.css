@@ -364,3 +364,14 @@
   font-size: var(--fs-small);
   color: var(--night-muted);
 }
+
+/*
+ * The project tabs: the same row as the capabilities', held under the nav,
+ * here over the films (no ground of its own) and taking no room, so each
+ * project still fills the screen.
+ */
+.work .tabs {
+  --tabs-h: 52px;
+  margin: 0 0 calc(var(--tabs-h) * -1);
+  background: none;
+}

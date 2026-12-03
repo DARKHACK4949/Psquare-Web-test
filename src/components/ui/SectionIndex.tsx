@@ -7,10 +7,9 @@ import styles from "./SectionIndex.module.css";
 export type SectionIndexItem = { id: string; label: string };
 
 /**
- * In-section navigation, drawn into the section itself so it never covers it:
- * every chapter (projects, capabilities) named, the one on screen marked, any
- * other a click away. "rail": a quiet list held at the left, mid-screen (the
- * work section's empty side). "tabs": a row held under the site nav.
+ * In-section navigation, one pattern for every section that has chapters
+ * (projects, capabilities): a row of their names held under the site nav, the
+ * one on screen underlined, any other a click away.
  *
  * `stacked` is for sections whose chapters stick and stack (CSS sticky): their
  * place in the page is worked out from the layout rather than read from the
@@ -21,7 +20,6 @@ export function SectionIndex({
   items,
   within,
   stacked = false,
-  variant,
   className,
 }: {
   /** Accessible name, e.g. "Projects". */
@@ -30,7 +28,6 @@ export function SectionIndex({
   /** The section (by element id) the bar belongs to. */
   within: string;
   stacked?: boolean;
-  variant: "rail" | "tabs";
   className?: string;
 }) {
   const { scrollTo } = useSmoothScroll();
@@ -120,7 +117,7 @@ export function SectionIndex({
     <nav
       ref={bar}
       aria-label={label}
-      className={[styles[variant], className].filter(Boolean).join(" ")}
+      className={className ? `${styles.tabs} ${className}` : styles.tabs}
     >
       <ol className={styles.list}>
         {items.map((it, i) => (

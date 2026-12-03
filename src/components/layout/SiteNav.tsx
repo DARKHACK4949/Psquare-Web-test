@@ -196,6 +196,8 @@ export function SiteNav({
         ref={headerRef}
         data-nav=""
         data-nav-hidden={hidden && !menuOpen && !open ? "" : undefined}
+        // Light theme: over a dark section the bar keeps the night colours.
+        data-keep-night={onDark ? "" : undefined}
         className={cx(
           styles.header,
           showSolid && styles.solid,
