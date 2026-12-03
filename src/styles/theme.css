@@ -15,32 +15,6 @@
   --line: rgba(15, 14, 19, 0.1);
   --border: rgba(15, 14, 19, 0.14);
 
-  /* Dark sections (Company page): night surface and its type colours. */
-  --night: #0f0e13;
-  --night-surface: #1c1a22;
-  --night-text: #fafaf8;
-  --night-body: oklch(0.8 0.008 300);
-  --night-muted: oklch(0.7 0.008 300);
-  --night-accent: oklch(0.82 0.06 318);
-  --night-line: rgba(250, 250, 248, 0.14);
-  --night-border: rgba(250, 250, 248, 0.24);
-  /*
-   * Landing preview: each project's own dark background in the work section,
-   * a deep tint of the product's colour. The hero gradient's light sources.
-   */
-  --work-tathasthu: oklch(0.23 0.035 60);
-  --work-sline: oklch(0.21 0.05 262);
-  --work-arcgrow: oklch(0.2 0.012 285);
-  --work-suryacon: oklch(0.23 0.045 205);
-  --work-sline-services: oklch(0.19 0.07 295);
-  --aurora-a: oklch(0.42 0.2 305);
-  --aurora-b: oklch(0.32 0.16 290);
-  --aurora-c: oklch(0.5 0.2 318);
-  /* Homepage device wall: tile backing that blends with the clips' black, and the night accent for its headline. */
-  --video-black: #000;
-  /* Studio device wall (landing preview): the flat grey every tile film is rendered on. */
-  --wall-card: #121619;
-  --wall-accent: oklch(0.82 0.07 318);
   /* Deep plum gradient for feature cards. */
   --plum-deep: linear-gradient(
     160deg,
@@ -118,6 +92,55 @@
   --aurora-b: oklch(0.88 0.07 290);
   --aurora-c: oklch(0.76 0.13 318);
   --wall-accent: #330152;
+  /*
+   * Daylight glows: pale lilac, peach and sky, washed almost to white, for
+   * the places the night design draws with violet light.
+   */
+  --glow-lilac: oklch(0.84 0.09 305);
+  --glow-peach: oklch(0.9 0.07 55);
+  --glow-sky: oklch(0.88 0.055 235);
+  --glow-mesh:
+    radial-gradient(42% 40% at 28% 72%, var(--glow-peach) 0%, transparent 100%),
+    radial-gradient(40% 42% at 70% 64%, var(--glow-lilac) 0%, transparent 100%),
+    radial-gradient(44% 38% at 58% 30%, var(--glow-sky) 0%, transparent 100%),
+    var(--night-surface);
+  /* The violet films, inverted to light and washed toward pastel. */
+  --glow-film: invert(1) hue-rotate(180deg) saturate(0.45) brightness(1.04);
+}
+
+/*
+ * The night palette. In the light theme a section marked data-keep-night
+ * (the product films: work, device wall, the closing footer) keeps it, so
+ * dark footage stays on dark ground.
+ */
+:root,
+:root[data-theme="light"] [data-keep-night] {
+  /* Dark sections (Company page): night surface and its type colours. */
+  --night: #0f0e13;
+  --night-surface: #1c1a22;
+  --night-text: #fafaf8;
+  --night-body: oklch(0.8 0.008 300);
+  --night-muted: oklch(0.7 0.008 300);
+  --night-accent: oklch(0.82 0.06 318);
+  --night-line: rgba(250, 250, 248, 0.14);
+  --night-border: rgba(250, 250, 248, 0.24);
+  /*
+   * Landing preview: each project's own dark background in the work section,
+   * a deep tint of the product's colour. The hero gradient's light sources.
+   */
+  --work-tathasthu: oklch(0.23 0.035 60);
+  --work-sline: oklch(0.21 0.05 262);
+  --work-arcgrow: oklch(0.2 0.012 285);
+  --work-suryacon: oklch(0.23 0.045 205);
+  --work-sline-services: oklch(0.19 0.07 295);
+  --aurora-a: oklch(0.42 0.2 305);
+  --aurora-b: oklch(0.32 0.16 290);
+  --aurora-c: oklch(0.5 0.2 318);
+  /* Homepage device wall: tile backing that blends with the clips' black, and the night accent for its headline. */
+  --video-black: #000;
+  /* Studio device wall (landing preview): the flat grey every tile film is rendered on. */
+  --wall-card: #121619;
+  --wall-accent: oklch(0.82 0.07 318);
 }
 
 /* Phones: one consistent section rhythm (desktop keeps the design's clamp). */

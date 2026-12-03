@@ -131,12 +131,15 @@
   }
 }
 
-/* Theme preview, light: the white pill would vanish on paper, so it turns plum. */
-:global(:root[data-theme="light"]) .light,
-:global(:root[data-theme="light"]) .light:hover {
+/*
+ * Theme preview, light: the white pill would vanish on paper, so it turns
+ * plum (it stays white where a section keeps the night).
+ */
+:global(:root[data-theme="light"]) .light:not(:global([data-keep-night] *)),
+:global(:root[data-theme="light"]) .light:not(:global([data-keep-night] *)):hover {
   background: var(--plum);
   color: #fff;
 }
-:global(:root[data-theme="light"]) .light:hover {
+:global(:root[data-theme="light"]) .light:not(:global([data-keep-night] *)):hover {
   box-shadow: var(--lift-shadow);
 }

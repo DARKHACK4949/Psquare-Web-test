@@ -236,7 +236,7 @@
  * steps aside.
  */
 :global(:root[data-theme="light"]) .filmVideo {
-  filter: invert(1) hue-rotate(180deg);
+  filter: var(--glow-film);
   mix-blend-mode: multiply;
 }
 :global(:root[data-theme="light"]) .ribbons {

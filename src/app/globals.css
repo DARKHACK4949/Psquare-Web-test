@@ -322,15 +322,6 @@ main:focus {
     clip-path: inset(0 0 -1px 0 round 0 0 calc(var(--r-card) * 2) calc(var(--r-card) * 2));
     box-shadow: 0 1px 0 var(--night-line);
   }
-  /*
-   * Theme preview, light: page and footer are both paper, so the rounded foot
-   * reads only as a line; square it off (on retina screens the clipped corners
-   * otherwise show black while the films' layers composite).
-   */
-  :root[data-theme="light"] #psq-page > main {
-    border-radius: 0;
-    clip-path: inset(0 0 -1px 0);
-  }
   #psq-page > footer[data-fits] {
     position: sticky;
     bottom: 0;

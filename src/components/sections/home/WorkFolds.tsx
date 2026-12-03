@@ -230,7 +230,7 @@ export function WorkFolds({
   );
 
   return (
-    <div ref={root} className={styles.root}>
+    <div ref={root} data-keep-night="" className={styles.root}>
       {/* Fixed layers, one per project, stacked in order over a night base. */}
       <div data-w="themes" aria-hidden="true" className={styles.themes}>
         <div className={styles.base} />
@@ -269,7 +269,7 @@ export function WorkFolds({
         data-w="intro"
         data-screen-label="03 Work intro"
         data-noband=""
-        data-nav-dark=""
+        data-nav-dark="always"
         className={styles.intro}
       >
         <div className={styles.introStick}>
@@ -283,7 +283,7 @@ export function WorkFolds({
         id="work"
         data-screen-label="04 Selected work"
         data-noband=""
-        data-nav-dark=""
+        data-nav-dark="always"
         aria-label={work.title}
         className={styles.work}
       >

@@ -373,12 +373,9 @@
 }
 
 /*
- * Theme preview, light: the glass film inverted into light glass on paper (see
- * the hero). No blend here: multiplied, it darkens the page's lifting corners.
+ * Theme preview, light: the closing footer keeps the night (data-keep-night),
+ * glass film and all; a plain footer turns paper and its mark turns to ink.
  */
-:global(:root[data-theme="light"]) .video {
-  filter: invert(1) hue-rotate(180deg);
-}
-:global(:root[data-theme="light"]) .brand img {
+:global(:root[data-theme="light"]) .footer:not([data-keep-night]) .brand img {
   filter: brightness(0);
 }
