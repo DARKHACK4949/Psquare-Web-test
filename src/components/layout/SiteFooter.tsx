@@ -55,15 +55,19 @@ function footerLinks(region: Region) {
 /**
  * `tone="night"`: the footer continues the homepage's dark closing section:
  * no white card, light ink, the white mark.
+ * `closing`: the homepage's ending, the invitation to start a project with the
+ * glass film behind it. Other pages go straight from their content to the links.
  */
 export function SiteFooter({
   region,
   path = "/",
   tone = "light",
+  closing = false,
 }: {
   region: Region;
   path?: string;
   tone?: "light" | "night";
+  closing?: boolean;
 }) {
   const { routes, explore, company } = footerLinks(region);
   const invite = homeContent(region).nextStep;
@@ -74,35 +78,37 @@ export function SiteFooter({
     >
       <div aria-hidden="true" data-f="shade" className={styles.shade} />
       <FooterReveal className={styles.card}>
-        {/* Every page ends on the same invitation. */}
-        <div className={styles.invite}>
-          {tone === "night" && (
-            <div aria-hidden="true" className={styles.film}>
-              <LoopVideo
-                src={glass}
-                phoneQuery="(max-width: 899px) and (orientation: portrait)"
-                className={styles.video}
-              />
-            </div>
-          )}
-          <h2 className={styles.inviteTitle} aria-label={invite.title.join(" ")}>
-            <span>{invite.title[0]}</span>{" "}
-            <span className={styles.inviteQuiet}>{invite.title[1]}</span>
-          </h2>
-          <div className={styles.inviteSide}>
-            <p className={styles.inviteLead}>{invite.lead}</p>
-            <div>
-              <ButtonLink
-                href={invite.cta.href}
-                tone="light"
-                arrow
-                data-track="cta_book_demo_click"
-              >
-                {invite.cta.label}
-              </ButtonLink>
+        {/* The homepage ends on the invitation, the glass film behind it. */}
+        {closing && (
+          <div className={`${styles.invite} ${styles.withFilm}`}>
+            {tone === "night" && (
+              <div aria-hidden="true" className={styles.film}>
+                <LoopVideo
+                  src={glass}
+                  phoneQuery="(max-width: 899px) and (orientation: portrait)"
+                  className={styles.video}
+                />
+              </div>
+            )}
+            <h2 className={styles.inviteTitle} aria-label={invite.title.join(" ")}>
+              <span>{invite.title[0]}</span>{" "}
+              <span className={styles.inviteQuiet}>{invite.title[1]}</span>
+            </h2>
+            <div className={styles.inviteSide}>
+              <p className={styles.inviteLead}>{invite.lead}</p>
+              <div>
+                <ButtonLink
+                  href={invite.cta.href}
+                  tone="light"
+                  arrow
+                  data-track="cta_book_demo_click"
+                >
+                  {invite.cta.label}
+                </ButtonLink>
+              </div>
             </div>
           </div>
-        </div>
+        )}
         <div className={styles.top}>
           <div className={styles.brandCol}>
             <Link href={routes.home} aria-label="PSQUARE COMPANY home" className={styles.brand}>

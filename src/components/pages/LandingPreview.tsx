@@ -56,7 +56,7 @@ export function LandingPreview({ region }: { region: Region }) {
             <LogoMoment logos={c.trusted.logos} />
           </ScrollStatement>
         </main>
-        <SiteFooter region={region} path="/" tone="night" />
+        <SiteFooter region={region} path="/" tone="night" closing />
         <PageReveal />
       </div>
     </>

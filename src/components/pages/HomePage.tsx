@@ -73,7 +73,7 @@ export function HomePage({ region }: { region: Region }) {
           <TrustedBy trusted={c.trusted} />
           <Faq faq={c.faq} />
         </main>
-        <SiteFooter region={region} path="/" tone="night" />
+        <SiteFooter region={region} path="/" tone="night" closing />
       </div>
       <PageReveal />
     </>

@@ -273,7 +273,7 @@
 }
 
 /*
- * The invitation every page ends on: the words on the left, and behind them,
+ * The invitation every page ends on. On the homepage (`.withFilm`), behind it,
  * the full width of the screen, the glass film assembling the PSQUARE mark on
  * the right. The film melts into the night at every edge.
  */
@@ -283,10 +283,12 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
-  /* Tall enough for the film, short enough that the whole footer fits the screen. */
-  min-height: min(36vw, 46svh);
   justify-content: flex-end;
   padding: clamp(40px, 4vw, 72px) 0 clamp(28px, 3vw, 48px);
+}
+/* Tall enough for the film, short enough that the whole footer fits the screen. */
+.withFilm {
+  min-height: min(36vw, 46svh);
 }
 .night .card > .invite {
   z-index: 1;
