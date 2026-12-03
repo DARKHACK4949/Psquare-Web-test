@@ -132,11 +132,3 @@
   }
 }
 
-/*
- * Theme preview, light: the showreel opens the dark run (reel, wall, work).
- * Its ground starts as the hero's paper and turns to night under the film, so
- * no paper band is left between the reel and the wall.
- */
-:global(:root[data-theme="light"]) .root {
-  background: linear-gradient(to bottom, var(--paper) 0%, var(--night) 45%);
-}

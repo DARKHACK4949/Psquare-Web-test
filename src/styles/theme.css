@@ -15,10 +15,12 @@
   --line: rgba(15, 14, 19, 0.1);
   --border: rgba(15, 14, 19, 0.14);
 
-  /* Hero shader (ShaderGradient trial): plum light moving in the night. */
-  --shader-1: #8e24b8;
-  --shader-2: #33073f;
-  --shader-3: #e0a6f0;
+  /* Hero shader (ShaderGradient trial): muted plum light in the night. */
+  --shader-1: #6a2c91;
+  --shader-2: #1c0d26;
+  --shader-3: #c7a0de;
+  /* What the hero melts into at its foot: the night the showreel opens on. */
+  --hero-foot: #0f0e13;
   /* Deep plum gradient for feature cards. */
   --plum-deep: linear-gradient(
     160deg,
@@ -108,10 +110,13 @@
     radial-gradient(40% 42% at 70% 64%, var(--glow-lilac) 0%, transparent 100%),
     radial-gradient(44% 38% at 58% 30%, var(--glow-sky) 0%, transparent 100%),
     var(--night-surface);
-  /* Hero shader in daylight: the brand's violets, lightened (no pink, no peach). */
-  --shader-1: #9b72ea;
-  --shader-2: #f4f0fd;
-  --shader-3: #b7a6f5;
+  /*
+   * Hero shader in daylight: the capability cards' glows (peach, lilac, sky),
+   * a step more saturated so the shader's shading does not grey them.
+   */
+  --shader-1: #ffc49a;
+  --shader-2: #cfa4ff;
+  --shader-3: #9fd2ff;
   /* The violet films, inverted to light and washed toward pastel. */
   --glow-film: invert(1) hue-rotate(180deg) saturate(0.45) brightness(1.04);
 }

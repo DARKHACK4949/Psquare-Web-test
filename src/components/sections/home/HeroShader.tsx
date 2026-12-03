@@ -71,7 +71,7 @@ const SCENES = {
     cameraZoom: 15.1,
     reflection: 0.4,
     // Lit by the plain 3D light (the preset's photo lighting loads from another site): more of it.
-    brightness: { dark: 2, light: 1.4 },
+    brightness: { dark: 1.5, light: 1.5 },
   },
 } as const;
 
