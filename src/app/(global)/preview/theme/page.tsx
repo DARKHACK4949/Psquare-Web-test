@@ -12,7 +12,7 @@ export default function ThemePreview() {
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
-      <LandingPreview region="global" themeToggle sectionNav />
+      <LandingPreview region="global" themeToggle sectionNav heroLook="shader" />
     </>
   );
 }

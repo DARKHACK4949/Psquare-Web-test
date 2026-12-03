@@ -32,12 +32,15 @@ export function LandingPreview({
   region,
   themeToggle = false,
   sectionNav = false,
+  heroLook,
 }: {
   region: Region;
   /** Theme preview: show the light / dark switch in the nav. */
   themeToggle?: boolean;
   /** Preview: in-section navigation for the projects and the capabilities. */
   sectionNav?: boolean;
+  /** Preview: try another hero background. */
+  heroLook?: "ribbons" | "film" | "shader" | "interstella";
 }) {
   const c = homeContent(region);
   return (
@@ -49,7 +52,7 @@ export function LandingPreview({
           <HeroAurora
             hero={c.hero}
             lead={previewHero.lead}
-            look={previewHero.look}
+            look={heroLook ?? previewHero.look}
             film={previewHero.film}
           />
           <ReelReveal reel={showreel} />

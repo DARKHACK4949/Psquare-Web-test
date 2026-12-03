@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import dynamic from "next/dynamic";
 import type { HomeContent } from "@/content/home";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
@@ -10,6 +11,9 @@ import type { VideoSrc } from "@/content/about";
 
 type Film = VideoSrc & { phone?: { webm: string; mp4: string } };
 import styles from "./HeroAurora.module.css";
+
+// The ShaderGradient trial: its 3D runtime loads only where it is used.
+const HeroShader = dynamic(() => import("./HeroShader"), { ssr: false });
 
 /**
  * Dark hero over a live background (WebGL ribbons, or the aura film, that the pointer stirs; three
@@ -26,7 +30,7 @@ export function HeroAurora({
   hero: HomeContent["hero"];
   lead: string;
   /** The background: drifting plum ribbons (a shader), or a film. */
-  look?: "ribbons" | "film";
+  look?: "ribbons" | "film" | "shader" | "interstella";
   /** The film, when look is "film". */
   film?: Film;
 }) {
@@ -42,7 +46,12 @@ export function HeroAurora({
           <div className={styles.bandB} />
           <div className={styles.bandC} />
         </div>
-        {look === "film" && film ? (
+        {look === "shader" || look === "interstella" ? (
+          <HeroShader
+            className={styles.shader}
+            scene={look === "interstella" ? "interstella" : "plane"}
+          />
+        ) : look === "film" && film ? (
           <HeroFilm
             film={film}
             videoClassName={styles.filmVideo}

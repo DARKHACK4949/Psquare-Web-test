@@ -15,6 +15,10 @@
   --line: rgba(15, 14, 19, 0.1);
   --border: rgba(15, 14, 19, 0.14);
 
+  /* Hero shader (ShaderGradient trial): plum light moving in the night. */
+  --shader-1: #6b1fb1;
+  --shader-2: #2a0f4d;
+  --shader-3: #c9a3ff;
   /* Deep plum gradient for feature cards. */
   --plum-deep: linear-gradient(
     160deg,
@@ -104,6 +108,10 @@
     radial-gradient(40% 42% at 70% 64%, var(--glow-lilac) 0%, transparent 100%),
     radial-gradient(44% 38% at 58% 30%, var(--glow-sky) 0%, transparent 100%),
     var(--night-surface);
+  /* Hero shader in daylight: lavender, peach and sky. */
+  --shader-1: #e2d6f6;
+  --shader-2: #fbe7dc;
+  --shader-3: #dfe8f6;
   /* The violet films, inverted to light and washed toward pastel. */
   --glow-film: invert(1) hue-rotate(180deg) saturate(0.45) brightness(1.04);
 }

@@ -47,6 +47,16 @@
 .ribbons[data-ready] {
   opacity: 1;
 }
+/* The ShaderGradient trial: fills the hero, fading in once it draws. */
+.shader {
+  position: absolute;
+  inset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shader {
+    animation: fade 1.4s var(--ease) both;
+  }
+}
 /* The hero film itself: shows on its own until the WebGL pass takes over (or without it). */
 .filmVideo {
   position: absolute;
