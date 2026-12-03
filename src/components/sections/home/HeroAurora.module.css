@@ -48,6 +48,20 @@
   opacity: 1;
 }
 /*
+ * Light theme: film grain like the dark shader's. The shader's own grain
+ * bleaches pale colours, so daylight gets a fine, static noise tile multiplied
+ * in: texture without shifting the palette, and nothing that flickers.
+ */
+:global(:root[data-theme="light"]) .aurora::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.5 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+/*
  * Light theme: the hero melts into the showreel's night along a short foot,
  * below the actions, so the pastel never ends on a white band.
  */

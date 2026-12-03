@@ -105,7 +105,7 @@ export default function HeroShader({
         color3={c3}
         lightType="3d"
         brightness={light ? brightness.light : brightness.dark}
-        grain="off"
+        grain={light ? "off" : "on"}
       />
     </ShaderGradientCanvas>
   );
