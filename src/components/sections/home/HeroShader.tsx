@@ -85,7 +85,7 @@ export default function HeroShader({
   scene?: ShaderScene;
 }) {
   const key = useSyncExternalStore(subscribe, read, () => "");
-  // Daylight: a touch less light and no grain, so the pastels stay soft and clean.
+  // Daylight drifts a little faster: pale colours hide motion that dark shows.
   const light = useSyncExternalStore(subscribe, isLight, () => false);
   if (!key) return null;
   const { brightness, ...base } = SCENES[scene];
@@ -97,6 +97,7 @@ export default function HeroShader({
       <ShaderGradient
         control="props"
         {...base}
+        uSpeed={light ? base.uSpeed * 1.5 : base.uSpeed}
         animate={still() ? "off" : "on"}
         uTime={0}
         color1={c1}
@@ -104,7 +105,7 @@ export default function HeroShader({
         color3={c3}
         lightType="3d"
         brightness={light ? brightness.light : brightness.dark}
-        grain={light ? "off" : "on"}
+        grain="off"
       />
     </ShaderGradientCanvas>
   );
