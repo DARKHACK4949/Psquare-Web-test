@@ -228,3 +228,17 @@
     animation: none;
   }
 }
+
+/*
+ * Theme preview, light: the aura film is light drawn on black. Inverted and
+ * turned half way round the colour wheel it becomes lavender drawn on white,
+ * and multiplied it sits into the paper. The WebGL pass (which paints night)
+ * steps aside.
+ */
+:global(:root[data-theme="light"]) .filmVideo {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: multiply;
+}
+:global(:root[data-theme="light"]) .ribbons {
+  display: none;
+}

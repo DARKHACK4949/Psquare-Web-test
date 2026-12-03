@@ -21,6 +21,7 @@ import {
 import { isBuilt, routesFor, social } from "@/lib/site";
 import { REGIONS, regionPath, regions, type Region } from "@/lib/region";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
+import { THEME_EVENT, ThemeToggle } from "@/components/ui/ThemeToggle";
 import styles from "./SiteNav.module.css";
 
 const WIDE = 1100;
@@ -45,6 +46,7 @@ export function SiteNav({
   region,
   current = "none",
   startDark = false,
+  themeToggle = false,
 }: {
   region: Region;
   current?: NavCurrent;
@@ -53,6 +55,8 @@ export function SiteNav({
    * server on: no light-ink flash before the scroll check runs on the client.
    */
   startDark?: boolean;
+  /** Theme preview only: the light / dark switch beside the call to action. */
+  themeToggle?: boolean;
 }) {
   const routes = routesFor(region);
   // The minimal nav keeps the Industries and Capabilities menus (their pages
@@ -94,8 +98,12 @@ export function SiteNav({
       const dy = y - last;
       last = y;
       setSolid(y > 8);
+      // In the light theme only sections that stay dark ("always") turn the bar light-on-dark.
+      const light = document.documentElement.dataset.theme === "light";
       setDark(
-        Array.from(document.querySelectorAll("[data-nav-dark]")).some((el) => {
+        Array.from(
+          document.querySelectorAll(light ? '[data-nav-dark="always"]' : "[data-nav-dark]"),
+        ).some((el) => {
           const r = el.getBoundingClientRect();
           return r.top < 40 && r.bottom > 40;
         }),
@@ -107,10 +115,12 @@ export function SiteNav({
     const settle = window.setTimeout(onScroll, 400);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    window.addEventListener(THEME_EVENT, onScroll);
     return () => {
       window.clearTimeout(settle);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener(THEME_EVENT, onScroll);
     };
   }, []);
 
@@ -243,6 +253,7 @@ export function SiteNav({
               Company
             </NavLink>
           </div>
+          {themeToggle && <ThemeToggle className={styles.themeToggle} />}
           <Link href={routes.contact} className={styles.cta} data-track="cta_book_demo_click">
             {regions[region].cta}
           </Link>
@@ -350,9 +361,7 @@ export function SiteNav({
             {FULL_NAV ? "Work" : "Home"}
           </Link>
           {!FULL_NAV &&
-            [
-              { href: routes.work, label: "Work" },
-            ].map((l, i) => (
+            [{ href: routes.work, label: "Work" }].map((l, i) => (
               <Link
                 key={l.href}
                 href={l.href}

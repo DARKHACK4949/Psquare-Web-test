@@ -27,13 +27,20 @@ import type { Region } from "@/lib/region";
  * dark work chapter (one screen per project, each in its own colour), then
  * What we do, Trusted by and the dark close.
  */
-export function LandingPreview({ region }: { region: Region }) {
+export function LandingPreview({
+  region,
+  themeToggle = false,
+}: {
+  region: Region;
+  /** Theme preview: show the light / dark switch in the nav. */
+  themeToggle?: boolean;
+}) {
   const c = homeContent(region);
   return (
     <>
       <OrganizationJsonLd region={region} />
       <div id="psq-page" className="page" data-night-page="">
-        <SiteNav region={region} current="home" startDark />
+        <SiteNav region={region} current="home" startDark themeToggle={themeToggle} />
         <main id="main" tabIndex={-1}>
           <HeroAurora
             hero={c.hero}

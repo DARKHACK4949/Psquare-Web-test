@@ -371,3 +371,14 @@
   position: relative;
   z-index: 1;
 }
+
+/*
+ * Theme preview, light: the glass film inverted into light glass on paper (see
+ * the hero). No blend here: multiplied, it darkens the page's lifting corners.
+ */
+:global(:root[data-theme="light"]) .video {
+  filter: invert(1) hue-rotate(180deg);
+}
+:global(:root[data-theme="light"]) .brand img {
+  filter: brightness(0);
+}

@@ -130,3 +130,13 @@
     transition-duration: 0.01ms;
   }
 }
+
+/* Theme preview, light: the white pill would vanish on paper, so it turns plum. */
+:global(:root[data-theme="light"]) .light,
+:global(:root[data-theme="light"]) .light:hover {
+  background: var(--plum);
+  color: #fff;
+}
+:global(:root[data-theme="light"]) .light:hover {
+  box-shadow: var(--lift-shadow);
+}

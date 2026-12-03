@@ -326,3 +326,8 @@
     opacity: 0;
   }
 }
+
+/* Theme preview, light: a soft plum shadow where the cards stack, not a black one. */
+:global(:root[data-theme="light"]) .card {
+  box-shadow: var(--card-shadow);
+}
