@@ -19,8 +19,6 @@
   --shader-1: #6a2c91;
   --shader-2: #1c0d26;
   --shader-3: #c7a0de;
-  /* What the hero melts into at its foot: the night the showreel opens on. */
-  --hero-foot: #0f0e13;
   /* Deep plum gradient for feature cards. */
   --plum-deep: linear-gradient(
     160deg,

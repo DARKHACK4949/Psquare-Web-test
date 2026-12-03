@@ -62,17 +62,12 @@
   opacity: 0.55;
 }
 /*
- * Light theme: the hero melts into the showreel's night along a short foot,
- * below the actions, so the pastel never ends on a white band.
+ * Light theme: no melt. The pastel hero ends on a clean edge and the dark
+ * showreel starts right under it; any fade from pastel to night reads as a
+ * muddy band.
  */
 :global(:root[data-theme="light"]) .aurora::after {
-  background: linear-gradient(
-    to top,
-    var(--hero-foot) 0%,
-    color-mix(in srgb, var(--hero-foot) 55%, transparent) 5%,
-    color-mix(in srgb, var(--hero-foot) 18%, transparent) 10%,
-    transparent 15%
-  );
+  content: none;
 }
 /* The ShaderGradient trial: fills the hero, fading in once it draws. */
 .shader {
