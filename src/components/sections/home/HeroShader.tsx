@@ -50,7 +50,7 @@ const SCENES = {
     cDistance: 2.4,
     cameraZoom: 1,
     reflection: 0.1,
-    brightness: { dark: 1.2, light: 1.15 },
+    brightness: { dark: 1.2, light: 1.3 },
   },
   interstella: {
     type: "sphere",
@@ -71,7 +71,7 @@ const SCENES = {
     cameraZoom: 15.1,
     reflection: 0.4,
     // Lit by the plain 3D light (the preset's photo lighting loads from another site): more of it.
-    brightness: { dark: 2.4, light: 1.5 },
+    brightness: { dark: 2, light: 1.4 },
   },
 } as const;
 

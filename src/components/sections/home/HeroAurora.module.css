@@ -47,6 +47,18 @@
 .ribbons[data-ready] {
   opacity: 1;
 }
+/*
+ * Light theme: the melt into the next section stays a thin band at the very
+ * foot, so the colour fills the hero instead of washing out its lower third.
+ */
+:global(:root[data-theme="light"]) .aurora::after {
+  background: linear-gradient(
+    to top,
+    var(--night) 0%,
+    color-mix(in srgb, var(--night) 40%, transparent) 5%,
+    transparent 12%
+  );
+}
 /* The ShaderGradient trial: fills the hero, fading in once it draws. */
 .shader {
   position: absolute;
