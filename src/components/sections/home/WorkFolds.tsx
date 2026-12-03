@@ -291,6 +291,14 @@ export function WorkFolds({
         aria-label={work.title}
         className={styles.work}
       >
+        {index && (
+          <SectionIndex
+            variant="rail"
+            label={index}
+            within="work"
+            items={work.items.map((it) => ({ id: `project-${it.key}`, label: it.name }))}
+          />
+        )}
         {work.items.map((it, i) => (
           <article
             key={it.key}
@@ -344,14 +352,6 @@ export function WorkFolds({
           </article>
         ))}
       </section>
-      {index && (
-        <SectionIndex
-          label={index}
-          within="work"
-          night
-          items={work.items.map((it) => ({ id: `project-${it.key}`, label: it.name }))}
-        />
-      )}
     </div>
   );
 }

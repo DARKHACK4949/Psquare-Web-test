@@ -1,62 +1,27 @@
 /*
- * The in-section index: a glass bar at the foot of the screen. It rises in
- * while its section is on screen and sinks away after. The chapter on screen
- * sits on a soft lit pill; the others are quieter until pointed at.
+ * In-section navigation, part of the section's own layout: solid type on the
+ * section's ground, no floating glass. The chapter on screen is bright with a
+ * short line beside (rail) or under (tabs) it; the rest stay quiet until
+ * pointed at.
  */
-.bar {
-  position: fixed;
-  z-index: 40;
-  left: 0;
-  right: 0;
-  bottom: max(20px, env(safe-area-inset-bottom));
-  width: max-content;
-  max-width: calc(100vw - 32px);
-  margin-inline: auto;
-  padding: 5px;
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--night-surface) 76%, transparent);
-  box-shadow:
-    inset 0 0 0 1px var(--night-line),
-    var(--card-shadow);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
-  color: var(--night-text);
-  opacity: 0;
-  transform: translateY(16px) scale(0.97);
-  transition:
-    opacity var(--t-color) var(--ease),
-    transform var(--t-move) var(--ease);
-  pointer-events: none;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.bar::-webkit-scrollbar {
-  display: none;
-}
-.bar[data-shown] {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
 .list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  gap: 2px;
 }
 .item {
   position: relative;
-  display: block;
-  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   border: 0;
-  border-radius: var(--r-pill);
   background: none;
   font: inherit;
   font-size: var(--fs-small);
   line-height: 1.2;
   white-space: nowrap;
-  color: inherit;
+  color: var(--night-text);
   cursor: pointer;
   transition: transform 0.16s var(--ease);
   -webkit-tap-highlight-color: transparent;
@@ -66,28 +31,11 @@
 }
 .item:focus-visible {
   outline: 2px solid var(--night-accent);
-  outline-offset: 1px;
-}
-/* The lit pill: present on every item, shown on the current one. */
-.fill {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: color-mix(in srgb, var(--night-text) 12%, transparent);
-  box-shadow: inset 0 0 0 1px var(--night-line);
-  opacity: 0;
-  transform: scale(0.9);
-  transition:
-    opacity var(--t-color) var(--ease),
-    transform var(--t-move) var(--ease);
-}
-.item[aria-current] .fill {
-  opacity: 1;
-  transform: none;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 .label {
-  position: relative;
-  opacity: 0.6;
+  opacity: 0.45;
   transition: opacity var(--t-color) var(--ease);
 }
 .item[aria-current] .label {
@@ -95,34 +43,120 @@
 }
 @media (hover: hover) {
   .item:hover .label {
+    opacity: 0.85;
+  }
+  .item[aria-current]:hover .label {
     opacity: 1;
   }
 }
-@media (max-width: 639px) {
-  /* The bar scrolls here: its ends fade rather than cut a label. */
-  .bar {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
-    mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
-  }
-  .item {
-    padding: 8px 13px;
-    font-size: var(--fs-caption);
+.mark {
+  display: block;
+  background: currentColor;
+  opacity: 0;
+  transition:
+    opacity var(--t-color) var(--ease),
+    transform var(--t-move) var(--ease);
+}
+.item[aria-current] .mark {
+  opacity: 1;
+  transform: none;
+}
+
+/*
+ * Rail: held at mid-screen down the work section's left side, between the
+ * project's name above and its line below. Zero height, so it moves nothing.
+ */
+.rail {
+  position: sticky;
+  z-index: 2;
+  top: 50svh;
+  height: 0;
+}
+.rail .list {
+  position: absolute;
+  left: var(--gutter);
+  transform: translateY(-50%);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.rail .item {
+  padding: 6px 0;
+}
+.rail .mark {
+  width: 20px;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+/* Inactive names line up under the active one: the line's room is kept. */
+.rail .item:not([aria-current]) .mark {
+  opacity: 0;
+}
+@media (max-width: 899px), (max-height: 699px) {
+  .rail {
+    display: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bar,
-  .bar[data-shown],
-  .fill {
-    transform: none;
+
+/*
+ * Tabs: a row held just under the site nav, on the section's own ground, a
+ * hairline beneath. The stacked cards hold below it.
+ */
+.tabs {
+  position: sticky;
+  z-index: 3;
+  top: var(--nav-h);
+  height: var(--tabs-h);
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 0 var(--gutter);
+  background: var(--night);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+/* When the site nav slides away on the way down, the row rises into its place. */
+.tabs {
+  /* The nav's own pace, so the two move as one. */
+  transition: transform 0.3s var(--ease);
+}
+:global(:root:has([data-nav-hidden])) .tabs {
+  transform: translateY(calc(var(--nav-h) * -1));
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.tabs .list {
+  max-width: var(--container);
+  height: 100%;
+  margin: 0 auto;
+  gap: clamp(20px, 3vw, 40px);
+  box-shadow: inset 0 -1px 0 var(--night-line);
+}
+.tabs .item {
+  height: 100%;
+  padding: 0;
+}
+.tabs .mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  transform: scaleX(0.4);
+  transform-origin: 0 50%;
+}
+@media (max-width: 639px) {
+  .tabs {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
   .item:active {
     transform: none;
   }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .bar {
-    background: var(--night-surface);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+  .mark {
+    transition: opacity var(--t-color) var(--ease);
   }
 }

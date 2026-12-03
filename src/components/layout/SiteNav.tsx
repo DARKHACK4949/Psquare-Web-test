@@ -195,6 +195,7 @@ export function SiteNav({
       <header
         ref={headerRef}
         data-nav=""
+        data-nav-hidden={hidden && !menuOpen && !open ? "" : undefined}
         className={cx(
           styles.header,
           showSolid && styles.solid,

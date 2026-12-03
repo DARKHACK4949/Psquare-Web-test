@@ -1,16 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useRef, useState } from "react";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import styles from "./SectionIndex.module.css";
 
 export type SectionIndexItem = { id: string; label: string };
 
 /**
- * In-section navigation: a slim glass bar that rises at the foot of the screen
- * while its section is in view, names every chapter in it (projects,
- * capabilities), marks the one on screen and jumps to any other.
+ * In-section navigation, drawn into the section itself so it never covers it:
+ * every chapter (projects, capabilities) named, the one on screen marked, any
+ * other a click away. "rail": a quiet list held at the left, mid-screen (the
+ * work section's empty side). "tabs": a row held under the site nav.
  *
  * `stacked` is for sections whose chapters stick and stack (CSS sticky): their
  * place in the page is worked out from the layout rather than read from the
@@ -21,7 +21,8 @@ export function SectionIndex({
   items,
   within,
   stacked = false,
-  night = false,
+  variant,
+  className,
 }: {
   /** Accessible name, e.g. "Projects". */
   label: string;
@@ -29,11 +30,10 @@ export function SectionIndex({
   /** The section (by element id) the bar belongs to. */
   within: string;
   stacked?: boolean;
-  /** Keeps the night palette in the light theme (over dark films). */
-  night?: boolean;
+  variant: "rail" | "tabs";
+  className?: string;
 }) {
   const { scrollTo } = useSmoothScroll();
-  const [shown, setShown] = useState(false);
   const [active, setActive] = useState(0);
   const tops = useRef<number[]>([]);
   const bar = useRef<HTMLElement>(null);
@@ -60,8 +60,14 @@ export function SectionIndex({
       tops.current = els.map((el, i) => {
         const cs = getComputedStyle(el);
         if (i > 0) natural += els[i - 1].offsetHeight + parseFloat(cs.marginTop || "0");
-        const stick = parseFloat(cs.top);
-        return natural - (Number.isFinite(stick) ? stick : 0);
+        // A card that stacks holds at its own top; one that does not (phones)
+        // is read as arriving when it clears the bar held above it.
+        if (cs.position === "sticky") return natural - parseFloat(cs.top);
+        const held = bar.current;
+        const clear = held
+          ? parseFloat(getComputedStyle(held).top) + held.offsetHeight + 16
+          : 0;
+        return natural - clear;
       });
     };
 
@@ -69,8 +75,6 @@ export function SectionIndex({
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
-      const r = section.getBoundingClientRect();
-      setShown(r.top < vh * 0.35 && r.bottom > vh * 0.65);
       const probe = window.scrollY + (stacked ? 2 : vh * 0.5);
       let i = 0;
       tops.current.forEach((t, j) => {
@@ -110,25 +114,13 @@ export function SectionIndex({
       left: item.offsetLeft - (el.clientWidth - item.offsetWidth) / 2,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
-  }, [active, shown]);
+  }, [active]);
 
-  // Rendered on <body>: the page's own layers clip and transform, which would
-  // hold a fixed bar inside them.
-  const mounted = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
-  if (!mounted) return null;
-
-  return createPortal(
+  return (
     <nav
       ref={bar}
-      data-keep-night={night ? "" : undefined}
       aria-label={label}
-      className={styles.bar}
-      data-shown={shown ? "" : undefined}
-      inert={!shown}
+      className={[styles[variant], className].filter(Boolean).join(" ")}
     >
       <ol className={styles.list}>
         {items.map((it, i) => (
@@ -142,13 +134,12 @@ export function SectionIndex({
                 if (t !== undefined) scrollTo(Math.ceil(t) + (stacked ? 4 : 0));
               }}
             >
-              <span aria-hidden="true" className={styles.fill} />
+              <span aria-hidden="true" className={styles.mark} />
               <span className={styles.label}>{it.label}</span>
             </button>
           </li>
         ))}
       </ol>
-    </nav>,
-    document.body,
+    </nav>
   );
 }

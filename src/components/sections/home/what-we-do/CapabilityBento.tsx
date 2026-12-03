@@ -99,8 +99,17 @@ export function CapabilityBento({
       data-noband=""
       data-nav-dark=""
       aria-label={what.statement}
-      className={styles.section}
+      className={index ? `${styles.section} ${styles.withTabs}` : styles.section}
     >
+      {index && (
+        <SectionIndex
+          variant="tabs"
+          label={index}
+          within="what-we-do"
+          stacked
+          items={caps.map((c) => ({ id: c.id, label: c.name.join(" ").trim() }))}
+        />
+      )}
       <ol className={styles.list}>
         {caps.map((c, i) => (
           <li
@@ -188,14 +197,6 @@ export function CapabilityBento({
           </li>
         ))}
       </ol>
-      {index && (
-        <SectionIndex
-          label={index}
-          within="what-we-do"
-          stacked
-          items={caps.map((c) => ({ id: c.id, label: c.name.join(" ").trim() }))}
-        />
-      )}
     </section>
   );
 }
