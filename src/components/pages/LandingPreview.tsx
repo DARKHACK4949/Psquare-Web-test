@@ -13,6 +13,7 @@ import { homeContent } from "@/content/home";
 import { projectIndustries } from "@/content/industries";
 import {
   previewHero,
+  sectionIndex,
   showreel,
   studioWall,
   whatWeDo,
@@ -30,10 +31,13 @@ import type { Region } from "@/lib/region";
 export function LandingPreview({
   region,
   themeToggle = false,
+  sectionNav = false,
 }: {
   region: Region;
   /** Theme preview: show the light / dark switch in the nav. */
   themeToggle?: boolean;
+  /** Preview: in-section navigation for the projects and the capabilities. */
+  sectionNav?: boolean;
 }) {
   const c = homeContent(region);
   return (
@@ -56,9 +60,14 @@ export function LandingPreview({
             themes={workThemes}
             industries={projectIndustries(region, c.work.items)}
             exit="dark"
+            index={sectionNav ? sectionIndex.work : undefined}
           />
           <ScrollStatement text={whatWeDo.statement} label="05a What we do" />
-          <CapabilityBento what={whatWeDo} region={region} />
+          <CapabilityBento
+            what={whatWeDo}
+            region={region}
+            index={sectionNav ? sectionIndex.capabilities : undefined}
+          />
           <ScrollStatement text={c.trusted.title} label="06 Trusted by">
             <LogoMoment logos={c.trusted.logos} />
           </ScrollStatement>

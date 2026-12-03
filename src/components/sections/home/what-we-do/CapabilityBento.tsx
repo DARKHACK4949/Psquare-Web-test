@@ -9,6 +9,7 @@ import type { Region } from "@/lib/region";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import { BlurWords, resolveWords } from "@/components/sections/company/BlurText";
 import { Glyph, animateGlyph } from "./Glyph";
+import { SectionIndex } from "@/components/ui/SectionIndex";
 import styles from "./CapabilityBento.module.css";
 
 /**
@@ -26,9 +27,12 @@ import styles from "./CapabilityBento.module.css";
 export function CapabilityBento({
   what,
   region = "global",
+  index,
 }: {
   what: typeof whatWeDo;
   region?: Region;
+  /** In-section navigation between the capabilities, named by this label. */
+  index?: string;
 }) {
   const caps = what.capabilities;
   const work = routesFor(region).work;
@@ -90,6 +94,7 @@ export function CapabilityBento({
   return (
     <section
       ref={root}
+      id="what-we-do"
       data-screen-label="05 What we do"
       data-noband=""
       data-nav-dark=""
@@ -183,6 +188,14 @@ export function CapabilityBento({
           </li>
         ))}
       </ol>
+      {index && (
+        <SectionIndex
+          label={index}
+          within="what-we-do"
+          stacked
+          items={caps.map((c) => ({ id: c.id, label: c.name.join(" ").trim() }))}
+        />
+      )}
     </section>
   );
 }

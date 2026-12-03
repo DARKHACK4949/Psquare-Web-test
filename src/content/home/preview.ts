@@ -36,6 +36,9 @@ export const showreel = {
 
 export const workIntro = "Built for real work.";
 
+/** In-section navigation (theme preview): the accessible names of its bars. */
+export const sectionIndex = { work: "Projects", capabilities: "Capabilities" };
+
 /** Each project's background while it fills the screen (tokens in theme.css). */
 export const workThemes: Record<string, string> = {
   tathasthu: "var(--work-tathasthu)",

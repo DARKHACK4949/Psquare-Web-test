@@ -6,6 +6,7 @@ import { LoopVideo } from "@/components/sections/about/LoopVideo";
 import type { HomeContent } from "@/content/home";
 import { gsap, ScrollTrigger, useGSAP, FULL } from "@/lib/motion";
 import { AppLink as Link } from "@/components/ui/AppLink";
+import { SectionIndex } from "@/components/ui/SectionIndex";
 import styles from "./WorkFolds.module.css";
 
 /** Wide screens with motion: each project fills the screen behind its copy. */
@@ -47,6 +48,7 @@ export function WorkFolds({
   themes,
   industries = {},
   exit = "light",
+  index,
 }: {
   work: HomeContent["work"];
   intro: string;
@@ -59,6 +61,8 @@ export function WorkFolds({
    * screen and only then switch off, with no light band in between.
    */
   exit?: "light" | "dark";
+  /** In-section navigation between the projects, named by this label. */
+  index?: string;
 }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -290,6 +294,7 @@ export function WorkFolds({
         {work.items.map((it, i) => (
           <article
             key={it.key}
+            id={`project-${it.key}`}
             data-w="fold"
             className={styles.fold}
             aria-labelledby={`fold-${it.key}`}
@@ -339,6 +344,14 @@ export function WorkFolds({
           </article>
         ))}
       </section>
+      {index && (
+        <SectionIndex
+          label={index}
+          within="work"
+          night
+          items={work.items.map((it) => ({ id: `project-${it.key}`, label: it.name }))}
+        />
+      )}
     </div>
   );
 }
