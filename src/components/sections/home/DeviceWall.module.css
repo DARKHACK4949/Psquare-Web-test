@@ -346,11 +346,6 @@
 .studio .tile::after {
   display: none;
 }
-/* Light theme: the wall turns light with its films, on the films' own card. */
-:global(:root[data-theme="light"]) .studio:not([data-keep-night]) {
-  --night: var(--wall-card);
-}
-
 /* A darker curtain behind the headline so it reads over bright screens. */
 .studio .veil {
   background: radial-gradient(

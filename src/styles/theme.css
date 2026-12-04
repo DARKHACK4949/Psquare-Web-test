@@ -96,8 +96,6 @@
   --aurora-b: oklch(0.88 0.07 290);
   --aurora-c: oklch(0.76 0.13 318);
   --wall-accent: #330152;
-  /* The light studio wall: the card its light films are rendered on. */
-  --wall-card: #edecef;
   /*
    * Daylight glows: pale lilac, peach and sky, washed almost to white, for
    * the places the night design draws with violet light.
