@@ -161,14 +161,14 @@ export const whatWeDo = {
         name: "Architecture",
         line: "Many drawings, one version of the truth.",
         plate: "var(--work-arcgrow)",
-        image: "/media/industries/architecture-v3.webp",
+        image: "/media/industries/architecture-v2.webp",
         anchor: "architecture",
       },
       {
         name: "Interior design",
         line: "Describe a room and see it designed.",
         plate: "var(--work-tathasthu)",
-        image: "/media/industries/interior-v3.webp",
+        image: "/media/industries/interior-v2.webp",
         anchor: "interior-design",
       },
       {

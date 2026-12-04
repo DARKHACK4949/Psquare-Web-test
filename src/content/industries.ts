@@ -54,8 +54,8 @@ export function industriesContent(region: Region) {
     project: p("arcgrow"),
     plate: "var(--work-arcgrow)",
     image: img(
-      "architecture-v3",
-      "An architect adjusting a white building model in her studio at dusk, the ArcGrow portfolio open on her laptop",
+      "architecture-v2",
+      "An architect adjusting a white building model in her studio at dusk, drawings pinned on the wall behind",
     ),
   };
 
@@ -76,8 +76,8 @@ export function industriesContent(region: Region) {
             project: p("slineServices"),
             plate: "var(--work-sline-services)",
             image: img(
-              "field-service-v3",
-              "A field technician repairing an air-conditioning unit beside his van, Sline Services navigation on his tablet",
+              "field-service-v2",
+              "A field technician repairing an air-conditioning unit beside his open service van, parts shelves lit inside",
             ),
           },
           architecture,
@@ -167,8 +167,8 @@ export function industriesContent(region: Region) {
             project: p("tathasthu"),
             plate: "var(--work-tathasthu)",
             image: img(
-              "interior-v3",
-              "An interior designer laying out fabric, marble and paint samples, Tathasthu design options on her tablet",
+              "interior-v2",
+              "An interior designer laying out fabric, marble and paint samples on a mood board in a finished living room",
             ),
           },
           {
