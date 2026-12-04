@@ -39,7 +39,7 @@ export function IndustryChapters({
           const after = ch.querySelectorAll<HTMLElement>("[data-c=after]");
 
           // Arrival, as the chapter rises into view: the picture comes up out
-          // of the dark, the name settles, the problem resolves.
+          // of the dark, the name settles, the problem resolves, the project shows.
           const arrive = gsap.timeline({
             defaults: { ease: "none" },
             scrollTrigger: { trigger: ch, start: "top 70%", end: "top top", scrub: 0.6 },
@@ -47,6 +47,9 @@ export function IndustryChapters({
           arrive.fromTo(back, { opacity: 0 }, { opacity: 1, duration: 1 }, 0);
           arrive.fromTo(top, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3 }, 0.35);
           resolveWords(arrive, problem, 0.45, 0.06, 0.3);
+          // The project built for this industry arrives with the chapter, so it
+          // is there from the start rather than waiting for the workflow.
+          arrive.fromTo(after, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.7);
 
           // Across the whole chapter the photograph drifts up a touch (a
           // translate only), so the held screen never feels frozen.
@@ -70,12 +73,6 @@ export function IndustryChapters({
               .fromTo(s, { opacity: 0.35 }, { opacity: 1, duration: 0.25 }, i)
               .fromTo(fills[i], { scaleX: 0 }, { scaleX: 1, duration: 1 }, i);
           });
-          walk.fromTo(
-            after,
-            { opacity: 0, y: 12 },
-            { opacity: 1, y: 0, duration: 0.4 },
-            steps.length - 0.6,
-          );
         });
       });
       return () => mm.revert();
