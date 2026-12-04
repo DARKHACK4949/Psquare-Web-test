@@ -54,7 +54,7 @@ export function industriesContent(region: Region) {
     project: p("arcgrow"),
     plate: "var(--work-arcgrow)",
     image: img(
-      "architecture",
+      "architecture-v2",
       "An architect adjusting a white building model in her studio at dusk, drawings pinned on the wall behind",
     ),
   };
@@ -76,7 +76,7 @@ export function industriesContent(region: Region) {
             project: p("slineServices"),
             plate: "var(--work-sline-services)",
             image: img(
-              "field-service",
+              "field-service-v2",
               "A field technician repairing an air-conditioning unit beside his open service van, parts shelves lit inside",
             ),
           },
@@ -94,7 +94,7 @@ export function industriesContent(region: Region) {
             ],
             plate: "var(--work-sline)",
             image: img(
-              "real-estate",
+              "real-estate-v2",
               "An agent handing the keys to a young couple at the door of their new apartment, a sold card on the console",
             ),
           },
@@ -111,7 +111,7 @@ export function industriesContent(region: Region) {
             ],
             plate: "var(--night-surface)",
             image: img(
-              "custom-software",
+              "custom-software-v2",
               "Two developers at a desk, code on one monitor and app screens on the other, user flows sketched on the glass behind",
             ),
           },
@@ -131,7 +131,7 @@ export function industriesContent(region: Region) {
             project: p("slineServices"),
             plate: "var(--work-sline-services)",
             image: img(
-              "elevator",
+              "elevator-v2",
               "A service technician in a lift lobby at night, the Sline Services app open on his phone",
             ),
           },
@@ -167,7 +167,7 @@ export function industriesContent(region: Region) {
             project: p("tathasthu"),
             plate: "var(--work-tathasthu)",
             image: img(
-              "interior",
+              "interior-v2",
               "An interior designer laying out fabric, marble and paint samples on a mood board in a finished living room",
             ),
           },
@@ -184,7 +184,7 @@ export function industriesContent(region: Region) {
             ],
             plate: "var(--night-surface)",
             image: img(
-              "automobile",
+              "automobile-v2",
               "A mechanic torquing a wheel hub on a car raised on the lift, a diagnostic tablet clipped to the post",
             ),
           },
@@ -200,7 +200,7 @@ export function industriesContent(region: Region) {
               ["Renew", "Reminders before a plan lapses"],
             ],
             plate: "var(--night-surface)",
-            image: img("gym", "A trainer checking a client's squat at the rack, tablet in hand, dumbbells racked behind"),
+            image: img("gym-v2", "A trainer checking a client's squat at the rack, tablet in hand, dumbbells racked behind"),
           },
         ];
 
