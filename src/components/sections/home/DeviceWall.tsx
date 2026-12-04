@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { HomeContent } from "@/content/home";
 import { LoopVideo } from "@/components/sections/about/LoopVideo";
+import { useTheme } from "@/components/ui/ThemeToggle";
 import { gsap, ScrollTrigger, useGSAP, FULL } from "@/lib/motion";
 import styles from "./DeviceWall.module.css";
 
@@ -53,6 +54,9 @@ export function DeviceWall({
   studio?: boolean;
 }) {
   const root = useRef<HTMLElement>(null);
+  // The studio wall has light films: in the light theme it turns light with
+  // them instead of keeping the night.
+  const day = useTheme() === "light" && studio;
   const words = wall.title.split(" ");
   const accentFrom = words.length - wall.accent;
 
@@ -215,7 +219,7 @@ export function DeviceWall({
       ref={root}
       data-screen-label="01b Device wall"
       data-noband=""
-      data-keep-night=""
+      data-keep-night={day ? undefined : ""}
       aria-label={wall.title}
       className={[
         styles.wall,
@@ -227,7 +231,7 @@ export function DeviceWall({
       {/* Fixed night layer: the page's dark phase. */}
       <div data-w="night" aria-hidden="true" className={styles.night} />
       {/* Spans the dark phase so the nav switches to light ink over it. */}
-      <div data-nav-dark="always" aria-hidden="true" className={styles.navDark} />
+      <div data-nav-dark={day ? undefined : "always"} aria-hidden="true" className={styles.navDark} />
 
       {/* The stage bounds the sticky headline, so it leaves with the last tiles. */}
       <div data-w="stage" className={styles.stage}>
@@ -264,7 +268,10 @@ export function DeviceWall({
                   data-w={tile.hero ? "hero" : undefined}
                   className={`${styles.tile} ${RATIO[tile.ratio]} ${tile.cover ? styles.cover : ""}`}
                 >
-                  <LoopVideo src={tile.src} />
+                  <LoopVideo
+                    key={day && tile.light ? "day" : "night"}
+                    src={day && tile.light ? tile.light : tile.src}
+                  />
                 </div>
               ))}
             </div>

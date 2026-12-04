@@ -96,6 +96,13 @@ export type WallTile = {
     /** Lighter cut for phones. */
     phone: { webm: string; mp4: string };
   };
+  /** The same film rendered on the light card, used in the light theme. */
+  light?: {
+    webm: string;
+    mp4: string;
+    poster: string;
+    phone: { webm: string; mp4: string };
+  };
   /** Tile shape: the portrait phone clip, 4:3, 4:5 or 9:16. */
   ratio: "portrait" | "43" | "45" | "916";
   /** Fill the tile (abstract or exact-ratio clips); devices are never cropped otherwise. */

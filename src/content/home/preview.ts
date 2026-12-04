@@ -203,6 +203,15 @@ const tile = (name: string, ratio: WallTile["ratio"], hero = false): WallTile =>
       mp4: `/media/home/wall/studio-${name}-m.mp4`,
     },
   },
+  light: {
+    webm: `/media/home/wall/studio-${name}-light.webm`,
+    mp4: `/media/home/wall/studio-${name}-light.mp4`,
+    poster: `/media/home/wall/studio-${name}-light-poster.jpg`,
+    phone: {
+      webm: `/media/home/wall/studio-${name}-light-m.webm`,
+      mp4: `/media/home/wall/studio-${name}-light-m.mp4`,
+    },
+  },
   ratio,
   cover: true,
   hero,

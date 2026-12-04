@@ -22,12 +22,17 @@ function apply(theme: Theme) {
   window.dispatchEvent(new Event(THEME_EVENT));
 }
 
-function readTheme(): Theme {
+export function readTheme(): Theme {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
-function subscribe(cb: () => void) {
+export function subscribe(cb: () => void) {
   window.addEventListener(THEME_EVENT, cb);
   return () => window.removeEventListener(THEME_EVENT, cb);
+}
+
+/** The current theme, kept in sync with the toggle. Dark on the server. */
+export function useTheme(): Theme {
+  return useSyncExternalStore(subscribe, readTheme, () => "dark" as Theme);
 }
 
 /**
