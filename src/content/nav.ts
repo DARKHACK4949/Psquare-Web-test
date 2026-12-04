@@ -168,6 +168,11 @@ function industryItems(region: Region, routes: Routes): MegaItem[] {
       desc: "Projects, clients and design coordination",
       href: `${i}#architecture`,
     },
+    {
+      label: "Interior design",
+      desc: "Rooms designed and approved from a brief",
+      href: `${i}#interior-design`,
+    },
     { label: "Gym & lifestyle", desc: "Members, training and schedules", href: `${i}#gym` },
   ];
 }
