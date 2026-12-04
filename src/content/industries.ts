@@ -95,7 +95,7 @@ export function industriesContent(region: Region) {
             plate: "var(--work-sline)",
             image: img(
               "real-estate",
-              "An agent unlocking the key lockbox on the door of an empty apartment she is preparing for sale",
+              "An agent handing the keys to a young couple at the door of their new apartment, a sold card on the console",
             ),
           },
           {
