@@ -132,7 +132,7 @@ export function industriesContent(region: Region) {
             plate: "var(--work-sline-services)",
             image: img(
               "elevator",
-              "A lift technician on top of an elevator car in the shaft, testing the door operator, his phone on the car-top station",
+              "A service technician in a lift lobby at night, the Sline Services app open on his phone",
             ),
           },
           {
