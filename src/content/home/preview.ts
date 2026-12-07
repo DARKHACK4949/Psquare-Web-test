@@ -6,8 +6,8 @@ import type { HomeContent, WallTile } from "./types";
 
 export const previewHero = {
   lead: "We turn complex business processes into clear, useful digital products and systems.",
-  /** The hero's background: the aura film, made interactive (see HeroFilm). */
-  look: "film" as const,
+  /** The hero's background: the Interstella shader gradient (see HeroShader); the film stays for other looks. */
+  look: "interstella" as const,
   film: {
     webm: "/media/home/hero-aura-4.webm",
     mp4: "/media/home/hero-aura-4.mp4",

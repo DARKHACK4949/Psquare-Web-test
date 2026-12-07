@@ -31,13 +31,13 @@ import type { Region } from "@/lib/region";
 export function LandingPreview({
   region,
   themeToggle = true,
-  sectionNav = false,
+  sectionNav = true,
   heroLook,
 }: {
   region: Region;
-  /** Theme preview: show the light / dark switch in the nav. */
+  /** The light / dark switch in the nav. */
   themeToggle?: boolean;
-  /** Preview: in-section navigation for the projects and the capabilities. */
+  /** In-section navigation (with headings) for the projects and the capabilities. */
   sectionNav?: boolean;
   /** Preview: try another hero background. */
   heroLook?: "ribbons" | "film" | "shader" | "interstella";
