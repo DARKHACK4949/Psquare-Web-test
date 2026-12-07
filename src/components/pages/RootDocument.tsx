@@ -4,6 +4,7 @@ import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Analytics } from "@/components/providers/Analytics";
 import { regions, type Region } from "@/lib/region";
+import { themeBootScript } from "@/lib/theme";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "@/app/globals.css";
 
@@ -49,6 +50,8 @@ export function RootDocument({ region, children }: { region: Region; children: R
       suppressHydrationWarning
     >
       <body>
+        {/* First in the body, before anything paints: a visitor who chose light never sees a dark flash. */}
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

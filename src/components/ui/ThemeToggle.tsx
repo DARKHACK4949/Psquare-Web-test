@@ -1,19 +1,13 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "@phosphor-icons/react";
+import { THEME_EVENT, THEME_KEY } from "@/lib/theme";
 import styles from "./ThemeToggle.module.css";
 
 export type Theme = "dark" | "light";
-export const THEME_KEY = "psq-theme-preview";
-/** Fired on window when the theme changes, so the nav re-reads its tone. */
-export const THEME_EVENT = "psq-theme";
 
-/**
- * Runs before first paint (inline in the page) so a returning visitor who
- * chose light never sees a dark flash.
- */
-export const themeBootScript = `try{var t=localStorage.getItem("${THEME_KEY}");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
+export { THEME_EVENT };
 
 function apply(theme: Theme) {
   const root = document.documentElement;
@@ -43,13 +37,6 @@ export function useTheme(): Theme {
 export function ThemeToggle({ className }: { className?: string }) {
   const theme = useSyncExternalStore(subscribe, readTheme, () => "dark" as Theme);
 
-  // Leaving the preview: the rest of the site is dark only.
-  useEffect(
-    () => () => {
-      delete document.documentElement.dataset.theme;
-    },
-    [],
-  );
 
   const toggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";

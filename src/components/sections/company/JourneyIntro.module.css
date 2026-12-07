@@ -276,3 +276,22 @@
     grid-area: auto;
   }
 }
+
+/*
+ * Light theme: the aura turns lavender (as the hero's), and the white mark
+ * that lands at the end is drawn in ink, so it shows on paper.
+ */
+:global(:root[data-theme="light"]) .light {
+  filter: var(--glow-film);
+  mix-blend-mode: multiply;
+}
+:global(:root[data-theme="light"]) .markGlow {
+  filter: brightness(0);
+}
+:global(:root[data-theme="light"]) .markSoft {
+  /* A pale haze, never a dark halo. */
+  filter: brightness(0) invert(0.78) blur(14px);
+}
+:global(:root[data-theme="light"]) .grain {
+  opacity: 0.05;
+}

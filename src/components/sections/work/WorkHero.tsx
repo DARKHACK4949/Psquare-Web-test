@@ -20,6 +20,7 @@ export function WorkHero({
   hero,
   backdrop,
   label = "01 Work hero",
+  photo = false,
 }: {
   hero: {
     title: string;
@@ -29,6 +30,8 @@ export function WorkHero({
   /** Shown instead of a film: what the page is about. */
   backdrop?: ReactNode;
   label?: string;
+  /** The backdrop is a dark photograph that stays dark in the light theme, so the nav keeps night colours over it. */
+  photo?: boolean;
 }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(
@@ -59,7 +62,7 @@ export function WorkHero({
       ref={root}
       data-screen-label={label}
       data-noband=""
-      data-nav-dark=""
+      data-nav-dark={photo ? "always" : ""}
       className={styles.hero}
     >
       <div aria-hidden={backdrop ? undefined : true} data-hero="film" className={styles.film}>

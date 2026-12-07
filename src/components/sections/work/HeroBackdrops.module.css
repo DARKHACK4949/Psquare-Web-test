@@ -101,3 +101,16 @@
     object-position: 50% 50%;
   }
 }
+
+/*
+ * Light theme: the glass marks are violet light in a black studio. Inverted
+ * and turned half way round the colour wheel the studio turns to paper and the
+ * light to lavender; multiplied, only the sculpture shows.
+ */
+:global(:root[data-theme="light"]) .shot img {
+  filter: var(--glow-film);
+  mix-blend-mode: multiply;
+}
+:global(:root[data-theme="light"]) .grain {
+  opacity: 0.05;
+}

@@ -90,3 +90,17 @@
   color: var(--night-body);
   text-wrap: pretty;
 }
+
+/*
+ * Light theme: the studio shot stays as it is, a dark photograph on paper.
+ * No dimming at the top or the left (paper over dark reads as grey haze);
+ * only the foot dissolves into the page, quickly, under the title.
+ */
+:global(:root[data-theme="light"]) .film::after {
+  background: linear-gradient(
+    to top,
+    var(--night) 0%,
+    color-mix(in srgb, var(--night) 82%, transparent) 14%,
+    transparent 40%
+  );
+}

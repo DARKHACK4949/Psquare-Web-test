@@ -88,7 +88,9 @@ export function IndustryChapters({
           id={c.id}
           data-c="chapter"
           data-noband=""
-          data-nav-dark=""
+          // Photographs: dark in both themes, like the work films.
+          data-nav-dark="always"
+          data-keep-night=""
           data-screen-label={`${String(n + 2).padStart(2, "0")} ${c.name}`}
           aria-labelledby={`ind-${c.id}`}
           className={styles.chapter}

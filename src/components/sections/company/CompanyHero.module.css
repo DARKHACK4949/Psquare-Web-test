@@ -172,3 +172,13 @@
     height: auto;
   }
 }
+
+/*
+ * Light theme: the gradient is violet light drawn for the night. Inverted and
+ * turned half way round the colour wheel it becomes a lavender wash on paper,
+ * as the landing hero does.
+ */
+:global(:root[data-theme="light"]) .light {
+  filter: var(--glow-film);
+  mix-blend-mode: multiply;
+}

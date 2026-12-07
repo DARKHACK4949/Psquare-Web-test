@@ -30,7 +30,7 @@ import type { Region } from "@/lib/region";
  */
 export function LandingPreview({
   region,
-  themeToggle = false,
+  themeToggle = true,
   sectionNav = false,
   heroLook,
 }: {

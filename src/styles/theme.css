@@ -74,7 +74,7 @@
 }
 
 /*
- * Light theme (theme preview only, set on <html> by the toggle). The night
+ * Light theme (set on <html> by the nav toggle, remembered per visitor). The night
  * tokens turn to paper and ink, so every section drawn in the night design
  * follows without its own light rules. Films keep their own colours.
  */

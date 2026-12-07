@@ -64,7 +64,9 @@ export function IndustriesHero({
       ref={root}
       data-screen-label="01 Industries hero"
       data-noband=""
-      data-nav-dark=""
+      // Photographs: dark in both themes, like the work films.
+      data-nav-dark="always"
+      data-keep-night=""
       className={styles.section}
     >
       <div aria-hidden="true" data-h="backs" className={styles.backs}>

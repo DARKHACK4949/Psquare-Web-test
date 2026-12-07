@@ -46,7 +46,7 @@ export function SiteNav({
   region,
   current = "none",
   startDark = false,
-  themeToggle = false,
+  themeToggle = true,
 }: {
   region: Region;
   current?: NavCurrent;
@@ -55,7 +55,7 @@ export function SiteNav({
    * server on: no light-ink flash before the scroll check runs on the client.
    */
   startDark?: boolean;
-  /** Theme preview only: the light / dark switch beside the call to action. */
+  /** The light / dark switch beside the call to action (on by default). */
   themeToggle?: boolean;
 }) {
   const routes = routesFor(region);
