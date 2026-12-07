@@ -124,7 +124,7 @@ export const faq: HomeContent["faq"] = {
 export const nextStep = (r: Routes, cta: string): HomeContent["nextStep"] => ({
   eyebrow: "The next step",
   title: ["Let’s make work", "work better."],
-  lead: "Bring us the process, the product or the question. We’ll start by understanding it. The first consultation is free.",
+  lead: "Tell us what’s slowing you down.",
   leadShort: "Tell us how your business runs. The first consultation is free.",
   cta: { label: cta, href: r.contact },
 });
