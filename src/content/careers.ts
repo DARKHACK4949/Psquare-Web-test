@@ -50,42 +50,18 @@ export const life = {
     {
       t: "Flexible hours",
       d: "Do your best work when you do it best. We care about outcomes.",
-      image: {
-        src: "/images/about/day-1.webp",
-        alt: "The team at work in the studio",
-        w: 1288,
-        h: 946,
-      },
     },
     {
       t: "Honest feedback",
       d: "Clear, kind and frequent, in both directions.",
-      image: {
-        src: "/images/about/habits-1.webp",
-        alt: "A Monday Motivation session",
-        w: 1080,
-        h: 794,
-      },
     },
     {
       t: "Work you can see",
       d: "Ship to real users and visit the people who rely on it.",
-      image: {
-        src: "/images/about/golive-smile.webp",
-        alt: "The team at the Tathasthu go-live",
-        w: 1620,
-        h: 1191,
-      },
     },
     {
       t: "Grow across disciplines",
       d: "Engineers in workshops, designers on site, everyone learning.",
-      image: {
-        src: "/images/about/habits-2.webp",
-        alt: "A team learning session",
-        w: 1080,
-        h: 522,
-      },
     },
   ],
 };
@@ -111,7 +87,7 @@ export const teams = {
     {
       name: "Design",
       d: "Product, interface and brand, from the first sketch to the shipped screen.",
-      image: pic("design"),
+      image: pic("design-glass"),
       work: [
         { t: "User journeys", d: "How the work really flows, before a screen is drawn." },
         { t: "UX and UI", d: "Interfaces shaped around the people who use them every day." },
@@ -131,7 +107,7 @@ export const teams = {
     {
       name: "Growth",
       d: "Telling the story of the work, and finding the next people to do it for.",
-      image: pic("growth"),
+      image: pic("growth-road"),
       work: [
         { t: "The story of the work", d: "Case studies and films from real go-lives." },
         { t: "Brand", d: "How PSQUARE looks, sounds and shows up." },

@@ -120,6 +120,15 @@
 }
 
 /*
+ * The page's own ground, resolved once at the root: night in the dark theme,
+ * paper in the light. Kept-night sections inherit it unchanged, so a photo
+ * can fade into whatever ground the page continues on after it.
+ */
+:root {
+  --page: var(--night);
+}
+
+/*
  * The night palette. In the light theme a section marked data-keep-night
  * (the product films: work, device wall, the closing footer) keeps it, so
  * dark footage stays on dark ground.

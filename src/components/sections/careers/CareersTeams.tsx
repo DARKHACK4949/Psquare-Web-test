@@ -51,11 +51,11 @@ export function CareersTeams({
     return () => io.disconnect();
   }, []);
 
-  /** To a team: put the middle of the window in that team's marker. */
+  /** To a team: put the middle of the window in the middle of that team's marker. */
   const go = (i: number) => {
-    const sec = root.current!;
-    const top = sec.getBoundingClientRect().top + window.scrollY;
-    const y = top + ((i + 0.5) * sec.offsetHeight) / scenes.length - window.innerHeight / 2;
+    const m = marks.current!.children[i] as HTMLElement;
+    const r = m.getBoundingClientRect();
+    const y = r.top + window.scrollY + r.height / 2 - window.innerHeight / 2;
     window.scrollTo({ top: y, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   };
 

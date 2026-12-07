@@ -122,12 +122,9 @@
     grid-column: 3 / span 5;
   }
 }
-/* Frosted glass over the photograph, with the team's picture set into it. */
-.pane {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 12px 12px 24px;
+/* Frosted glass over the photograph: the reason at the top, what it means at the foot. */
+.pane,
+.voice {
   border-radius: var(--r-card);
   border: 1px solid color-mix(in srgb, var(--night-text) 16%, transparent);
   background:
@@ -144,28 +141,21 @@
     inset 0 1px 0 color-mix(in srgb, var(--night-text) 24%, transparent),
     0 40px 80px -30px color-mix(in srgb, var(--night) 90%, transparent);
 }
+.pane {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: clamp(200px, 30svh, 280px);
+  padding: clamp(24px, 2.4vw, 32px);
+}
 @media (prefers-reduced-transparency: reduce) {
-  .pane {
+  .pane,
+  .voice {
     background: var(--night-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-}
-.shot {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  border-radius: var(--r-media);
-  overflow: hidden;
-  background: var(--night-surface);
-}
-.shotImg {
-  object-fit: cover;
-}
-.words {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 0 12px;
 }
 .h3 {
   margin: 0;
@@ -177,9 +167,86 @@
 }
 .p {
   margin: 0;
-  max-width: 40ch;
+  max-width: 34ch;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--night-body);
   text-wrap: pretty;
+}
+
+/* Who hires: the widest pane, her portrait as it was taken. */
+.voice {
+  margin: 0;
+  display: grid;
+  gap: 32px;
+  padding: 12px 12px clamp(24px, 2.4vw, 32px);
+}
+@media (min-width: 900px) {
+  .voice {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: stretch;
+    gap: clamp(32px, 4vw, 64px);
+    padding: 12px clamp(32px, 4vw, 56px) 12px 12px;
+  }
+}
+.portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 72svh;
+  border-radius: var(--r-media);
+  overflow: hidden;
+  background: var(--night-surface);
+}
+.portraitImg {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.voiceWords {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 0 12px;
+}
+@media (min-width: 900px) {
+  .voiceWords {
+    padding: clamp(24px, 3vw, 40px) 0;
+  }
+}
+.voiceTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  letter-spacing: var(--ls-title);
+  color: var(--night-muted);
+}
+.quote {
+  margin: 0;
+}
+.quote p {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-statement);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+.who {
+  padding-top: 24px;
+  border-top: 1px solid var(--night-line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.name {
+  font-family: var(--font-display);
+  font-size: var(--fs-item);
+  letter-spacing: var(--ls-title);
+}
+.role {
+  font-size: var(--fs-small);
+  color: var(--night-muted);
 }

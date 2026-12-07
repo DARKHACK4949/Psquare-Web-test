@@ -4,10 +4,8 @@ import { PageReveal } from "@/components/providers/PageReveal";
 import { CareersHero } from "@/components/sections/careers/CareersHero";
 import { OpenRoles } from "@/components/sections/careers/OpenRoles";
 import { CareersLife } from "@/components/sections/careers/CareersLife";
-import { CareersVoice } from "@/components/sections/careers/CareersVoice";
 import { CareersTeams } from "@/components/sections/careers/CareersTeams";
 import { CareersHiring } from "@/components/sections/careers/CareersHiring";
-import { CultureFold } from "@/components/sections/company/CultureFold";
 import { Faq } from "@/components/sections/home/Faq";
 import { CareersClose } from "@/components/sections/company/CareersClose";
 import { ScrollStatement } from "@/components/sections/home/ScrollStatement";
@@ -102,7 +100,7 @@ export function CareersPage({ region }: { region: Region }) {
           </a>
         </CareersHero>
 
-        <ScrollStatement text={careersStatement} label="02 Statement" />
+        <ScrollStatement text={careersStatement} label="02 Statement" keepNight />
 
         <CareersTeams
           title={teams.title}
@@ -116,6 +114,7 @@ export function CareersPage({ region }: { region: Region }) {
           lead={life.lead}
           link={{ href: routes.about, label: life.link }}
           why={life.why}
+          voice={voice}
           backdrop={backdrops.life}
         />
 
@@ -126,16 +125,6 @@ export function CareersPage({ region }: { region: Region }) {
           backdrop={backdrops.hiring}
         />
 
-        <CareersVoice
-          title={voice.title}
-          quote={voice.quote}
-          name={voice.name}
-          role={voice.role}
-          photo={voice.photo}
-        />
-
-        <CultureFold />
-
         <OpenRoles />
 
         <Faq faq={careersFaq} tone="night" />
@@ -143,7 +132,7 @@ export function CareersPage({ region }: { region: Region }) {
         <CareersClose
           href={hasRoles ? careersEnd.href : careersClose.href}
           content={hasRoles ? careersEnd : careersClose}
-          label="10 Careers close"
+          label="08 Careers close"
         />
       </main>
       <SiteFooter region={region} path={careersMeta.path} tone="night" closing={false} />

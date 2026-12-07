@@ -17,6 +17,22 @@
   object-fit: cover;
   object-position: 50% 60%;
 }
+/* The sky rises out of the night the last section ends in, and settles at
+   its foot into the page's own ground (paper in the light theme), so the
+   night chapter ends in one soft fall instead of a cut. */
+.bg::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 32%;
+  background: linear-gradient(
+    to top,
+    var(--page) 0%,
+    color-mix(in srgb, var(--page) 60%, transparent) 35%,
+    transparent 100%
+  );
+}
 /* The sky rises out of the night the last section ends in: no seam. */
 .bg::after {
   content: "";

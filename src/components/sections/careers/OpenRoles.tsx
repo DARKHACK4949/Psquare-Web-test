@@ -22,7 +22,7 @@ export function OpenRoles() {
   return (
     <section
       id="roles"
-      data-screen-label="08 Open roles"
+      data-screen-label="06 Open roles"
       data-noband=""
       data-nav-dark=""
       aria-labelledby="roles-title"

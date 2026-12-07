@@ -2,7 +2,8 @@
  * The Careers hero: one screen of the Company page's moving brand light, the
  * title and the team picker at the bottom left, and on the right a stage the
  * full height of the screen, where the badge hangs from above the top edge.
- * On phones the stage comes first and the words follow under it.
+ * On phones the title and lead come first, the badge hangs under them, and
+ * the team picker sits right under the card, so picking a team is seen.
  */
 .section {
   position: relative;
@@ -52,11 +53,15 @@
   margin: 0 auto;
   padding: 0 var(--gutter);
   display: grid;
-  grid-template-areas: "stage" "hint" "copy";
+  grid-template-areas: "title" "lead" "stage" "hint" "pick" "actions";
   grid-template-columns: minmax(0, 1fr);
+  padding-top: calc(var(--nav-h) + clamp(24px, 6svh, 56px));
+  padding-bottom: 56px;
 }
 @media (min-width: 900px) {
   .inner {
+    padding-top: 0;
+    padding-bottom: 0;
     min-height: max(100svh, 720px);
     grid-template-areas: "copy stage";
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -160,7 +165,7 @@
 .stage {
   grid-area: stage;
   position: relative;
-  height: clamp(500px, 70svh, 620px);
+  height: clamp(440px, 60svh, 540px);
   perspective: 1400px;
 }
 @media (min-width: 900px) {
@@ -174,13 +179,29 @@
   -webkit-mask-image: linear-gradient(to bottom, transparent 40px, #000 150px);
   mask-image: linear-gradient(to bottom, transparent 40px, #000 150px);
 }
+/* On phones it comes out of a haze under the lead instead (--strap-top: the
+   stage's top, set by the script). */
+@media (max-width: 899px) {
+  .section > canvas {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent calc(var(--strap-top, 0px) - 16px),
+      #000 calc(var(--strap-top, 0px) + 72px)
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent calc(var(--strap-top, 0px) - 16px),
+      #000 calc(var(--strap-top, 0px) + 72px)
+    );
+  }
+}
 /* How to hold it, under the card once the 3D badge is up. */
 .hint {
   grid-area: hint;
   align-self: end;
   justify-self: center;
   margin: 0;
-  padding: 28px 0 40px;
+  padding: 16px 0 28px;
   font-size: var(--fs-caption);
   color: var(--night-muted);
   text-align: center;
@@ -327,4 +348,26 @@
 }
 .section[data-grab] {
   cursor: grabbing;
+}
+
+/* Phones (after the base rules, so it wins): */
+@media (max-width: 899px) {
+  /* The words join the grid one by one, around the badge. */
+  .copy {
+    display: contents;
+  }
+  .title {
+    grid-area: title;
+    margin-bottom: 20px;
+  }
+  .lead {
+    grid-area: lead;
+  }
+  .pick {
+    grid-area: pick;
+    margin-bottom: 28px;
+  }
+  .actions {
+    grid-area: actions;
+  }
 }

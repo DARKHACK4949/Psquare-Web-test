@@ -2,25 +2,29 @@ import Image from "next/image";
 import { TextLink } from "@/components/ui/Button";
 import styles from "./CareersLife.module.css";
 
-type Reason = { t: string; d: string; image: { src: string; alt: string; w: number; h: number } };
+type Reason = { t: string; d: string };
+type Voice = { title: string; name: string; role: string; quote: string; photo: string };
 
 /**
  * What comes with the job: a photograph of a quiet room, a prism splitting
  * the evening light, held still (CSS sticky) while panes of frosted glass
- * rise over it, one for each reason, each carrying a photograph of the team
- * living it. The panes step across the screen as they climb.
+ * rise over it, one for each reason, stepping across the screen as they
+ * climb. The last, widest pane is who hires, in her own words, beside her
+ * portrait.
  */
 export function CareersLife({
   title,
   lead,
   link,
   why,
+  voice,
   backdrop,
 }: {
   title: string[];
   lead: string;
   link: { href: string; label: string };
   why: Reason[];
+  voice: Voice;
   backdrop: string;
 }) {
   return (
@@ -52,22 +56,33 @@ export function CareersLife({
         <ul className={styles.list}>
           {why.map((w) => (
             <li key={w.t} className={styles.pane} data-reveal="">
-              <div className={styles.shot}>
-                <Image
-                  src={w.image.src}
-                  alt={w.image.alt}
-                  fill
-                  sizes="(min-width: 900px) 40vw, 100vw"
-                  className={styles.shotImg}
-                />
-              </div>
-              <div className={styles.words}>
-                <h3 className={styles.h3}>{w.t}</h3>
-                <p className={styles.p}>{w.d}</p>
-              </div>
+              <h3 className={styles.h3}>{w.t}</h3>
+              <p className={styles.p}>{w.d}</p>
             </li>
           ))}
         </ul>
+
+        <figure className={styles.voice} data-reveal="">
+          <div className={styles.portrait}>
+            <Image
+              src={voice.photo}
+              alt={`${voice.name}, ${voice.role}`}
+              fill
+              sizes="(min-width: 900px) 30vw, 100vw"
+              className={styles.portraitImg}
+            />
+          </div>
+          <div className={styles.voiceWords}>
+            <p className={styles.voiceTitle}>{voice.title}</p>
+            <blockquote className={styles.quote}>
+              <p>“{voice.quote}”</p>
+            </blockquote>
+            <figcaption className={styles.who}>
+              <span className={styles.name}>{voice.name}</span>
+              <span className={styles.role}>{voice.role}</span>
+            </figcaption>
+          </div>
+        </figure>
       </div>
     </section>
   );

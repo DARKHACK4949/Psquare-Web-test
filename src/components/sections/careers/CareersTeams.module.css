@@ -5,13 +5,17 @@
  */
 .section {
   position: relative;
-  height: calc(var(--n) * 100svh);
+  /* A held screen, plus a little over half a screen of scroll per team. */
+  height: calc(100svh + var(--n) * 55svh);
   background: var(--night);
   color: var(--night-text);
 }
+/* One marker per team across the held stretch only (the window's middle
+   travels from 50svh to 50svh plus the held scroll). */
 .marks {
   position: absolute;
-  inset: 0;
+  inset: 50svh 0 auto;
+  height: calc(var(--n) * 55svh);
   display: grid;
   grid-template-rows: repeat(var(--n), minmax(0, 1fr));
   pointer-events: none;

@@ -96,10 +96,19 @@ export function CareersHero({
       st = stage.current!,
       el = card.current!;
     let disposed = false;
+    // Where the strap comes out of its haze on phones: the stage's top.
+    const place = () =>
+      sec.style.setProperty(
+        "--strap-top",
+        `${st.getBoundingClientRect().top - sec.getBoundingClientRect().top}px`,
+      );
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(sec);
     // With WebGL the 3D badge is on its way: keep the printed card out of
     // sight meanwhile, so it never shows without its strap.
     const gl = !!document.createElement("canvas").getContext("webgl2");
-    if (!gl) return;
+    if (!gl) return () => ro.disconnect();
     sec.dataset.pending = "";
     // The badge is one printed object in both themes: the hero keeps the
     // night palette, so the card's colours are read from there.
@@ -143,6 +152,7 @@ export function CareersHero({
     const id = requestAnimationFrame(() => void mount());
     return () => {
       disposed = true;
+      ro.disconnect();
       cancelAnimationFrame(id);
       view.current?.dispose();
       view.current = null;

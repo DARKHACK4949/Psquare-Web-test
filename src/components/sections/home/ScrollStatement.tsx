@@ -13,10 +13,13 @@ import styles from "./ScrollStatement.module.css";
 export function ScrollStatement({
   text,
   label,
+  keepNight,
   children,
 }: {
   text: string;
   label: string;
+  /** Stay night in the light theme too, between photographed night sections. */
+  keepNight?: boolean;
   children?: ReactNode;
 }) {
   const root = useRef<HTMLElement>(null);
@@ -60,7 +63,8 @@ export function ScrollStatement({
       ref={root}
       data-screen-label={label}
       data-noband=""
-      data-nav-dark=""
+      data-nav-dark={keepNight ? "always" : ""}
+      data-keep-night={keepNight ? "" : undefined}
       className={styles.section}
     >
       <div className={styles.stick}>
