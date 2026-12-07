@@ -186,3 +186,8 @@
   --plum: var(--night-accent);
   color: var(--night-text);
 }
+
+/* Light theme: the blurred copy is a pale wash of the word's own colour, never a dark smudge. */
+:global(:root[data-theme="light"]) .soft {
+  color: color-mix(in srgb, currentColor 22%, var(--night));
+}

@@ -68,7 +68,7 @@
   }
 }
 
-/* Theme preview, light: on paper the blurred copy reads as a grey smudge; the words just fade in. */
+/* Theme preview, light: a dark blur reads as a smudge on paper; the blurred copy is a pale wash of the word's own colour. */
 :global(:root[data-theme="light"]) .soft {
-  display: none;
+  color: color-mix(in srgb, currentColor 22%, var(--night));
 }

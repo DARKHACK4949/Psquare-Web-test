@@ -209,3 +209,8 @@
     transform: translate3d(5%, -4%, 0) rotate(3deg);
   }
 }
+
+/* Light theme: the blurred copy is a pale wash of the word's own colour, never a dark smudge. */
+:global(:root[data-theme="light"]) .soft {
+  color: color-mix(in srgb, currentColor 22%, var(--night));
+}

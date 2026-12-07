@@ -409,12 +409,13 @@
 }
 
 /*
- * Theme preview, light: on paper the blurred copies read as smudges, so the
- * words simply fade in (the sharp copy's own opacity), with no dark shadow;
+ * Theme preview, light: the words still resolve from a blur, but the blurred
+ * copy is a pale wash of the word's own colour (a dark one reads as a smudge
+ * on paper), with no dark shadow;
  * the veil behind the headline is a wash of paper rather than night.
  */
 :global(:root[data-theme="light"]) .soft {
-  display: none;
+  color: color-mix(in srgb, currentColor 22%, var(--night));
 }
 :global(:root[data-theme="light"]) .h2 {
   text-shadow: none;
