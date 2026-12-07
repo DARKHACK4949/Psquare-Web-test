@@ -12,6 +12,8 @@
 .bg {
   position: absolute;
   inset: 0;
+  /* Its fades stack inside it, under the words and panes. */
+  isolation: isolate;
 }
 .bgImg {
   object-fit: cover;
@@ -25,7 +27,7 @@
   position: absolute;
   inset: auto 0 0;
   z-index: 1;
-  height: 32%;
+  height: min(22%, 200px);
   background: linear-gradient(
     to top,
     var(--page) 0%,
