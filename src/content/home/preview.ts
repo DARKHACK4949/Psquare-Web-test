@@ -50,7 +50,7 @@ export const showreel = {
 export const workIntro = "Built for real work.";
 
 /** In-section navigation (theme preview): the accessible names of its bars. */
-export const sectionIndex = { work: "Projects", capabilities: "Capabilities" };
+export const sectionIndex = { work: "Selected work", capabilities: "What we do" };
 
 /** Each project's background while it fills the screen (tokens in theme.css). */
 export const workThemes: Record<string, string> = {

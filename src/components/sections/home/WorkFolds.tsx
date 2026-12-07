@@ -302,6 +302,7 @@ export function WorkFolds({
             label={index}
             within="work"
             side="left"
+            count
             items={work.items.map((it) => ({ id: `project-${it.key}`, label: it.name }))}
           />
         )}

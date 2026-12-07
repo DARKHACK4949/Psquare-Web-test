@@ -12,9 +12,9 @@ export type SectionIndexItem = { id: string; label: string };
  * (projects, capabilities): a row of their names held under the site nav, the
  * one on screen underlined, any other a click away.
  *
- * On a wide screen the same list floats as a glass rail at one edge,
- * shown only while its section fills the middle of the screen; on a narrow
- * one it is the row of tabs.
+ * On a wide screen the same list floats as a glass rail at one edge, under a
+ * small heading (and, with `count`, where you are), shown only while its
+ * section fills the middle of the screen; on a narrow one it is the row of tabs.
  *
  * `stacked` is for sections whose chapters stick and stack (CSS sticky): their
  * place in the page is worked out from the layout rather than read from the
@@ -26,9 +26,10 @@ export function SectionIndex({
   within,
   stacked = false,
   side = "right",
+  count = false,
   className,
 }: {
-  /** Accessible name, e.g. "Projects". */
+  /** The rail's heading and the bar's accessible name, e.g. "Selected work". */
   label: string;
   items: SectionIndexItem[];
   /** The section (by element id) the bar belongs to. */
@@ -36,6 +37,8 @@ export function SectionIndex({
   stacked?: boolean;
   /** Which edge the wide-screen rail floats at; left where the content is on the right. */
   side?: "left" | "right";
+  /** Show where you are on the rail ("2 / 5"), for chapters read one at a time. */
+  count?: boolean;
   className?: string;
 }) {
   const { scrollTo } = useSmoothScroll();
@@ -142,6 +145,15 @@ export function SectionIndex({
       data-keep-night={night ? "" : undefined}
       inert={!shown}
     >
+      {/* What the list is, so the names read as chapters to jump between. */}
+      <div aria-hidden="true" className={styles.head}>
+        <span>{label}</span>
+        {count && (
+          <span className={styles.count}>
+            {active + 1} / {items.length}
+          </span>
+        )}
+      </div>
       <ol className={styles.list}>
         {items.map((it, i) => (
           <li key={it.id}>
