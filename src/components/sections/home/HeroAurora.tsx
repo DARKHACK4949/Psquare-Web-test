@@ -16,8 +16,8 @@ import styles from "./HeroAurora.module.css";
 const HeroShader = dynamic(() => import("./HeroShader"), { ssr: false });
 
 /**
- * Dark hero over a live background (WebGL ribbons, or the aura film, that the pointer stirs; three
- * soft CSS bands stand in until it draws, or if WebGL is missing). Headline
+ * Dark hero over a live background (WebGL ribbons, or the aura film, that the pointer stirs; the
+ * plain night shows until it draws, and fades into it). Headline
  * bottom-left, line and actions bottom-right. The headline resolves from blur
  * word by word on load.
  */
@@ -41,11 +41,6 @@ export function HeroAurora({
   return (
     <section data-screen-label="01 Hero" data-noband="" data-nav-dark="" className={styles.hero}>
       <div aria-hidden="true" className={styles.aurora}>
-        <div className={styles.field}>
-          <div className={styles.bandA} />
-          <div className={styles.bandB} />
-          <div className={styles.bandC} />
-        </div>
         {look === "shader" || look === "interstella" ? (
           <HeroShader
             className={styles.shader}
