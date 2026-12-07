@@ -52,7 +52,14 @@ const BEVEL = 0.8;
 const CLASP = 98; // strap end to the slot's centre
 const BAND = 40; // strap width
 
-function roundRect(s: THREE.Shape | THREE.Path, x: number, y: number, w: number, h: number, r: number) {
+function roundRect(
+  s: THREE.Shape | THREE.Path,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+) {
   s.moveTo(x + r, y);
   s.lineTo(x + w - r, y);
   s.quadraticCurveTo(x + w, y, x + w, y + r);
@@ -98,13 +105,18 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     return new THREE.Color(`rgb(${d[0]}, ${d[1]}, ${d[2]})`);
   };
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: true,
+    powerPreference: "high-performance",
+  });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
   const cv = renderer.domElement;
   cv.setAttribute("aria-hidden", "true");
-  cv.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2";
+  cv.style.cssText =
+    "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2";
   section.appendChild(cv);
 
   /* ---------- Light: a studio of strips on black ---------- */
@@ -112,10 +124,19 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
   const scene = new THREE.Scene();
   const studio = new THREE.Scene();
   studio.background = new THREE.Color(0, 0, 0);
-  const strip = (wd: number, ht: number, pos: [number, number, number], k: number, tint = col(c.text)) => {
+  const strip = (
+    wd: number,
+    ht: number,
+    pos: [number, number, number],
+    k: number,
+    tint = col(c.text),
+  ) => {
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(wd, ht),
-      new THREE.MeshBasicMaterial({ color: tint.clone().multiplyScalar(k), side: THREE.DoubleSide }),
+      new THREE.MeshBasicMaterial({
+        color: tint.clone().multiplyScalar(k),
+        side: THREE.DoubleSide,
+      }),
     );
     m.position.set(...pos);
     m.lookAt(0, 0, 0);
@@ -312,6 +333,7 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
   scene.add(card);
 
   /* ---------- The strap ---------- */
+  // Dyed the brand plum, the same in both themes.
 
   const tile = BAND * 5.2; // two diagonals; the pattern repeats exactly
   const weave = document.createElement("canvas");
@@ -321,7 +343,7 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     const g = weave.getContext("2d")!;
     const k = 128 / BAND;
     g.scale(k, k);
-    g.fillStyle = c.night;
+    g.fillStyle = c.plum;
     g.fillRect(0, 0, BAND, tile);
     const step = BAND * 2.6;
     for (let y = -tile, i = 0; y < tile * 2; y += step, i++) {
@@ -337,7 +359,7 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
       g.fill();
       g.restore();
     }
-    g.fillStyle = c.night;
+    g.fillStyle = c.plum;
     for (let y = 0; y < tile; y += 1.4) {
       g.globalAlpha = 0.5;
       g.fillRect(0, y, BAND, 0.45);
@@ -351,13 +373,17 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
   weaveTex.colorSpace = THREE.SRGBColorSpace;
   weaveTex.wrapT = THREE.RepeatWrapping;
   weaveTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  // The dye glows a little on its own, so the strap reads plum under either
+  // theme's studio light (the light theme's studio is lit with dark ink).
   const satin = new THREE.MeshPhysicalMaterial({
     map: weaveTex,
+    emissive: col(c.plum),
+    emissiveIntensity: 0.9,
     roughness: 0.38,
     metalness: 0,
     sheen: 1,
     sheenRoughness: 0.3,
-    sheenColor: col(c.night).lerp(col(c.body), 0.25),
+    sheenColor: col(c.plum).lerp(col(c.body), 0.25),
     side: THREE.DoubleSide,
   });
   const SAMPLES = 90;
@@ -369,8 +395,14 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     strapIdx.push(a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2);
   }
   const strapGeo = new THREE.BufferGeometry();
-  strapGeo.setAttribute("position", new THREE.BufferAttribute(strapPos, 3).setUsage(THREE.DynamicDrawUsage));
-  strapGeo.setAttribute("uv", new THREE.BufferAttribute(strapUv, 2).setUsage(THREE.DynamicDrawUsage));
+  strapGeo.setAttribute(
+    "position",
+    new THREE.BufferAttribute(strapPos, 3).setUsage(THREE.DynamicDrawUsage),
+  );
+  strapGeo.setAttribute(
+    "uv",
+    new THREE.BufferAttribute(strapUv, 2).setUsage(THREE.DynamicDrawUsage),
+  );
   strapGeo.setIndex(strapIdx);
   const strap = new THREE.Mesh(strapGeo, satin);
   strap.frustumCulled = false;
@@ -378,20 +410,28 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
 
   /* ---------- The hardware: cap, fold, D-ring, swivel, lobster clasp ---------- */
 
-  const steel = new THREE.MeshPhysicalMaterial({ color: col(c.body), metalness: 1, roughness: 0.16 });
+  const steel = new THREE.MeshPhysicalMaterial({
+    color: col(c.body),
+    metalness: 1,
+    roughness: 0.16,
+  });
   const capMat = new THREE.MeshPhysicalMaterial({
-    color: col(c.night),
+    color: col(c.plum),
+    emissive: col(c.plum),
+    emissiveIntensity: 0.6,
     metalness: 0.4,
     roughness: 0.5,
     clearcoat: 0.6,
     clearcoatRoughness: 0.3,
   });
   const plainSatin = new THREE.MeshPhysicalMaterial({
-    color: col(c.night),
+    color: col(c.plum),
+    emissive: col(c.plum),
+    emissiveIntensity: 0.9,
     roughness: 0.38,
     sheen: 1,
     sheenRoughness: 0.3,
-    sheenColor: col(c.night).lerp(col(c.body), 0.25),
+    sheenColor: col(c.plum).lerp(col(c.body), 0.25),
   });
   const hw = new THREE.Group();
   scene.add(hw);
@@ -430,7 +470,12 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     const t = (i / 40) * Math.PI;
     dPts.push(new THREE.Vector3(R * Math.cos(t), barY - depthD * Math.sin(t), 0));
   }
-  hw.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(dPts), 48, tube, 12, false), steel));
+  hw.add(
+    new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(dPts), 48, tube, 12, false),
+      steel,
+    ),
+  );
   const bar = new THREE.Mesh(new THREE.CylinderGeometry(tube, tube, R * 2, 12), steel);
   bar.rotation.z = Math.PI / 2;
   bar.position.y = barY;
@@ -472,7 +517,13 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
   ].map(([x, f]) => new THREE.Vector3(x, y0 + f * L, 0));
   claw.add(
     new THREE.Mesh(
-      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(loopPts, true, "centripetal"), 120, loopR, 14, true),
+      new THREE.TubeGeometry(
+        new THREE.CatmullRomCurve3(loopPts, true, "centripetal"),
+        120,
+        loopR,
+        14,
+        true,
+      ),
       steel,
     ),
   );
@@ -598,8 +649,16 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
 
   // A grab: where on the card (in its own x, y from the slot), and its weights
   // over the four points so that pulling that spot turns the card too.
-  let grab: { gx: number; gy: number; id: number; wa: number; wb: number; wl: number; wr: number; k: number } | null =
-    null;
+  let grab: {
+    gx: number;
+    gy: number;
+    id: number;
+    wa: number;
+    wb: number;
+    wl: number;
+    wr: number;
+    k: number;
+  } | null = null;
   let target = { x: 0, y: 0 };
 
   const hold = () => {
@@ -748,7 +807,8 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     inView = true;
   const motion = () => {
     let m = 0;
-    for (const p of [...body4(), rope[N - 1]]) m += Math.abs(p.x - p.px) + Math.abs(p.y - p.py) + Math.abs(p.z - p.pz);
+    for (const p of [...body4(), rope[N - 1]])
+      m += Math.abs(p.x - p.px) + Math.abs(p.y - p.py) + Math.abs(p.z - p.pz);
     return m;
   };
   const frame = (now: number) => {
@@ -807,7 +867,16 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
       wb = -gy / H2,
       wr = gx / w,
       wl = -gx / w;
-    grab = { gx, gy, id: e.pointerId, wa, wb, wl, wr, k: 1 / (wa * wa + wb * wb + wl * wl + wr * wr) };
+    grab = {
+      gx,
+      gy,
+      id: e.pointerId,
+      wa,
+      wb,
+      wl,
+      wr,
+      k: 1 / (wa * wa + wb * wb + wl * wl + wr * wr),
+    };
     target = toWorld(e);
     section.setPointerCapture(e.pointerId);
     section.dataset.grab = "";

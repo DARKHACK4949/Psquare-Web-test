@@ -316,8 +316,22 @@
   overflow: hidden;
   pointer-events: none;
   /* Strongest at the top edge, gone before the links. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 34%, transparent 82%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 34%, transparent 82%);
+  /* It fades in below the page's rounded foot, so the corners the page
+     uncovers as it lifts away show plain footer ground, not a slice of glow. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--r-card) * 2),
+    #000 calc(var(--r-card) * 2 + 16px),
+    #000 34%,
+    transparent 82%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--r-card) * 2),
+    #000 calc(var(--r-card) * 2 + 16px),
+    #000 34%,
+    transparent 82%
+  );
 }
 /* Daylight: the hero's lilac, peach and sky; its multiplied grain. */
 :global(:root[data-theme="light"]) .glow {
@@ -335,7 +349,11 @@
   background:
     radial-gradient(60% 70% at 22% 0%, var(--glow-1) 0%, transparent 100%),
     radial-gradient(55% 75% at 52% 0%, var(--glow-2) 0%, transparent 100%),
-    radial-gradient(60% 70% at 82% 0%, color-mix(in oklch, var(--glow-3) 85%, transparent) 0%, transparent 100%);
+    radial-gradient(
+      60% 70% at 82% 0%,
+      color-mix(in oklch, var(--glow-3) 85%, transparent) 0%,
+      transparent 100%
+    );
 }
 .glow::after {
   content: "";
