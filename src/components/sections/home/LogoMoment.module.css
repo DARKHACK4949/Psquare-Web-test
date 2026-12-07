@@ -83,8 +83,36 @@
   }
 }
 
-/* Theme preview, light: the marks print in ink instead of white. */
+/*
+ * Theme preview, light: the marks print in ink, quieter at rest. The violet
+ * light screened onto paper only greys it, so it steps aside: the cell under
+ * the pointer takes a soft plum tint instead, and its mark comes up to full ink.
+ */
 :global(:root[data-theme="light"]) .img {
   filter: brightness(0);
-  opacity: 0.7;
+  opacity: 0.45;
+}
+:global(:root[data-theme="light"]) .light {
+  display: none;
+}
+.cell {
+  position: relative;
+}
+.cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--plum-tint);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  :global(:root[data-theme="light"]) .cell:hover .img {
+    opacity: 1;
+  }
+  :global(:root[data-theme="light"]) .cell:hover::before {
+    opacity: 1;
+  }
 }

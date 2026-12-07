@@ -407,3 +407,23 @@
     opacity: 0.5;
   }
 }
+
+/*
+ * Theme preview, light: on paper the blurred copies read as smudges, so the
+ * words simply fade in (the sharp copy's own opacity), with no dark shadow;
+ * the veil behind the headline is a wash of paper rather than night.
+ */
+:global(:root[data-theme="light"]) .soft {
+  display: none;
+}
+:global(:root[data-theme="light"]) .h2 {
+  text-shadow: none;
+}
+:global(:root[data-theme="light"]) .veil {
+  background: radial-gradient(
+    ellipse 75% 55% at 50% 50%,
+    color-mix(in srgb, var(--night) 82%, transparent) 0%,
+    color-mix(in srgb, var(--night) 50%, transparent) 50%,
+    transparent 100%
+  );
+}

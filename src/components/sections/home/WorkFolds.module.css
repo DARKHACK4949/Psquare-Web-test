@@ -379,3 +379,8 @@
   margin: 0 0 calc(var(--tabs-h) * -1);
   background: none;
 }
+
+/* Theme preview, light: the paper intro's words fade in without the blurred copy (a smudge on paper). */
+:global(:root[data-theme="light"]) .intro .soft {
+  display: none;
+}

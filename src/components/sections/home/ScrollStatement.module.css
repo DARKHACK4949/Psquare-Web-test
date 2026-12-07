@@ -67,3 +67,8 @@
     min-height: 100svh;
   }
 }
+
+/* Theme preview, light: on paper the blurred copy reads as a grey smudge; the words just fade in. */
+:global(:root[data-theme="light"]) .soft {
+  display: none;
+}
