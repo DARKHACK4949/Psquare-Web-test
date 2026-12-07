@@ -112,6 +112,11 @@
 .accept:active {
   transform: scale(0.97);
 }
+/* Daylight: the night text token turns to ink, so take the nav's plum CTA instead of a black pill. */
+:global(:root[data-theme="light"]) .accept {
+  background: var(--plum);
+  color: var(--paper);
+}
 .decline:focus-visible,
 .accept:focus-visible,
 .text a:focus-visible {
