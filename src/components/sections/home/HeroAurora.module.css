@@ -61,12 +61,21 @@
   opacity: 0.55;
 }
 /*
- * Light theme: no melt. The pastel hero ends on a clean edge and the dark
- * showreel starts right under it; any fade from pastel to night reads as a
- * muddy band.
+ * Light theme: the daylight reel sits on paper, so the pastel melts into the
+ * paper the same way (night is paper here), over a slightly longer run so
+ * the colour thins out rather than stopping.
  */
 :global(:root[data-theme="light"]) .aurora::after {
-  content: none;
+  z-index: 2;
+  background: linear-gradient(
+    to top,
+    var(--night) 0%,
+    color-mix(in srgb, var(--night) 88%, transparent) 10%,
+    color-mix(in srgb, var(--night) 60%, transparent) 21%,
+    color-mix(in srgb, var(--night) 28%, transparent) 33%,
+    color-mix(in srgb, var(--night) 8%, transparent) 42%,
+    transparent 50%
+  );
 }
 /* The ShaderGradient trial: fills the hero. */
 .shader {
