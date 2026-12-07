@@ -242,7 +242,6 @@
   color: var(--night-muted);
 }
 
-
 /* Once the 3D badge is up it is the one you see and hold; the printed card
    stays in the page, unseen, for screen readers. */
 .section[data-three] .card,
@@ -261,4 +260,18 @@
 }
 .inner {
   z-index: 1;
+}
+
+/* Light theme: the chosen team is plum like the site's other selections, not an ink pill. */
+:global(:root[data-theme="light"]) .team[aria-pressed="true"] {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: var(--paper);
+}
+:global(:root[data-theme="light"]) .team:hover {
+  border-color: var(--plum);
+  color: var(--plum);
+}
+:global(:root[data-theme="light"]) .team[aria-pressed="true"]:hover {
+  color: var(--paper);
 }

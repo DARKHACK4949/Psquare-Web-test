@@ -31,7 +31,8 @@ export function CareersLife({
     const items = Array.from(list.current!.children) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setOn(items.indexOf(e.target as HTMLElement));
+        for (const e of entries)
+          if (e.isIntersecting) setOn(items.indexOf(e.target as HTMLElement));
       },
       { rootMargin: "-48% 0px -48% 0px" },
     );
@@ -40,7 +41,12 @@ export function CareersLife({
   }, []);
 
   return (
-    <section data-screen-label="03 Life at PSQUARE" data-noband="" data-nav-dark="" className={styles.section}>
+    <section
+      data-screen-label="03 Life at PSQUARE"
+      data-noband=""
+      data-nav-dark=""
+      className={styles.section}
+    >
       <div className={styles.head}>
         <h2 className={styles.h2} aria-label={title.join(" ")}>
           <span>{title[0]}</span> <span className={styles.dim}>{title.slice(1).join(" ")}</span>

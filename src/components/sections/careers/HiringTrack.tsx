@@ -12,7 +12,15 @@ type Step = { t: string; when: string; d: string };
  * the last (scaleX, or scaleY on phones), and each stop and its words light
  * as the line reaches them. Reduced motion: all of it, drawn.
  */
-export function HiringTrack({ title, lead, steps }: { title: string[]; lead: string; steps: Step[] }) {
+export function HiringTrack({
+  title,
+  lead,
+  steps,
+}: {
+  title: string[];
+  lead: string;
+  steps: Step[];
+}) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -29,7 +37,12 @@ export function HiringTrack({ title, lead, steps }: { title: string[]; lead: str
           gsap.set(stops, { opacity: 0.3 });
           const tl = gsap.timeline({
             defaults: { ease: "none" },
-            scrollTrigger: { trigger: el.querySelector("[data-t=track]"), start: "top 75%", end: "bottom 45%", scrub: 0.5 },
+            scrollTrigger: {
+              trigger: el.querySelector("[data-t=track]"),
+              start: "top 75%",
+              end: "bottom 45%",
+              scrub: 0.5,
+            },
           });
           tl.to(fill, wide ? { scaleX: 1, duration: 1 } : { scaleY: 1, duration: 1 }, 0);
           stops.forEach((s, i) => {
@@ -43,7 +56,13 @@ export function HiringTrack({ title, lead, steps }: { title: string[]; lead: str
   );
 
   return (
-    <section ref={root} data-screen-label="06 Hiring process" data-noband="" data-nav-dark="" className={styles.section}>
+    <section
+      ref={root}
+      data-screen-label="06 Hiring process"
+      data-noband=""
+      data-nav-dark=""
+      className={styles.section}
+    >
       <div className={styles.head}>
         <h2 className={styles.h2} aria-label={title.join(" ")}>
           <span>{title[0]}</span> <span className={styles.dim}>{title.slice(1).join(" ")}</span>

@@ -58,6 +58,16 @@ export function CareersBadge({
     if (gl) sec.dataset.pending = "";
     const css = getComputedStyle(sec);
     const tok = (n: string) => css.getPropertyValue(n).trim();
+    // The night palette, whatever the theme: a probe that keeps it.
+    const probe = document.createElement("span");
+    probe.dataset.keepNight = "";
+    sec.appendChild(probe);
+    const nightCss = getComputedStyle(probe);
+    const night = {
+      light: nightCss.getPropertyValue("--night-text").trim(),
+      metal: nightCss.getPropertyValue("--night-body").trim(),
+    };
+    probe.remove();
     const mount = async () => {
       if (started) return;
       started = true;
@@ -79,6 +89,8 @@ export function CareersBadge({
             body: tok("--night-body"),
             muted: tok("--night-muted"),
             plum: tok("--plum"),
+            light: night.light,
+            metal: night.metal,
             displayFont: tok("--font-display"),
             sansFont: tok("--font-sans"),
           },
@@ -113,7 +125,13 @@ export function CareersBadge({
   }, []);
 
   return (
-    <section ref={section} data-screen-label="04 Your badge" data-noband="" data-nav-dark="" className={styles.section}>
+    <section
+      ref={section}
+      data-screen-label="04 Your badge"
+      data-noband=""
+      data-nav-dark=""
+      className={styles.section}
+    >
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h2 className={styles.h2}>
@@ -147,8 +165,20 @@ export function CareersBadge({
           >
             <div className={styles.face}>
               <div className={styles.art} aria-hidden="true">
-                <Image src="/media/company/hero-light-top.webp" alt="" fill sizes="320px" className={styles.artImg} />
-                <Image src="/media/company/hero-light-bottom.webp" alt="" fill sizes="320px" className={styles.artImg} />
+                <Image
+                  src="/media/company/hero-light-top.webp"
+                  alt=""
+                  fill
+                  sizes="320px"
+                  className={styles.artImg}
+                />
+                <Image
+                  src="/media/company/hero-light-bottom.webp"
+                  alt=""
+                  fill
+                  sizes="320px"
+                  className={styles.artImg}
+                />
               </div>
               <span aria-hidden="true" className={styles.slot} />
               <div className={styles.brand} aria-hidden="true">

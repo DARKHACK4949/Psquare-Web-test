@@ -39,7 +39,11 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to top, color-mix(in srgb, var(--night) 70%, transparent), transparent 40%);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--night) 70%, transparent),
+    transparent 40%
+  );
   transition: opacity var(--t-move) var(--ease);
 }
 .card[data-playing] .shade {
@@ -202,4 +206,10 @@
   .people {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Light theme: the play button is plum like the site's other calls to action. */
+:global(:root[data-theme="light"]) .playIcon {
+  background: var(--plum);
+  color: var(--paper);
 }

@@ -28,6 +28,9 @@ export type Palette = {
   body: string;
   muted: string;
   plum: string;
+  /** The studio's light and the metal: always the night palette's, so the strap and hardware look the same in both themes. */
+  light: string;
+  metal: string;
   displayFont: string;
   sansFont: string;
 };
@@ -129,7 +132,7 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     ht: number,
     pos: [number, number, number],
     k: number,
-    tint = col(c.text),
+    tint = col(c.light),
   ) => {
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(wd, ht),
@@ -146,11 +149,11 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
   strip(2.2, 14, [-9, 1, 4], 3.2); // a tall strip to the left
   strip(1.2, 14, [9, 0, 2], 2.4); // a thinner one to the right
   strip(8, 2.5, [2, 6, 10], 2.6); // in front and above, for the face
-  strip(10, 3, [0, -4, -9], 1.2, col(c.plum).lerp(col(c.text), 0.35)); // a plum glow behind
+  strip(10, 3, [0, -4, -9], 1.2, col(c.plum).lerp(col(c.light), 0.35)); // a plum glow behind
   const pmrem = new THREE.PMREMGenerator(renderer);
   const env = pmrem.fromScene(studio, 0.02).texture;
   scene.environment = env;
-  const key = new THREE.DirectionalLight(col(c.text), 0.6);
+  const key = new THREE.DirectionalLight(col(c.light), 0.6);
   key.position.set(-300, 500, 600);
   scene.add(key);
 
@@ -349,7 +352,7 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     for (let y = -tile, i = 0; y < tile * 2; y += step, i++) {
       g.save();
       g.globalAlpha = i % 2 ? 0.07 : 0.035;
-      g.fillStyle = c.text;
+      g.fillStyle = c.light;
       g.beginPath();
       g.moveTo(0, y);
       g.lineTo(BAND, y + BAND * 0.75);
@@ -365,7 +368,7 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
       g.fillRect(0, y, BAND, 0.45);
     }
     g.globalAlpha = 0.12;
-    g.fillStyle = c.text;
+    g.fillStyle = c.light;
     g.fillRect(0.6, 0, 0.7, tile);
     g.fillRect(BAND - 1.3, 0, 0.7, tile);
   }
@@ -373,17 +376,13 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
   weaveTex.colorSpace = THREE.SRGBColorSpace;
   weaveTex.wrapT = THREE.RepeatWrapping;
   weaveTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  // The dye glows a little on its own, so the strap reads plum under either
-  // theme's studio light (the light theme's studio is lit with dark ink).
   const satin = new THREE.MeshPhysicalMaterial({
     map: weaveTex,
-    emissive: col(c.plum),
-    emissiveIntensity: 0.9,
     roughness: 0.38,
     metalness: 0,
     sheen: 1,
     sheenRoughness: 0.3,
-    sheenColor: col(c.plum).lerp(col(c.body), 0.25),
+    sheenColor: col(c.plum).lerp(col(c.metal), 0.25),
     side: THREE.DoubleSide,
   });
   const SAMPLES = 90;
@@ -411,14 +410,12 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
   /* ---------- The hardware: cap, fold, D-ring, swivel, lobster clasp ---------- */
 
   const steel = new THREE.MeshPhysicalMaterial({
-    color: col(c.body),
+    color: col(c.metal),
     metalness: 1,
     roughness: 0.16,
   });
   const capMat = new THREE.MeshPhysicalMaterial({
     color: col(c.plum),
-    emissive: col(c.plum),
-    emissiveIntensity: 0.6,
     metalness: 0.4,
     roughness: 0.5,
     clearcoat: 0.6,
@@ -426,12 +423,10 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
   });
   const plainSatin = new THREE.MeshPhysicalMaterial({
     color: col(c.plum),
-    emissive: col(c.plum),
-    emissiveIntensity: 0.9,
     roughness: 0.38,
     sheen: 1,
     sheenRoughness: 0.3,
-    sheenColor: col(c.plum).lerp(col(c.body), 0.25),
+    sheenColor: col(c.plum).lerp(col(c.metal), 0.25),
   });
   const hw = new THREE.Group();
   scene.add(hw);
