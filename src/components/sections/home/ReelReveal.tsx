@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/motion";
 import type { showreel as ShowreelContent } from "@/content/home/preview";
+import { useTheme } from "@/components/ui/ThemeToggle";
 import { Showreel, reelBoxFrom, type ReelBox } from "./Showreel";
 import styles from "./ReelReveal.module.css";
 
@@ -18,12 +19,17 @@ const PHONE = "(max-width: 899px)";
  * loops silently and only while on screen; "Play with sound" in its corner
  * (or a click anywhere on it) opens the cut with music and voice in the
  * player. Phones and reduced motion get the card at its full size.
+ *
+ * Theme preview, light: the daylight cut of the reel plays instead, on the
+ * page's own paper rather than the night.
  */
 export function ReelReveal({ reel }: { reel: typeof ShowreelContent }) {
   const root = useRef<HTMLElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [box, setBox] = useState<ReelBox | null>(null);
+  const day = useTheme() === "light";
+  const cut = day ? reel.light : reel;
 
   const open = useCallback(() => {
     if (!card.current) return;
@@ -48,7 +54,8 @@ export function ReelReveal({ reel }: { reel: typeof ShowreelContent }) {
     );
     io.observe(v);
     return () => io.disconnect();
-  }, []);
+    // A new cut (the theme switched) is a new <video>: watch that one.
+  }, [day]);
 
   useGSAP(
     () => {
@@ -109,26 +116,27 @@ export function ReelReveal({ reel }: { reel: typeof ShowreelContent }) {
       ref={root}
       data-screen-label="02 Showreel"
       data-noband=""
-      data-nav-dark="always"
-      data-keep-night=""
+      data-nav-dark={day ? undefined : "always"}
+      data-keep-night={day ? undefined : ""}
       aria-label={reel.eyebrow}
       className={styles.root}
     >
       <div ref={card} className={styles.card}>
         <video
+          key={day ? "day" : "night"}
           ref={video}
           muted
           loop
           playsInline
           preload="metadata"
-          poster={reel.video.poster}
+          poster={cut.video.poster}
           aria-label={reel.label}
           className={styles.video}
         >
-          <source src={reel.video.phone.webm} type="video/webm" media={PHONE} />
-          <source src={reel.video.phone.mp4} type="video/mp4" media={PHONE} />
-          <source src={reel.video.webm} type="video/webm" />
-          <source src={reel.video.mp4} type="video/mp4" />
+          <source src={cut.video.phone.webm} type="video/webm" media={PHONE} />
+          <source src={cut.video.phone.mp4} type="video/mp4" media={PHONE} />
+          <source src={cut.video.webm} type="video/webm" />
+          <source src={cut.video.mp4} type="video/mp4" />
         </video>
 
         {/* The whole card opens the player; the corner button is its visible, focusable handle. */}
@@ -140,7 +148,7 @@ export function ReelReveal({ reel }: { reel: typeof ShowreelContent }) {
         </button>
       </div>
 
-      {box && <Showreel box={box} src={reel.sound} poster={reel.video.poster} onClose={close} />}
+      {box && <Showreel box={box} src={cut.sound} poster={cut.video.poster} onClose={close} />}
     </section>
   );
 }

@@ -32,6 +32,19 @@ export const showreel = {
   },
   /** The cut with music, sound design and voice-over, opened in the player. */
   sound: "/media/home/showreel-sound-2.mp4",
+  /** Theme preview, light: the same reel made in daylight colours. */
+  light: {
+    video: {
+      webm: "/media/home/showreel-light.webm",
+      mp4: "/media/home/showreel-light.mp4",
+      poster: "/media/home/showreel-light-poster.jpg",
+      phone: {
+        webm: "/media/home/showreel-light-m.webm",
+        mp4: "/media/home/showreel-light-m.mp4",
+      },
+    },
+    sound: "/media/home/showreel-light-sound.mp4",
+  },
 };
 
 export const workIntro = "Built for real work.";
