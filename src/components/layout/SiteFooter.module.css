@@ -273,98 +273,115 @@
 }
 
 /*
- * The invitation every page ends on. On the homepage (`.withFilm`), behind it,
- * the full width of the screen, the glass film assembling the PSQUARE mark on
- * the right. The film melts into the night at every edge.
+ * The homepage's ending: the invitation, centred, under a band of the hero's
+ * light that comes down from the footer's top edge and melts out below the
+ * title, with the hero's film grain over it. One continuous gradient (wide,
+ * overlapping ellipses, so no blob edges), drifting slowly, transform only.
  */
 .invite {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
-  justify-content: flex-end;
-  padding: clamp(40px, 4vw, 72px) 0 clamp(28px, 3vw, 48px);
-}
-/* Tall enough for the film, short enough that the whole footer fits the screen. */
-.withFilm {
-  min-height: min(36vw, 46svh);
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  padding: clamp(104px, 10vw, 160px) 0 clamp(56px, 5vw, 80px);
 }
 .night .card > .invite {
   z-index: 1;
 }
-.film {
+.glow {
+  --glow-1: var(--aurora-a);
+  --glow-2: var(--aurora-c);
+  --glow-3: var(--shader-3);
+  /* Night grain: fine pale specks, as the hero shader's. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-blend: overlay;
+  --grain-opacity: 0.22;
   position: absolute;
   z-index: -1;
   top: 0;
-  bottom: 0;
   left: 50%;
   width: 100vw;
+  height: 100%;
   translate: -50% 0;
   overflow: hidden;
   pointer-events: none;
-  /* The film fades in at its top and out at its foot, leaving no edge. */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 92%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 92%);
+  /* Strongest at the top edge, gone before the links. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 34%, transparent 82%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 34%, transparent 82%);
 }
-.video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 80% 50%;
+/* Daylight: the hero's lilac, peach and sky; its multiplied grain. */
+:global(:root[data-theme="light"]) .glow {
+  --glow-1: var(--glow-lilac);
+  --glow-2: var(--glow-peach);
+  --glow-3: var(--glow-sky);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.5 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-blend: multiply;
+  --grain-opacity: 0.42;
 }
-.film::after {
+.glow::before {
   content: "";
   position: absolute;
-  z-index: 1;
-  inset: -1px 0;
-  background: linear-gradient(
-    to right,
-    var(--night) 10%,
-    color-mix(in srgb, var(--night) 60%, transparent) 40%,
-    transparent 70%
-  );
+  inset: -20% -10% 0;
+  background:
+    radial-gradient(60% 70% at 22% 0%, var(--glow-1) 0%, transparent 100%),
+    radial-gradient(55% 75% at 52% 0%, var(--glow-2) 0%, transparent 100%),
+    radial-gradient(60% 70% at 82% 0%, color-mix(in oklch, var(--glow-3) 85%, transparent) 0%, transparent 100%);
+  will-change: transform;
+}
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  mix-blend-mode: var(--grain-blend);
+  opacity: var(--grain-opacity);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glow::before {
+    animation: glow-drift 26s ease-in-out infinite alternate;
+  }
+}
+@keyframes glow-drift {
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+  }
 }
 @media (max-width: 899px) {
-  .invite {
-    min-height: 120svw;
-  }
-  .video {
-    object-position: 50% 30%;
-  }
-  .film::after {
-    background: linear-gradient(to bottom, var(--night) 0%, transparent 25%, color-mix(in srgb, var(--night) 70%, transparent) 70%, var(--night) 100%);
+  .glow::before {
+    inset: -10% -40% 0;
   }
 }
 .inviteTitle {
   margin: 0;
-  max-width: 12ch;
+  max-width: 14ch;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h1);
   line-height: var(--lh-display);
   letter-spacing: var(--ls-display);
+  text-wrap: balance;
   color: var(--ink);
 }
 .inviteQuiet {
   color: var(--muted);
 }
-.inviteSide {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-/* The light button keeps dark ink here (this footer re-points plum to its pale accent). */
-.inviteSide a,
-.inviteSide a:hover {
-  color: var(--night);
-}
 .inviteLead {
   margin: 0;
-  max-width: 46ch;
+  max-width: 44ch;
+  text-wrap: balance;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
   color: var(--body);
+}
+.inviteCta {
+  margin-top: 8px;
+}
+/* The light button keeps dark ink here (this footer re-points plum to its pale accent). */
+.invite .inviteCta,
+.invite .inviteCta:hover {
+  color: var(--night);
 }
 
 .night .card > * {
@@ -372,15 +389,7 @@
   z-index: 1;
 }
 
-/*
- * Theme preview, light: the footer turns to paper and its mark to ink. The
- * glass film (violet light on black) is inverted to lavender on white and
- * multiplied into the paper, as the hero film is.
- */
+/* Theme preview, light: the footer turns to paper and its mark to ink. */
 :global(:root[data-theme="light"]) .footer .brand img {
   filter: brightness(0);
-}
-:global(:root[data-theme="light"]) .video {
-  filter: var(--glow-film);
-  mix-blend-mode: multiply;
 }

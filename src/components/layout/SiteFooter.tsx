@@ -11,21 +11,8 @@ import { CONTACT_EMAIL, isBuilt, routesFor, social } from "@/lib/site";
 import { REGIONS, regionPath, regions, type Region } from "@/lib/region";
 import { ButtonLink } from "@/components/ui/Button";
 import { homeContent } from "@/content/home";
-import { LoopVideo } from "@/components/sections/about/LoopVideo";
 import { FooterReveal } from "./FooterReveal";
 import styles from "./SiteFooter.module.css";
-
-/** The glass film: the PSQUARE mark assembling in light, behind the invitation. */
-const glass = {
-  webm: "/media/home/close-film-2.webm",
-  mp4: "/media/home/close-film-2.mp4",
-  poster: "/media/home/close-film-2-poster.jpg",
-  // Phones and portrait tablets: the 9:16 cut of the same film.
-  phone: {
-    webm: "/media/home/close-film-2-m.webm",
-    mp4: "/media/home/close-film-2-m.mp4",
-  },
-};
 
 const SOCIAL_ICONS = {
   linkedin: LinkedinLogo,
@@ -55,8 +42,8 @@ function footerLinks(region: Region) {
 /**
  * `tone="night"`: the footer continues the homepage's dark closing section:
  * no white card, light ink, the white mark.
- * `closing`: the homepage's ending, the invitation to start a project with the
- * glass film behind it. Other pages go straight from their content to the links.
+ * `closing`: the homepage's ending, the invitation to start a project under a
+ * glow of the hero's light. Other pages go straight from their content to the links.
  */
 export function SiteFooter({
   region,
@@ -78,35 +65,28 @@ export function SiteFooter({
     >
       <div aria-hidden="true" data-f="shade" className={styles.shade} />
       <FooterReveal className={styles.card}>
-        {/* The homepage ends on the invitation, the glass film behind it. */}
+        {/*
+         * The homepage ends on the invitation, centred under a band of the
+         * hero's light coming down from the top edge: the page opens and
+         * closes on the same glow.
+         */}
         {closing && (
-          <div className={`${styles.invite} ${styles.withFilm}`}>
-            {tone === "night" && (
-              <div aria-hidden="true" className={styles.film}>
-                <LoopVideo
-                  src={glass}
-                  phoneQuery="(max-width: 899px) and (orientation: portrait)"
-                  className={styles.video}
-                />
-              </div>
-            )}
+          <div className={styles.invite}>
+            <div aria-hidden="true" className={styles.glow} />
             <h2 className={styles.inviteTitle} aria-label={invite.title.join(" ")}>
               <span>{invite.title[0]}</span>{" "}
               <span className={styles.inviteQuiet}>{invite.title[1]}</span>
             </h2>
-            <div className={styles.inviteSide}>
-              <p className={styles.inviteLead}>{invite.lead}</p>
-              <div>
-                <ButtonLink
-                  href={invite.cta.href}
-                  tone="light"
-                  arrow
-                  data-track="cta_book_demo_click"
-                >
-                  {invite.cta.label}
-                </ButtonLink>
-              </div>
-            </div>
+            <p className={styles.inviteLead}>{invite.lead}</p>
+            <ButtonLink
+              href={invite.cta.href}
+              tone="light"
+              arrow
+              data-track="cta_book_demo_click"
+              className={styles.inviteCta}
+            >
+              {invite.cta.label}
+            </ButtonLink>
           </div>
         )}
         <div className={styles.top}>
