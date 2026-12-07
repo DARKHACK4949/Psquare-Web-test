@@ -34,7 +34,7 @@
     transparent 36%
   );
 }
-/* The ribbon field fades in over the night once its first frame is drawn. */
+/* The live field takes over from the film at once when its first frame is drawn: no fade. */
 .ribbons {
   position: absolute;
   inset: 0;
@@ -42,7 +42,6 @@
   height: 100%;
   display: block;
   opacity: 0;
-  transition: opacity 1.2s var(--ease);
 }
 .ribbons[data-ready] {
   opacity: 1;
@@ -69,15 +68,10 @@
 :global(:root[data-theme="light"]) .aurora::after {
   content: none;
 }
-/* The ShaderGradient trial: fills the hero, fading in once it draws. */
+/* The ShaderGradient trial: fills the hero. */
 .shader {
   position: absolute;
   inset: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .shader {
-    animation: fade 1.4s var(--ease) both;
-  }
 }
 /* The hero film itself: shows on its own until the WebGL pass takes over (or without it). */
 .filmVideo {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
 import type { VideoSrc } from "@/content/about";
 import { prefersReducedMotion } from "@/lib/motion";
 
@@ -75,6 +76,8 @@ export function HeroFilm({
   videoClassName?: string;
   canvasClassName?: string;
 }) {
+  // The poster is the first thing painted on every load: fetch it before anything else.
+  preload(film.poster, { as: "image", fetchPriority: "high" });
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
