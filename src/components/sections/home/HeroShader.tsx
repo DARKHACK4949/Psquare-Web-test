@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useThree } from "@react-three/fiber";
 import { ShaderGradient, ShaderGradientCanvas } from "@shadergradient/react";
 import { THEME_EVENT } from "@/components/ui/ThemeToggle";
 
@@ -77,6 +78,19 @@ const SCENES = {
 
 export type ShaderScene = keyof typeof SCENES;
 
+/**
+ * Stops the render loop while the hero is off screen and restarts it on
+ * return. The canvas itself stays mounted (see below), so this is what keeps
+ * it from drawing a full-screen shader the whole time the page is read.
+ */
+function Pause({ paused }: { paused: boolean }) {
+  const setFrameloop = useThree((s) => s.setFrameloop);
+  useEffect(() => {
+    setFrameloop(paused ? "never" : "always");
+  }, [paused, setFrameloop]);
+  return null;
+}
+
 export default function HeroShader({
   className,
   scene = "plane",
@@ -87,6 +101,18 @@ export default function HeroShader({
   const key = useSyncExternalStore(subscribe, read, () => "");
   // Daylight drifts a little faster: pale colours hide motion that dark shows.
   const light = useSyncExternalStore(subscribe, isLight, () => false);
+  const box = useRef<HTMLDivElement>(null);
+  const [onScreen, setOnScreen] = useState(true);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    // Wakes a little before the hero is back in view, so it is already moving.
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), {
+      rootMargin: "300px 0px",
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [key]);
   if (!key) return null;
   const { brightness, ...base } = SCENES[scene];
   const parts = key.split(" ");
@@ -95,26 +121,24 @@ export default function HeroShader({
   return (
     // lazyLoad off: by default the canvas is torn down whenever the hero scrolls
     // out of view and rebuilt on return, and the rebuilt one comes back grey.
-    <ShaderGradientCanvas
-      className={className}
-      pointerEvents="none"
-      pixelDensity={1}
-      fov={45}
-      lazyLoad={false}
-    >
-      <ShaderGradient
-        control="props"
-        {...base}
-        uSpeed={light ? base.uSpeed * 1.5 : base.uSpeed}
-        animate={still() ? "off" : "on"}
-        uTime={0}
-        color1={c1}
-        color2={c2}
-        color3={c3}
-        lightType="3d"
-        brightness={light ? brightness.light : brightness.dark}
-        grain={light ? "off" : "on"}
-      />
-    </ShaderGradientCanvas>
+    // Instead it stays mounted and Pause stops its render loop off screen.
+    <div ref={box} className={className}>
+      <ShaderGradientCanvas pointerEvents="none" pixelDensity={1} fov={45} lazyLoad={false}>
+        <Pause paused={!onScreen} />
+        <ShaderGradient
+          control="props"
+          {...base}
+          uSpeed={light ? base.uSpeed * 1.5 : base.uSpeed}
+          animate={still() ? "off" : "on"}
+          uTime={0}
+          color1={c1}
+          color2={c2}
+          color3={c3}
+          lightType="3d"
+          brightness={light ? brightness.light : brightness.dark}
+          grain={light ? "off" : "on"}
+        />
+      </ShaderGradientCanvas>
+    </div>
   );
 }

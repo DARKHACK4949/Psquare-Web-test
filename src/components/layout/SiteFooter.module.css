@@ -44,6 +44,12 @@
   padding-top: clamp(28px, 3vw, 44px);
   border-top: 1px solid var(--night-line);
 }
+/* Short laptop screens: a little less air, so the closing footer still fits whole. */
+@media (max-height: 800px) {
+  .night .card {
+    gap: 24px;
+  }
+}
 
 .card {
   display: flex;
@@ -276,7 +282,8 @@
  * The homepage's ending: the invitation, centred, under a band of the hero's
  * light that comes down from the footer's top edge and melts out below the
  * title, with the hero's film grain over it. One continuous gradient (wide,
- * overlapping ellipses, so no blob edges), drifting slowly, transform only.
+ * overlapping ellipses, so no blob edges), held still: the hero already moves,
+ * and a drifting layer under the grain repaints every frame.
  */
 .invite {
   position: relative;
@@ -284,8 +291,9 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 20px;
-  padding: clamp(104px, 10vw, 160px) 0 clamp(56px, 5vw, 80px);
+  gap: 16px;
+  /* Sized to the screen's height: the whole footer must fit for the lift-away reveal. */
+  padding: clamp(48px, 9svh, 120px) 0 clamp(24px, 3svh, 48px);
 }
 .night .card > .invite {
   z-index: 1;
@@ -328,7 +336,6 @@
     radial-gradient(60% 70% at 22% 0%, var(--glow-1) 0%, transparent 100%),
     radial-gradient(55% 75% at 52% 0%, var(--glow-2) 0%, transparent 100%),
     radial-gradient(60% 70% at 82% 0%, color-mix(in oklch, var(--glow-3) 85%, transparent) 0%, transparent 100%);
-  will-change: transform;
 }
 .glow::after {
   content: "";
@@ -337,16 +344,6 @@
   background-image: var(--grain);
   mix-blend-mode: var(--grain-blend);
   opacity: var(--grain-opacity);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .glow::before {
-    animation: glow-drift 26s ease-in-out infinite alternate;
-  }
-}
-@keyframes glow-drift {
-  to {
-    transform: translate3d(4%, 3%, 0) scale(1.06);
-  }
 }
 @media (max-width: 899px) {
   .glow::before {
