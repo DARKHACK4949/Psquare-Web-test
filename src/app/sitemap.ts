@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/site";
 
 const abs = (p: string) => `${SITE_URL}${p === "/" ? "" : p}`;
 
-/** Pages that exist once; their Canada copies point canonical at these. */
+/** Pages that exist once; their North America copies point canonical at these. */
 const globalOnly = [
   { path: "/careers", priority: 0.6 },
   { path: "/privacy", priority: 0.3 },

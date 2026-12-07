@@ -4,9 +4,9 @@ import * as s from "./shared";
 
 export const caHome = (r: Routes): HomeContent => ({
   meta: {
-    title: "PSQUARE COMPANY Canada | Software built around the way your business works",
+    title: "PSQUARE COMPANY North America | Software built around the way your business works",
     description:
-      "Focused platforms and custom systems for field service, architecture and real estate teams in Canada. Book a demo with PSQUARE COMPANY.",
+      "Focused platforms and custom systems for field service, architecture and real estate teams in North America. Book a demo with PSQUARE COMPANY.",
   },
   hero: {
     lines: ["Software built around", "the way your business", "works."],

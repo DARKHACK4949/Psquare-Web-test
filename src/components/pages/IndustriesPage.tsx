@@ -29,7 +29,7 @@ export function industriesMetadata(region: Region): Metadata {
 }
 
 /**
- * The Industries page (/industries and /ca/industries), in the dark design:
+ * The Industries page (/industries and /na/industries), in the dark design:
  * a hero with the index of industries, one held chapter per industry (its
  * film, its problem, and the workflow filling in as the page scrolls), and
  * the invitation for every other sector over the brand gradient.

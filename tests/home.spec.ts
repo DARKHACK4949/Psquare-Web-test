@@ -1,7 +1,7 @@
 import { test, expect } from "./fixtures";
 
-test("Canada homepage renders every section", async ({ page }) => {
-  await page.goto("/ca");
+test("North America homepage renders every section", async ({ page }) => {
+  await page.goto("/na");
   await expect(page).toHaveTitle(/Software built around the way your business works/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en-CA");
   await expect(
@@ -49,13 +49,13 @@ test("Global homepage renders every section", async ({ page }) => {
   }
   await expect(page.locator('link[rel="alternate"][hreflang="en-CA"]')).toHaveAttribute(
     "href",
-    /\/ca$/,
+    /\/na$/,
   );
 });
 
 for (const [base, label] of [
   ["", "Start a project"],
-  ["/ca", "Book a demo"],
+  ["/na", "Book a demo"],
 ] as const) {
   test(`every ${label} CTA routes to the ${base || "global"} contact page`, async ({ page }) => {
     await page.goto(base || "/");
@@ -74,8 +74,8 @@ test("footer region switcher links to the same page in the other edition", async
   await page.goto("/start-a-project");
   const regions = page.getByRole("navigation", { name: "Region" });
   await expect(regions.getByText("Global")).toHaveAttribute("aria-current", "true");
-  await regions.getByRole("link", { name: "Canada" }).click();
-  await expect(page).toHaveURL(/\/ca\/start-a-project$/);
+  await regions.getByRole("link", { name: "North America" }).click();
+  await expect(page).toHaveURL(/\/na\/start-a-project$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en-CA");
 });
 
@@ -156,7 +156,7 @@ test("desktop nav shows Home and Company", async ({ page, isMobile }) => {
   }
 });
 
-for (const base of ["", "/ca"]) {
+for (const base of ["", "/na"]) {
   test(`${base || "global"} device wall sits between the hero and the next section`, async ({
     page,
   }) => {
@@ -213,7 +213,7 @@ test("device wall scrolls at the page's pace on the dark page", async ({ page })
 
 for (const [base, first] of [
   ["", "Elevator services"],
-  ["/ca", "Field service management"],
+  ["/na", "Field service management"],
 ] as const) {
   test(`${base || "global"} industries page lists every industry with its workflow`, async ({
     page,
@@ -226,3 +226,10 @@ for (const [base, first] of [
     await expect(page.locator("section[id] ol li").first()).toBeAttached();
   });
 }
+
+test("old /ca links redirect to the North America edition", async ({ page }) => {
+  await page.goto("/ca/about");
+  await expect(page).toHaveURL(/\/na\/about$/);
+  await page.goto("/ca");
+  await expect(page).toHaveURL(/\/na$/);
+});

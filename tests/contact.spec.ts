@@ -2,7 +2,7 @@ import { test, expect } from "./fixtures";
 
 test.describe("Start a project", () => {
   test("validation errors appear on submit, not while typing", async ({ page }) => {
-    await page.goto("/ca/start-a-project");
+    await page.goto("/na/start-a-project");
     await page.getByLabel("Full name").fill("A");
     await expect(page.locator("form").getByRole("alert")).toHaveCount(0);
     await page.getByLabel("Full name").fill("");
@@ -14,7 +14,7 @@ test.describe("Start a project", () => {
   });
 
   test("deep link pre-selects products and the product", async ({ page }) => {
-    await page.goto("/ca/start-a-project#sline-sales");
+    await page.goto("/na/start-a-project#sline-sales");
     await expect(page.getByRole("radio", { name: /Our products|Products/ })).toHaveAttribute(
       "aria-checked",
       "true",
@@ -27,7 +27,7 @@ test.describe("Start a project", () => {
   });
 
   test("changing the type updates the hash and the copy", async ({ page }) => {
-    await page.goto("/ca/start-a-project");
+    await page.goto("/na/start-a-project");
     await page.getByRole("radio", { name: /Software consultancy|Consultancy/ }).click();
     await expect(page).toHaveURL(/#consulting$/);
     await expect(page.getByLabel(/What should we help you think through/)).toBeVisible();
@@ -36,7 +36,7 @@ test.describe("Start a project", () => {
   });
 
   test("products need at least one pick", async ({ page }) => {
-    await page.goto("/ca/start-a-project#products");
+    await page.goto("/na/start-a-project#products");
     await page.getByLabel("Full name").fill("Avery Chen");
     await page.getByLabel("Work email").fill("avery@example.ca");
     await page
@@ -52,7 +52,7 @@ test.describe("Start a project", () => {
       body = route.request().postData() ?? "";
       await route.fulfill({ status: 200, json: { ok: true } });
     });
-    await page.goto("/ca/start-a-project");
+    await page.goto("/na/start-a-project");
     await page.getByLabel("Full name").fill("Avery Chen");
     await page.getByLabel("Work email").fill("avery@example.ca");
     await page.getByLabel(/What do you need built/).fill("We track site requests in spreadsheets.");
@@ -73,7 +73,7 @@ test.describe("Start a project", () => {
     await page.route("**/api/contact", (route) =>
       route.fulfill({ status: 502, json: { error: "x" } }),
     );
-    await page.goto("/ca/start-a-project#products");
+    await page.goto("/na/start-a-project#products");
     await page.getByRole("checkbox", { name: /ArcGrow/ }).click();
     await page.getByLabel("Full name").fill("Avery Chen");
     await page.getByLabel("Work email").fill("avery@example.ca");

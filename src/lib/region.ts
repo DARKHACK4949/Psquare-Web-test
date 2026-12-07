@@ -1,6 +1,6 @@
 /**
- * The site ships two regional editions, like apple.com and apple.com/ca:
- * the global site at the root and the Canadian site under /ca. Everything
+ * The site ships two regional editions, like apple.com and its regional sites:
+ * the global site at the root and the North America site under /na. Everything
  * that differs between them hangs off this config.
  */
 export type Region = "global" | "ca";
@@ -9,7 +9,7 @@ export const REGIONS: Region[] = ["global", "ca"];
 
 type RegionConfig = {
   /** URL prefix ("" for the root edition). */
-  base: "" | "/ca";
+  base: "" | "/na";
   lang: string;
   ogLocale: string;
   /** Edition name, used in titles and the region switcher. */
@@ -37,11 +37,11 @@ export const regions: Record<Region, RegionConfig> = {
     defaultCountry: "US",
   },
   ca: {
-    base: "/ca",
+    base: "/na",
     lang: "en-CA",
     ogLocale: "en_CA",
-    name: "Canada",
-    titleSuffix: " Canada",
+    name: "North America",
+    titleSuffix: " North America",
     introKey: "psq-intro-ca",
     cta: "Book a demo",
     defaultCountry: "CA",
@@ -49,7 +49,7 @@ export const regions: Record<Region, RegionConfig> = {
   },
 };
 
-/** Prefix a site path with a region's base ("/" + "/ca" → "/ca"). */
+/** Prefix a site path with a region's base ("/" + "/na" → "/na"). */
 export function regionPath(region: Region, path: string) {
   const base = regions[region].base;
   if (!base || /^(https?:|mailto:|tel:|#)/.test(path)) return path;

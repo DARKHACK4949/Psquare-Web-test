@@ -188,7 +188,7 @@ export function SiteNav({
   const onDark = dark && !menuOpen;
   // Region-neutral path of this page, so the menu's region switch lands on its twin.
   const pathname = usePathname() ?? "/";
-  const neutralPath = pathname.replace(/^\/ca(?=\/|$)/, "") || "/";
+  const neutralPath = pathname.replace(/^\/na(?=\/|$)/, "") || "/";
 
   return (
     <>

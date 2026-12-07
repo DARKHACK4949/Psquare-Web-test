@@ -14,7 +14,7 @@ export function alternates(region: Region, path: string) {
 
 /**
  * Metadata for pages that exist once, globally (legal, sitemap, careers).
- * The Canada edition renders them too, but every copy points canonical at the global URL.
+ * The North America edition renders them too, but every copy points canonical at the global URL.
  */
 export function globalPageMetadata(
   region: Region,

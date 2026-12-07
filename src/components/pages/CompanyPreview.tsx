@@ -13,7 +13,7 @@ import { routesFor } from "@/lib/site";
 import type { Region } from "@/lib/region";
 
 /**
- * The Company page (/about and /ca/about), in the dark design: all night,
+ * The Company page (/about and /na/about), in the dark design: all night,
  * words that resolve out of a blur, held screens. The moving brand-gradient
  * hero, the numbers, the journey drawing the PSQUARE mark year by year, the
  * mindset as a rise of light, the founders and the people who lead, culture,

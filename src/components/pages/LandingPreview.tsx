@@ -23,7 +23,7 @@ import {
 import type { Region } from "@/lib/region";
 
 /**
- * The homepage (/ and /ca), in the dark design: dark aurora hero, the
+ * The homepage (/ and /na), in the dark design: dark aurora hero, the
  * showreel opening to full screen, the device wall running straight into the
  * dark work chapter (one screen per project, each in its own colour), then
  * What we do, Trusted by and the dark close.

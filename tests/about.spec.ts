@@ -1,6 +1,6 @@
 import { test, expect } from "./fixtures";
 
-for (const base of ["", "/ca"]) {
+for (const base of ["", "/na"]) {
   test(`${base || "global"} Company page renders every section`, async ({ page }) => {
     await page.goto(`${base}/about`);
     await expect(page).toHaveTitle(/It’s a mindset/);

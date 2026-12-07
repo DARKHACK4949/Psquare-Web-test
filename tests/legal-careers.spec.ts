@@ -12,7 +12,7 @@ const pages = [
 ];
 
 for (const p of pages) {
-  for (const base of ["", "/ca"]) {
+  for (const base of ["", "/na"]) {
     test(`${base}${p.path} renders with a global canonical`, async ({ page }) => {
       await page.goto(`${base}${p.path}`);
       await expect(page).toHaveTitle(p.title);
