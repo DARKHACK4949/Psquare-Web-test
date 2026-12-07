@@ -269,18 +269,26 @@
     padding: 0;
     display: block;
   }
+  /*
+   * Each step runs from the top of the stage down to its column: the card
+   * waits at the top (so it never reaches the heading, however short the
+   * screen), and its line stretches down to the column it stands on.
+   */
   .step {
     position: absolute;
     left: var(--x);
+    top: 0;
     bottom: var(--h);
+    display: flex;
+    flex-direction: column;
   }
   .line {
     display: block;
-    position: absolute;
-    left: 0;
-    bottom: 0;
+    position: relative;
+    flex: 1;
+    min-height: 24px;
+    margin-top: 8px;
     width: 1px;
-    height: 56px;
     background: var(--night-accent);
     transform-origin: 50% 100%;
   }
@@ -303,8 +311,9 @@
   /* Centred over its line where it can be, never past the gutters. */
   .card {
     --w: min(320px, calc(100vw - 2 * var(--gutter)));
-    position: absolute;
-    bottom: 64px;
+    position: relative;
+    order: -1;
+    flex: none;
     width: var(--w);
     left: calc(
       clamp(var(--gutter), var(--xv) - var(--w) / 2, 100vw - var(--gutter) - var(--w)) - var(--xv)

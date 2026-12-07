@@ -603,8 +603,15 @@
   background: var(--night-text);
   color: var(--ink);
 }
+/* Over photos the button keeps a frosted night backing, so it reads on a bright screen too. */
 .dark .burger {
-  background: rgba(250, 250, 248, 0.12);
+  background: color-mix(
+    in srgb,
+    var(--night) 40%,
+    color-mix(in srgb, var(--night-text) 12%, transparent)
+  );
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 .dark .burger span {
   background: var(--night-text);
@@ -743,6 +750,9 @@
 .dark .themeToggle {
   color: var(--night-text);
   box-shadow: inset 0 0 0 1px var(--night-border);
+  background: color-mix(in srgb, var(--night) 40%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 .dark .themeToggle:hover {
   box-shadow: inset 0 0 0 1px var(--night-text);

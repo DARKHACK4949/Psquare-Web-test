@@ -31,7 +31,11 @@ export function workMetadata(region: Region): Metadata {
  */
 export function WorkPage({ region }: { region: Region }) {
   const c = homeContent(region);
-  const work = { ...c.work, items: [...c.work.items, ...workPlaceholders] };
+  // Held places (workPlaceholders) stay off the page until their projects are real.
+  const work = {
+    ...c.work,
+    items: [...c.work.items, ...workPlaceholders.filter((w) => !w.placeholder)],
+  };
   return (
     <div id="psq-page" className="page" data-night-page="">
       <SiteNav region={region} current="work" startDark />

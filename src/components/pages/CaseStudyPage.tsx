@@ -14,7 +14,9 @@ import { regions, type Region } from "@/lib/region";
 import styles from "@/components/sections/case/CaseStudy.module.css";
 
 /** Held text reads quieter, so it is never mistaken for finished copy. */
-const held = (s: string) => (s.startsWith("Placeholder") ? styles.held : undefined);
+/** Copy still to be written starts "Placeholder": it is kept out of the page until it is real. */
+const isHeld = (s: string) => s.startsWith("Placeholder");
+const real = (list: string[]) => list.filter((s) => !isHeld(s));
 
 /** Projects that have a case study in this region, in the order of the work index. */
 export function caseSlugs(region: Region) {
@@ -49,6 +51,7 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
   const at = items.findIndex((w) => w.key === slug);
   const item = items[at];
   const cs = caseStudies[slug];
+  const results = cs.results.filter((x) => !isHeld(x.body) && !isHeld(x.label));
   const next = items[(at + 1) % items.length];
 
   return (
@@ -88,10 +91,8 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
             {cs.overview.heading}
           </h2>
           <div className={styles.body} data-reveal="">
-            {cs.overview.body.map((p) => (
-              <p key={p} className={held(p)}>
-                {p}
-              </p>
+            {real(cs.overview.body).map((p) => (
+              <p key={p}>{p}</p>
             ))}
           </div>
         </section>
@@ -107,47 +108,53 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
         </section>
 
         {/* Objectives */}
-        <section data-screen-label="05 Objectives" data-nav-dark="" className={styles.objectives}>
-          <h2 className={styles.h3} data-reveal="">
-            Objectives
-          </h2>
-          <ol className={styles.oList}>
-            {cs.objectives.map((o, i) => (
-              <li key={i} data-reveal="">
-                <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
-                <p className={held(o)}>{o}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        {real(cs.objectives).length > 0 && (
+          <section data-screen-label="05 Objectives" data-nav-dark="" className={styles.objectives}>
+            <h2 className={styles.h3} data-reveal="">
+              Objectives
+            </h2>
+            <ol className={styles.oList}>
+              {real(cs.objectives).map((o, i) => (
+                <li key={i} data-reveal="">
+                  <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
+                  <p>{o}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <CaseFeatures features={cs.features} />
 
         {/* The client's words */}
-        <section data-screen-label="08 Quote" data-nav-dark="" className={styles.quote}>
-          <blockquote data-reveal="">
-            <p className={held(cs.quote.text)}>{cs.quote.text}</p>
-            <footer>
-              {cs.quote.name}, {cs.quote.role}
-            </footer>
-          </blockquote>
-        </section>
+        {!isHeld(cs.quote.text) && (
+          <section data-screen-label="08 Quote" data-nav-dark="" className={styles.quote}>
+            <blockquote data-reveal="">
+              <p>{cs.quote.text}</p>
+              <footer>
+                {cs.quote.name}, {cs.quote.role}
+              </footer>
+            </blockquote>
+          </section>
+        )}
 
         {/* Results */}
-        <section data-screen-label="09 Results" data-nav-dark="" className={styles.results}>
-          <h2 className={styles.h3} data-reveal="">
-            Results
-          </h2>
-          <ul className={styles.rList}>
-            {cs.results.map((x, i) => (
-              <li key={i} data-reveal="">
-                <span className={styles.rValue}>{x.value}</span>
-                <span className={styles.rLabel}>{x.label}</span>
-                <p className={held(x.body)}>{x.body}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {results.length > 0 && (
+          <section data-screen-label="09 Results" data-nav-dark="" className={styles.results}>
+            <h2 className={styles.h3} data-reveal="">
+              Results
+            </h2>
+            <ul className={styles.rList}>
+              {results.map((x, i) => (
+                <li key={i} data-reveal="">
+                  <span className={styles.rValue}>{x.value}</span>
+                  <span className={styles.rLabel}>{x.label}</span>
+                  <p>{x.body}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* The next project, as a large picture of it. */}
         {next && next.key !== slug && (

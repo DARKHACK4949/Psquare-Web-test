@@ -295,6 +295,13 @@ main:focus {
   #psq-page main > section:nth-child(even):not([data-noband]) {
     background-color: var(--band);
   }
+  /* Night pages in the dark theme: the band is a step of night, so night type stays legible on it. */
+  :root:not([data-theme="light"])
+    #psq-page[data-night-page]
+    main
+    > section:nth-child(even):not([data-noband]):not(:last-child) {
+    background-color: var(--night-surface);
+  }
   /* The closing call to action always sits on paper, right above the footer. */
   /* Same specificity as the band rules above, so this one wins. */
   #psq-page main > section:last-child:not([data-noband]) {
@@ -362,10 +369,22 @@ main:focus {
       transparent 56%
     ),
     radial-gradient(60% 70% at 10% 12%, var(--shader-2) 0%, transparent 72%),
-    radial-gradient(62% 64% at 74% 46%, color-mix(in srgb, var(--aurora-c) 52%, var(--paper)) 0%, transparent 76%),
+    radial-gradient(
+      62% 64% at 74% 46%,
+      color-mix(in srgb, var(--aurora-c) 52%, var(--paper)) 0%,
+      transparent 76%
+    ),
     radial-gradient(50% 52% at 98% 92%, var(--glow-peach) 0%, transparent 72%),
-    radial-gradient(46% 46% at 96% 10%, color-mix(in srgb, var(--aurora-c) 40%, var(--paper)) 0%, transparent 70%),
-    linear-gradient(160deg, color-mix(in srgb, var(--shader-2) 60%, var(--paper)) 0%, var(--paper) 100%);
+    radial-gradient(
+      46% 46% at 96% 10%,
+      color-mix(in srgb, var(--aurora-c) 40%, var(--paper)) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--shader-2) 60%, var(--paper)) 0%,
+      var(--paper) 100%
+    );
 }
 @media (prefers-reduced-motion: no-preference) {
   :root[data-theme="light"] [data-wash]::before {

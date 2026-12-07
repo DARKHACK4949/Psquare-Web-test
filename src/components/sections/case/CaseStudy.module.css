@@ -6,9 +6,6 @@
   background: var(--night);
   color: var(--night-text);
 }
-.held {
-  opacity: 0.5;
-}
 .num {
   font-size: var(--fs-caption);
   font-weight: 600;
