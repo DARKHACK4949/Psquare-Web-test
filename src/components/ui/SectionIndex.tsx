@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import styles from "./SectionIndex.module.css";
 
@@ -10,6 +11,10 @@ export type SectionIndexItem = { id: string; label: string };
  * In-section navigation, one pattern for every section that has chapters
  * (projects, capabilities): a row of their names held under the site nav, the
  * one on screen underlined, any other a click away.
+ *
+ * On a wide screen the same list floats as a glass rail at the right edge,
+ * shown only while its section fills the middle of the screen; on a narrow
+ * one it is the row of tabs.
  *
  * `stacked` is for sections whose chapters stick and stack (CSS sticky): their
  * place in the page is worked out from the layout rather than read from the
@@ -32,6 +37,9 @@ export function SectionIndex({
 }) {
   const { scrollTo } = useSmoothScroll();
   const [active, setActive] = useState(0);
+  const [shown, setShown] = useState(false);
+  const [night, setNight] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const tops = useRef<number[]>([]);
   const bar = useRef<HTMLElement>(null);
   const ids = items.map((it) => it.id).join(" ");
@@ -39,6 +47,8 @@ export function SectionIndex({
   useEffect(() => {
     const section = document.getElementById(within);
     if (!section) return;
+    // The rail lives on <body>: carry the section's night palette with it.
+    const isNight = !!section.closest("[data-keep-night]");
     const els = ids
       .split(" ")
       .map((id) => document.getElementById(id))
@@ -61,9 +71,7 @@ export function SectionIndex({
         // is read as arriving when it clears the bar held above it.
         if (cs.position === "sticky") return natural - parseFloat(cs.top);
         const held = bar.current;
-        const clear = held
-          ? parseFloat(getComputedStyle(held).top) + held.offsetHeight + 16
-          : 0;
+        const clear = held ? parseFloat(getComputedStyle(held).top) + held.offsetHeight + 16 : 0;
         return natural - clear;
       });
     };
@@ -78,6 +86,10 @@ export function SectionIndex({
         if (probe >= t) i = j;
       });
       setActive(i);
+      setMounted(true);
+      setNight(isNight);
+      const r = section.getBoundingClientRect();
+      setShown(r.top < vh * 0.5 && r.bottom > vh * 0.5);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -113,11 +125,18 @@ export function SectionIndex({
     });
   }, [active]);
 
-  return (
+  const jump = (i: number) => {
+    const t = tops.current[i];
+    if (t !== undefined) scrollTo(Math.ceil(t) + (stacked ? 4 : 0));
+  };
+
+  const rail = (
     <nav
-      ref={bar}
       aria-label={label}
-      className={className ? `${styles.tabs} ${className}` : styles.tabs}
+      className={styles.rail}
+      data-shown={shown ? "" : undefined}
+      data-keep-night={night ? "" : undefined}
+      inert={!shown}
     >
       <ol className={styles.list}>
         {items.map((it, i) => (
@@ -126,17 +145,41 @@ export function SectionIndex({
               type="button"
               className={styles.item}
               aria-current={i === active ? "true" : undefined}
-              onClick={() => {
-                const t = tops.current[i];
-                if (t !== undefined) scrollTo(Math.ceil(t) + (stacked ? 4 : 0));
-              }}
+              onClick={() => jump(i)}
             >
-              <span aria-hidden="true" className={styles.mark} />
               <span className={styles.label}>{it.label}</span>
+              <span aria-hidden="true" className={styles.mark} />
             </button>
           </li>
         ))}
       </ol>
     </nav>
+  );
+
+  return (
+    <>
+      {mounted && createPortal(rail, document.body)}
+      <nav
+        ref={bar}
+        aria-label={label}
+        className={className ? `${styles.tabs} ${className}` : styles.tabs}
+      >
+        <ol className={styles.list}>
+          {items.map((it, i) => (
+            <li key={it.id}>
+              <button
+                type="button"
+                className={styles.item}
+                aria-current={i === active ? "true" : undefined}
+                onClick={() => jump(i)}
+              >
+                <span aria-hidden="true" className={styles.mark} />
+                <span className={styles.label}>{it.label}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </>
   );
 }

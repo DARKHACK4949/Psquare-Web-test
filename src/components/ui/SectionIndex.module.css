@@ -114,11 +114,98 @@
   }
 }
 
+/*
+ * Rail: on a wide screen the list floats at the right edge as a pane of
+ * glass, vertically centred, only while its section holds the middle of the
+ * screen. Each chapter is its name and a short tick; the one on screen is
+ * bright with a longer tick in the accent.
+ */
+.rail {
+  position: fixed;
+  z-index: 40;
+  top: 50%;
+  right: clamp(16px, calc(var(--gutter) * 0.5), 32px);
+  padding: 14px 16px 14px 20px;
+  border: 1px solid var(--night-border);
+  border-radius: var(--r-card);
+  background: color-mix(in oklch, var(--night-surface) 58%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: var(--card-shadow);
+  color: var(--night-text);
+  opacity: 0;
+  transform: translate(16px, -50%);
+  pointer-events: none;
+  transition:
+    opacity var(--t-move) var(--ease),
+    transform var(--t-move) var(--ease);
+}
+.rail[data-shown] {
+  opacity: 1;
+  transform: translate(0, -50%);
+  pointer-events: auto;
+}
+.rail .list {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.rail .item {
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 7px 0;
+  color: var(--night-text);
+}
+.rail .mark {
+  width: 20px;
+  height: 2px;
+  border-radius: var(--r-pill);
+  opacity: 0.35;
+  transform: scaleX(0.5);
+  transform-origin: 100% 50%;
+}
+.rail .item[aria-current] .mark {
+  background: var(--night-accent);
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .rail .item:hover .mark {
+    opacity: 0.7;
+  }
+  .rail .item[aria-current]:hover .mark {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .rail {
+    background: var(--night-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+/* One or the other: the rail on a wide screen, the tabs on a narrow one. */
+@media (max-width: 1023px) {
+  .rail {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .tabs {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .item:active {
     transform: none;
   }
   .mark {
+    transition: opacity var(--t-color) var(--ease);
+  }
+  .rail,
+  .rail[data-shown] {
+    transform: translate(0, -50%);
     transition: opacity var(--t-color) var(--ease);
   }
 }
