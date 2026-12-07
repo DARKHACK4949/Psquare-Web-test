@@ -1,5 +1,6 @@
 import rolesJson from "./careers-roles.json";
 import { CONTACT_EMAIL } from "@/lib/site";
+import { team } from "./about";
 
 export type Role = { t: string; team: string; type: string; href?: string; posted?: string };
 
@@ -85,6 +86,9 @@ export const life = {
     },
   ],
 };
+
+/** Who hires, in her own words: the Company page's note on culture. */
+export const voice = team.culture;
 
 export const openRoles = {
   title: "Open roles",

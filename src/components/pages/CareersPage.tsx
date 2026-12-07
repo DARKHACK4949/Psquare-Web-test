@@ -4,7 +4,8 @@ import { PageReveal } from "@/components/providers/PageReveal";
 import { CareersHero } from "@/components/sections/careers/CareersHero";
 import { OpenRoles } from "@/components/sections/careers/OpenRoles";
 import { CareersLife } from "@/components/sections/careers/CareersLife";
-import { HiringTrack } from "@/components/sections/careers/HiringTrack";
+import { CareersVoice } from "@/components/sections/careers/CareersVoice";
+import { RiseSteps } from "@/components/sections/company/RiseSteps";
 import { CareersClose } from "@/components/sections/company/CareersClose";
 import { ScrollStatement } from "@/components/sections/home/ScrollStatement";
 import {
@@ -19,6 +20,7 @@ import {
   openRoles,
   roleHref,
   roles,
+  voice,
 } from "@/content/careers";
 import type { Region } from "@/lib/region";
 import { globalPageMetadata } from "@/lib/seo";
@@ -102,14 +104,34 @@ export function CareersPage({ region }: { region: Region }) {
           why={life.why}
         />
 
+        <CareersVoice
+          title={voice.title}
+          quote={voice.quote}
+          name={voice.name}
+          role={voice.role}
+          photo={voice.photo}
+        />
+
         <OpenRoles />
 
-        <HiringTrack title={hiring.title} lead={hiring.lead} steps={hiring.steps} />
+        <RiseSteps
+          title={hiring.title.join(" ")}
+          lead={hiring.lead}
+          steps={hiring.steps.map((s, i) => ({
+            title: s.t,
+            copy: s.d,
+            top: `Step ${i + 1}`,
+            meta: s.when,
+          }))}
+          on={[3, 5, 7, 10]}
+          cardWidth="clamp(240px, 18vw, 300px)"
+          label="06 Hiring process"
+        />
 
         <CareersClose
           href={hasRoles ? careersEnd.href : careersClose.href}
           content={hasRoles ? careersEnd : careersClose}
-          label="06 Careers close"
+          label="07 Careers close"
         />
       </main>
       <SiteFooter region={region} path={careersMeta.path} tone="night" closing={false} />

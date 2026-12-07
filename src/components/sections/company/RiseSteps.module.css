@@ -1,5 +1,5 @@
 /*
- * Mindset as a rise. Wide screens: a held screen (CSS sticky); the heading at
+ * Steps as a rise (the Company page's mindset, the Careers page's hiring). Wide screens: a held screen (CSS sticky); the heading at
  * the top, the stage filling the rest, columns along its foot and each step's
  * card standing on its column. Phones: the cards in a column over the rise.
  */
@@ -216,7 +216,7 @@
     position: absolute;
     right: -10px;
     bottom: calc(clamp(56px, 9svh, 96px) + 8px);
-    width: clamp(280px, 21vw, 360px);
+    width: var(--card-w, clamp(280px, 21vw, 360px));
   }
 }
 
@@ -245,7 +245,8 @@
  */
 @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
   .section {
-    height: 320svh;
+    /* A screen to arrive, and one more for each step. */
+    height: calc((1 + var(--n, 3)) * 80svh);
   }
   .stick {
     position: sticky;

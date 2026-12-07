@@ -137,15 +137,45 @@
   }
 }
 
-/* Empty state. */
+/*
+ * Empty state: one frosted pane (the Company page's glass), lit from its top
+ * right corner by the brand light, holding the status, the note and the ask.
+ */
 .empty {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   column-gap: var(--hero-gap);
   row-gap: 32px;
   align-items: end;
-  padding-top: clamp(32px, 4vw, 56px);
-  border-top: 1px solid var(--border);
+  padding: clamp(28px, 4vw, 56px);
+  border-radius: var(--r-card);
+  border: 1px solid color-mix(in srgb, var(--night-text) 14%, transparent);
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--night-text) 10%, transparent) 0%,
+      color-mix(in srgb, var(--night-text) 3%, transparent) 45%,
+      transparent 100%
+    ),
+    color-mix(in srgb, var(--night-surface) 50%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--night-text) 20%, transparent),
+    0 40px 80px -40px color-mix(in srgb, var(--night) 90%, transparent);
+}
+.empty::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -20%;
+  top: -60%;
+  width: 70%;
+  height: 160%;
+  background: radial-gradient(closest-side, var(--aurora-b), transparent);
+  opacity: 0.22;
+  pointer-events: none;
 }
 @media (min-width: 900px) {
   .empty {
@@ -155,30 +185,57 @@
 .emptyMain {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  align-items: flex-start;
+  gap: 24px;
 }
 .status {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  height: 32px;
+  padding: 0 14px 0 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--night-line);
   font-size: var(--fs-small);
   font-weight: 500;
-  color: var(--muted);
+  color: var(--night-body);
 }
 .statusDot {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: var(--r-pill);
-  background: var(--border);
+  background: var(--night-accent);
+}
+/* A slow breath on the dot: the door is shut, the light is on. */
+@media (prefers-reduced-motion: no-preference) {
+  .statusDot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--night-accent);
+    animation: breathe 2.8s var(--ease) infinite;
+  }
+}
+@keyframes breathe {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
 }
 .h3 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: var(--fs-h3);
-  line-height: 1.15;
-  letter-spacing: var(--ls-title);
-  max-width: 22ch;
+  font-size: var(--fs-statement);
+  line-height: 1.08;
+  letter-spacing: var(--ls-h2);
+  max-width: 20ch;
   text-wrap: balance;
 }
 .chips {
@@ -246,6 +303,8 @@
   border-top: 1px solid var(--line);
 }
 .team {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px 32px;
@@ -255,6 +314,26 @@
 }
 .team:hover {
   color: var(--ink);
+}
+/* On hover the brand light sweeps in under the row from the left. */
+.team::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--gutter));
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--aurora-a) 28%, transparent) 0%,
+    color-mix(in oklch, var(--aurora-b) 10%, transparent) 55%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: scaleX(0.6);
+  transform-origin: 0 50%;
+  transition:
+    opacity 0.4s var(--ease),
+    transform 0.6s var(--ease);
+  pointer-events: none;
 }
 @media (min-width: 900px) {
   .team {
@@ -289,6 +368,10 @@
 @media (hover: hover) and (pointer: fine) {
   .team:hover .teamName {
     transform: translateX(10px);
+  }
+  .team:hover::before {
+    opacity: 1;
+    transform: none;
   }
   .team:hover .teamGo {
     color: var(--night-accent);
