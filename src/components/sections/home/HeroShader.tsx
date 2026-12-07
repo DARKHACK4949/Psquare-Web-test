@@ -93,7 +93,15 @@ export default function HeroShader({
   const [c1, c2, c3] = (parts.length === 3 && parts.every(Boolean) ? parts : FALLBACK) as Colours;
 
   return (
-    <ShaderGradientCanvas className={className} pointerEvents="none" pixelDensity={1} fov={45}>
+    // lazyLoad off: by default the canvas is torn down whenever the hero scrolls
+    // out of view and rebuilt on return, and the rebuilt one comes back grey.
+    <ShaderGradientCanvas
+      className={className}
+      pointerEvents="none"
+      pixelDensity={1}
+      fov={45}
+      lazyLoad={false}
+    >
       <ShaderGradient
         control="props"
         {...base}
