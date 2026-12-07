@@ -58,7 +58,7 @@ export function HiringTrack({
   return (
     <section
       ref={root}
-      data-screen-label="06 Hiring process"
+      data-screen-label="05 Hiring process"
       data-noband=""
       data-nav-dark=""
       className={styles.section}

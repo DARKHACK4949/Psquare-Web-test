@@ -1,8 +1,7 @@
 import { SiteNav } from "@/components/layout/SiteNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageReveal } from "@/components/providers/PageReveal";
-import { CompanyHero } from "@/components/sections/company/CompanyHero";
-import { CareersBadge } from "@/components/sections/careers/CareersBadge";
+import { CareersHero } from "@/components/sections/careers/CareersHero";
 import { OpenRoles } from "@/components/sections/careers/OpenRoles";
 import { CareersLife } from "@/components/sections/careers/CareersLife";
 import { HiringTrack } from "@/components/sections/careers/HiringTrack";
@@ -74,10 +73,15 @@ export function CareersPage({ region }: { region: Region }) {
       )}
       <SiteNav region={region} current="co" startDark />
       <main id="main" tabIndex={-1} className={styles.night}>
-        <CompanyHero
+        <CareersHero
           title={careersHero.title as [string, string]}
           lead={careersHero.lead}
-          label="01 Careers hero"
+          teams={openRoles.teams}
+          teamsLabel={badge.teamsLabel}
+          hint={badge.hint}
+          cta={badge.cta}
+          nameLine={badge.nameLine as [string, string]}
+          place={badge.place}
         >
           <a
             href="#roles"
@@ -87,7 +91,7 @@ export function CareersPage({ region }: { region: Region }) {
             {hasRoles ? careersHero.linkRoles : careersHero.linkIntro}
             <span aria-hidden="true">↓</span>
           </a>
-        </CompanyHero>
+        </CareersHero>
 
         <ScrollStatement text={careersStatement} label="02 Statement" />
 
@@ -98,16 +102,6 @@ export function CareersPage({ region }: { region: Region }) {
           why={life.why}
         />
 
-        <CareersBadge
-          title={badge.title as [string, string]}
-          lead={badge.lead}
-          teams={openRoles.teams}
-          cta={badge.cta}
-          href={badge.href}
-          nameLine={badge.nameLine as [string, string]}
-          place={badge.place}
-        />
-
         <OpenRoles />
 
         <HiringTrack title={hiring.title} lead={hiring.lead} steps={hiring.steps} />
@@ -115,7 +109,7 @@ export function CareersPage({ region }: { region: Region }) {
         <CareersClose
           href={hasRoles ? careersEnd.href : careersClose.href}
           content={hasRoles ? careersEnd : careersClose}
-          label="07 Careers close"
+          label="06 Careers close"
         />
       </main>
       <SiteFooter region={region} path={careersMeta.path} tone="night" closing={false} />

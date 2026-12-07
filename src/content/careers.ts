@@ -24,6 +24,15 @@ export const careersHero = {
   linkIntro: "Introduce yourself",
 };
 
+/** The badge in the hero: an ID card on a lanyard, waiting for a name. */
+export const badge = {
+  teamsLabel: "Pick the team you’d join",
+  hint: "Grab the card. Swing it, throw it, it always comes back.",
+  nameLine: ["Your name", "here"],
+  place: "Mohali, India",
+  cta: "Write to us",
+};
+
 /** Held mid-screen after the hero, resolving word by word as the page scrolls. */
 export const careersStatement =
   "We hire for craft and keep for character: small teams, real products, and the people who use them close enough to visit.";
@@ -37,34 +46,44 @@ export const life = {
     {
       t: "Flexible hours",
       d: "Do your best work when you do it best. We care about outcomes.",
-      image: { src: "/images/about/day-1.webp", alt: "The team at work in the studio", w: 1288, h: 946 },
+      image: {
+        src: "/images/about/day-1.webp",
+        alt: "The team at work in the studio",
+        w: 1288,
+        h: 946,
+      },
     },
     {
       t: "Honest feedback",
       d: "Clear, kind and frequent, in both directions.",
-      image: { src: "/images/about/habits-1.webp", alt: "A Monday Motivation session", w: 1080, h: 794 },
+      image: {
+        src: "/images/about/habits-1.webp",
+        alt: "A Monday Motivation session",
+        w: 1080,
+        h: 794,
+      },
     },
     {
       t: "Work you can see",
       d: "Ship to real users and visit the people who rely on it.",
-      image: { src: "/images/about/golive-smile.webp", alt: "The team at the Tathasthu go-live", w: 1620, h: 1191 },
+      image: {
+        src: "/images/about/golive-smile.webp",
+        alt: "The team at the Tathasthu go-live",
+        w: 1620,
+        h: 1191,
+      },
     },
     {
       t: "Grow across disciplines",
       d: "Engineers in workshops, designers on site, everyone learning.",
-      image: { src: "/images/about/habits-2.webp", alt: "A team learning session", w: 1080, h: 522 },
+      image: {
+        src: "/images/about/habits-2.webp",
+        alt: "A team learning session",
+        w: 1080,
+        h: 522,
+      },
     },
   ],
-};
-
-/** The badge moment: an ID card on a lanyard, waiting for a name. */
-export const badge = {
-  title: ["Your name,", "on our badge."],
-  lead: "Pick the team you’d join and grab the card. Swing it, throw it, it always comes back. Then tell us who you are.",
-  nameLine: ["Your name", "here"],
-  place: "Mohali, India",
-  cta: "Write to us",
-  href: mail("Careers at PSQUARE"),
 };
 
 export const openRoles = {
@@ -74,9 +93,15 @@ export const openRoles = {
   /** The teams as an index under the empty state: what each does, and a line to it. */
   teamIndex: [
     { name: "Engineering", d: "Web and mobile products, and the systems behind them." },
-    { name: "Design", d: "Product, interface and brand, from the first sketch to the shipped screen." },
+    {
+      name: "Design",
+      d: "Product, interface and brand, from the first sketch to the shipped screen.",
+    },
     { name: "Strategy", d: "Mapping how a business really works, before anything is built." },
-    { name: "Growth", d: "Telling the story of the work, and finding the next people to do it for." },
+    {
+      name: "Growth",
+      d: "Telling the story of the work, and finding the next people to do it for.",
+    },
   ],
   writeTo: "Write to us",
   teamHref: (team: string) => mail(`Introduction — ${team} — Careers at PSQUARE`),
@@ -95,9 +120,17 @@ export const hiring = {
   lead: "Four steps, usually within two weeks. You’ll hear back at every stage.",
   steps: [
     { t: "Apply", when: "Day 1", d: "Send your CV or portfolio. We reply within a few days." },
-    { t: "Intro call", when: "Within days", d: "A short conversation about you, the role and the team." },
+    {
+      t: "Intro call",
+      when: "Within days",
+      d: "A short conversation about you, the role and the team.",
+    },
     { t: "Craft round", when: "Week 1", d: "A practical task or review, close to the real work." },
-    { t: "Meet the team", when: "Week 2", d: "Time with the people you’ll work with, then an offer." },
+    {
+      t: "Meet the team",
+      when: "Week 2",
+      d: "Time with the people you’ll work with, then an offer.",
+    },
   ],
 };
 
