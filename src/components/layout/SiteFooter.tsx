@@ -73,8 +73,7 @@ export function SiteFooter({
   const invite = homeContent(region).nextStep;
   return (
     <footer
-      data-nav-dark={tone === "night" ? (closing ? "always" : "") : undefined}
-      data-keep-night={closing ? "" : undefined}
+      data-nav-dark={tone === "night" ? "" : undefined}
       className={tone === "night" ? `${styles.footer} ${styles.night}` : styles.footer}
     >
       <div aria-hidden="true" data-f="shade" className={styles.shade} />

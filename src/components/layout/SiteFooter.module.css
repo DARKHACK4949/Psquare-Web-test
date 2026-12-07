@@ -373,9 +373,14 @@
 }
 
 /*
- * Theme preview, light: the closing footer keeps the night (data-keep-night),
- * glass film and all; a plain footer turns paper and its mark turns to ink.
+ * Theme preview, light: the footer turns to paper and its mark to ink. The
+ * glass film (violet light on black) is inverted to lavender on white and
+ * multiplied into the paper, as the hero film is.
  */
-:global(:root[data-theme="light"]) .footer:not([data-keep-night]) .brand img {
+:global(:root[data-theme="light"]) .footer .brand img {
   filter: brightness(0);
+}
+:global(:root[data-theme="light"]) .video {
+  filter: var(--glow-film);
+  mix-blend-mode: multiply;
 }

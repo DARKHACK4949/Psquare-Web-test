@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { useTheme } from "@/components/ui/ThemeToggle";
 import { ButtonLink } from "@/components/ui/Button";
 import { LoopVideo } from "@/components/sections/about/LoopVideo";
 import type { HomeContent } from "@/content/home";
@@ -65,6 +66,9 @@ export function WorkFolds({
   index?: string;
 }) {
   const root = useRef<HTMLDivElement>(null);
+  // Theme preview, light: the intro line turns to paper and ink; the project
+  // films (their fixed layers and the scenes over them) keep the night.
+  const day = useTheme() === "light";
 
   useGSAP(
     () => {
@@ -234,9 +238,9 @@ export function WorkFolds({
   );
 
   return (
-    <div ref={root} data-keep-night="" className={styles.root}>
+    <div ref={root} data-keep-night={day ? undefined : ""} className={styles.root}>
       {/* Fixed layers, one per project, stacked in order over a night base. */}
-      <div data-w="themes" aria-hidden="true" className={styles.themes}>
+      <div data-w="themes" data-keep-night="" aria-hidden="true" className={styles.themes}>
         <div className={styles.base} />
         {work.items.map((it) => (
           <div
@@ -273,7 +277,7 @@ export function WorkFolds({
         data-w="intro"
         data-screen-label="03 Work intro"
         data-noband=""
-        data-nav-dark="always"
+        data-nav-dark={day ? undefined : "always"}
         className={styles.intro}
       >
         <div className={styles.introStick}>
@@ -288,6 +292,7 @@ export function WorkFolds({
         data-screen-label="04 Selected work"
         data-noband=""
         data-nav-dark="always"
+        data-keep-night=""
         aria-label={work.title}
         className={styles.work}
       >

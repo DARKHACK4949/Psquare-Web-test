@@ -2,6 +2,10 @@
   position: relative;
   color: var(--night-text);
 }
+/* The scenes carry their own night (the light theme turns only the intro to paper). */
+.work {
+  color: var(--night-text);
+}
 
 /* Fixed behind the content; each project's layer fades in over the night base. */
 .themes {
