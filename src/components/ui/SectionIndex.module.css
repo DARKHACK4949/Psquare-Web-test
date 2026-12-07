@@ -177,6 +177,37 @@
     opacity: 1;
   }
 }
+/* On the left (content on the right): the tick leads, the names read from it. */
+/*
+ * Held just under the project's title (the copy column's own top padding,
+ * then the number and the title), not centred, so it never meets the title
+ * on a short screen.
+ */
+.rail[data-side="left"] {
+  top: calc(var(--nav-h) + clamp(32px, 6vw, 96px) + clamp(124px, 9.2vw, 168px));
+  right: auto;
+  left: var(--gutter);
+  padding: 14px 20px 14px 16px;
+  transform: translateX(-16px);
+}
+.rail[data-side="left"][data-shown] {
+  transform: none;
+}
+@media (max-height: 760px) {
+  .rail .item {
+    padding: 4px 0;
+  }
+}
+.rail[data-side="left"] .list {
+  align-items: flex-start;
+}
+.rail[data-side="left"] .item {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+}
+.rail[data-side="left"] .mark {
+  transform-origin: 0 50%;
+}
 @media (prefers-reduced-transparency: reduce) {
   .rail {
     background: var(--night-surface);
@@ -207,5 +238,9 @@
   .rail[data-shown] {
     transform: translate(0, -50%);
     transition: opacity var(--t-color) var(--ease);
+  }
+  .rail[data-side="left"],
+  .rail[data-side="left"][data-shown] {
+    transform: none;
   }
 }

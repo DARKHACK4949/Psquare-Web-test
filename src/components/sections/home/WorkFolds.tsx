@@ -296,6 +296,7 @@ export function WorkFolds({
             className={styles.tabs}
             label={index}
             within="work"
+            side="left"
             items={work.items.map((it) => ({ id: `project-${it.key}`, label: it.name }))}
           />
         )}

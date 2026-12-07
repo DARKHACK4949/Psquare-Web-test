@@ -12,7 +12,7 @@ export type SectionIndexItem = { id: string; label: string };
  * (projects, capabilities): a row of their names held under the site nav, the
  * one on screen underlined, any other a click away.
  *
- * On a wide screen the same list floats as a glass rail at the right edge,
+ * On a wide screen the same list floats as a glass rail at one edge,
  * shown only while its section fills the middle of the screen; on a narrow
  * one it is the row of tabs.
  *
@@ -25,6 +25,7 @@ export function SectionIndex({
   items,
   within,
   stacked = false,
+  side = "right",
   className,
 }: {
   /** Accessible name, e.g. "Projects". */
@@ -33,6 +34,8 @@ export function SectionIndex({
   /** The section (by element id) the bar belongs to. */
   within: string;
   stacked?: boolean;
+  /** Which edge the wide-screen rail floats at; left where the content is on the right. */
+  side?: "left" | "right";
   className?: string;
 }) {
   const { scrollTo } = useSmoothScroll();
@@ -135,6 +138,7 @@ export function SectionIndex({
       aria-label={label}
       className={styles.rail}
       data-shown={shown ? "" : undefined}
+      data-side={side}
       data-keep-night={night ? "" : undefined}
       inert={!shown}
     >
