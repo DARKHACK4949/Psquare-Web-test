@@ -1,0 +1,283 @@
+/*
+ * The teams: one held screen (CSS sticky) for as many screens of scroll as
+ * there are teams. A photograph fills it; the title and the index sit at the
+ * top left, the team's words and its work along the foot.
+ */
+.section {
+  position: relative;
+  height: calc(var(--n) * 100svh);
+  background: var(--night);
+  color: var(--night-text);
+}
+.marks {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(var(--n), minmax(0, 1fr));
+  pointer-events: none;
+}
+.stick {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+}
+
+/* The photographs: the team's fades in over the last and settles from a little closer. */
+.pics {
+  position: absolute;
+  inset: 0;
+}
+.pic {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 1s var(--ease),
+    transform 2.6s var(--ease);
+}
+.pic[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.img {
+  object-fit: cover;
+}
+/* Shade for the words: the foot falls to night, and a little at the top for the index. */
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to top,
+      var(--night) 0%,
+      color-mix(in srgb, var(--night) 70%, transparent) 28%,
+      transparent 60%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--night) 55%, transparent) 0%,
+      transparent 30%
+    );
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  height: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + clamp(16px, 4svh, 48px)) var(--gutter) clamp(32px, 6svh, 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-title);
+  color: var(--night-muted);
+}
+.index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.indexBtn {
+  position: relative;
+  padding: 4px 0 4px 18px;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--night-muted);
+  cursor: pointer;
+  transition: color var(--t-color) ease;
+}
+/* The mark beside the team in view. */
+.indexBtn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 8px;
+  height: 1px;
+  background: var(--night-text);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition:
+    opacity var(--t-color) ease,
+    transform var(--t-move) var(--ease);
+}
+.indexBtn[aria-current] {
+  color: var(--night-text);
+}
+.indexBtn[aria-current]::before {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .indexBtn:hover {
+    color: var(--night-text);
+  }
+}
+.indexBtn:focus-visible,
+.write:focus-visible {
+  outline: 2px solid var(--night-accent);
+  outline-offset: 3px;
+}
+
+/* The scenes share one place; the team in view comes forward. */
+.scenes {
+  display: grid;
+}
+.scene {
+  grid-area: 1 / 1;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.8s var(--ease);
+}
+.scene[data-on] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0.15s;
+}
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
+.d {
+  margin: 0;
+  max-width: 44ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--night-body);
+  text-wrap: pretty;
+}
+.work {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+/* Each piece of the work: on phones a ruled line, on wide screens a pane of glass. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+  border-top: 1px solid var(--night-line);
+}
+.cardT {
+  font-family: var(--font-display);
+  font-size: var(--fs-item);
+  letter-spacing: var(--ls-title);
+}
+.cardD {
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--night-body);
+}
+@media (min-width: 900px) {
+  .work {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .card {
+    gap: 24px;
+    min-height: 168px;
+    justify-content: space-between;
+    padding: 20px 22px 22px;
+    border-radius: var(--r-card);
+    border: 1px solid color-mix(in srgb, var(--night-text) 14%, transparent);
+    background:
+      linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--night-text) 12%, transparent) 0%,
+        color-mix(in srgb, var(--night-text) 3%, transparent) 45%,
+        transparent 100%
+      ),
+      color-mix(in srgb, var(--night) 34%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--night-text) 22%, transparent),
+      0 24px 60px -24px color-mix(in srgb, var(--night) 90%, transparent);
+  }
+  .cardD {
+    font-size: var(--fs-body);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .card {
+    background: var(--night-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+.write {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 0;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--night-text);
+  background: linear-gradient(var(--night-border), var(--night-border)) no-repeat 0 100% / 100% 1px;
+}
+.write > span {
+  transition: transform var(--t-move) var(--ease);
+}
+@media (hover: hover) {
+  .write:hover > span {
+    transform: translateX(4px);
+  }
+}
+
+/* Short phones: the work as one line each, so the scene fits. */
+@media (max-width: 899px) and (max-height: 760px) {
+  .cardD {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pic,
+  .scene {
+    transition: opacity 0.2s linear;
+    transform: none;
+  }
+}

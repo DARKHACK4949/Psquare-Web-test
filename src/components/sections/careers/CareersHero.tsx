@@ -10,8 +10,9 @@ import type { Lanyard } from "./badge3d";
 import styles from "./CareersHero.module.css";
 
 /**
- * The Careers opening: the Company page's moving brand light, and hanging
- * into it from the top of the page, your PSQUARE badge on its lanyard. The
+ * The Careers opening: a photograph of a night hall lit through tall slits of
+ * violet light, and hanging into it from the top of the page, your PSQUARE
+ * badge on its lanyard. A photograph, so it stays night in both themes. The
  * title sits at the bottom left like every hero on the site; beside it, the
  * card. Pick a team and it is printed on the card (and on the email you
  * write to us). Grab the card, swing it, throw it: it settles back to face
@@ -24,6 +25,7 @@ import styles from "./CareersHero.module.css";
 export function CareersHero({
   title,
   lead,
+  image,
   teams,
   teamsLabel,
   hint,
@@ -34,6 +36,8 @@ export function CareersHero({
 }: {
   title: [string, string];
   lead: string;
+  /** The photograph the hero is set in. */
+  image: string;
   teams: string[];
   teamsLabel: string;
   hint: string;
@@ -56,7 +60,7 @@ export function CareersHero({
     view.current?.setTeam(team);
   }, [team]);
 
-  // Arrival: the light rises out of the dark, the title resolves, the rest settles in.
+  // Arrival: the hall rises out of the dark, the title resolves, the rest settles in.
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -67,7 +71,12 @@ export function CareersHero({
         const after = el.querySelectorAll<HTMLElement>("[data-h=after]");
         gsap.set(h1.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
         const tl = gsap.timeline({ delay: 0.15 });
-        tl.fromTo(light, { opacity: 0 }, { opacity: 1, duration: 2.2, ease: "psq" }, 0);
+        tl.fromTo(
+          light,
+          { opacity: 0, scale: 1.06 },
+          { opacity: 1, scale: 1, duration: 2.6, ease: "psq" },
+          0,
+        );
         const end = resolveWords(tl, h1, 0.45, 0.09, 0.6);
         tl.fromTo(
           after,
@@ -92,7 +101,7 @@ export function CareersHero({
     const gl = !!document.createElement("canvas").getContext("webgl2");
     if (!gl) return;
     sec.dataset.pending = "";
-    // The badge is one printed object in both themes: the stage keeps the
+    // The badge is one printed object in both themes: the hero keeps the
     // night palette, so the card's colours are read from there.
     const css = getComputedStyle(st);
     const tok = (n: string) => css.getPropertyValue(n).trim();
@@ -147,26 +156,14 @@ export function CareersHero({
       ref={section}
       data-screen-label="01 Careers hero"
       data-noband=""
-      data-nav-dark=""
+      data-nav-dark="always"
+      data-keep-night=""
       className={styles.section}
     >
-      <div aria-hidden="true" data-wash="" data-h="light" className={styles.light}>
-        {/* The Company hero's two pre-blurred streams of light, drifting apart and back. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/media/company/hero-light-top.webp"
-          alt=""
-          className={`${styles.stream} ${styles.top}`}
-        />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/media/company/hero-light-bottom.webp"
-          alt=""
-          className={`${styles.stream} ${styles.bottom}`}
-        />
+      <div aria-hidden="true" data-h="light" className={styles.light}>
+        <Image src={image} alt="" fill priority sizes="100vw" className={styles.photo} />
       </div>
       <div aria-hidden="true" className={styles.grain} />
-      <div aria-hidden="true" className={styles.floor} />
 
       <div className={styles.inner}>
         <div className={styles.copy}>

@@ -57,7 +57,7 @@ export function CareersVoice({
   return (
     <section
       ref={root}
-      data-screen-label="04 People and culture"
+      data-screen-label="06 People and culture"
       data-noband=""
       data-nav-dark=""
       className={styles.section}

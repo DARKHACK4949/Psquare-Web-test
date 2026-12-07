@@ -12,54 +12,29 @@
   touch-action: pan-y;
 }
 
-/* The light, as on the Company hero: two pre-blurred streams with a quarter of margin all round. */
+/* The photograph, settling slowly from a little closer on arrival (see the script). */
 .light {
   position: absolute;
-  left: -25%;
-  top: -25%;
-  width: 150%;
-  height: 150%;
+  inset: 0;
   pointer-events: none;
 }
-.stream {
+.photo {
+  object-fit: cover;
+  object-position: 40% 50%;
+}
+/* Shade for the words: the foot and the left fall to night, the right stays dark for the card. */
+.light::after {
+  content: "";
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: fill;
-  will-change: transform;
-}
-/* Mirrored, so the brightest light falls behind the card rather than the title. */
-.top {
-  scale: -1 1;
-}
-.bottom {
-  scale: -1 1;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .top {
-    animation: drift-top 18s ease-in-out infinite alternate;
-  }
-  .bottom {
-    animation: drift-bottom 23s ease-in-out infinite alternate;
-  }
-}
-@keyframes drift-top {
-  from {
-    transform: translate3d(2%, -2%, 0) rotate(2deg);
-  }
-  to {
-    transform: translate3d(-5%, 4%, 0) rotate(-4deg);
-  }
-}
-@keyframes drift-bottom {
-  from {
-    transform: translate3d(-2%, 2%, 0) rotate(-2deg);
-  }
-  to {
-    transform: translate3d(5%, -4%, 0) rotate(3deg);
-  }
+  background:
+    linear-gradient(
+      to top,
+      var(--night) 0%,
+      color-mix(in srgb, var(--night) 55%, transparent) 30%,
+      transparent 62%
+    ),
+    linear-gradient(to right, color-mix(in srgb, var(--night) 45%, transparent) 0%, transparent 55%);
 }
 .grain {
   position: absolute;
@@ -67,13 +42,6 @@
   background: url("/media/company/hero-grain.webp") repeat;
   background-size: 256px 256px;
   opacity: 0.075;
-  pointer-events: none;
-}
-.floor {
-  position: absolute;
-  inset: auto 0 0;
-  height: 22%;
-  background: linear-gradient(to top, var(--night) 0%, transparent 100%);
   pointer-events: none;
 }
 
@@ -359,18 +327,4 @@
 }
 .section[data-grab] {
   cursor: grabbing;
-}
-
-/* Light theme: the chosen team is plum like the site's other selections, not an ink pill. */
-:global(:root[data-theme="light"]) .team[aria-pressed="true"] {
-  background: var(--plum);
-  border-color: var(--plum);
-  color: var(--paper);
-}
-:global(:root[data-theme="light"]) .team:hover {
-  border-color: var(--plum);
-  color: var(--plum);
-}
-:global(:root[data-theme="light"]) .team[aria-pressed="true"]:hover {
-  color: var(--paper);
 }

@@ -5,7 +5,10 @@ import { CareersHero } from "@/components/sections/careers/CareersHero";
 import { OpenRoles } from "@/components/sections/careers/OpenRoles";
 import { CareersLife } from "@/components/sections/careers/CareersLife";
 import { CareersVoice } from "@/components/sections/careers/CareersVoice";
-import { RiseSteps } from "@/components/sections/company/RiseSteps";
+import { CareersTeams } from "@/components/sections/careers/CareersTeams";
+import { CareersHiring } from "@/components/sections/careers/CareersHiring";
+import { CultureFold } from "@/components/sections/company/CultureFold";
+import { Faq } from "@/components/sections/home/Faq";
 import { CareersClose } from "@/components/sections/company/CareersClose";
 import { ScrollStatement } from "@/components/sections/home/ScrollStatement";
 import {
@@ -21,6 +24,9 @@ import {
   roleHref,
   roles,
   voice,
+  teams,
+  backdrops,
+  careersFaq,
 } from "@/content/careers";
 import type { Region } from "@/lib/region";
 import { globalPageMetadata } from "@/lib/seo";
@@ -78,6 +84,7 @@ export function CareersPage({ region }: { region: Region }) {
         <CareersHero
           title={careersHero.title as [string, string]}
           lead={careersHero.lead}
+          image={careersHero.image}
           teams={openRoles.teams}
           teamsLabel={badge.teamsLabel}
           hint={badge.hint}
@@ -97,11 +104,26 @@ export function CareersPage({ region }: { region: Region }) {
 
         <ScrollStatement text={careersStatement} label="02 Statement" />
 
+        <CareersTeams
+          title={teams.title}
+          writeTo={teams.writeTo}
+          scenes={teams.scenes}
+          teamHref={teams.scenes.map((t) => openRoles.teamHref(t.name))}
+        />
+
         <CareersLife
           title={life.title}
           lead={life.lead}
           link={{ href: routes.about, label: life.link }}
           why={life.why}
+          backdrop={backdrops.life}
+        />
+
+        <CareersHiring
+          title={hiring.title.join(" ")}
+          lead={hiring.lead}
+          steps={hiring.steps}
+          backdrop={backdrops.hiring}
         />
 
         <CareersVoice
@@ -112,26 +134,16 @@ export function CareersPage({ region }: { region: Region }) {
           photo={voice.photo}
         />
 
+        <CultureFold />
+
         <OpenRoles />
 
-        <RiseSteps
-          title={hiring.title.join(" ")}
-          lead={hiring.lead}
-          steps={hiring.steps.map((s, i) => ({
-            title: s.t,
-            copy: s.d,
-            top: `Step ${i + 1}`,
-            meta: s.when,
-          }))}
-          on={[3, 5, 7, 10]}
-          cardWidth="clamp(240px, 18vw, 300px)"
-          label="06 Hiring process"
-        />
+        <Faq faq={careersFaq} tone="night" />
 
         <CareersClose
           href={hasRoles ? careersEnd.href : careersClose.href}
           content={hasRoles ? careersEnd : careersClose}
-          label="07 Careers close"
+          label="10 Careers close"
         />
       </main>
       <SiteFooter region={region} path={careersMeta.path} tone="night" closing={false} />

@@ -1,20 +1,66 @@
+/*
+ * What comes with the job: the photograph holds the screen (sticky, pulled
+ * up under the content by its own height), and the panes climb over it.
+ */
 .section {
+  position: relative;
+  display: grid;
+  background: var(--night);
+  color: var(--night-text);
+}
+/* Photo and content share one cell; the photo sticks until its own bottom
+   (faded to night) meets the section's, so it never runs past it. */
+.bg,
+.inner {
+  grid-area: 1 / 1;
+}
+.bg {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100svh;
+  overflow: hidden;
+}
+.bgImg {
+  object-fit: cover;
+  object-position: 35% 50%;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--night) 60%, transparent) 0%,
+      transparent 40%
+    ),
+    linear-gradient(
+      to top,
+      var(--night) 0%,
+      color-mix(in srgb, var(--night) 50%, transparent) 14%,
+      transparent 40%
+    );
+}
+
+.inner {
+  position: relative;
+  width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: var(--section) var(--gutter) 0;
-  color: var(--night-text);
+  padding: calc(var(--nav-h) + clamp(32px, 8svh, 96px)) var(--gutter) var(--section);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(64px, 14svh, 160px);
 }
 .head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  column-gap: var(--hero-gap);
-  row-gap: 20px;
+  gap: 24px;
   align-items: end;
-  padding-bottom: clamp(48px, 6vw, 96px);
 }
 @media (min-width: 900px) {
   .head {
     grid-template-columns: minmax(0, 1fr) var(--aside-w);
+    column-gap: var(--hero-gap);
   }
 }
 .h2 {
@@ -32,8 +78,8 @@
 .aside {
   display: flex;
   flex-direction: column;
-  gap: 20px;
   align-items: flex-start;
+  gap: 20px;
 }
 .lead {
   margin: 0;
@@ -42,111 +88,98 @@
   color: var(--night-body);
   text-wrap: pretty;
 }
+.section .link {
+  --border: var(--night-border);
+  --plum: var(--night-accent);
+  color: var(--night-text);
+}
 
-.body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-@media (min-width: 900px) {
-  .body {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: clamp(40px, 6vw, 112px);
-  }
-}
+/* The panes: down the screen in a column on phones; stepping across it on wide screens. */
 .list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 56px;
-}
-.item {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
 }
 @media (min-width: 900px) {
-  /* Each reason gets most of a screen, so they pass the middle one at a time. */
   .list {
-    gap: 0;
-    padding: 18svh 0 30svh;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: clamp(48px, 12svh, 140px);
+    column-gap: 24px;
   }
-  .item {
-    min-height: 52svh;
-    justify-content: center;
-    opacity: 0.28;
-    transition: opacity var(--t-move) var(--ease);
+  .pane:nth-child(4n + 1) {
+    grid-column: 7 / span 5;
   }
-  .item[data-on] {
-    opacity: 1;
+  .pane:nth-child(4n + 2) {
+    grid-column: 2 / span 5;
   }
+  .pane:nth-child(4n + 3) {
+    grid-column: 8 / span 5;
+  }
+  .pane:nth-child(4n + 4) {
+    grid-column: 3 / span 5;
+  }
+}
+/* Frosted glass over the photograph, with the team's picture set into it. */
+.pane {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 12px 12px 24px;
+  border-radius: var(--r-card);
+  border: 1px solid color-mix(in srgb, var(--night-text) 16%, transparent);
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--night-text) 14%, transparent) 0%,
+      color-mix(in srgb, var(--night-text) 4%, transparent) 45%,
+      transparent 100%
+    ),
+    color-mix(in srgb, var(--night) 30%, transparent);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--night-text) 24%, transparent),
+    0 40px 80px -30px color-mix(in srgb, var(--night) 90%, transparent);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .pane {
+    background: var(--night-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+.shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r-media);
+  overflow: hidden;
+  background: var(--night-surface);
+}
+.shotImg {
+  object-fit: cover;
+}
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px;
 }
 .h3 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: var(--fs-statement);
-  line-height: 1.04;
-  letter-spacing: var(--ls-h2);
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  letter-spacing: var(--ls-title);
 }
 .p {
   margin: 0;
-  max-width: 34ch;
-  font-size: var(--fs-lead);
-  line-height: var(--lh-lead);
+  max-width: 40ch;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--night-body);
-}
-
-/* Phones: each reason carries its own picture. */
-.inline {
-  border-radius: var(--r-media);
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  margin-bottom: 8px;
-}
-.inlineImg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Wider: one frame, held still beside the reasons. */
-.stage {
-  display: none;
-}
-@media (min-width: 900px) {
-  .inline {
-    display: none;
-  }
-  .stage {
-    display: block;
-  }
-  .frame {
-    position: sticky;
-    top: calc(var(--nav-h) + 8svh);
-    height: min(72svh, 760px);
-    border-radius: var(--r-media);
-    overflow: hidden;
-    background: var(--night-surface);
-  }
-  .shot {
-    object-fit: cover;
-    opacity: 0;
-    transform: scale(1.06);
-    transition:
-      opacity 0.7s var(--ease),
-      transform 1.6s var(--ease);
-  }
-  .shot[data-on] {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .shot {
-    transform: none;
-    transition: opacity var(--t-color) ease;
-  }
+  text-wrap: pretty;
 }
