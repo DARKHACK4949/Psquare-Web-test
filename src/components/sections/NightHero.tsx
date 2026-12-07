@@ -51,7 +51,7 @@ export function NightHero({
 
   return (
     <section ref={root} data-screen-label={label} data-noband="" data-nav-dark="" className={styles.section}>
-      <div aria-hidden="true" data-h="light" className={styles.light}>
+      <div aria-hidden="true" data-wash="" data-h="light" className={styles.light}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/media/company/hero-light-top.webp" alt="" className={`${styles.stream} ${styles.top}`} />
         {/* eslint-disable-next-line @next/next/no-img-element */}

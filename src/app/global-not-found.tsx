@@ -26,7 +26,7 @@ export default function GlobalNotFound() {
         <SiteNav region="global" current="none" startDark />
         <main id="main" tabIndex={-1}>
           <section className={styles.section} data-nav-dark="" aria-labelledby="nf-title">
-            <div aria-hidden="true" className={styles.light}>
+            <div data-wash="" aria-hidden="true" className={styles.light}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/media/company/hero-light-top.webp"

@@ -191,9 +191,3 @@
 :global(:root[data-theme="light"]) .soft {
   color: color-mix(in srgb, currentColor 22%, var(--night));
 }
-
-/* Light theme: the violet gradient becomes a lavender wash on paper, as on the other heroes. */
-:global(:root[data-theme="light"]) .light {
-  filter: var(--glow-film);
-  mix-blend-mode: multiply;
-}

@@ -76,7 +76,7 @@ export function CompanyHero({
       className={styles.section}
     >
       <div className={styles.stage}>
-        <div aria-hidden="true" data-h="light" className={styles.light}>
+        <div aria-hidden="true" data-wash="" data-h="light" className={styles.light}>
           {/* Two pre-blurred streams of light (rendered from the brand gradient), drifting apart and back. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/media/company/hero-light-top.webp" alt="" className={`${styles.stream} ${styles.top}`} />

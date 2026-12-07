@@ -44,7 +44,7 @@ export function ContactPage({ region }: { region: Region }) {
           className={styles.section}
         >
           <div aria-hidden="true" className={styles.glowBox}>
-            <div className={styles.light}>
+            <div data-wash="" className={styles.light}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/media/company/hero-light-top.webp"
