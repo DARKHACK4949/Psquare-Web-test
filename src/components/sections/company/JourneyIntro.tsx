@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { journey } from "@/content/about";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
+import { useTheme } from "@/components/ui/ThemeToggle";
 import { BlurWords, dissolveWords, resolveWords } from "./BlurText";
 import styles from "./JourneyIntro.module.css";
 
@@ -193,6 +194,8 @@ export function JourneyIntro() {
     { scope: root },
   );
 
+  // The mark that lands: white on night, the brand plum on paper.
+  const markSrc = useTheme() === "light" ? "/images/psquare-mark.svg" : "/images/psquare-mark-white.svg";
   const size = 520;
   const k = size / 4071;
   const ox = 300 - 2048 * k;
@@ -213,8 +216,8 @@ export function JourneyIntro() {
           );
         })}
       </g>
-      <image data-j="mark-soft" href="/images/psquare-mark-white.svg" x={ox} y={oy} width={4071 * k} height={4071 * k} className={styles.markSoft} />
-      <image data-j="mark-glow" href="/images/psquare-mark-white.svg" x={ox} y={oy} width={4071 * k} height={4071 * k} className={styles.markGlow} />
+      <image data-j="mark-soft" href={markSrc} x={ox} y={oy} width={4071 * k} height={4071 * k} className={styles.markSoft} />
+      <image data-j="mark-glow" href={markSrc} x={ox} y={oy} width={4071 * k} height={4071 * k} className={styles.markGlow} />
       <circle data-j="dot-top" r="5" className={styles.dot} />
       <circle data-j="dot-bottom" r="5" className={styles.dot} />
     </svg>

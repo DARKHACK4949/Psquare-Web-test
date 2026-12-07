@@ -90,7 +90,7 @@ export function ContactPage({ region }: { region: Region }) {
           </div>
         </section>
       </main>
-      <SiteFooter region={region} path={PATH} tone="night" />
+      <SiteFooter region={region} path={PATH} tone="night" closing={false} />
     </div>
   );
 }

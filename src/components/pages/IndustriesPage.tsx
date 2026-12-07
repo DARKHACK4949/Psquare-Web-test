@@ -53,7 +53,7 @@ export function IndustriesPage({ region }: { region: Region }) {
         />
         <CareersClose href={c.close.href} content={c.close} label="Industries close" />
       </main>
-      <SiteFooter region={region} path={PATH} tone="night" />
+      <SiteFooter region={region} path={PATH} tone="night" closing={false} />
       <PageReveal />
     </div>
   );

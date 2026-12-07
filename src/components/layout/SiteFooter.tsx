@@ -49,7 +49,7 @@ export function SiteFooter({
   region,
   path = "/",
   tone = "light",
-  closing = false,
+  closing = true,
 }: {
   region: Region;
   path?: string;

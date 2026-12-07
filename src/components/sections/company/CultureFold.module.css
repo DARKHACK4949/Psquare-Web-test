@@ -211,3 +211,12 @@
     aspect-ratio: auto;
   }
 }
+
+/*
+ * Light theme: the plum card turns to daylight, the capability cards' pastel
+ * mesh (peach, lilac, sky) with ink type, instead of a dark block on paper.
+ */
+:global(:root[data-theme="light"]) .card {
+  background: var(--glow-mesh);
+  box-shadow: inset 0 0 0 1px var(--night-line);
+}

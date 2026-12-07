@@ -66,10 +66,12 @@ export function CapabilityBento({
           const shapes = gsap.utils.toArray<SVGElement>("[data-g]", card);
           const tl = gsap.timeline({
             defaults: { ease: "psq" },
+            // Once in, a card's content stays: the cards stick and stack, so a
+            // reverse on the way back up would leave an empty card on screen.
             scrollTrigger: {
               trigger: card,
-              start: "top 78%",
-              toggleActions: "play none none reverse",
+              start: "top 88%",
+              once: true,
             },
           });
           tl.fromTo(
