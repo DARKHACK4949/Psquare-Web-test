@@ -56,7 +56,9 @@ export function CareersBadge({
     // sight meanwhile, so it never shows without its strap.
     const gl = !!document.createElement("canvas").getContext("webgl2");
     if (gl) sec.dataset.pending = "";
-    const css = getComputedStyle(sec);
+    // The badge is one printed object in both themes: the stage keeps the
+    // night palette, so the card's colours are read from there.
+    const css = getComputedStyle(st);
     const tok = (n: string) => css.getPropertyValue(n).trim();
     // The night palette, whatever the theme: a probe that keeps it.
     const probe = document.createElement("span");
@@ -156,7 +158,7 @@ export function CareersBadge({
           </a>
         </div>
 
-        <div ref={stage} className={styles.stage}>
+        <div ref={stage} className={styles.stage} data-keep-night="">
           <div
             ref={card}
             className={styles.card}

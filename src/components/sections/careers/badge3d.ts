@@ -180,9 +180,12 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     lg.drawImage(lightTop, (w - lw) / 2, -h * 0.12, lw, lh);
     lg.drawImage(lightBottom, (w - lw) / 2, -h * 0.12, lw, lh);
     lg.globalCompositeOperation = "destination-in";
+    // The light ends where its picture does (about three quarters down):
+    // fade it out before then, or the picture's edge shows as a line.
+    const end = (-h * 0.12 + lh) / h - 0.03;
     const m = lg.createLinearGradient(0, 0, 0, h);
-    m.addColorStop(from, "#000");
-    m.addColorStop(to, "transparent");
+    m.addColorStop(Math.min(from, end - 0.1), "#000");
+    m.addColorStop(Math.min(to, end), "transparent");
     lg.fillStyle = m;
     lg.fillRect(0, 0, w, h);
     g.save();
