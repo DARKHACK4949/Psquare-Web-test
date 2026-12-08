@@ -79,6 +79,7 @@ export function CaseScene({
                 alt={s.alt}
                 fill
                 sizes="100vw"
+                quality={90}
                 className={styles.pic}
               />
             </div>
