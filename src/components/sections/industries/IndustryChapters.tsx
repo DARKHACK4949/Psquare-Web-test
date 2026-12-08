@@ -6,23 +6,17 @@ import { AppLink as Link } from "@/components/ui/AppLink";
 import type { IndustryChapter } from "@/content/industries";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import { BlurWords, resolveWords } from "@/components/sections/company/BlurText";
-import { BrandLight } from "@/components/ui/BrandLight";
 import styles from "./IndustryChapters.module.css";
 
-/** One sizes rule for both photographs of a chapter, so wide screens fetch it once. */
-const SIZES = "(min-width: 1100px) 34vw, 100vw";
-
 /**
- * One held screen per industry, set in type on the page's own ground under
- * the brand light: the problem, resolving from a blur, with the project built
- * for it credited beneath; a photograph of the place the work happens (the
- * lift lobby, the site, the bay); and the way the work should run, the step
- * in hand lit and named large as the page scrolls through the hold.
- *
- * On wide screens the photograph sits in one frame that stays in the middle
- * of the screen for the whole run, crossfading from industry to industry
- * while the words change around it. Tablets set a plate beside each problem;
- * phones open each chapter with the place at full width.
+ * The industries, told the way Selected work tells the projects: the place
+ * the work happens fills the screen behind the words, held there while the
+ * page scrolls, and crossfades into the next place as the next industry
+ * arrives. The copy sits on the left over a soft frost (the number, the
+ * industry, the problem resolving from a blur, the project built for it);
+ * on the right, on a pane of glass over the photograph, the way the work
+ * should run, the step in hand lit as the page scrolls through the hold.
+ * Like the work, the run keeps the night in both themes.
  */
 export function IndustryChapters({
   chapters,
@@ -39,32 +33,65 @@ export function IndustryChapters({
     () => {
       const mm = gsap.matchMedia();
       mm.add(FULL, () => {
-        gsap.utils.toArray<HTMLElement>("[data-c=chapter]", root.current).forEach((ch) => {
-          const back = ch.querySelector<HTMLElement>("[data-c=back]")!;
-          // Timed from the held screen, which on phones follows the opening plate.
+        const el = root.current!;
+        const layer = el.querySelector<HTMLElement>("[data-c=layer]")!;
+        const shots = gsap.utils.toArray<HTMLElement>("[data-c=shot]", el);
+        const chs = gsap.utils.toArray<HTMLElement>("[data-c=chapter]", el);
+
+        // The photographs come up with the first industry and leave with the last.
+        gsap.fromTo(
+          layer,
+          { opacity: 0 },
+          {
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: { trigger: chs[0], start: "top 80%", end: "top 20%", scrub: 0.6 },
+          },
+        );
+        gsap.fromTo(
+          layer,
+          { opacity: 1 },
+          {
+            opacity: 0,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: chs[chs.length - 1],
+              start: "bottom 95%",
+              end: "bottom 50%",
+              scrub: 0.6,
+            },
+          },
+        );
+
+        chs.forEach((ch, i) => {
           const stage = ch.querySelector<HTMLElement>("[data-c=stage]")!;
           const problem = ch.querySelector<HTMLElement>("[data-c=problem]")!;
           const top = ch.querySelectorAll<HTMLElement>("[data-c=top]");
-          const fills = ch.querySelectorAll<HTMLElement>("[data-c=fill]");
-          const steps = ch.querySelectorAll<HTMLElement>("[data-c=step]");
           const after = ch.querySelectorAll<HTMLElement>("[data-c=after]");
+          const card = ch.querySelector<HTMLElement>("[data-c=card]")!;
+          const steps = ch.querySelectorAll<HTMLElement>("[data-c=step]");
           const names = ch.querySelectorAll<HTMLElement>("[data-c=stepName]");
-          const bigs = ch.querySelectorAll<HTMLElement>("[data-c=big]");
+          const fills = ch.querySelectorAll<HTMLElement>("[data-c=fill]");
+          const shot = shots[i];
+          const photo = shot.querySelector<HTMLElement>("[data-c=photo]")!;
 
-          // Arrival, as the chapter rises into view: the light comes up, the
-          // name settles, the problem resolves, the project shows.
+          // Arrival: this industry's place crossfades in over the last one,
+          // easing back from a slight push-in, while the words resolve.
           const arrive = gsap.timeline({
             defaults: { ease: "none" },
-            scrollTrigger: { trigger: stage, start: "top 95%", end: "top 15%", scrub: 0.6 },
+            scrollTrigger: { trigger: stage, start: "top 85%", end: "top 10%", scrub: 0.6 },
           });
-          arrive.fromTo(back, { opacity: 0 }, { opacity: 1, duration: 1 }, 0);
-          arrive.fromTo(top, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3 }, 0.35);
-          resolveWords(arrive, problem, 0.45, 0.06, 0.3);
-          // The project built for this industry arrives with the chapter, so it
-          // is there from the start rather than waiting for the workflow.
-          arrive.fromTo(after, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.7);
+          arrive.fromTo(shot, { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0);
+          arrive.fromTo(photo, { scale: 1.14 }, { scale: 1, duration: 1 }, 0);
+          if (i > 0) arrive.to(shots[i - 1], { opacity: 0, duration: 0.5 }, 0.25);
+          arrive.fromTo(top, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3 }, 0.3);
+          resolveWords(arrive, problem, 0.4, 0.06, 0.3);
+          arrive.fromTo(after, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.65);
+          arrive.fromTo(card, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.4 }, 0.55);
 
-          // The hold: each step lights and its line fills, in order.
+          // The hold: the place drifts slowly closer; the step in hand is lit
+          // and a touch larger, the one before settles back, done.
           const walk = gsap.timeline({
             defaults: { ease: "none" },
             scrollTrigger: {
@@ -75,90 +102,50 @@ export function IndustryChapters({
               scrub: 0.6,
             },
           });
-          // The step in hand is lit and a touch larger, its number shown large
-          // behind the list; the one before settles back, done but quieter.
-          steps.forEach((s, i) => {
+          walk.fromTo(shot, { scale: 1 }, { scale: 1.06, duration: steps.length + 0.5 }, 0);
+          steps.forEach((s, j) => {
             walk
-              .fromTo(s, { opacity: 0.3 }, { opacity: 1, duration: 0.25 }, i)
-              .fromTo(names[i], { scale: 1 }, { scale: 1.07, duration: 0.25 }, i)
-              .fromTo(bigs[i], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3 }, i)
-              .fromTo(fills[i], { scaleX: 0 }, { scaleX: 1, duration: 1 }, i);
-            if (i > 0)
+              .fromTo(s, { opacity: 0.32 }, { opacity: 1, duration: 0.25 }, j)
+              .fromTo(names[j], { scale: 1 }, { scale: 1.06, duration: 0.25 }, j)
+              .fromTo(fills[j], { scaleX: 0 }, { scaleX: 1, duration: 1 }, j);
+            if (j > 0)
               walk
-                .to(steps[i - 1], { opacity: 0.55, duration: 0.25 }, i)
-                .to(names[i - 1], { scale: 1, duration: 0.25 }, i)
-                .to(bigs[i - 1], { opacity: 0, y: -24, duration: 0.3 }, i);
+                .to(steps[j - 1], { opacity: 0.6, duration: 0.25 }, j)
+                .to(names[j - 1], { scale: 1, duration: 0.25 }, j);
           });
-        });
-      });
-      // Tablets and phones: each chapter's own plate rises in, its photograph
-      // settling from a slight push-in, then drifting a little through the hold.
-      mm.add(`${FULL} and (max-width: 1099px)`, () => {
-        gsap.utils.toArray<HTMLElement>("[data-c=chapter]", root.current).forEach((ch) => {
-          const stage = ch.querySelector<HTMLElement>("[data-c=stage]")!;
-          const plate = ch.querySelector<HTMLElement>("[data-c=plate]")!;
-          const photo = ch.querySelector<HTMLElement>("[data-c=photo]")!;
-          gsap
-            .timeline({
-              defaults: { ease: "none" },
-              scrollTrigger: { trigger: stage, start: "top 95%", end: "top 15%", scrub: 0.6 },
-            })
-            .fromTo(plate, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5 }, 0.2)
-            .fromTo(photo, { scale: 1.14 }, { scale: 1.04, duration: 0.8 }, 0.2);
         });
       });
 
-      // Wide screens: one frame for the whole run. It rises in with the first
-      // industry, then each photograph crossfades into the next as that
-      // industry's screen arrives, easing back from a slight push-in.
-      mm.add(`${FULL} and (min-width: 1100px)`, () => {
+      // Wide screens: the frost down the left slides in with the first
+      // industry and back out with the last, as it does for the work.
+      mm.add(`${FULL} and (min-width: 1024px)`, () => {
         const el = root.current!;
-        const frame = el.querySelector<HTMLElement>("[data-c=frame]")!;
-        const photos = gsap.utils.toArray<HTMLElement>("[data-c=framePhoto]", el);
-        const stages = gsap.utils.toArray<HTMLElement>("[data-c=stage]", el);
-        stages.forEach((stage, i) => {
-          const tl = gsap.timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: { trigger: stage, start: "top 75%", end: "top 15%", scrub: 0.6 },
-          });
-          if (i === 0)
-            tl.fromTo(frame, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 1 }, 0);
-          tl.fromTo(photos[i], { opacity: 0 }, { opacity: 1, duration: 0.7 }, i === 0 ? 0.1 : 0);
-          tl.fromTo(photos[i], { scale: 1.12 }, { scale: 1, duration: 1 }, 0);
-          if (i > 0) tl.to(photos[i - 1], { opacity: 0, scale: 0.98, duration: 0.7 }, 0.15);
-        });
-        // ...and leaves with the last industry, before the close arrives.
+        const veil = el.querySelector<HTMLElement>("[data-c=veil]")!;
         const chs = gsap.utils.toArray<HTMLElement>("[data-c=chapter]", el);
         gsap.fromTo(
-          frame,
-          { opacity: 1 },
+          veil,
+          { xPercent: -100 },
           {
-            opacity: 0,
-            ease: "none",
+            xPercent: 0,
+            ease: "power2.out",
+            scrollTrigger: { trigger: chs[0], start: "top 85%", end: "top 15%", scrub: true },
+          },
+        );
+        gsap.fromTo(
+          veil,
+          { xPercent: 0 },
+          {
+            xPercent: -100,
+            ease: "power2.in",
             immediateRender: false,
             scrollTrigger: {
               trigger: chs[chs.length - 1],
-              start: "bottom 95%",
-              end: "bottom 55%",
-              scrub: 0.6,
+              start: "bottom 85%",
+              end: "bottom 35%",
+              scrub: true,
             },
           },
         );
-      });
-
-      // Phones: the opening plate eases back from a slight push-in as it scrolls past.
-      mm.add(`${FULL} and (max-width: 699px)`, () => {
-        gsap.utils.toArray<HTMLElement>("[data-c=lead]", root.current).forEach((lead) => {
-          gsap.fromTo(
-            lead.querySelector("[data-c=leadPhoto]"),
-            { scale: 1.12 },
-            {
-              scale: 1,
-              ease: "none",
-              scrollTrigger: { trigger: lead, start: "top bottom", end: "bottom top", scrub: true },
-            },
-          );
-        });
       });
       return () => mm.revert();
     },
@@ -166,80 +153,78 @@ export function IndustryChapters({
   );
 
   return (
-    <div ref={root} className={styles.run}>
-      {/* Wide screens: the frame held in the middle for the whole run. */}
-      <div aria-hidden="true" className={styles.frameLayer}>
-        <div className={styles.frameGrid}>
-          <figure data-c="frame" className={styles.frame}>
-            {chapters.map((c) => (
+    <div ref={root} data-keep-night="" className={styles.run}>
+      {/* The places, held behind the whole run: one per industry, stacked. */}
+      <div aria-hidden="true" className={styles.layerHold}>
+        <div data-c="layer" className={styles.layer}>
+          {chapters.map((c) => (
+            <div key={c.id} data-c="shot" className={styles.shot}>
               <Image
-                key={c.id}
-                data-c="framePhoto"
-                src={c.image.src}
-                alt=""
-                fill
-                sizes={SIZES}
-                className={styles.framePhoto}
-              />
-            ))}
-          </figure>
-        </div>
-      </div>
-      {chapters.map((c, n) => (
-        <section
-          key={c.id}
-          id={c.id}
-          data-c="chapter"
-          data-noband=""
-          data-nav-dark=""
-          data-screen-label={`${String(n + 2).padStart(2, "0")} ${c.name}`}
-          aria-labelledby={`ind-${c.id}`}
-          className={styles.chapter}
-        >
-          {/* Phones: the place opens the chapter at full width and scrolls past;
-                the words are then held on their own, with room to breathe. */}
-          <div className={styles.leadWrap}>
-            <figure data-c="lead" className={styles.lead}>
-              <Image
-                data-c="leadPhoto"
+                data-c="photo"
                 src={c.image.src}
                 alt=""
                 fill
                 sizes="100vw"
                 className={styles.photo}
               />
-            </figure>
-          </div>
+            </div>
+          ))}
+          <div className={styles.scrim} />
+          <div data-c="veil" className={styles.veil} />
+        </div>
+      </div>
+
+      {chapters.map((c, n) => (
+        <section
+          key={c.id}
+          id={c.id}
+          data-c="chapter"
+          data-noband=""
+          data-nav-dark="always"
+          data-screen-label={`${String(n + 2).padStart(2, "0")} ${c.name}`}
+          aria-labelledby={`ind-${c.id}`}
+          className={styles.chapter}
+        >
           <div data-c="stage" className={styles.stage}>
-            <div data-c="back" className={styles.back}>
-              {/* The two streams take turns, so consecutive chapters are lit differently. */}
-              <BrandLight only={n % 2 ? "bottom" : "top"} still />
+            {/* Without motion, each chapter carries its own place. */}
+            <div className={styles.still}>
+              <Image
+                src={c.image.src}
+                alt={c.image.alt}
+                fill
+                sizes="100vw"
+                className={styles.photo}
+              />
+              <div className={styles.scrim} />
             </div>
 
             <div className={styles.inner}>
-              <div className={styles.head}>
-                <p data-c="top" className={styles.count}>
-                  <span>{String(n + 1).padStart(2, "0")}</span>
-                  <span aria-hidden="true" className={styles.of}>
-                    {" "}
-                    / {String(chapters.length).padStart(2, "0")}
-                  </span>
-                </p>
-                <h2 id={`ind-${c.id}`} data-c="top" className={styles.name}>
-                  {c.name}
-                </h2>
-                <p data-c="problem" className={styles.problem} aria-label={c.problem.join(" ")}>
-                  <span className={styles.problemLine}>
-                    <BlurWords text={c.problem[0]} />
-                  </span>
-                  <span className={styles.problemLine}>
-                    <BlurWords text={c.problem[1]} />
-                  </span>
-                </p>
+              <div className={styles.copy}>
+                <div className={styles.top}>
+                  <div data-c="top" className={styles.meta}>
+                    <span className={styles.n}>
+                      {String(n + 1).padStart(2, "0")}
+                      <span aria-hidden="true" className={styles.of}>
+                        {" "}
+                        / {String(chapters.length).padStart(2, "0")}
+                      </span>
+                    </span>
+                    <span aria-hidden="true" className={styles.sep} />
+                    <h2 className={styles.name} id={`ind-${c.id}`}>
+                      {c.name}
+                    </h2>
+                  </div>
+                  <p data-c="problem" className={styles.problem} aria-label={c.problem.join(" ")}>
+                    <span className={styles.problemLine}>
+                      <BlurWords text={c.problem[0]} />
+                    </span>
+                    <span className={styles.problemLine}>
+                      <BlurWords text={c.problem[1]} />
+                    </span>
+                  </p>
+                </div>
                 {c.project && (
                   <p data-c="after" className={styles.after}>
-                    {/* The project built for this industry: a credit, set like the
-                          rest of the chapter in type, not a card. */}
                     <span className={styles.pLabel}>{projectLabel}</span>
                     <Link
                       href={c.project.href}
@@ -255,26 +240,7 @@ export function IndustryChapters({
                 )}
               </div>
 
-              <figure data-c="plate" className={styles.plate}>
-                <Image
-                  data-c="photo"
-                  src={c.image.src}
-                  alt={c.image.alt}
-                  fill
-                  sizes={SIZES}
-                  className={styles.photo}
-                />
-              </figure>
-
-              <div className={styles.foot}>
-                {/* The step in hand, named large behind the list. */}
-                <p aria-hidden="true" className={styles.big}>
-                  {c.steps.map(([name], i) => (
-                    <span key={name} data-c="big" className={styles.bigN}>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                  ))}
-                </p>
+              <div data-c="card" className={styles.card}>
                 <ol className={styles.steps} aria-label={`How it runs in ${c.name.toLowerCase()}`}>
                   {c.steps.map(([name, desc], i) => (
                     <li key={name} data-c="step" className={styles.step}>

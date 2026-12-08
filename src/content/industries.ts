@@ -22,7 +22,7 @@ export type IndustryChapter = {
   image: { src: string; alt: string };
 };
 
-const img = (name: string, alt: string) => ({ src: `/media/industries/place-${name}.webp`, alt });
+const img = (name: string, alt: string) => ({ src: `/media/industries/scene-${name}.webp`, alt });
 
 export const industriesMeta = {
   title: "Industries | PSQUARE COMPANY",
