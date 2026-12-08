@@ -23,6 +23,15 @@ export type CaseStudy = {
   objectives: string[];
   quote: { text: string; name: string; role: string };
   results: { value: string; label: string; body: string }[];
+  /** The story in three parts: who the client is, what was hard, what we built. */
+  story?: { client: string; challenge: string; built: string };
+  /** What made the work hard, as three short statements. */
+  hardParts?: [string, string, string];
+  /**
+   * The product where it is used: photographs of the places it works, each
+   * with the real screen on its device, held full screen in turn.
+   */
+  scenes?: { src: string; alt: string; place: string; line: string }[];
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
@@ -390,10 +399,43 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
     services: "Strategy, design and engineering",
+    story: {
+      client:
+        "Suryacon is a construction company running several projects at once, each site with its own crew, stock and suppliers.",
+      challenge:
+        "With many sites running together, stock, purchase requests and orders end up tracked site by site. Head office sees the whole picture only once someone pulls it together.",
+      built:
+        "One system for the whole company: every site on a map, stock per site, purchase approvals with vendors and amounts attached, and orders, deliveries and quality issues tracked against each site.",
+    },
+    hardParts: [
+      "Stock runs low on one site while another has spare.",
+      "Purchase requests wait on calls and messages before anyone signs off.",
+      "Late deliveries and quality issues surface only when work stops.",
+    ],
+    scenes: [
+      {
+        src: "/images/work/suryacon/scene-hand.webp",
+        alt: "A site engineer holding a tablet showing the Suryacon dashboard on a construction site at dusk",
+        place: "On site",
+        line: "Stock, orders and quality issues, checked where the work happens.",
+      },
+      {
+        src: "/images/work/suryacon/scene-cabin.webp",
+        alt: "A laptop showing Suryacon's inventory, map and approvals on a site office desk beside a hard hat",
+        place: "In the site office",
+        line: "Purchase requests leave the site with vendors and amounts attached.",
+      },
+      {
+        src: "/images/work/suryacon/scene-office.webp",
+        alt: "A monitor at head office showing the full Suryacon dashboard, a city and a crane through the window",
+        place: "At head office",
+        line: "Every site, its stock, approvals and orders, on one screen.",
+      },
+    ],
     objectives: [
-      "Placeholder: the first thing the client needed this product to do.",
-      "Placeholder: the second objective, in one line.",
-      "Placeholder: the third objective, in one line.",
+      "See every site's stock in one place, before it runs out.",
+      "Get purchase requests approved without the chasing.",
+      "Track orders, deliveries and quality against each site.",
     ],
     quote: {
       text: "Placeholder: a short quote from the client about working with us.",
@@ -516,4 +558,20 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
   },
+};
+
+/** The labels every case study shares, so each section says where you are. */
+export const caseLabels = {
+  overview: "Overview",
+  client: "The client",
+  challenge: "The challenge",
+  built: "What we built",
+  hard: "What made it hard",
+  hardHeading: "The work before the work",
+  objectives: "Objectives",
+  objectivesHeading: "What it had to do",
+  product: "The product",
+  quote: "In their words",
+  results: "Results",
+  next: "Next project",
 };

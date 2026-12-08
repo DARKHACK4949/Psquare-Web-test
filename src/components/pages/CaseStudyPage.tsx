@@ -8,7 +8,9 @@ import { WorkHero } from "@/components/sections/work/WorkHero";
 import { ScrollStatement } from "@/components/sections/home/ScrollStatement";
 import { CaseShot } from "@/components/sections/case/CaseShot";
 import { CaseFeatures } from "@/components/sections/case/CaseFeatures";
-import { caseStudies } from "@/content/case-studies";
+import { CaseObjectives } from "@/components/sections/case/CaseObjectives";
+import { CaseScene } from "@/components/sections/case/CaseScene";
+import { caseLabels as L, caseStudies } from "@/content/case-studies";
 import { homeContent } from "@/content/home";
 import { regions, type Region } from "@/lib/region";
 import styles from "@/components/sections/case/CaseStudy.module.css";
@@ -81,50 +83,90 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
           </dl>
         </ScrollStatement>
 
-        <figure className={styles.wide} data-reveal="">
-          <CaseShot img={cs.wide} sizes="(min-width: 900px) 90vw, 100vw" />
-        </figure>
-
-        {/* The story */}
-        <section data-screen-label="03 Overview" data-nav-dark="" className={styles.overview}>
-          <h2 className={styles.h2} data-reveal="">
-            {cs.overview.heading}
-          </h2>
-          <div className={styles.body} data-reveal="">
-            {real(cs.overview.body).map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-        </section>
-
-        {/* Two views at different sizes */}
-        <section data-screen-label="04 Views" data-nav-dark="" className={styles.pair}>
-          <figure className={styles.pairSmall} data-reveal="">
-            <CaseShot img={cs.pair[0]} sizes="(min-width: 900px) 34vw, 92vw" />
+        {/* The product: where it is used when there is a scene, else wide on the brand light. */}
+        {cs.scenes ? (
+          <CaseScene scenes={cs.scenes} label="03 On site" />
+        ) : (
+          <figure className={styles.wide} data-reveal="">
+            <CaseShot img={cs.wide} sizes="(min-width: 900px) 90vw, 100vw" />
           </figure>
-          <figure className={styles.pairLarge} data-reveal="">
-            <CaseShot img={cs.pair[1]} sizes="(min-width: 900px) 56vw, 92vw" />
-          </figure>
-        </section>
+        )}
 
-        {/* Objectives */}
-        {real(cs.objectives).length > 0 && (
-          <section data-screen-label="05 Objectives" data-nav-dark="" className={styles.objectives}>
-            <h2 className={styles.h3} data-reveal="">
-              Objectives
+        {/* The story: told in three parts when it is written, else the short overview. */}
+        {cs.story ? (
+          <section
+            data-screen-label="04 Overview"
+            data-nav-dark=""
+            className={`${styles.story} ${styles.split}`}
+          >
+            <div className={styles.sideHead} data-reveal="">
+              <span className={styles.label}>{L.overview}</span>
+              <h2 className={styles.h2}>{cs.overview.heading}</h2>
+            </div>
+            <dl className={styles.parts}>
+              {(
+                [
+                  [L.client, cs.story.client],
+                  [L.challenge, cs.story.challenge],
+                  [L.built, cs.story.built],
+                ] as const
+              ).map(([k, v]) => (
+                <div key={k} data-reveal="">
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ) : (
+          <section data-screen-label="04 Overview" data-nav-dark="" className={styles.overview}>
+            <h2 className={styles.h2} data-reveal="">
+              {cs.overview.heading}
             </h2>
-            <ol className={styles.oList}>
-              {real(cs.objectives).map((o, i) => (
-                <li key={i} data-reveal="">
+            <div className={styles.body} data-reveal="">
+              {real(cs.overview.body).map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* What made it hard */}
+        {cs.hardParts && (
+          <section data-screen-label="05 Challenge" data-nav-dark="" className={styles.hard}>
+            <div className={styles.sideHead} data-reveal="">
+              <span className={styles.label}>{L.hard}</span>
+              <h2 className={styles.h3}>{L.hardHeading}</h2>
+            </div>
+            <ol className={styles.hList}>
+              {cs.hardParts.map((h, i) => (
+                <li key={h} data-reveal="">
                   <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
-                  <p>{o}</p>
+                  <p>{h}</p>
                 </li>
               ))}
             </ol>
           </section>
         )}
 
-        <CaseFeatures features={cs.features} />
+        {/* Objectives */}
+        {real(cs.objectives).length > 0 && (
+          <CaseObjectives items={real(cs.objectives)} label="06 Objectives" />
+        )}
+
+        {/* Two views at different sizes, when there is no scene to show the product. */}
+        {!cs.scenes && (
+          <section data-screen-label="07 Views" data-nav-dark="" className={styles.pair}>
+            <figure className={styles.pairSmall} data-reveal="">
+              <CaseShot img={cs.pair[0]} sizes="(min-width: 900px) 34vw, 92vw" />
+            </figure>
+            <figure className={styles.pairLarge} data-reveal="">
+              <CaseShot img={cs.pair[1]} sizes="(min-width: 900px) 56vw, 92vw" />
+            </figure>
+          </section>
+        )}
+
+        <CaseFeatures features={cs.features} backdrop={cs.scenes?.[cs.scenes.length - 1]?.src} />
 
         {/* The client's words */}
         {!isHeld(cs.quote.text) && (
@@ -142,7 +184,7 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
         {results.length > 0 && (
           <section data-screen-label="09 Results" data-nav-dark="" className={styles.results}>
             <h2 className={styles.h3} data-reveal="">
-              Results
+              {L.results}
             </h2>
             <ul className={styles.rList}>
               {results.map((x, i) => (
@@ -161,7 +203,7 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
           <section data-screen-label="10 Next" data-nav-dark="" className={styles.next}>
             <Link href={next.href} className={styles.nextLink}>
               <span className={styles.nextHead}>
-                <span className={styles.nextLabel}>Next project</span>
+                <span className={styles.nextLabel}>{L.next}</span>
                 <span className={styles.nextName}>{next.name}</span>
               </span>
               <span className={styles.nextPic}>

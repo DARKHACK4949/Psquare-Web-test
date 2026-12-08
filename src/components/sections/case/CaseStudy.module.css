@@ -149,11 +149,124 @@
   }
 }
 
-/* Objectives: a numbered list, because it is a sequence of aims. */
-.objectives {
+/* A small label naming each section, so the page reads as a story in parts. */
+.label {
+  display: block;
+  font-size: var(--fs-small);
+  color: var(--night-muted);
+}
+.sideHead {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.sideHead .h2,
+.sideHead .h3 {
+  margin: 0;
+}
+@media (min-width: 900px) {
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.83fr) minmax(0, 1fr);
+    column-gap: var(--hero-gap);
+    align-items: start;
+  }
+  .split .sideHead {
+    position: sticky;
+    top: calc(var(--nav-h) + 32px);
+  }
+}
+
+/* The story in three parts, each under its own label. */
+.story {
   max-width: var(--container);
   margin: 0 auto;
   padding: var(--section) var(--gutter) 0;
+}
+.parts {
+  margin: 0;
+  display: grid;
+  gap: clamp(28px, 3.4vw, 48px);
+}
+.parts div {
+  display: grid;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--night-line);
+}
+.parts dt {
+  font-size: var(--fs-small);
+  color: var(--night-muted);
+}
+.parts dd {
+  margin: 0;
+  max-width: 44ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--night-body);
+  text-wrap: pretty;
+}
+.parts div:first-child dd {
+  color: var(--night-text);
+}
+
+/* What made it hard: three cards, each one problem the product had to answer. */
+.hard {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--section) var(--gutter) 0;
+}
+.hList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(12px, 1.4vw, 20px);
+}
+@media (min-width: 900px) {
+  .hList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.hList li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(40px, 6vw, 96px);
+  min-height: clamp(200px, 18vw, 280px);
+  padding: clamp(22px, 2.2vw, 32px);
+  border-radius: var(--r-card);
+  border: 1px solid var(--night-line);
+  background: var(--night-surface);
+}
+.hList p {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-item);
+  line-height: 1.22;
+  letter-spacing: var(--ls-title);
+  text-wrap: balance;
+}
+
+/* Objectives: a numbered list, because it is a sequence of aims; each lights as it arrives. */
+.objectives {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--section) var(--gutter);
+}
+@media (min-width: 900px) {
+  .objectives {
+    display: grid;
+    grid-template-columns: minmax(0, 0.83fr) minmax(0, 1fr);
+    column-gap: var(--hero-gap);
+    align-items: start;
+  }
+  .objectives .sideHead {
+    position: sticky;
+    top: calc(var(--nav-h) + 32px);
+  }
 }
 .oList {
   list-style: none;
@@ -162,19 +275,43 @@
 }
 .oList li {
   display: grid;
-  grid-template-columns: clamp(48px, 8vw, 120px) minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: clamp(48px, 6vw, 88px) minmax(0, 1fr);
+  grid-template-areas: "rule rule" "n text";
+  column-gap: 16px;
   align-items: baseline;
-  padding: clamp(20px, 2.4vw, 32px) 0;
-  border-top: 1px solid var(--night-line);
+  padding-bottom: clamp(28px, 3.4vw, 48px);
+}
+.oRule {
+  grid-area: rule;
+  position: relative;
+  height: 1px;
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+  background: var(--night-line);
+  overflow: hidden;
+}
+.oFill {
+  position: absolute;
+  inset: 0;
+  background: var(--night-accent);
+  transform-origin: left center;
+}
+.oList .num {
+  grid-area: n;
 }
 .oList p {
+  grid-area: text;
   margin: 0;
-  max-width: 34ch;
+  max-width: 26ch;
   font-family: var(--font-display);
-  font-size: var(--fs-item);
-  line-height: 1.25;
+  font-size: var(--fs-h3);
+  line-height: 1.18;
   letter-spacing: var(--ls-title);
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oFill {
+    transform: scaleX(0);
+  }
 }
 
 /* Features held on scroll. */
@@ -233,6 +370,42 @@
     position: relative;
     width: 100%;
     height: 78svh;
+  }
+  /* The place behind the screens: blurred and sunk into the night, so the screen leads. */
+  .fFrame[data-backdrop] {
+    border-radius: var(--r-card);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .fBack {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--night);
+  }
+  .fBackImg {
+    object-fit: cover;
+    filter: blur(28px) saturate(120%);
+    transform: scale(1.15);
+    opacity: 0.75;
+  }
+  .fBack::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 70% 70% at 50% 50%,
+      color-mix(in srgb, var(--night) 20%, transparent),
+      color-mix(in srgb, var(--night) 70%, transparent)
+    );
+  }
+  .fFrame[data-backdrop] .fShot {
+    padding: clamp(32px, 5vw, 72px);
+  }
+  .fFrame[data-backdrop] .screen {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--paper) 14%, transparent),
+      0 50px 100px -30px color-mix(in srgb, var(--ink) 90%, transparent);
   }
   .fShot {
     position: absolute;
@@ -386,7 +559,11 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, color-mix(in srgb, var(--night) 82%, transparent), transparent 62%);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--night) 82%, transparent),
+    transparent 62%
+  );
 }
 .nextHead {
   position: absolute;

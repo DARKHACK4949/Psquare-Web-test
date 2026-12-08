@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { CaseShot } from "./CaseShot";
 import type { CaseStudy } from "@/content/case-studies";
 import styles from "./CaseStudy.module.css";
@@ -11,7 +12,14 @@ import styles from "./CaseStudy.module.css";
  * the screen comes forward and its screen takes the frame. Phones and reduced
  * motion: each feature stacks with its own screen.
  */
-export function CaseFeatures({ features }: { features: CaseStudy["features"] }) {
+export function CaseFeatures({
+  features,
+  backdrop,
+}: {
+  features: CaseStudy["features"];
+  /** A photograph of where the product is used, softened behind the screens. */
+  backdrop?: string;
+}) {
   const [active, setActive] = useState(0);
   const list = useRef<HTMLOListElement>(null);
 
@@ -32,7 +40,12 @@ export function CaseFeatures({ features }: { features: CaseStudy["features"] }) 
   return (
     <section data-screen-label="07 Features" className={styles.features}>
       <div className={styles.fStage} aria-hidden="true">
-        <div className={styles.fFrame}>
+        <div className={styles.fFrame} data-backdrop={backdrop ? "" : undefined}>
+          {backdrop && (
+            <div data-keep-night="" className={styles.fBack}>
+              <Image src={backdrop} alt="" fill sizes="60vw" className={styles.fBackImg} />
+            </div>
+          )}
           {features.map((f, i) => (
             <div key={f.title} className={styles.fShot} data-on={active === i || undefined}>
               <CaseShot img={f.img} sizes="(min-width: 900px) 50vw, 1px" />
