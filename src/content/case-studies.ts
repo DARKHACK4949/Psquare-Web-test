@@ -414,20 +414,20 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     scenes: [
       {
-        src: "/images/work/suryacon/scene-hand.webp",
-        alt: "A site engineer holding a tablet showing the Suryacon dashboard on a construction site at dusk",
+        src: "/images/work/suryacon/scene-orders.webp",
+        alt: "A site engineer holding a tablet showing a Suryacon order and every item in it, on a construction site at dusk",
         place: "On site",
-        line: "Stock, orders and quality issues, checked where the work happens.",
+        line: "Every order and what is in it, checked where the work happens.",
       },
       {
-        src: "/images/work/suryacon/scene-cabin.webp",
-        alt: "A laptop showing Suryacon's inventory, map and approvals on a site office desk beside a hard hat",
+        src: "/images/work/suryacon/scene-vendors.webp",
+        alt: "A laptop showing a Suryacon vendor record and its order history on a site office desk beside a hard hat",
         place: "In the site office",
-        line: "Purchase requests leave the site with vendors and amounts attached.",
+        line: "Every vendor, its details and its orders, on the books.",
       },
       {
-        src: "/images/work/suryacon/scene-office.webp",
-        alt: "A monitor at head office showing the full Suryacon dashboard, a city and a crane through the window",
+        src: "/images/work/suryacon/scene-dashboard.webp",
+        alt: "A monitor at head office showing the Suryacon dashboard with inventory, budget, approvals, orders and quality issues",
         place: "At head office",
         line: "Every site, its stock, approvals and orders, on one screen.",
       },
