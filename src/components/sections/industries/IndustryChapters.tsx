@@ -5,13 +5,15 @@ import { AppLink as Link } from "@/components/ui/AppLink";
 import type { IndustryChapter } from "@/content/industries";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import { BlurWords, resolveWords } from "@/components/sections/company/BlurText";
+import { BrandLight } from "@/components/ui/BrandLight";
 import styles from "./IndustryChapters.module.css";
 
 /**
- * One held screen per industry. Its photograph (someone at work in that
- * industry, device in hand) comes up out of the dark and drifts slowly, the problem resolves from a blur, and then, as the page scrolls on,
- * the way the work should run fills in step by step along the foot of the
- * screen: the scroll walks the visitor through the workflow we would build.
+ * One held screen per industry, set in type on the page's own ground under
+ * the brand light: the problem on the left, resolving from a blur, with the
+ * project built for it credited beneath; on the right, the way the work
+ * should run, each step lighting in turn as the page scrolls through the
+ * hold. No stock photography: the words and the steps carry the industry.
  */
 export function IndustryChapters({
   chapters,
@@ -30,15 +32,14 @@ export function IndustryChapters({
       mm.add(FULL, () => {
         gsap.utils.toArray<HTMLElement>("[data-c=chapter]", root.current).forEach((ch) => {
           const back = ch.querySelector<HTMLElement>("[data-c=back]")!;
-          const photo = ch.querySelector<HTMLElement>("[data-c=photo]")!;
           const problem = ch.querySelector<HTMLElement>("[data-c=problem]")!;
           const top = ch.querySelectorAll<HTMLElement>("[data-c=top]");
           const fills = ch.querySelectorAll<HTMLElement>("[data-c=fill]");
           const steps = ch.querySelectorAll<HTMLElement>("[data-c=step]");
           const after = ch.querySelectorAll<HTMLElement>("[data-c=after]");
 
-          // Arrival, as the chapter rises into view: the picture comes up out
-          // of the dark, the name settles, the problem resolves, the project shows.
+          // Arrival, as the chapter rises into view: the light comes up, the
+          // name settles, the problem resolves, the project shows.
           const arrive = gsap.timeline({
             defaults: { ease: "none" },
             scrollTrigger: { trigger: ch, start: "top 95%", end: "top 15%", scrub: 0.6 },
@@ -49,18 +50,6 @@ export function IndustryChapters({
           // The project built for this industry arrives with the chapter, so it
           // is there from the start rather than waiting for the workflow.
           arrive.fromTo(after, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.7);
-
-          // Across the whole chapter the photograph drifts up a touch (a
-          // translate only), so the held screen never feels frozen.
-          gsap.fromTo(
-            photo,
-            { yPercent: 3 },
-            {
-              yPercent: -3,
-              ease: "none",
-              scrollTrigger: { trigger: ch, start: "top bottom", end: "bottom top", scrub: true },
-            },
-          );
 
           // The hold: each step lights and its line fills, in order.
           const walk = gsap.timeline({
@@ -87,61 +76,54 @@ export function IndustryChapters({
           id={c.id}
           data-c="chapter"
           data-noband=""
-          // Photographs: dark in both themes, like the work films.
-          data-nav-dark="always"
-          data-keep-night=""
+          data-nav-dark=""
           data-screen-label={`${String(n + 2).padStart(2, "0")} ${c.name}`}
           aria-labelledby={`ind-${c.id}`}
           className={styles.chapter}
         >
           <div className={styles.stage}>
-            <div data-c="back" className={styles.back} style={{ background: c.plate }}>
-              <picture data-c="photo" className={styles.photo}>
-                <source media="(max-width: 899px)" srcSet={c.image.small} />
-                {}
-                <img src={c.image.src} alt={c.image.alt} loading="lazy" decoding="async" />
-              </picture>
-              <div aria-hidden="true" className={styles.scrim} />
+            <div data-c="back" className={styles.back}>
+              {/* The two streams take turns, so consecutive chapters are lit differently. */}
+              <BrandLight only={n % 2 ? "bottom" : "top"} still />
             </div>
 
             <div className={styles.inner}>
-              <div className={styles.top}>
-                <div className={styles.head}>
-                  <p data-c="top" className={styles.count}>
-                    <span>{String(n + 1).padStart(2, "0")}</span>
-                    <span aria-hidden="true" className={styles.of}>
-                      {" "}/ {String(chapters.length).padStart(2, "0")}
-                    </span>
-                  </p>
-                  <h2 id={`ind-${c.id}`} data-c="top" className={styles.name}>
-                    {c.name}
-                  </h2>
-                  <p data-c="problem" className={styles.problem} aria-label={c.problem.join(" ")}>
-                    <span className={styles.problemLine}>
-                      <BlurWords text={c.problem[0]} />
-                    </span>
-                    <span className={styles.problemLine}>
-                      <BlurWords text={c.problem[1]} />
-                    </span>
-                  </p>
-                  {c.project && (
-                    <p data-c="after" className={styles.after}>
-                      {/* The project built for this industry: a credit, set like the
+              <div className={styles.head}>
+                <p data-c="top" className={styles.count}>
+                  <span>{String(n + 1).padStart(2, "0")}</span>
+                  <span aria-hidden="true" className={styles.of}>
+                    {" "}
+                    / {String(chapters.length).padStart(2, "0")}
+                  </span>
+                </p>
+                <h2 id={`ind-${c.id}`} data-c="top" className={styles.name}>
+                  {c.name}
+                </h2>
+                <p data-c="problem" className={styles.problem} aria-label={c.problem.join(" ")}>
+                  <span className={styles.problemLine}>
+                    <BlurWords text={c.problem[0]} />
+                  </span>
+                  <span className={styles.problemLine}>
+                    <BlurWords text={c.problem[1]} />
+                  </span>
+                </p>
+                {c.project && (
+                  <p data-c="after" className={styles.after}>
+                    {/* The project built for this industry: a credit, set like the
                           rest of the chapter in type, not a card. */}
-                      <span className={styles.pLabel}>{projectLabel}</span>
-                      <Link
-                        href={c.project.href}
-                        className={styles.pLink}
-                        aria-label={`${projectLink}: ${c.project.name}`}
-                      >
-                        <span className={styles.pName}>{c.project.name}</span>
-                        <span aria-hidden="true" className={styles.pArrow}>
-                          →
-                        </span>
-                      </Link>
-                    </p>
-                  )}
-                </div>
+                    <span className={styles.pLabel}>{projectLabel}</span>
+                    <Link
+                      href={c.project.href}
+                      className={styles.pLink}
+                      aria-label={`${projectLink}: ${c.project.name}`}
+                    >
+                      <span className={styles.pName}>{c.project.name}</span>
+                      <span aria-hidden="true" className={styles.pArrow}>
+                        →
+                      </span>
+                    </Link>
+                  </p>
+                )}
               </div>
 
               <div className={styles.foot}>

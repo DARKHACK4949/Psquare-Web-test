@@ -1,7 +1,6 @@
 /*
- * The Industries hero: one screen. Title bottom left, the lead, the index of
- * industries and the action bottom right; each industry's picture takes its
- * turn behind them, deep in the dark.
+ * The Industries hero: one screen under the brand light. Title bottom left;
+ * the lead, the index of industries and the action bottom right.
  */
 .section {
   position: relative;
@@ -17,47 +16,6 @@
   position: absolute;
   inset: 0;
 }
-.back {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 1.6s var(--ease);
-}
-.back[data-on] {
-  opacity: 1;
-}
-.still {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: 72% 50%;
-  display: block;
-  opacity: 0.7;
-}
-/* The pictures stay deep in the dark: the left and the foot fall away so the words read. */
-.scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--night) 88%, transparent) 0%,
-      color-mix(in srgb, var(--night) 55%, transparent) 45%,
-      color-mix(in srgb, var(--night) 35%, transparent) 100%
-    ),
-    linear-gradient(to top, var(--night) 0%, transparent 55%),
-    linear-gradient(to bottom, color-mix(in srgb, var(--night) 70%, transparent) 0%, transparent 30%);
-}
-.grain {
-  position: absolute;
-  inset: 0;
-  background: url("/media/company/hero-grain.webp") repeat;
-  background-size: 256px 256px;
-  opacity: 0.075;
-  pointer-events: none;
-}
-
 .inner {
   position: relative;
   z-index: 1;
@@ -118,7 +76,6 @@
   text-decoration: none;
   transition: color 0.4s var(--ease);
 }
-.index a[data-on],
 .index a:hover,
 .index a:focus-visible {
   color: var(--night-text);
@@ -134,32 +91,5 @@
   .side > *,
   .title [data-w="sharp"] {
     opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .back {
-    transition: none;
-  }
-}
-
-/* Wide screens: a pool of dark behind the lead and the index, so they never
-   sit on the bright detail of a photograph (the phone in hand, a lamp). */
-@media (min-width: 900px) {
-  .scrim {
-    background:
-      radial-gradient(
-        ellipse 42% 62% at 78% 58%,
-        color-mix(in srgb, var(--night) 86%, transparent) 0%,
-        color-mix(in srgb, var(--night) 62%, transparent) 50%,
-        transparent 100%
-      ),
-      linear-gradient(
-        to right,
-        color-mix(in srgb, var(--night) 88%, transparent) 0%,
-        color-mix(in srgb, var(--night) 55%, transparent) 45%,
-        color-mix(in srgb, var(--night) 35%, transparent) 100%
-      ),
-      linear-gradient(to top, var(--night) 0%, transparent 55%),
-      linear-gradient(to bottom, color-mix(in srgb, var(--night) 70%, transparent) 0%, transparent 30%);
   }
 }

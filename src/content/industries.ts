@@ -16,19 +16,9 @@ export type IndustryChapter = {
   line: string;
   problem: [string, string];
   steps: [string, string][];
-  /** The project film that plays behind the chapter, when we have one. */
+  /** The project built for this industry, credited under the problem. */
   project?: WorkItem;
-  /** Background colour token, under the photograph. */
-  plate: string;
-  /** The chapter's photograph: someone at work in this industry, device in hand. */
-  image: { src: string; small: string; alt: string };
 };
-
-const img = (name: string, alt: string) => ({
-  src: `/media/industries/${name}.webp`,
-  small: `/media/industries/${name}-sm.webp`,
-  alt,
-});
 
 export const industriesMeta = {
   title: "Industries | PSQUARE COMPANY",
@@ -52,11 +42,6 @@ export function industriesContent(region: Region) {
       ["Hand over", "Drawings and approvals archived"],
     ],
     project: p("arcgrow"),
-    plate: "var(--work-arcgrow)",
-    image: img(
-      "architecture-v2",
-      "An architect adjusting a white building model in her studio at dusk, drawings pinned on the wall behind",
-    ),
   };
 
   const chapters: IndustryChapter[] =
@@ -74,11 +59,6 @@ export function industriesContent(region: Region) {
               ["Review", "Keep a traceable service history"],
             ],
             project: p("slineServices"),
-            plate: "var(--work-sline-services)",
-            image: img(
-              "field-service-v2",
-              "A field technician repairing an air-conditioning unit beside his open service van, parts shelves lit inside",
-            ),
           },
           architecture,
           {
@@ -92,11 +72,6 @@ export function industriesContent(region: Region) {
               ["Close", "Offers, documents and deadlines tracked"],
               ["Follow up", "Relationships that last past the sale"],
             ],
-            plate: "var(--work-sline)",
-            image: img(
-              "real-estate-v2",
-              "An agent handing the keys to a young couple at the door of their new apartment, a sold card on the console",
-            ),
           },
           {
             id: "custom-software",
@@ -109,11 +84,6 @@ export function industriesContent(region: Region) {
               ["Build", "Shipped in focused releases"],
               ["Evolve", "Improved as you grow"],
             ],
-            plate: "var(--night-surface)",
-            image: img(
-              "custom-software-v2",
-              "Two developers at a desk, code on one monitor and app screens on the other, user flows sketched on the glass behind",
-            ),
           },
         ]
       : [
@@ -129,11 +99,6 @@ export function industriesContent(region: Region) {
               ["Review", "Keep a traceable service history"],
             ],
             project: p("slineServices"),
-            plate: "var(--work-sline-services)",
-            image: img(
-              "elevator-v2",
-              "A service technician in a lift lobby at night, the Sline Services app open on his phone",
-            ),
           },
           {
             id: "construction",
@@ -147,11 +112,6 @@ export function industriesContent(region: Region) {
               ["Review", "Delays visible before they cost"],
             ],
             project: p("suryacon"),
-            plate: "var(--work-suryacon)",
-            image: img(
-              "construction",
-              "A site engineer on an unfinished floor at dusk, the Suryacon dashboard on his tablet",
-            ),
           },
           architecture,
           {
@@ -165,11 +125,6 @@ export function industriesContent(region: Region) {
               ["Refine", "Adjust the one you like"],
             ],
             project: p("tathasthu"),
-            plate: "var(--work-tathasthu)",
-            image: img(
-              "interior-v2",
-              "An interior designer laying out fabric, marble and paint samples on a mood board in a finished living room",
-            ),
           },
           {
             id: "automobile",
@@ -182,11 +137,6 @@ export function industriesContent(region: Region) {
               ["Repair", "Parts and technician time tracked"],
               ["Deliver", "Customer told the moment it’s ready"],
             ],
-            plate: "var(--night-surface)",
-            image: img(
-              "automobile-v2",
-              "A mechanic torquing a wheel hub on a car raised on the lift, a diagnostic tablet clipped to the post",
-            ),
           },
           {
             id: "gym",
@@ -199,8 +149,6 @@ export function industriesContent(region: Region) {
               ["Track", "Progress members can see"],
               ["Renew", "Reminders before a plan lapses"],
             ],
-            plate: "var(--night-surface)",
-            image: img("gym-v2", "A trainer checking a client's squat at the rack, tablet in hand, dumbbells racked behind"),
           },
         ];
 

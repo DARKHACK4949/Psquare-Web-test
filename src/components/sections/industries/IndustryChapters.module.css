@@ -1,11 +1,12 @@
 /*
  * A chapter per industry: a screen held with CSS sticky for one more screen
- * of scrolling, while the workflow fills in along its foot. Each chapter
- * rises over the one before, out of the dark.
+ * of scrolling, set in type on the page's own ground (night, or paper in the
+ * light theme) under the brand light. The problem on the left, the way the
+ * work should run on the right, lighting step by step through the hold.
  */
 .chapter {
   position: relative;
-  height: 220svh;
+  height: 200svh;
   background: var(--night);
   color: var(--night-text);
 }
@@ -17,42 +18,14 @@
   display: flex;
 }
 
+/* The brand light, behind everything. */
 .back {
   position: absolute;
   inset: 0;
   will-change: opacity;
-}
-/* The photograph, a little taller than the screen so it can drift without showing an edge. */
-.photo {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -4%;
-  height: 108%;
-  will-change: transform;
-}
-.photo img {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: 70% 50%;
-  display: block;
-}
-/* The words always read: the left side and the foot sink into the dark. */
-.scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--night) 82%, transparent) 0%,
-      color-mix(in srgb, var(--night) 50%, transparent) 38%,
-      color-mix(in srgb, var(--night) 12%, transparent) 70%,
-      transparent 100%
-    ),
-    linear-gradient(to top, color-mix(in srgb, var(--night) 92%, transparent) 0%, transparent 46%),
-    linear-gradient(to bottom, color-mix(in srgb, var(--night) 72%, transparent) 0%, transparent 28%);
+  /* Dissolve into the ground before the stage's edges, so no light is cut at a seam. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
 }
 
 .inner {
@@ -61,25 +34,27 @@
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: calc(var(--nav-h) + clamp(28px, 5vw, 80px)) var(--gutter) clamp(40px, 5vw, 72px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
-}
-
-/* The title and the problem on the left; the project built for it on the right. */
-.top {
+  padding: calc(var(--nav-h) + 20px) var(--gutter) 32px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 32px var(--hero-gap);
-  align-items: end;
+  align-content: center;
+  gap: 36px;
 }
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+    align-items: center;
+    column-gap: var(--hero-gap);
+    padding: calc(var(--nav-h) + 32px) var(--gutter) 48px;
+  }
+}
+
+/* The problem: the count, the industry, the two lines, the credit. */
 .head {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  max-width: 900px;
+  gap: 14px;
+  min-width: 0;
 }
 .count {
   margin: 0;
@@ -99,81 +74,32 @@
   color: var(--night-body);
 }
 .problem {
-  margin: 0;
+  margin: 6px 0 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: var(--fs-display);
-  line-height: var(--lh-display);
-  letter-spacing: var(--ls-display);
-  text-shadow: 0 2px 40px color-mix(in srgb, var(--night) 40%, transparent);
+  font-size: var(--fs-h2);
+  line-height: 1.02;
+  letter-spacing: var(--ls-h2);
+}
+@media (min-width: 900px) {
+  .problem {
+    font-size: var(--fs-h1);
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display);
+  }
 }
 .problemLine {
   display: block;
   text-wrap: balance;
 }
 .problemLine + .problemLine {
-  color: var(--night-body);
-}
-
-.foot {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-.steps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px clamp(16px, 2vw, 32px);
-}
-@media (min-width: 900px) {
-  .steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-.step {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.track {
-  position: relative;
-  height: 1px;
-  margin-bottom: 14px;
-  background: var(--night-line);
-  overflow: hidden;
-}
-.fill {
-  position: absolute;
-  inset: 0;
-  background: var(--night-text);
-  transform-origin: left center;
-}
-.stepN {
-  font-size: var(--fs-caption);
-  font-variant-numeric: tabular-nums;
   color: var(--night-muted);
 }
-.stepName {
-  font-family: var(--font-display);
-  font-size: var(--fs-item);
-  letter-spacing: var(--ls-title);
-  line-height: 1.15;
-}
-.stepDesc {
-  max-width: 28ch;
-  font-size: var(--fs-small);
-  line-height: 1.5;
-  color: var(--night-body);
-  text-wrap: pretty;
-}
+
 /*
  * The project built for the industry, right under the problem it answers:
- * a credit in the chapter's own type (no card: the photograph already shows
- * the product in hand). A quiet label, then the name as a link that
- * underlines and nudges its arrow on hover.
+ * a credit in the chapter's own type. A quiet label, then the name as a link
+ * that underlines and nudges its arrow on hover.
  */
 .after {
   margin: clamp(8px, 1.6vw, 20px) 0 0;
@@ -224,6 +150,66 @@
   }
 }
 
+/* The way it should run: a list, each step under a line that fills as the hold reaches it. */
+.foot {
+  min-width: 0;
+}
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.step {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-areas: "track track" "n name" ". desc";
+  column-gap: 8px;
+  row-gap: 4px;
+  padding-bottom: clamp(14px, 1.6vw, 22px);
+}
+.track {
+  grid-area: track;
+  position: relative;
+  height: 1px;
+  margin-bottom: clamp(12px, 1.4vw, 18px);
+  background: var(--night-line);
+  overflow: hidden;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--night-accent);
+  transform-origin: left center;
+}
+.stepN {
+  grid-area: n;
+  align-self: baseline;
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--night-muted);
+}
+.stepName {
+  grid-area: name;
+  font-family: var(--font-display);
+  font-size: var(--fs-lead);
+  letter-spacing: var(--ls-title);
+  line-height: 1.2;
+}
+.stepDesc {
+  grid-area: desc;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--night-body);
+  text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .stepName {
+    font-size: var(--fs-item);
+  }
+}
+
 /* The starting state from the first paint, so nothing shows before the script. */
 @media (prefers-reduced-motion: no-preference) {
   .back,
@@ -233,61 +219,6 @@
   }
   .fill {
     transform: scaleX(0);
-  }
-}
-
-@media (max-width: 899px) {
-  .chapter {
-    height: 200svh;
-  }
-  .photo img {
-    object-position: 74% 50%;
-  }
-  .scrim {
-    background:
-      linear-gradient(to bottom, color-mix(in srgb, var(--night) 80%, transparent) 0%, transparent 45%),
-      linear-gradient(to top, color-mix(in srgb, var(--night) 95%, transparent) 0%, color-mix(in srgb, var(--night) 60%, transparent) 50%, transparent 75%);
-  }
-  .problem {
-    font-size: var(--fs-h2);
-    letter-spacing: var(--ls-h2);
-    line-height: 1.02;
-  }
-  /* The workflow as a compact list, so the held screen never clips it. */
-  .steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  .step {
-    display: grid;
-    grid-template-columns: 28px minmax(0, 1fr);
-    grid-template-areas: "track track" "n name" ". desc";
-    column-gap: 8px;
-    padding-bottom: 12px;
-  }
-  .track {
-    grid-area: track;
-    margin-bottom: 10px;
-  }
-  .stepN {
-    grid-area: n;
-    align-self: baseline;
-  }
-  .stepName {
-    grid-area: name;
-    font-size: var(--fs-lead);
-  }
-  .stepDesc {
-    grid-area: desc;
-    max-width: none;
-  }
-  .inner {
-    gap: 24px;
-    padding-top: calc(var(--nav-h) + 20px);
-    padding-bottom: 28px;
-  }
-  .head {
-    gap: 12px;
   }
 }
 

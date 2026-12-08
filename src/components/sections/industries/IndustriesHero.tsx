@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import type { IndustryChapter } from "@/content/industries";
-import { gsap, useGSAP, FULL, prefersReducedMotion } from "@/lib/motion";
+import { gsap, useGSAP, FULL } from "@/lib/motion";
+import { BrandLight } from "@/components/ui/BrandLight";
 import { BlurWords, resolveWords } from "@/components/sections/company/BlurText";
 import styles from "./IndustriesHero.module.css";
 
 /**
  * The opening: the title at the bottom left resolves out of a blur, and an
- * index of the industries sits at the bottom right. Behind them, each
- * industry's photograph comes up in turn, slowly; pointing
- * at a name in the index brings its picture forward.
+ * index of the industries sits at the bottom right, under the brand light
+ * (the same ground as the Company and Careers openings).
  */
 export function IndustriesHero({
   title,
@@ -25,17 +25,6 @@ export function IndustriesHero({
   chapters: IndustryChapter[];
 }) {
   const root = useRef<HTMLElement>(null);
-  const [on, setOn] = useState(0);
-  const held = useRef(false);
-
-  // The pictures take turns, unless someone is pointing at the index.
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const t = window.setInterval(() => {
-      if (!held.current) setOn((i) => (i + 1) % chapters.length);
-    }, 4200);
-    return () => window.clearInterval(t);
-  }, [chapters.length]);
 
   useGSAP(
     () => {
@@ -44,7 +33,12 @@ export function IndustriesHero({
         const el = root.current!;
         const h = el.querySelector<HTMLElement>("[data-h=title]")!;
         const intro = gsap.timeline({ delay: 0.15 });
-        intro.fromTo(el.querySelector("[data-h=backs]"), { opacity: 0 }, { opacity: 1, duration: 2, ease: "psq" }, 0);
+        intro.fromTo(
+          el.querySelector("[data-h=backs]"),
+          { opacity: 0 },
+          { opacity: 1, duration: 2, ease: "psq" },
+          0,
+        );
         const end = resolveWords(intro, h, 0.4, 0.1, 0.6);
         intro.fromTo(
           el.querySelectorAll("[data-h=after]"),
@@ -64,28 +58,11 @@ export function IndustriesHero({
       ref={root}
       data-screen-label="01 Industries hero"
       data-noband=""
-      // Photographs: dark in both themes, like the work films.
-      data-nav-dark="always"
-      data-keep-night=""
+      data-nav-dark=""
       className={styles.section}
     >
       <div aria-hidden="true" data-h="backs" className={styles.backs}>
-        {chapters.map((c, i) => (
-          <div
-            key={c.id}
-            className={styles.back}
-            data-on={i === on ? "" : undefined}
-            style={{ background: c.plate }}
-          >
-            <picture>
-              <source media="(max-width: 899px)" srcSet={c.image.small} />
-              { }
-              <img src={c.image.src} alt="" className={styles.still} />
-            </picture>
-          </div>
-        ))}
-        <div className={styles.scrim} />
-        <div className={styles.grain} />
+        <BrandLight />
       </div>
 
       <div className={styles.inner}>
@@ -97,24 +74,10 @@ export function IndustriesHero({
             {lead}
           </p>
           <nav data-h="after" aria-label="Industries on this page" className={styles.index}>
-            <ul onMouseLeave={() => (held.current = false)}>
-              {chapters.map((c, i) => (
+            <ul>
+              {chapters.map((c) => (
                 <li key={c.id}>
-                  <a
-                    href={`#${c.id}`}
-                    data-on={i === on ? "" : undefined}
-                    onMouseEnter={() => {
-                      held.current = true;
-                      setOn(i);
-                    }}
-                    onFocus={() => {
-                      held.current = true;
-                      setOn(i);
-                    }}
-                    onBlur={() => (held.current = false)}
-                  >
-                    {c.name}
-                  </a>
+                  <a href={`#${c.id}`}>{c.name}</a>
                 </li>
               ))}
             </ul>
