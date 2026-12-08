@@ -17,10 +17,13 @@ export const careersMeta = {
     "Join the designers, engineers and strategists building software for real-world businesses.",
 };
 
-const pic = (name: string) => `/images/careers/${name}.webp`;
+/** The capability glass (the landing page's own objects), one per team, with its phone crop. */
+const glass = (name: string) => ({
+  image: `/media/capabilities/glass/${name}.webp`,
+  imageM: `/media/capabilities/glass/${name}-m.webp`,
+});
 
 export const careersHero = {
-  image: pic("hero"),
   eyebrow: "Careers",
   title: ["Make complex things simple,", "with us."],
   lead: "Designers, engineers and strategists building software for businesses that run on real-world work. Hired for skill, kept for character.",
@@ -77,7 +80,7 @@ export const teams = {
     {
       name: "Engineering",
       d: "Web and mobile products, and the systems behind them.",
-      image: pic("engineering"),
+      ...glass("engineering"),
       work: [
         { t: "Web and mobile", d: "Products people use every day, in the office and on site." },
         { t: "Integrations", d: "The systems behind them, joined up and tested." },
@@ -87,7 +90,7 @@ export const teams = {
     {
       name: "Design",
       d: "Product, interface and brand, from the first sketch to the shipped screen.",
-      image: pic("design-glass"),
+      ...glass("design"),
       work: [
         { t: "User journeys", d: "How the work really flows, before a screen is drawn." },
         { t: "UX and UI", d: "Interfaces shaped around the people who use them every day." },
@@ -97,7 +100,7 @@ export const teams = {
     {
       name: "Strategy",
       d: "Mapping how a business really works, before anything is built.",
-      image: pic("strategy"),
+      ...glass("strategy"),
       work: [
         { t: "Field research", d: "Time on site with the people who do the work." },
         { t: "Process mapping", d: "How a business runs, drawn out plainly." },
@@ -107,7 +110,7 @@ export const teams = {
     {
       name: "Growth",
       d: "Telling the story of the work, and finding the next people to do it for.",
-      image: pic("growth-road"),
+      ...glass("brand"),
       work: [
         { t: "The story of the work", d: "Case studies and films from real go-lives." },
         { t: "Brand", d: "How PSQUARE looks, sounds and shows up." },
@@ -115,12 +118,6 @@ export const teams = {
       ],
     },
   ],
-};
-
-/** The backdrops of the reasons and the hiring steps. */
-export const backdrops = {
-  life: pic("perks"),
-  hiring: pic("sky"),
 };
 
 /** Who hires, in her own words: the Company page's note on culture. */

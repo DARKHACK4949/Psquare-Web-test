@@ -1,0 +1,60 @@
+/*
+ * The brand light (see the Company hero): each stream is an image of the
+ * gradient with a quarter of margin on every side, so it can drift without
+ * showing an edge.
+ */
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--night);
+}
+.light {
+  position: absolute;
+  left: -25%;
+  top: -25%;
+  width: 150%;
+  height: 150%;
+}
+.stream {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  /* Soft light stretches without looking stretched. */
+  object-fit: fill;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .light:not([data-still]) .top {
+    animation: drift-top 18s ease-in-out infinite alternate;
+  }
+  .light:not([data-still]) .bottom {
+    animation: drift-bottom 23s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift-top {
+  from {
+    transform: translate3d(2%, -2%, 0) rotate(2deg);
+  }
+  to {
+    transform: translate3d(-5%, 4%, 0) rotate(-4deg);
+  }
+}
+@keyframes drift-bottom {
+  from {
+    transform: translate3d(-2%, 2%, 0) rotate(-2deg);
+  }
+  to {
+    transform: translate3d(5%, -4%, 0) rotate(3deg);
+  }
+}
+/* Fine grain over the light; it also smooths any banding. */
+.grain {
+  position: absolute;
+  inset: 0;
+  background: url("/media/company/hero-grain.webp") repeat;
+  background-size: 256px 256px;
+  opacity: 0.075;
+}

@@ -1,13 +1,14 @@
 import Image from "next/image";
 import { TextLink } from "@/components/ui/Button";
+import { BrandLight } from "@/components/ui/BrandLight";
 import styles from "./CareersLife.module.css";
 
 type Reason = { t: string; d: string };
 type Voice = { title: string; name: string; role: string; quote: string; photo: string };
 
 /**
- * What comes with the job: a photograph of a quiet room, a prism splitting
- * the evening light, held still (CSS sticky) while panes of frosted glass
+ * What comes with the job: the brand light, held still (CSS sticky) while
+ * panes of frosted glass
  * rise over it, one for each reason, stepping across the screen as they
  * climb. The last, widest pane is who hires, in her own words, beside her
  * portrait.
@@ -18,14 +19,12 @@ export function CareersLife({
   link,
   why,
   voice,
-  backdrop,
 }: {
   title: string[];
   lead: string;
   link: { href: string; label: string };
   why: Reason[];
   voice: Voice;
-  backdrop: string;
 }) {
   return (
     <section
@@ -36,7 +35,7 @@ export function CareersLife({
       className={styles.section}
     >
       <div aria-hidden="true" className={styles.bg}>
-        <Image src={backdrop} alt="" fill sizes="100vw" className={styles.bgImg} />
+        <BrandLight only="bottom" still />
         <div className={styles.shade} />
       </div>
 

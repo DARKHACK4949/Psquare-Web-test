@@ -6,13 +6,14 @@ import { ButtonLink } from "@/components/ui/Button";
 import { BlurWords, resolveWords } from "@/components/sections/company/BlurText";
 import { gsap, useGSAP, FULL, prefersReducedMotion } from "@/lib/motion";
 import { openRoles } from "@/content/careers";
+import { BrandLight } from "@/components/ui/BrandLight";
 import type { Lanyard } from "./badge3d";
 import styles from "./CareersHero.module.css";
 
 /**
- * The Careers opening: a photograph of a night hall lit through tall slits of
- * violet light, and hanging into it from the top of the page, your PSQUARE
- * badge on its lanyard. A photograph, so it stays night in both themes. The
+ * The Careers opening: the brand light the Company page opens with, two
+ * streams drifting across the night, and hanging into it from the top of the
+ * page, your PSQUARE badge on its lanyard. It stays night in both themes. The
  * title sits at the bottom left like every hero on the site; beside it, the
  * card. Pick a team and it is printed on the card (and on the email you
  * write to us). Grab the card, swing it, throw it: it settles back to face
@@ -25,7 +26,6 @@ import styles from "./CareersHero.module.css";
 export function CareersHero({
   title,
   lead,
-  image,
   teams,
   teamsLabel,
   hint,
@@ -36,8 +36,6 @@ export function CareersHero({
 }: {
   title: [string, string];
   lead: string;
-  /** The photograph the hero is set in. */
-  image: string;
   teams: string[];
   teamsLabel: string;
   hint: string;
@@ -60,7 +58,7 @@ export function CareersHero({
     view.current?.setTeam(team);
   }, [team]);
 
-  // Arrival: the hall rises out of the dark, the title resolves, the rest settles in.
+  // Arrival: the light rises out of the dark, the title resolves, the rest settles in.
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -170,10 +168,7 @@ export function CareersHero({
       data-keep-night=""
       className={styles.section}
     >
-      <div aria-hidden="true" data-h="light" className={styles.light}>
-        <Image src={image} alt="" fill priority sizes="100vw" className={styles.photo} />
-      </div>
-      <div aria-hidden="true" className={styles.grain} />
+      <BrandLight data-h="light" className={styles.ground} />
 
       <div className={styles.inner}>
         <div className={styles.copy}>

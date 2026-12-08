@@ -30,10 +30,8 @@
   top: calc(var(--nav-h) + var(--tabs-h, 0px) + 16px + var(--i) * 14px);
 }
 /* With the capability tabs held under the nav, the cards hold below them. */
-@media (max-width: 1023px) {
-  .withTabs {
-    --tabs-h: 52px;
-  }
+.withTabs {
+  --tabs-h: 52px;
 }
 /*
  * The hold between cards sits above each card, not below: a sticky card's

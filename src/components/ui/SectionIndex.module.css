@@ -239,9 +239,26 @@
   }
 }
 @media (min-width: 1024px) {
-  .tabs {
+  .tabs:not([data-wide]) {
     display: none;
   }
+}
+/*
+ * Bare: no pane of its own. The section frosts the ground under it (the left
+ * of each project's film), so the list reads as part of that column, in line
+ * with the title above it.
+ */
+.rail[data-bare] {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.rail[data-bare] .head {
+  min-width: 200px;
 }
 
 @media (prefers-reduced-motion: reduce) {

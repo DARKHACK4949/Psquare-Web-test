@@ -27,6 +27,8 @@ export function SectionIndex({
   stacked = false,
   side = "right",
   count = false,
+  bare = false,
+  wide = "rail",
   className,
 }: {
   /** The rail's heading and the bar's accessible name, e.g. "Selected work". */
@@ -39,6 +41,10 @@ export function SectionIndex({
   side?: "left" | "right";
   /** Show where you are on the rail ("2 / 5"), for chapters read one at a time. */
   count?: boolean;
+  /** The rail without its pane: plain type on a ground the section frosts for it. */
+  bare?: boolean;
+  /** What wide screens get: the floating rail, or the same row of tabs as phones. */
+  wide?: "rail" | "tabs";
   className?: string;
 }) {
   const { scrollTo } = useSmoothScroll();
@@ -142,6 +148,7 @@ export function SectionIndex({
       className={styles.rail}
       data-shown={shown ? "" : undefined}
       data-side={side}
+      data-bare={bare ? "" : undefined}
       data-keep-night={night ? "" : undefined}
       inert={!shown}
     >
@@ -174,10 +181,11 @@ export function SectionIndex({
 
   return (
     <>
-      {mounted && createPortal(rail, document.body)}
+      {mounted && wide === "rail" && createPortal(rail, document.body)}
       <nav
         ref={bar}
         aria-label={label}
+        data-wide={wide === "tabs" ? "" : undefined}
         className={className ? `${styles.tabs} ${className}` : styles.tabs}
       >
         <ol className={styles.list}>

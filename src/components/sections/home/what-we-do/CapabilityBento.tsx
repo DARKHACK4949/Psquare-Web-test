@@ -108,6 +108,7 @@ export function CapabilityBento({
           label={index}
           within="what-we-do"
           stacked
+          wide="tabs"
           items={caps.map((c) => ({ id: c.id, label: c.name.join(" ").trim() }))}
         />
       )}

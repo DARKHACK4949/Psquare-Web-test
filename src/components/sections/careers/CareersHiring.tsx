@@ -1,14 +1,14 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
+import { BrandLight } from "@/components/ui/BrandLight";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import styles from "./CareersHiring.module.css";
 
 type Step = { t: string; when: string; d: string };
 
 /**
- * How we hire, over an evening sky: the two weeks as a line across the top
+ * How we hire, in the brand light: the two weeks as a line across the top
  * with a stop for each step, and under each stop a pale pane with what
  * happens there. As the section comes in, the line draws itself from the
  * first stop to the last and the panes rise in turn. Reduced motion: all of
@@ -18,12 +18,10 @@ export function CareersHiring({
   title,
   lead,
   steps,
-  backdrop,
 }: {
   title: string;
   lead: string;
   steps: Step[];
-  backdrop: string;
 }) {
   const root = useRef<HTMLElement>(null);
 
@@ -86,7 +84,7 @@ export function CareersHiring({
       className={styles.section}
     >
       <div aria-hidden="true" className={styles.bg}>
-        <Image src={backdrop} alt="" fill sizes="100vw" className={styles.bgImg} />
+        <BrandLight only="top" />
       </div>
       <div className={styles.inner}>
         <div className={styles.head}>

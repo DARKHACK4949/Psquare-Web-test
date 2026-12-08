@@ -9,13 +9,15 @@ type Scene = {
   name: string;
   d: string;
   image: string;
+  /** The same object, cropped for a tall screen. */
+  imageM: string;
   work: { t: string; d: string }[];
 };
 
 /**
- * The teams as scenes of one held screen. Each team has its own photograph;
- * as the page scrolls the screen holds, the picture crossfades to the next
- * team's and settles, and its words and the work you would do in it come
+ * The teams as scenes of one held screen. Each team is set with the glass
+ * object its discipline has on the landing page; as the page scrolls the
+ * screen holds, the object crossfades to the next team's and settles, and its words and the work you would do in it come
  * forward over a pane of glass. The index at the top left shows where you
  * are and takes you to any team.
  *
@@ -81,6 +83,7 @@ export function CareersTeams({
           {scenes.map((s, i) => (
             <div key={s.name} className={styles.pic} data-on={i === on ? "" : undefined}>
               <Image src={s.image} alt="" fill sizes="100vw" className={styles.img} />
+              <Image src={s.imageM} alt="" fill sizes="100vw" className={styles.imgM} />
             </div>
           ))}
         </div>

@@ -1,5 +1,5 @@
 /*
- * What comes with the job: the photograph holds the screen (sticky, pulled
+ * What comes with the job: the brand light holds the screen (sticky, pulled
  * up under the content by its own height), and the panes climb over it.
  */
 .section {
@@ -20,10 +20,6 @@
   align-self: start;
   height: 100svh;
   overflow: hidden;
-}
-.bgImg {
-  object-fit: cover;
-  object-position: 35% 50%;
 }
 .shade {
   position: absolute;

@@ -13,18 +13,8 @@
   touch-action: pan-y;
 }
 
-/* The photograph, settling slowly from a little closer on arrival (see the script). */
-.light {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.photo {
-  object-fit: cover;
-  object-position: 40% 50%;
-}
-/* Shade for the words: the foot and the left fall to night, the right stays dark for the card. */
-.light::after {
+/* The brand light; a shade lets the words at the foot and left sit on night. */
+.ground::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -32,18 +22,10 @@
     linear-gradient(
       to top,
       var(--night) 0%,
-      color-mix(in srgb, var(--night) 55%, transparent) 30%,
-      transparent 62%
+      color-mix(in srgb, var(--night) 55%, transparent) 26%,
+      transparent 55%
     ),
-    linear-gradient(to right, color-mix(in srgb, var(--night) 45%, transparent) 0%, transparent 55%);
-}
-.grain {
-  position: absolute;
-  inset: 0;
-  background: url("/media/company/hero-grain.webp") repeat;
-  background-size: 256px 256px;
-  opacity: 0.075;
-  pointer-events: none;
+    linear-gradient(to right, color-mix(in srgb, var(--night) 40%, transparent) 0%, transparent 50%);
 }
 
 .inner {
@@ -221,7 +203,7 @@
 
 /* With motion: the arrival's starting state, from the first paint, so nothing flashes. */
 @media (prefers-reduced-motion: no-preference) {
-  .light,
+  .section [data-h="light"],
   .copy > [data-h="after"],
   .title [data-w="sharp"] {
     opacity: 0;

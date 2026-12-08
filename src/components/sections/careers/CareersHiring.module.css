@@ -1,7 +1,6 @@
 /*
- * How we hire, over an evening sky. A photograph, so it reads the same in
- * both themes: night words over the deep top of the sky, pale panes lower
- * down where the light is.
+ * How we hire, in the brand light. Kept night in both themes: the steps on
+ * panes of night glass over the violet stream.
  */
 .section {
   position: relative;
@@ -15,11 +14,7 @@
   /* Its fades stack inside it, under the words and panes. */
   isolation: isolate;
 }
-.bgImg {
-  object-fit: cover;
-  object-position: 50% 60%;
-}
-/* The sky rises out of the night the last section ends in, and settles at
+/* The light rises out of the night the last section ends in, and settles at
    its foot into the page's own ground (paper in the light theme), so the
    night chapter ends in one soft fall instead of a cut. */
 .bg::before {
@@ -35,7 +30,7 @@
     transparent 100%
   );
 }
-/* The sky rises out of the night the last section ends in: no seam. */
+/* It rises out of the night the last section ends in: no seam. */
 .bg::after {
   content: "";
   position: absolute;
@@ -157,7 +152,7 @@
   }
 }
 
-/* The panes: pale frosted glass, ink words, as the light low in the sky. */
+/* The panes: the same night glass as the rest of the page, over the light. */
 .pane {
   flex: 1;
   display: flex;
@@ -166,22 +161,33 @@
   min-height: 220px;
   padding: 22px 22px 24px;
   border-radius: var(--r-card);
-  color: var(--night);
-  border: 1px solid color-mix(in srgb, var(--night-text) 60%, transparent);
-  background: color-mix(in srgb, var(--night-text) 78%, transparent);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  backdrop-filter: blur(20px) saturate(140%);
-  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--plum) 70%, transparent);
+  color: var(--night-text);
+  border: 1px solid color-mix(in srgb, var(--night-text) 16%, transparent);
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--night-text) 14%, transparent) 0%,
+      color-mix(in srgb, var(--night-text) 4%, transparent) 45%,
+      transparent 100%
+    ),
+    color-mix(in srgb, var(--night) 30%, transparent);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--night-text) 24%, transparent),
+    0 40px 80px -30px color-mix(in srgb, var(--night) 90%, transparent);
 }
 @media (prefers-reduced-transparency: reduce) {
   .pane {
-    background: var(--night-text);
+    background: var(--night-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 .n {
   font-size: var(--fs-small);
   font-weight: 500;
-  color: var(--plum);
+  color: var(--night-accent);
 }
 .h3 {
   margin: auto 0 0;
@@ -196,6 +202,6 @@
   margin: 0;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
-  color: color-mix(in srgb, var(--night) 72%, transparent);
+  color: var(--night-body);
   text-wrap: pretty;
 }

@@ -23,7 +23,6 @@ import {
   roles,
   voice,
   teams,
-  backdrops,
   careersFaq,
 } from "@/content/careers";
 import type { Region } from "@/lib/region";
@@ -82,7 +81,6 @@ export function CareersPage({ region }: { region: Region }) {
         <CareersHero
           title={careersHero.title as [string, string]}
           lead={careersHero.lead}
-          image={careersHero.image}
           teams={openRoles.teams}
           teamsLabel={badge.teamsLabel}
           hint={badge.hint}
@@ -115,14 +113,12 @@ export function CareersPage({ region }: { region: Region }) {
           link={{ href: routes.about, label: life.link }}
           why={life.why}
           voice={voice}
-          backdrop={backdrops.life}
         />
 
         <CareersHiring
           title={hiring.title.join(" ")}
           lead={hiring.lead}
           steps={hiring.steps}
-          backdrop={backdrops.hiring}
         />
 
         <OpenRoles />
