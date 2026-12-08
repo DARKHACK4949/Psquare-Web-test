@@ -606,5 +606,6 @@ export const caseLabels = {
   product: "The product",
   quote: "In their words",
   results: "Results",
-  next: "Next project",
+  more: "More work",
+  moreHeading: "Other products we designed and built",
 };

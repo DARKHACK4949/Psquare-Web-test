@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteNav } from "@/components/layout/SiteNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageReveal } from "@/components/providers/PageReveal";
-import Image from "next/image";
 import { WorkHero } from "@/components/sections/work/WorkHero";
 import { ScrollStatement } from "@/components/sections/home/ScrollStatement";
 import { CaseShot } from "@/components/sections/case/CaseShot";
 import { CaseFeatures } from "@/components/sections/case/CaseFeatures";
 import { CaseObjectives } from "@/components/sections/case/CaseObjectives";
+import { CaseMore } from "@/components/sections/case/CaseMore";
 import { CaseScene } from "@/components/sections/case/CaseScene";
 import { caseLabels as L, caseStudies } from "@/content/case-studies";
 import { homeContent } from "@/content/home";
@@ -44,8 +43,8 @@ export function caseMetadata(region: Region, slug: string): Metadata {
  * name rises over it, what we did in one sentence resolving as you scroll, the
  * facts in a row, the product wide on a glow of the brand light, the story,
  * two views at different sizes, the objectives, three features held on
- * scroll, the client's words, the results, then the next project as a large
- * picture. The page then lifts away to the footer.
+ * scroll, the client's words, the results, then the other projects as a row
+ * of the products themselves. The page then lifts away to the footer.
  */
 export function CaseStudyPage({ region, slug }: { region: Region; slug: string }) {
   const c = homeContent(region);
@@ -54,8 +53,8 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
   const item = items[at];
   const cs = caseStudies[slug];
   const results = cs.results.filter((x) => !isHeld(x.body) && !isHeld(x.label));
-  const next = items[(at + 1) % items.length];
-  const nextCs = next ? caseStudies[next.key] : undefined;
+  // The other projects, starting with the one after this.
+  const others = items.slice(at + 1).concat(items.slice(0, at));
 
   return (
     <div id="psq-page" className="page" data-night-page="">
@@ -199,47 +198,8 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
           </section>
         )}
 
-        {/* The next project, as a large picture of it. */}
-        {next && nextCs && next.key !== slug && (
-          <section data-screen-label="10 Next" data-nav-dark="" className={styles.next}>
-            {/* Night in both themes, like the photographs, so the name reads over the picture. */}
-            <Link href={next.href} data-keep-night="" className={styles.nextLink}>
-              <span className={styles.nextHead}>
-                <span className={styles.nextLabel}>{L.next}</span>
-                <span className={styles.nextName}>{next.name}</span>
-              </span>
-              {nextCs.scenes?.[0] ? (
-                // The product in place: a photograph, which can take the card's shape.
-                <span className={styles.nextPic}>
-                  <Image
-                    src={nextCs.scenes[0].src}
-                    alt=""
-                    fill
-                    sizes="(min-width: 900px) 92vw, 100vw"
-                    quality={90}
-                    className={styles.nextImg}
-                  />
-                </span>
-              ) : (
-                // A screen is never cropped: shown whole, over a blur of itself.
-                <span className={styles.nextPic} data-screen="">
-                  <Image src={nextCs.wide.src} alt="" fill sizes="40vw" className={styles.nextBlur} />
-                  <span className={styles.nextScreen}>
-                    <Image
-                      src={nextCs.wide.src}
-                      alt=""
-                      width={nextCs.wide.w}
-                      height={nextCs.wide.h}
-                      sizes="(min-width: 900px) 50vw, 88vw"
-                      quality={90}
-                      className={styles.nextImg}
-                    />
-                  </span>
-                </span>
-              )}
-            </Link>
-          </section>
-        )}
+        {/* The other projects, as a row of the products themselves. */}
+        <CaseMore items={others} label="10 More work" />
       </main>
       <SiteFooter region={region} path={`/work/${slug}`} tone="night" />
       <PageReveal />

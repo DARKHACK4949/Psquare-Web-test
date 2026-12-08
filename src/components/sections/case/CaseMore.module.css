@@ -1,0 +1,126 @@
+/*
+ * More work: the other projects as a row of tall cards, each the product
+ * itself, its name and one line beneath. The row scrolls sideways when it is
+ * wider than the page. Follows the theme; the cards keep their own colours.
+ */
+.more {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--section);
+  color: var(--night-text);
+}
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.label {
+  font-size: var(--fs-small);
+  color: var(--night-muted);
+}
+.h {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h3);
+  letter-spacing: var(--ls-title);
+}
+.row {
+  list-style: none;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter) 8px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(260px, 27vw, 440px);
+  gap: clamp(14px, 1.6vw, 24px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.row::-webkit-scrollbar {
+  display: none;
+}
+.item {
+  scroll-snap-align: start;
+}
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+.link:hover {
+  color: inherit;
+}
+
+/* The picture: the product on its own colour, or a photograph of it in place. */
+.pic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 12px;
+  border-radius: var(--r-media);
+  overflow: hidden;
+}
+.photo {
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+.phone {
+  width: 42%;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--ink) 45%, transparent);
+  transition: transform 1.2s var(--ease);
+}
+.screen {
+  width: 86%;
+  border-radius: var(--r-item);
+  overflow: hidden;
+  box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--ink) 40%, transparent);
+  transition: transform 1.2s var(--ease);
+}
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-caption);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+}
+.name {
+  font-family: var(--font-display);
+  font-size: var(--fs-item);
+  letter-spacing: var(--ls-title);
+}
+.copy {
+  max-width: 38ch;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--night-body);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .link:hover .photo {
+    transform: scale(1.04);
+  }
+  .link:hover .phone,
+  .link:hover .screen {
+    transform: translateY(-6px);
+  }
+}
+.link:focus-visible {
+  outline: 2px solid var(--night-accent);
+  outline-offset: 6px;
+  border-radius: var(--r-media);
+}
