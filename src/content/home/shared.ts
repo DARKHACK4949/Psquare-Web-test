@@ -256,6 +256,7 @@ export const trustedIntro = {
 export const logos = {
   impact: {
     src: "/images/logos/logo-impact.webp",
+    color: "/images/logos/logo-impact.webp",
     alt: "Impact Realty",
     w: 260,
     h: 78,
@@ -263,6 +264,7 @@ export const logos = {
   },
   homeland: {
     src: "/images/logos/logo-homeland-regalia.webp",
+    color: "/images/logos/color/logo-homeland-regalia.webp",
     alt: "Homeland Regalia",
     w: 372,
     h: 68,
@@ -270,6 +272,7 @@ export const logos = {
   },
   coastal: {
     src: "/images/logos/logo-coastal-lifts.webp",
+    color: "/images/logos/color/logo-coastal-lifts.webp",
     alt: "Coastal Lifts",
     w: 320,
     h: 62,
@@ -277,6 +280,7 @@ export const logos = {
   },
   comfort: {
     src: "/images/logos/logo-comfort-elevators.webp",
+    color: "/images/logos/color/logo-comfort-elevators.webp",
     alt: "Comfort Elevators & Escalators",
     w: 148,
     h: 120,
@@ -305,6 +309,7 @@ export const logos = {
   },
   massaed: {
     src: "/images/logos/logo-massaed.webp",
+    color: "/images/logos/color/logo-massaed.webp",
     alt: "MASSAED",
     w: 450,
     h: 44,
@@ -312,6 +317,7 @@ export const logos = {
   },
   suryacon: {
     src: "/images/logos/logo-suryacon.webp",
+    color: "/images/logos/color/logo-suryacon.webp",
     alt: "Suryacon",
     w: 200,
     h: 100,
@@ -319,6 +325,7 @@ export const logos = {
   },
   bda: {
     src: "/images/logos/logo-bda.webp",
+    color: "/images/logos/color/logo-bda.webp",
     alt: "BDA Building Design Architects",
     w: 214,
     h: 96,

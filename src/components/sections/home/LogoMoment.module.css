@@ -1,4 +1,4 @@
-/* The client wall: a hairline grid of marks; the one under the pointer shows its own colours. */
+/* The client wall: a hairline grid of marks; the one under the pointer comes up (in its own colours, light theme). */
 .wall {
   position: relative;
   width: min(100%, 1120px);
@@ -76,12 +76,6 @@
   .cell:hover .img {
     opacity: 1;
   }
-  .cell[data-color]:hover .img {
-    opacity: 0;
-  }
-  .cell[data-color]:hover .colour {
-    opacity: 1;
-  }
 }
 
 /* Light theme: the marks print in ink, quieter at rest. */
@@ -93,7 +87,12 @@
   :global(:root[data-theme="light"]) .cell:hover .img {
     opacity: 1;
   }
+  /* Light theme only: the client's own colours. On night most of them
+     (navy, forest, maroon, black) would sink, so there the mark goes to full white. */
   :global(:root[data-theme="light"]) .cell[data-color]:hover .img {
     opacity: 0;
+  }
+  :global(:root[data-theme="light"]) .cell[data-color]:hover .colour {
+    opacity: 1;
   }
 }

@@ -5,8 +5,8 @@ import styles from "./LogoMoment.module.css";
 /**
  * The clients, all at once: their marks in one ink, each in its own cell of a
  * hairline grid, held to one optical size. The mark under the pointer comes
- * up in the client's own colours (where the full-colour file is supplied: a
- * crossfade of two layers), otherwise to full strength.
+ * up: in the light theme, in the client's own colours (a crossfade of two
+ * layers, where a colour file is set); on night, to full white.
  * Wide screens: four across; phones: two. Touch: marks stay in ink.
  */
 export function LogoMoment({ logos }: { logos: Logo[] }) {
