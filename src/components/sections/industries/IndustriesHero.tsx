@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import type { IndustryChapter } from "@/content/industries";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
@@ -11,7 +12,9 @@ import styles from "./IndustriesHero.module.css";
 /**
  * The opening: the title at the bottom left resolves out of a blur, and an
  * index of the industries sits at the bottom right, under the brand light
- * (the same ground as the Company and Careers openings).
+ * (the same ground as the Company and Careers openings). Each industry in the
+ * index carries a small print of its photograph, which brightens as it is
+ * pointed at, so the pictures the page is built on show from the first screen.
  */
 export function IndustriesHero({
   title,
@@ -77,7 +80,12 @@ export function IndustriesHero({
             <ul>
               {chapters.map((c) => (
                 <li key={c.id}>
-                  <a href={`#${c.id}`}>{c.name}</a>
+                  <a href={`#${c.id}`}>
+                    <span aria-hidden="true" className={styles.thumb}>
+                      <Image src={c.image.src} alt="" width={72} height={90} sizes="36px" />
+                    </span>
+                    {c.name}
+                  </a>
                 </li>
               ))}
             </ul>

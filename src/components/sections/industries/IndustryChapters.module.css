@@ -2,8 +2,14 @@
  * A chapter per industry: a screen held with CSS sticky for one more screen
  * of scrolling, set in type on the page's own ground (night, or paper in the
  * light theme) under the brand light. The problem on the left, the way the
- * work should run on the right, lighting step by step through the hold.
+ * work should run on the right, lighting step by step through the hold; on
+ * wide screens one frame between them carries the photographs for the run.
  */
+.run {
+  position: relative;
+  /* The held frame ends with the run; clip, unlike hidden, keeps sticky working. */
+  overflow: clip;
+}
 .chapter {
   position: relative;
   height: 200svh;
@@ -104,6 +110,51 @@
     aspect-ratio: 4 / 5;
   }
 }
+/*
+ * Wide screens: one frame, held in the middle of the screen for the whole
+ * run, laid on the same grid as the chapters so it sits exactly in the gap
+ * their own (hidden) plates keep open. The photographs are stacked inside it
+ * and crossfade from industry to industry.
+ */
+.frameLayer {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .frameLayer {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 100svh;
+    margin-bottom: -100svh;
+    pointer-events: none;
+  }
+  .frameGrid {
+    height: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: calc(var(--nav-h) + 32px) var(--gutter) 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 0.75fr);
+    column-gap: clamp(36px, 3.6vw, 64px);
+    align-items: center;
+  }
+  .frame {
+    grid-column: 2;
+    position: relative;
+    margin: 0;
+    height: min(66svh, 620px);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--r-media);
+    background: var(--night-surface);
+  }
+  .framePhoto {
+    object-fit: cover;
+    will-change: transform, opacity;
+  }
+}
+
 .photo {
   object-fit: cover;
   will-change: transform;
@@ -214,9 +265,40 @@
 /* The way it should run: a list, each step under a line that fills as the hold reaches it. */
 .foot {
   grid-area: foot;
+  position: relative;
   min-width: 0;
 }
+
+/* The step in hand, its number large and faint above the list. */
+.big {
+  /* Only where there is room above the list for it; never across the lines. */
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 18px);
+  z-index: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(96px, 11vw, 200px);
+  line-height: 0.8;
+  letter-spacing: var(--ls-display);
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--night-text) 7%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+.bigN {
+  grid-area: 1 / 1;
+  justify-self: end;
+}
+@media (min-width: 1100px) {
+  .big {
+    display: grid;
+  }
+}
 .steps {
+  position: relative;
+  z-index: 1;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -234,7 +316,7 @@
 .track {
   grid-area: track;
   position: relative;
-  height: 1px;
+  height: 2px;
   margin-bottom: clamp(12px, 1.4vw, 18px);
   background: var(--night-line);
   overflow: hidden;
@@ -258,6 +340,10 @@
   font-size: var(--fs-lead);
   letter-spacing: var(--ls-title);
   line-height: 1.2;
+}
+.stepNameText {
+  display: inline-block;
+  transform-origin: left center;
 }
 .stepDesc {
   grid-area: desc;
@@ -283,11 +369,21 @@
   .fill {
     transform: scaleX(0);
   }
+  .bigN,
+  .framePhoto,
+  .frame {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .chapter {
     height: auto;
+  }
+  /* Without motion each chapter keeps its own plate and no number stands behind the list. */
+  .frameLayer,
+  .big {
+    display: none;
   }
   .stage {
     position: relative;
