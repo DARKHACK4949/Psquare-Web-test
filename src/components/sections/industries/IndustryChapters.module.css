@@ -169,105 +169,60 @@
   color: var(--night-body);
   text-wrap: pretty;
 }
+/*
+ * The project built for the industry, right under the problem it answers:
+ * a credit in the chapter's own type (no card: the photograph already shows
+ * the product in hand). A quiet label, then the name as a link that
+ * underlines and nudges its arrow on hover.
+ */
 .after {
+  margin: clamp(8px, 1.6vw, 20px) 0 0;
   display: flex;
-}
-/* The project built for the industry, right under the problem it answers:
-   a glass card, a still of it beside its name. */
-.after {
-  margin-top: clamp(12px, 2vw, 28px);
-}
-.project {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  width: min(100%, 420px);
-  padding: 8px 22px 8px 8px;
-  border-radius: calc(var(--r-card) + 4px);
-  border: 1px solid var(--night-border);
-  background: color-mix(in srgb, var(--night) 55%, transparent);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
-  backdrop-filter: blur(24px) saturate(140%);
-  color: var(--night-text);
-  transition:
-    border-color var(--t-color) ease,
-    transform var(--t-move) var(--ease);
-}
-.project:hover {
-  color: var(--night-text);
-  border-color: var(--night-text);
-}
-.project:active {
-  transform: scale(0.98);
-}
-.project:focus-visible {
-  outline: 2px solid var(--night-accent);
-  outline-offset: 3px;
-}
-.pThumb {
-  position: relative;
-  flex: none;
-  width: 168px;
-  aspect-ratio: 16 / 10;
-  border-radius: var(--r-card);
-  overflow: hidden;
-  background: var(--night-surface);
-}
-.pImg {
-  object-fit: cover;
-  transform: scale(1.12);
-  transition: transform 0.9s var(--ease);
-}
-.pText {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
 }
 .pLabel {
-  font-size: var(--fs-caption);
+  font-size: var(--fs-small);
   color: var(--night-muted);
+}
+.pLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--night-text);
 }
 .pName {
   font-family: var(--font-display);
   font-size: var(--fs-item);
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: var(--ls-title);
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
+  padding-bottom: 2px;
+  transition: background-size var(--t-move) var(--ease);
 }
-.pGo {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--night-body);
-  transition: color var(--t-color) ease;
-}
-.pGo > span {
+.pArrow {
+  font-size: var(--fs-item);
   transition: transform var(--t-move) var(--ease);
 }
+.pLink:hover {
+  color: var(--night-text);
+}
+.pLink:focus-visible {
+  outline: 2px solid var(--night-accent);
+  outline-offset: 4px;
+}
 @media (hover: hover) and (pointer: fine) {
-  .project:hover .pImg {
-    transform: scale(1.18);
+  .pName {
+    background-size: 0 1px;
   }
-  .project:hover .pGo {
-    color: var(--night-accent);
+  .pLink:hover .pName {
+    background-size: 100% 1px;
   }
-  .project:hover .pGo > span {
-    transform: translateX(4px);
-  }
-}
-@media (max-width: 599px) {
-  .project {
-    width: 100%;
-    padding-right: 16px;
-  }
-  .pThumb {
-    width: 112px;
+  .pLink:hover .pArrow {
+    transform: translateX(6px);
   }
 }
-
-
 
 /* The starting state from the first paint, so nothing shows before the script. */
 @media (prefers-reduced-motion: no-preference) {
@@ -297,6 +252,42 @@
     font-size: var(--fs-h2);
     letter-spacing: var(--ls-h2);
     line-height: 1.02;
+  }
+  /* The workflow as a compact list, so the held screen never clips it. */
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    grid-template-areas: "track track" "n name" ". desc";
+    column-gap: 8px;
+    padding-bottom: 12px;
+  }
+  .track {
+    grid-area: track;
+    margin-bottom: 10px;
+  }
+  .stepN {
+    grid-area: n;
+    align-self: baseline;
+  }
+  .stepName {
+    grid-area: name;
+    font-size: var(--fs-lead);
+  }
+  .stepDesc {
+    grid-area: desc;
+    max-width: none;
+  }
+  .inner {
+    gap: 24px;
+    padding-top: calc(var(--nav-h) + 20px);
+    padding-bottom: 28px;
+  }
+  .head {
+    gap: 12px;
   }
 }
 

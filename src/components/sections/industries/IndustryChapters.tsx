@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { AppLink as Link } from "@/components/ui/AppLink";
 import type { IndustryChapter } from "@/content/industries";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
@@ -42,7 +41,7 @@ export function IndustryChapters({
           // of the dark, the name settles, the problem resolves, the project shows.
           const arrive = gsap.timeline({
             defaults: { ease: "none" },
-            scrollTrigger: { trigger: ch, start: "top 70%", end: "top top", scrub: 0.6 },
+            scrollTrigger: { trigger: ch, start: "top 95%", end: "top 15%", scrub: 0.6 },
           });
           arrive.fromTo(back, { opacity: 0 }, { opacity: 1, duration: 1 }, 0);
           arrive.fromTo(top, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3 }, 0.35);
@@ -111,7 +110,7 @@ export function IndustryChapters({
                   <p data-c="top" className={styles.count}>
                     <span>{String(n + 1).padStart(2, "0")}</span>
                     <span aria-hidden="true" className={styles.of}>
-                      / {String(chapters.length).padStart(2, "0")}
+                      {" "}/ {String(chapters.length).padStart(2, "0")}
                     </span>
                   </p>
                   <h2 id={`ind-${c.id}`} data-c="top" className={styles.name}>
@@ -126,28 +125,21 @@ export function IndustryChapters({
                     </span>
                   </p>
                   {c.project && (
-                    <div data-c="after" className={styles.after}>
-                      {/* The project built for this industry, as a small preview of it. */}
-                      <Link href={c.project.href} className={styles.project}>
-                        <span className={styles.pThumb}>
-                          <Image
-                            src={c.project.video.poster}
-                            alt=""
-                            fill
-                            sizes="168px"
-                            className={styles.pImg}
-                          />
-                        </span>
-                        <span className={styles.pText}>
-                          <span className={styles.pLabel}>{projectLabel}</span>
-                          <span className={styles.pName}>{c.project.name}</span>
-                          <span className={styles.pGo}>
-                            {projectLink}
-                            <span aria-hidden="true">→</span>
-                          </span>
+                    <p data-c="after" className={styles.after}>
+                      {/* The project built for this industry: a credit, set like the
+                          rest of the chapter in type, not a card. */}
+                      <span className={styles.pLabel}>{projectLabel}</span>
+                      <Link
+                        href={c.project.href}
+                        className={styles.pLink}
+                        aria-label={`${projectLink}: ${c.project.name}`}
+                      >
+                        <span className={styles.pName}>{c.project.name}</span>
+                        <span aria-hidden="true" className={styles.pArrow}>
+                          →
                         </span>
                       </Link>
-                    </div>
+                    </p>
                   )}
                 </div>
               </div>
