@@ -1,8 +1,8 @@
 /*
  * The Careers hero: one screen of the Company page's moving brand light in
- * the site's hero frame (title bottom left; lead, team picker and actions
- * bottom right), and over the middle, above them, a stage where the badge
- * hangs from above the top edge.
+ * the site's hero frame (title bottom left; lead and actions bottom right),
+ * and over the middle a stage where the badge hangs from above the top
+ * edge, the teams to print on it right under it.
  * On phones the title and lead come first, the badge hangs under them, and
  * the team picker sits right under the card, so picking a team is seen.
  */
@@ -36,7 +36,7 @@
   margin: 0 auto;
   padding: 0 var(--gutter);
   display: grid;
-  grid-template-areas: "title" "lead" "stage" "hint" "pick" "actions";
+  grid-template-areas: "title" "lead" "stage" "pick" "actions";
   grid-template-columns: minmax(0, 1fr);
   padding-top: calc(var(--nav-h) + clamp(24px, 6svh, 56px));
   padding-bottom: 56px;
@@ -44,17 +44,17 @@
 /*
  * Wide screens: the site's hero frame. The stage is the whole screen above
  * the words, the card hung over its middle; under it, the title at the
- * bottom left and the lead, the team picker and the actions at the bottom
- * right.
+ * bottom left and the lead and the actions at the bottom right; the teams
+ * sit under the card, between them.
  */
 @media (min-width: 900px) {
   .inner {
     padding-top: 0;
     padding-bottom: 0;
     min-height: max(100svh, 760px);
-    grid-template-areas: "stage stage" "copy side";
+    grid-template-areas: "stage stage" "copy side" ". pick";
     grid-template-columns: minmax(0, 1fr) var(--aside-w);
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto auto;
     column-gap: var(--hero-gap);
   }
 }
@@ -95,20 +95,15 @@
   text-wrap: pretty;
 }
 .pick {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.pickLabel {
-  font-size: var(--fs-small);
-  color: var(--night-muted);
+  grid-area: pick;
 }
 /* The teams as plain type, like the site's section navs: the one picked bright
    and underlined, the rest quiet. The button stays the one filled thing. */
 .teams {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  justify-content: center;
+  gap: 8px 22px;
 }
 .team {
   position: relative;
@@ -117,7 +112,7 @@
   background: none;
   color: var(--night-text);
   font: inherit;
-  font-size: var(--fs-body);
+  font-size: var(--fs-small);
   font-weight: 500;
   opacity: 0.5;
   cursor: pointer;
@@ -197,12 +192,32 @@
     top: auto;
     bottom: clamp(140px, 22svh, 220px);
   }
-  /* How to hold it: at the foot of the screen, under the card. */
-  .inner .hint {
+}
+@media (min-width: 900px) {
+  .pick {
+    justify-self: start;
+    margin-top: calc(clamp(48px, 5vw, 72px) * -0.5);
+    padding-bottom: clamp(48px, 5vw, 72px);
+  }
+  .pick .teams {
+    justify-content: flex-start;
+  }
+}
+/* Room between the title and the side: the teams sit right under the card.
+   (Narrower, they sit under the actions.) */
+@media (min-width: 1180px) {
+  .inner .pick {
     grid-row: 2;
     grid-column: 1 / -1;
+    justify-self: center;
     align-self: end;
-    padding: 0 0 20px;
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    padding-bottom: calc(clamp(48px, 5vw, 72px) + 4px);
+  }
+  .inner .pick .teams {
+    justify-content: center;
   }
 }
 /* The strap comes down out of a haze under the nav, so it never crosses the nav's words. */
@@ -226,34 +241,11 @@
     );
   }
 }
-/* How to hold it, under the card once the 3D badge is up. */
-.hint {
-  grid-area: hint;
-  align-self: end;
-  justify-self: center;
-  margin: 0;
-  padding: 16px 0 28px;
-  font-size: var(--fs-caption);
-  color: var(--night-muted);
-  text-align: center;
-  opacity: 0;
-  transition: opacity 0.6s var(--ease);
-  pointer-events: none;
-}
-@media (min-width: 900px) {
-  .hint {
-    grid-area: stage;
-    padding: 0 0 12px;
-  }
-}
-.section[data-three] .hint {
-  opacity: 1;
-}
-
 /* With motion: the arrival's starting state, from the first paint, so nothing flashes. */
 @media (prefers-reduced-motion: no-preference) {
   .section [data-h="light"],
   .side > [data-h="after"],
+  .inner > [data-h="after"],
   .title [data-w="sharp"] {
     opacity: 0;
   }
@@ -394,7 +386,8 @@
   }
   .pick {
     grid-area: pick;
-    margin-bottom: 28px;
+    justify-self: center;
+    margin: 4px 0 32px;
   }
   .actions {
     grid-area: actions;

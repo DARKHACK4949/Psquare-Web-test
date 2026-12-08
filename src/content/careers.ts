@@ -34,7 +34,6 @@ export const careersHero = {
 /** The badge in the hero: an ID card on a lanyard, waiting for a name. */
 export const badge = {
   teamsLabel: "Pick the team you’d join",
-  hint: "Grab the card. Swing it, throw it, it always comes back.",
   nameLine: ["Your name", "here"],
   place: "Mohali, India",
   cta: "Write to us",

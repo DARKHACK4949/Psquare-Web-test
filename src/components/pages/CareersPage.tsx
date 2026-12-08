@@ -83,7 +83,6 @@ export function CareersPage({ region }: { region: Region }) {
           lead={careersHero.lead}
           teams={openRoles.teams}
           teamsLabel={badge.teamsLabel}
-          hint={badge.hint}
           cta={badge.cta}
           nameLine={badge.nameLine as [string, string]}
           place={badge.place}

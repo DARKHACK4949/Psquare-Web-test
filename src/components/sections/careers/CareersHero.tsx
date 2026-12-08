@@ -29,7 +29,6 @@ export function CareersHero({
   lead,
   teams,
   teamsLabel,
-  hint,
   cta,
   nameLine,
   place,
@@ -39,7 +38,6 @@ export function CareersHero({
   lead: string;
   teams: string[];
   teamsLabel: string;
-  hint: string;
   cta: string;
   nameLine: [string, string];
   place: string;
@@ -185,24 +183,6 @@ export function CareersHero({
           <p data-h="after" className={styles.lead}>
             {lead}
           </p>
-          <div data-h="after" className={styles.pick}>
-            <span id="badge-teams" className={styles.pickLabel}>
-              {teamsLabel}
-            </span>
-            <div role="group" aria-labelledby="badge-teams" className={styles.teams}>
-              {teams.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  aria-pressed={team === t}
-                  className={styles.team}
-                  onClick={() => setTeam(t)}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-          </div>
           <div data-h="after" className={styles.actions}>
             <ButtonLink
               href={openRoles.teamHref(team)}
@@ -260,9 +240,22 @@ export function CareersHero({
             </div>
           </div>
         </div>
-        <p aria-hidden="true" className={styles.hint}>
-          {hint}
-        </p>
+        <div data-h="after" className={styles.pick}>
+          {/* Under the card: pick a team and it is printed there. */}
+          <div role="group" aria-label={teamsLabel} className={styles.teams}>
+            {teams.map((t) => (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={team === t}
+                className={styles.team}
+                onClick={() => setTeam(t)}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
