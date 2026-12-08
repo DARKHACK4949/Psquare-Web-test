@@ -560,6 +560,38 @@
   transform: scale(1.02);
   transition: transform 1.2s var(--ease);
 }
+/* A screen: whole, on the right of the card, over a dim blur of itself. */
+.nextBlur {
+  object-fit: cover;
+  filter: blur(36px) saturate(115%);
+  transform: scale(1.2);
+  opacity: 0.55;
+}
+.nextScreen {
+  position: absolute;
+  top: 50%;
+  right: clamp(24px, 4vw, 64px);
+  width: min(54%, calc((100% - 2 * clamp(24px, 4vw, 64px)) * 1.6));
+  z-index: 1; /* above the shade, which only darkens the blur under the name */
+  transform: translateY(-50%);
+  border-radius: var(--r-media);
+  overflow: hidden;
+  box-shadow: 0 40px 80px -30px color-mix(in srgb, var(--ink) 90%, transparent);
+}
+.nextScreen .nextImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 699px) {
+  .nextScreen {
+    top: clamp(24px, 8vw, 40px);
+    left: clamp(20px, 6vw, 32px);
+    right: clamp(20px, 6vw, 32px);
+    width: auto;
+    transform: none;
+  }
+}
 .nextPic::after {
   content: "";
   position: absolute;

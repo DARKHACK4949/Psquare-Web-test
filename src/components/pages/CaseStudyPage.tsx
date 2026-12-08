@@ -55,6 +55,7 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
   const cs = caseStudies[slug];
   const results = cs.results.filter((x) => !isHeld(x.body) && !isHeld(x.label));
   const next = items[(at + 1) % items.length];
+  const nextCs = next ? caseStudies[next.key] : undefined;
 
   return (
     <div id="psq-page" className="page" data-night-page="">
@@ -199,22 +200,43 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
         )}
 
         {/* The next project, as a large picture of it. */}
-        {next && next.key !== slug && (
+        {next && nextCs && next.key !== slug && (
           <section data-screen-label="10 Next" data-nav-dark="" className={styles.next}>
-            <Link href={next.href} className={styles.nextLink}>
+            {/* Night in both themes, like the photographs, so the name reads over the picture. */}
+            <Link href={next.href} data-keep-night="" className={styles.nextLink}>
               <span className={styles.nextHead}>
                 <span className={styles.nextLabel}>{L.next}</span>
                 <span className={styles.nextName}>{next.name}</span>
               </span>
-              <span className={styles.nextPic}>
-                <Image
-                  src={next.video.poster}
-                  alt=""
-                  fill
-                  sizes="(min-width: 900px) 92vw, 100vw"
-                  className={styles.nextImg}
-                />
-              </span>
+              {nextCs.scenes?.[0] ? (
+                // The product in place: a photograph, which can take the card's shape.
+                <span className={styles.nextPic}>
+                  <Image
+                    src={nextCs.scenes[0].src}
+                    alt=""
+                    fill
+                    sizes="(min-width: 900px) 92vw, 100vw"
+                    quality={90}
+                    className={styles.nextImg}
+                  />
+                </span>
+              ) : (
+                // A screen is never cropped: shown whole, over a blur of itself.
+                <span className={styles.nextPic} data-screen="">
+                  <Image src={nextCs.wide.src} alt="" fill sizes="40vw" className={styles.nextBlur} />
+                  <span className={styles.nextScreen}>
+                    <Image
+                      src={nextCs.wide.src}
+                      alt=""
+                      width={nextCs.wide.w}
+                      height={nextCs.wide.h}
+                      sizes="(min-width: 900px) 50vw, 88vw"
+                      quality={90}
+                      className={styles.nextImg}
+                    />
+                  </span>
+                </span>
+              )}
             </Link>
           </section>
         )}
