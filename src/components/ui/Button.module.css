@@ -83,7 +83,8 @@
   padding: 8px 0;
   color: var(--ink);
   background-image:
-    linear-gradient(var(--plum), var(--plum)), linear-gradient(var(--border), var(--border));
+    linear-gradient(var(--link-hover), var(--link-hover)),
+    linear-gradient(var(--border), var(--border));
   background-repeat: no-repeat;
   background-position:
     0 100%,
@@ -96,7 +97,7 @@
     color var(--t-color) ease;
 }
 .text:hover {
-  color: var(--plum);
+  color: var(--link-hover);
   background-size:
     100% 1px,
     100% 1px;

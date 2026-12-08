@@ -51,8 +51,9 @@ a {
   color: var(--ink);
   text-decoration: none;
 }
+/* Plum on paper, the light accent on night ground: always readable (theme.css). */
 a:hover {
-  color: var(--plum);
+  color: var(--link-hover);
 }
 
 button,

@@ -627,6 +627,10 @@
   .nextLink:hover .nextImg {
     transform: scale(1.06);
   }
+  /* The name stays light: the picture's zoom and the name's slide are the hover. */
+  .nextLink:hover {
+    color: var(--night-text);
+  }
   .nextLink:hover .nextName {
     transform: translateX(clamp(8px, 1vw, 16px));
   }

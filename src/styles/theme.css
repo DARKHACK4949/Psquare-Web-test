@@ -85,6 +85,8 @@
   --night-body: #4b4a52;
   --night-muted: #6a6870;
   --night-accent: #330152;
+  /* On paper, a hovered link takes the plum. */
+  --link-hover: var(--plum);
   --night-line: rgba(15, 14, 19, 0.1);
   --night-border: rgba(15, 14, 19, 0.16);
   --work-tathasthu: oklch(0.95 0.02 60);
@@ -142,6 +144,8 @@
   --night-body: oklch(0.8 0.008 300);
   --night-muted: oklch(0.7 0.008 300);
   --night-accent: oklch(0.82 0.06 318);
+  /* A hovered link on night ground: the light accent, never the deep plum. */
+  --link-hover: var(--night-accent);
   --night-line: rgba(250, 250, 248, 0.14);
   --night-border: rgba(250, 250, 248, 0.24);
   /*

@@ -71,6 +71,7 @@
 }
 @media (hover: hover) {
   .text a:hover {
+    color: var(--night-text);
     text-decoration-color: var(--night-text);
   }
 }
