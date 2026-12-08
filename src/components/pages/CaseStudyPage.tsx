@@ -85,7 +85,7 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
 
         {/* The product: where it is used when there is a scene, else wide on the brand light. */}
         {cs.scenes ? (
-          <CaseScene scenes={cs.scenes} label="03 On site" />
+          <CaseScene scenes={cs.scenes} label="03 In use" />
         ) : (
           <figure className={styles.wide} data-reveal="">
             <CaseShot img={cs.wide} sizes="(min-width: 900px) 90vw, 100vw" />

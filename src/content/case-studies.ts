@@ -203,10 +203,43 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
     services: "Strategy, design and engineering",
+    story: {
+      client:
+        "Sline Elevator sells and installs passenger, freight and home elevators from several makers, including KONE, Mitsubishi Electric, Otis and Schindler.",
+      challenge:
+        "An elevator deal runs for months: from the first meeting, through shipping the lift from the maker, to installation and payments made in stages. Each step sat with a different person, so no one saw a deal whole.",
+      built:
+        "One sales desk on web and phone: a catalogue of models to show in the meeting, every deal followed through shipment and installation, payment milestones for each project, and each salesperson's day on their phone.",
+    },
+    hardParts: [
+      "Models, capacities and prices differ by maker, and have to be right in front of the client.",
+      "Lifts ship from abroad, so a deal can wait at port without anyone on the sales side knowing.",
+      "Payments come in stages tied to installation, and each one has to be followed up.",
+    ],
+    scenes: [
+      {
+        src: "/images/work/sline/scene-phone.webp",
+        alt: "A salesperson holding a phone showing the Sline Sales home screen in a building lobby beside a row of elevators",
+        place: "At the building",
+        line: "The week's sales, passenger and freight, in the pocket.",
+      },
+      {
+        src: "/images/work/sline/scene-meeting.webp",
+        alt: "A laptop showing the Sline elevator catalogue on a meeting table between a salesperson and a client",
+        place: "In the meeting",
+        line: "Every model, its capacity and its price, in front of the client.",
+      },
+      {
+        src: "/images/work/sline/scene-desk.webp",
+        alt: "A monitor in the sales office showing the Sline Sales dashboard with revenue, shipments, project health and payments",
+        place: "At the sales desk",
+        line: "Revenue, shipments, installations and payments, on one screen.",
+      },
+    ],
     objectives: [
-      "Placeholder: the first thing the client needed this product to do.",
-      "Placeholder: the second objective, in one line.",
-      "Placeholder: the third objective, in one line.",
+      "Show the right model and price in the meeting.",
+      "Follow every deal from order to installed lift.",
+      "Put each salesperson's day and targets on their phone.",
     ],
     quote: {
       text: "Placeholder: a short quote from the client about working with us.",
