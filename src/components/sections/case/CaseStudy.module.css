@@ -402,10 +402,11 @@
   .fFrame[data-backdrop] .fShot {
     padding: clamp(32px, 5vw, 72px);
   }
-  /* Held well inside the frame, by its height as much as its width, so it
-     never crowds the edges; rounded to the card's own corners. */
+  /* Held well inside the frame: a wide screen takes the width, a squarer
+     card is held by its height, so none crowds the edges. Rounded to the
+     card's own corners. */
   .fFrame[data-backdrop] .screen {
-    width: min(68%, 54svh);
+    width: min(82%, calc(50svh * var(--ar, 1.6)));
     border-radius: var(--r-card);
     box-shadow:
       0 0 0 1px color-mix(in srgb, var(--paper) 14%, transparent),
