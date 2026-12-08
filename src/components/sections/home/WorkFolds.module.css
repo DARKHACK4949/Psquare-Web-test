@@ -70,6 +70,61 @@
     );
 }
 
+/*
+ * A soft frost down the left (wide screens with motion): the film blurs a
+ * little behind the title, the line and the project list, and clears toward
+ * the right with no edge. It slides in from the left with the first project
+ * (the script owns its transform).
+ */
+.veil {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: none;
+  width: clamp(480px, 44vw, 700px);
+  background: color-mix(in srgb, var(--night) 30%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
+  /* No edge: the frost thins out into the clear film. */
+  -webkit-mask-image: linear-gradient(to right, #000 50%, transparent);
+  mask-image: linear-gradient(to right, #000 50%, transparent);
+  will-change: transform;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .veil {
+    display: block;
+  }
+  /* The frost shares the work of keeping the copy readable: a lighter shade. */
+  .scrim {
+    background:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--night) 58%, transparent) 0%,
+        color-mix(in srgb, var(--night) 30%, transparent) 30%,
+        transparent 55%
+      ),
+      linear-gradient(to top, color-mix(in srgb, var(--night) 50%, transparent) 0%, transparent 30%),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--night) 60%, transparent) 0%,
+        transparent 24%
+      ),
+      radial-gradient(
+        ellipse 72% 80% at 60% 50%,
+        transparent 55%,
+        color-mix(in srgb, var(--night) 50%, transparent) 100%
+      );
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .veil {
+    background: color-mix(in srgb, var(--night) 82%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* Words: a sharp copy over a blurred one; motion crossfades them. */
 .word {
   position: relative;

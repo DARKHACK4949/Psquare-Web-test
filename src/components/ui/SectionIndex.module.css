@@ -260,6 +260,18 @@
 .rail[data-bare] .head {
   min-width: 200px;
 }
+/* Bare on the left: it slides in from the edge with the glass it sits on. */
+@media (prefers-reduced-motion: no-preference) {
+  .rail[data-bare][data-side="left"] {
+    transform: translateX(-48px);
+    transition:
+      opacity var(--t-move) var(--ease),
+      transform 0.6s var(--ease);
+  }
+  .rail[data-bare][data-side="left"][data-shown] {
+    transform: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .item:active {

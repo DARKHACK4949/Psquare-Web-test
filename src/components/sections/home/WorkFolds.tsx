@@ -133,6 +133,31 @@ export function WorkFolds({
         );
       });
 
+      // Wide screens: the glass column slides in from the left as the first
+      // project arrives, and back out as the last one leaves.
+      mm.add(`${IMMERSIVE} and (min-width: 1024px)`, () => {
+        const veil = el.querySelector<HTMLElement>("[data-w=pane]")!;
+        gsap.fromTo(
+          veil,
+          { xPercent: -100 },
+          {
+            xPercent: 0,
+            ease: "power2.out",
+            scrollTrigger: { trigger: folds[0], start: "top 85%", end: "top 15%", scrub: true },
+          },
+        );
+        gsap.fromTo(
+          veil,
+          { xPercent: 0 },
+          {
+            xPercent: -100,
+            ease: "power2.in",
+            immediateRender: false,
+            scrollTrigger: { trigger: last, start: "bottom 85%", end: "bottom 35%", scrub: true },
+          },
+        );
+      });
+
       // Every screen: the scenes (film behind, copy over it).
       mm.add(IMMERSIVE, () => {
         folds.forEach((fold, i) => {
@@ -271,6 +296,8 @@ export function WorkFolds({
             <div className={styles.scrim} />
           </div>
         ))}
+        {/* The left column's pane of glass: the copy and the project list sit on it. */}
+        <div data-w="pane" className={styles.veil} />
       </div>
 
       <section
@@ -304,6 +331,7 @@ export function WorkFolds({
             side="left"
             count
             bare
+            showAt={0.06}
             items={work.items.map((it) => ({ id: `project-${it.key}`, label: it.name }))}
           />
         )}

@@ -29,6 +29,7 @@ export function SectionIndex({
   count = false,
   bare = false,
   wide = "rail",
+  showAt = 0.5,
   className,
 }: {
   /** The rail's heading and the bar's accessible name, e.g. "Selected work". */
@@ -45,6 +46,11 @@ export function SectionIndex({
   bare?: boolean;
   /** What wide screens get: the floating rail, or the same row of tabs as phones. */
   wide?: "rail" | "tabs";
+  /**
+   * How far up the screen the section's top must be before the rail shows, as
+   * a share of its height: lower holds it back until the first chapter lands.
+   */
+  showAt?: number;
   className?: string;
 }) {
   const { scrollTo } = useSmoothScroll();
@@ -101,7 +107,7 @@ export function SectionIndex({
       setMounted(true);
       setNight(isNight);
       const r = section.getBoundingClientRect();
-      setShown(r.top < vh * 0.5 && r.bottom > vh * 0.5);
+      setShown(r.top < vh * showAt && r.bottom > vh * 0.5);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -124,7 +130,7 @@ export function SectionIndex({
       ro.disconnect();
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [ids, within, stacked]);
+  }, [ids, within, stacked, showAt]);
 
   // On a narrow screen the bar scrolls sideways: keep the current chapter in it.
   useEffect(() => {
