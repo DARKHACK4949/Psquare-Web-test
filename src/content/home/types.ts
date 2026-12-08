@@ -14,7 +14,15 @@ export type WorkItem = {
 
 export type Link = { label: string; href: string };
 
-export type Logo = { src: string; alt: string; w: number; h: number; size: string };
+export type Logo = {
+  src: string;
+  alt: string;
+  w: number;
+  h: number;
+  size: string;
+  /** The client's own full-colour mark (same size and framing as src), shown on hover. */
+  color?: string;
+};
 
 export type IndustryTab = {
   label: string;

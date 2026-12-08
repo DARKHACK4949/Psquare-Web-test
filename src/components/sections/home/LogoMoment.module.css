@@ -1,32 +1,9 @@
-/* The client wall: a hairline grid of marks, a light that follows the pointer. */
+/* The client wall: a hairline grid of marks; the one under the pointer shows its own colours. */
 .wall {
   position: relative;
   width: min(100%, 1120px);
-  isolation: isolate;
   /* The lines between the cells: present, but quieter than the marks. */
   --rule: 1px solid color-mix(in srgb, var(--night-line) 55%, transparent);
-}
-/* The light sits over the grid and screens onto it, so it lifts marks and lines alike. */
-.light {
-  position: absolute;
-  z-index: 1;
-  mix-blend-mode: screen;
-  left: 0;
-  top: 0;
-  width: 520px;
-  height: 520px;
-  margin: -260px 0 0 -260px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--aurora-b), transparent);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.6s var(--ease);
-  will-change: transform;
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .wall:hover .light {
-    opacity: 0.6;
-  }
 }
 
 .logos {
@@ -68,51 +45,55 @@
     border-bottom: var(--rule);
   }
 }
-.img {
+
+/* The mark: the ink layer, and the colour layer exactly over it. */
+.mark {
+  position: relative;
+  display: block;
+  max-width: 100%;
+}
+.img,
+.colour {
+  display: block;
   width: auto;
+  height: 100%;
   max-width: 100%;
   object-fit: contain;
-  /* Client marks are dark artwork; on night they render as solid white. */
+  transition: opacity var(--t-move) var(--ease);
+}
+/* Client marks render in one ink: white on night. */
+.img {
   filter: brightness(0) invert(1);
   opacity: 0.62;
-  transition: opacity var(--t-color) ease;
+}
+.colour {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  opacity: 0;
 }
 @media (hover: hover) and (pointer: fine) {
   .cell:hover .img {
     opacity: 1;
   }
+  .cell[data-color]:hover .img {
+    opacity: 0;
+  }
+  .cell[data-color]:hover .colour {
+    opacity: 1;
+  }
 }
 
-/*
- * Theme preview, light: the marks print in ink, quieter at rest. The violet
- * light screened onto paper only greys it, so it steps aside: the cell under
- * the pointer takes a soft plum tint instead, and its mark comes up to full ink.
- */
+/* Light theme: the marks print in ink, quieter at rest. */
 :global(:root[data-theme="light"]) .img {
   filter: brightness(0);
   opacity: 0.45;
-}
-:global(:root[data-theme="light"]) .light {
-  display: none;
-}
-.cell {
-  position: relative;
-}
-.cell::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--plum-tint);
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-  pointer-events: none;
 }
 @media (hover: hover) and (pointer: fine) {
   :global(:root[data-theme="light"]) .cell:hover .img {
     opacity: 1;
   }
-  :global(:root[data-theme="light"]) .cell:hover::before {
-    opacity: 1;
+  :global(:root[data-theme="light"]) .cell[data-color]:hover .img {
+    opacity: 0;
   }
 }
