@@ -18,7 +18,11 @@ export type IndustryChapter = {
   steps: [string, string][];
   /** The project built for this industry, credited under the problem. */
   project?: WorkItem;
+  /** The place the work happens, shown beside the problem. */
+  image: { src: string; alt: string };
 };
+
+const img = (name: string, alt: string) => ({ src: `/media/industries/place-${name}.webp`, alt });
 
 export const industriesMeta = {
   title: "Industries | PSQUARE COMPANY",
@@ -32,6 +36,10 @@ export function industriesContent(region: Region) {
 
   const architecture: IndustryChapter = {
     id: "architecture",
+    image: img(
+      "architecture",
+      "A white scale model of a building on printed floor plans, under a desk lamp",
+    ),
     name: "Architecture",
     line: "Many drawings, one version of the truth.",
     problem: ["Many drawings.", "One version of the truth."],
@@ -49,6 +57,10 @@ export function industriesContent(region: Region) {
       ? [
           {
             id: "field-service",
+            image: img(
+              "field-service",
+              "A service van at night with its rear doors open on shelves of tools and parts",
+            ),
             name: "Field service management",
             line: "Service calls, technicians and history.",
             problem: ["The call comes in.", "Then the chasing starts."],
@@ -63,6 +75,7 @@ export function industriesContent(region: Region) {
           architecture,
           {
             id: "real-estate",
+            image: img("real-estate", "A modern family house at dusk, its windows lit"),
             name: "Realtors & real estate",
             line: "Leads, listings and deals in one view.",
             problem: ["Every lead, listing and deal.", "One shared view."],
@@ -75,6 +88,10 @@ export function industriesContent(region: Region) {
           },
           {
             id: "custom-software",
+            image: img(
+              "custom-software",
+              "A whiteboard mapping a business workflow in boxes, arrows and sticky notes",
+            ),
             name: "Custom software",
             line: "Built around how your business runs.",
             problem: ["No fit off the shelf?", "We build the one that is."],
@@ -89,6 +106,10 @@ export function industriesContent(region: Region) {
       : [
           {
             id: "elevator",
+            image: img(
+              "elevator",
+              "Steel elevator doors half open in a dark lobby, light spilling from the car",
+            ),
             name: "Elevator services",
             line: "From the breakdown call to the signed service report.",
             problem: ["The call comes in.", "Then the chasing starts."],
@@ -102,6 +123,10 @@ export function industriesContent(region: Region) {
           },
           {
             id: "construction",
+            image: img(
+              "construction",
+              "A concrete building under construction at dusk, a tower crane above it",
+            ),
             name: "Construction",
             line: "Sites, stock and spend in one picture.",
             problem: ["Many sites.", "No single picture."],
@@ -116,6 +141,10 @@ export function industriesContent(region: Region) {
           architecture,
           {
             id: "interior-design",
+            image: img(
+              "interior",
+              "A designed living room in the evening, lit by a sculptural floor lamp",
+            ),
             name: "Interior design",
             line: "Describe a room and see it designed.",
             problem: ["Describe a room.", "See it designed."],
@@ -128,6 +157,10 @@ export function industriesContent(region: Region) {
           },
           {
             id: "automobile",
+            image: img(
+              "automobile",
+              "A car raised on a lift in a service bay under a single light",
+            ),
             name: "Automobile service",
             line: "Car in the bay, status where everyone can see it.",
             problem: ["Car in the bay.", "Status in someone’s head."],
@@ -140,6 +173,10 @@ export function industriesContent(region: Region) {
           },
           {
             id: "gym",
+            image: img(
+              "gym",
+              "An empty gym at night, a loaded barbell in a squat rack under one light",
+            ),
             name: "Gym & lifestyle",
             line: "Members who join, and stay.",
             problem: ["Members join.", "Then they drift."],

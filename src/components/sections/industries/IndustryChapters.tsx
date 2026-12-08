@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { AppLink as Link } from "@/components/ui/AppLink";
 import type { IndustryChapter } from "@/content/industries";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
@@ -10,10 +11,10 @@ import styles from "./IndustryChapters.module.css";
 
 /**
  * One held screen per industry, set in type on the page's own ground under
- * the brand light: the problem on the left, resolving from a blur, with the
- * project built for it credited beneath; on the right, the way the work
- * should run, each step lighting in turn as the page scrolls through the
- * hold. No stock photography: the words and the steps carry the industry.
+ * the brand light: the problem, resolving from a blur, with the project built
+ * for it credited beneath; a plate of the place the work happens (the lift
+ * lobby, the site, the bay); and the way the work should run, each step
+ * lighting in turn as the page scrolls through the hold.
  */
 export function IndustryChapters({
   chapters,
@@ -32,19 +33,26 @@ export function IndustryChapters({
       mm.add(FULL, () => {
         gsap.utils.toArray<HTMLElement>("[data-c=chapter]", root.current).forEach((ch) => {
           const back = ch.querySelector<HTMLElement>("[data-c=back]")!;
+          // Timed from the held screen, which on phones follows the opening plate.
+          const stage = ch.querySelector<HTMLElement>("[data-c=stage]")!;
           const problem = ch.querySelector<HTMLElement>("[data-c=problem]")!;
           const top = ch.querySelectorAll<HTMLElement>("[data-c=top]");
           const fills = ch.querySelectorAll<HTMLElement>("[data-c=fill]");
           const steps = ch.querySelectorAll<HTMLElement>("[data-c=step]");
           const after = ch.querySelectorAll<HTMLElement>("[data-c=after]");
+          const plate = ch.querySelector<HTMLElement>("[data-c=plate]")!;
+          const photo = ch.querySelector<HTMLElement>("[data-c=photo]")!;
 
           // Arrival, as the chapter rises into view: the light comes up, the
           // name settles, the problem resolves, the project shows.
           const arrive = gsap.timeline({
             defaults: { ease: "none" },
-            scrollTrigger: { trigger: ch, start: "top 95%", end: "top 15%", scrub: 0.6 },
+            scrollTrigger: { trigger: stage, start: "top 95%", end: "top 15%", scrub: 0.6 },
           });
           arrive.fromTo(back, { opacity: 0 }, { opacity: 1, duration: 1 }, 0);
+          // The plate rises in and its photograph settles from a slight push-in.
+          arrive.fromTo(plate, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5 }, 0.2);
+          arrive.fromTo(photo, { scale: 1.14 }, { scale: 1.04, duration: 0.8 }, 0.2);
           arrive.fromTo(top, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3 }, 0.35);
           resolveWords(arrive, problem, 0.45, 0.06, 0.3);
           // The project built for this industry arrives with the chapter, so it
@@ -54,13 +62,35 @@ export function IndustryChapters({
           // The hold: each step lights and its line fills, in order.
           const walk = gsap.timeline({
             defaults: { ease: "none" },
-            scrollTrigger: { trigger: ch, start: "top top", end: "bottom bottom", scrub: 0.6 },
+            scrollTrigger: {
+              trigger: stage,
+              start: "top top",
+              endTrigger: ch,
+              end: "bottom bottom",
+              scrub: 0.6,
+            },
           });
+          // Through the hold the photograph drifts a little inside its frame.
+          walk.fromTo(photo, { yPercent: -1.5 }, { yPercent: 1.5, duration: steps.length + 1 }, 0);
           steps.forEach((s, i) => {
             walk
               .fromTo(s, { opacity: 0.35 }, { opacity: 1, duration: 0.25 }, i)
               .fromTo(fills[i], { scaleX: 0 }, { scaleX: 1, duration: 1 }, i);
           });
+        });
+      });
+      // Phones: the opening plate eases back from a slight push-in as it scrolls past.
+      mm.add(`${FULL} and (max-width: 699px)`, () => {
+        gsap.utils.toArray<HTMLElement>("[data-c=lead]", root.current).forEach((lead) => {
+          gsap.fromTo(
+            lead.querySelector("[data-c=leadPhoto]"),
+            { scale: 1.12 },
+            {
+              scale: 1,
+              ease: "none",
+              scrollTrigger: { trigger: lead, start: "top bottom", end: "bottom top", scrub: true },
+            },
+          );
         });
       });
       return () => mm.revert();
@@ -81,7 +111,21 @@ export function IndustryChapters({
           aria-labelledby={`ind-${c.id}`}
           className={styles.chapter}
         >
-          <div className={styles.stage}>
+          {/* Phones: the place opens the chapter at full width and scrolls past;
+                the words are then held on their own, with room to breathe. */}
+          <div className={styles.leadWrap}>
+            <figure data-c="lead" className={styles.lead}>
+              <Image
+                data-c="leadPhoto"
+                src={c.image.src}
+                alt=""
+                fill
+                sizes="100vw"
+                className={styles.photo}
+              />
+            </figure>
+          </div>
+          <div data-c="stage" className={styles.stage}>
             <div data-c="back" className={styles.back}>
               {/* The two streams take turns, so consecutive chapters are lit differently. */}
               <BrandLight only={n % 2 ? "bottom" : "top"} still />
@@ -125,6 +169,17 @@ export function IndustryChapters({
                   </p>
                 )}
               </div>
+
+              <figure data-c="plate" className={styles.plate}>
+                <Image
+                  data-c="photo"
+                  src={c.image.src}
+                  alt={c.image.alt}
+                  fill
+                  sizes="(min-width: 1100px) 34vw, 100vw"
+                  className={styles.photo}
+                />
+              </figure>
 
               <div className={styles.foot}>
                 <ol className={styles.steps} aria-label={`How it runs in ${c.name.toLowerCase()}`}>
