@@ -561,27 +561,42 @@
   transition: transform 1.2s var(--ease);
 }
 /* A screen: whole, on the right of the card, over a dim blur of itself. */
+.nextPic[data-screen] {
+  background: var(--night-surface);
+}
+/* Only a faint wash of the screen's own colour behind it, so the card stays night. */
 .nextBlur {
   object-fit: cover;
-  filter: blur(36px) saturate(115%);
-  transform: scale(1.2);
-  opacity: 0.55;
+  filter: blur(48px) saturate(120%);
+  transform: scale(1.25);
+  opacity: 0.22;
 }
 .nextScreen {
   position: absolute;
   top: 50%;
-  right: clamp(24px, 4vw, 64px);
-  width: min(54%, calc((100% - 2 * clamp(24px, 4vw, 64px)) * 1.6));
-  z-index: 1; /* above the shade, which only darkens the blur under the name */
+  right: clamp(32px, 5vw, 80px);
+  width: min(46%, calc((100% - 2 * clamp(40px, 7%, 96px)) * 1.6));
+  z-index: 1; /* above the shade, which only darkens the wash under the name */
   transform: translateY(-50%);
   border-radius: var(--r-media);
   overflow: hidden;
-  box-shadow: 0 40px 80px -30px color-mix(in srgb, var(--ink) 90%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--paper) 12%, transparent),
+    0 40px 80px -30px color-mix(in srgb, var(--ink) 90%, transparent);
+  transition: transform 1.2s var(--ease);
 }
-.nextScreen .nextImg {
+/* The screen is never zoomed inside its frame, so no edge of it is ever cut. */
+.nextScreen .nextImg,
+.nextLink:hover .nextScreen .nextImg {
   display: block;
   width: 100%;
   height: auto;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nextLink:hover .nextScreen {
+    transform: translateY(-50%) scale(1.025);
+  }
 }
 @media (max-width: 699px) {
   .nextScreen {
