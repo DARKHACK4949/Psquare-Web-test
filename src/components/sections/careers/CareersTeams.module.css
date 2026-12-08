@@ -313,3 +313,19 @@
   filter: var(--glow-film);
   mix-blend-mode: multiply;
 }
+
+/* Light theme, wide screens: white frosted cards (night glass reads as grey on paper). */
+@media (min-width: 900px) {
+  :global(:root[data-theme="light"]) .card {
+    border-color: var(--night-line);
+    background: color-mix(in srgb, var(--night-surface) 64%, transparent);
+    box-shadow:
+      inset 0 1px 0 var(--night-surface),
+      var(--card-shadow);
+  }
+}
+@media (min-width: 900px) and (prefers-reduced-transparency: reduce) {
+  :global(:root[data-theme="light"]) .card {
+    background: var(--night-surface);
+  }
+}

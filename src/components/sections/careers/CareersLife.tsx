@@ -34,7 +34,9 @@ export function CareersLife({
       className={styles.section}
     >
       <div aria-hidden="true" className={styles.bg}>
-        <BrandLight only="bottom" still />
+        <BrandLight only="bottom" still className={styles.night} />
+        {/* Light theme: the site's daylight wash in place of the violet stream. */}
+        <div className={styles.day} />
         <div className={styles.shade} />
       </div>
 

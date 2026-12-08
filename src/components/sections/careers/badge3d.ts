@@ -584,7 +584,13 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     camera.updateProjectionMatrix();
     // Hung from just above the stage's top, over its middle.
     homeY = Hs / 2 - (tr.top - sr.top) + 24;
-    ropeLen = Math.max(90, (tr.height - h) * 0.62 - CLASP + 24);
+    // Where the card rests: the stage's bottom padding above its foot when
+    // the stage sets one, else a share of the stage's height.
+    const hang = parseFloat(getComputedStyle(stage).paddingBottom) || 0;
+    ropeLen = Math.max(
+      90,
+      hang > 0 ? tr.height + 24 - CLASP - H2 - hang : (tr.height - h) * 0.62 - CLASP + 24,
+    );
     // High enough that the whole card starts above the section's top edge.
     if (dropping && !dropAt) lift = ropeLen + CLASP + h + 120;
     anchor = { x: tr.left - sr.left + tr.width / 2 - Ws / 2, y: homeY + lift };

@@ -13,7 +13,7 @@
   position: relative;
   max-width: var(--container);
   margin: 0 auto;
-  padding: var(--section) var(--gutter);
+  padding: calc(var(--section) * 0.6) var(--gutter) calc(var(--section) * 0.75);
   display: flex;
   flex-direction: column;
   gap: clamp(56px, 7vw, 112px);
@@ -54,8 +54,8 @@
   position: absolute;
   left: 5px;
   top: 6px;
-  bottom: 0;
   width: 1px;
+  height: 0;
   background: var(--night-line);
 }
 .fill {
@@ -77,63 +77,84 @@
   display: flex;
   flex-direction: column;
 }
+/*
+ * A stop: a solid accent bead, set into the line with a ring of the page's
+ * own ground so the line breaks around it, and a faint outer ring.
+ */
 .dot {
   position: absolute;
   left: -36px;
-  top: 1px;
+  top: 13px;
   width: 11px;
   height: 11px;
   border-radius: var(--r-pill);
-  background: var(--night);
-  border: 2px solid var(--night-accent);
+  background: var(--night-accent);
+  box-shadow:
+    0 0 0 5px var(--night),
+    0 0 0 6px color-mix(in srgb, var(--night-accent) 28%, transparent);
 }
 @media (min-width: 900px) {
-  .rail {
-    left: 0;
-    right: 0;
-    top: 5px;
-    bottom: auto;
-    width: auto;
-    height: 1px;
-  }
-  .fill {
-    transform-origin: 0 50%;
-  }
   .steps {
     padding: 0;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(24px, 3vw, 56px);
   }
-  .step {
-    padding-top: 40px;
-  }
   .dot {
+    position: relative;
     left: 0;
     top: 0;
+    margin: 28px 0 36px;
   }
 }
 
-/* When: the quiet label that ties the step to the line. */
-.when {
-  font-size: var(--fs-small);
-  font-variant-numeric: tabular-nums;
-  color: var(--night-muted);
-}
-/* What it is: the one large thing in each step. */
-.h3 {
-  margin: 14px 0 0;
+/*
+ * The order of each step, in four voices: the number (large, quiet: the
+ * rhythm), the step (the one strong line), when (accent, small: ties it to
+ * the two weeks), what happens (body).
+ */
+.n {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: var(--fs-item);
+  font-size: var(--fs-h2);
+  line-height: 1;
+  letter-spacing: var(--ls-h2);
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--night-text) 32%, transparent);
+}
+.h3 {
+  margin: 20px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h3);
   line-height: 1.15;
   letter-spacing: var(--ls-title);
 }
-/* What happens: body, held to a readable measure. */
+.when {
+  margin-top: 10px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--night-accent);
+}
 .p {
-  margin: 12px 0 0;
-  max-width: 32ch;
+  margin: 14px 0 0;
+  max-width: 30ch;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--night-body);
   text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .h3 {
+    margin-top: 0;
+  }
+}
+@media (min-width: 900px) {
+  .rail {
+    width: 0;
+    height: 1px;
+  }
+  .fill {
+    transform-origin: 0 50%;
+  }
 }

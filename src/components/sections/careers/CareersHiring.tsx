@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import styles from "./CareersHiring.module.css";
 
@@ -22,6 +22,34 @@ export function CareersHiring({
   steps: Step[];
 }) {
   const root = useRef<HTMLElement>(null);
+
+  // The line runs from the first stop to the last, never past it: measured
+  // from the stops themselves (across on wide screens, down on phones).
+  useEffect(() => {
+    const track = root.current?.querySelector<HTMLElement>("[data-h=steps]");
+    const rail = track?.querySelector<HTMLElement>("[data-h=rail]");
+    if (!track || !rail) return;
+    const place = () => {
+      const dots = track.querySelectorAll<HTMLElement>("[data-h=dot]");
+      if (dots.length < 2) return;
+      const t = track.getBoundingClientRect();
+      const a = dots[0].getBoundingClientRect();
+      const b = dots[dots.length - 1].getBoundingClientRect();
+      const ax = a.left + a.width / 2 - t.left;
+      const ay = a.top + a.height / 2 - t.top;
+      const bx = b.left + b.width / 2 - t.left;
+      const by = b.top + b.height / 2 - t.top;
+      const across = Math.abs(by - ay) < 1;
+      rail.style.left = `${across ? ax : ax - 0.5}px`;
+      rail.style.top = `${across ? ay - 0.5 : ay}px`;
+      rail.style.width = across ? `${bx - ax}px` : "1px";
+      rail.style.height = across ? "1px" : `${by - ay}px`;
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(track);
+    return () => ro.disconnect();
+  }, []);
 
   useGSAP(
     () => {
@@ -52,7 +80,7 @@ export function CareersHiring({
             0,
           );
           dots.forEach((d, i) => {
-            const at = (i / dots.length) * 0.9;
+            const at = (i / Math.max(1, dots.length - 1)) * 1.1;
             tl.fromTo(
               d,
               { opacity: 0, scale: 0.6 },
@@ -86,19 +114,22 @@ export function CareersHiring({
           <p className={styles.lead}>{lead}</p>
         </div>
         <div data-h="steps" className={styles.track}>
-          <span aria-hidden="true" className={styles.rail}>
+          <span aria-hidden="true" data-h="rail" className={styles.rail}>
             <span data-h="fill" className={styles.fill} />
           </span>
           <ol className={styles.steps}>
-            {steps.map((s) => (
+            {steps.map((s, i) => (
               <li key={s.t} data-h="step" className={styles.step}>
-                <span aria-hidden="true" data-h="dot" className={styles.dot} />
-                <span data-h="rise" className={styles.when}>
-                  {s.when}
+                <span aria-hidden="true" data-h="rise" className={styles.n}>
+                  {i + 1}
                 </span>
+                <span aria-hidden="true" data-h="dot" className={styles.dot} />
                 <h3 data-h="rise" className={styles.h3}>
                   {s.t}
                 </h3>
+                <span data-h="rise" className={styles.when}>
+                  {s.when}
+                </span>
                 <p data-h="rise" className={styles.p}>
                   {s.d}
                 </p>

@@ -246,3 +246,37 @@
   font-size: var(--fs-small);
   color: var(--night-muted);
 }
+
+/*
+ * Light theme. The violet stream, washed for daylight, is a lone pink smudge
+ * at one edge, and night glass over paper reads as grey. Instead: the site's
+ * daylight wash (lilac, peach, sky, as on the capability cards) holds the
+ * screen, and the panes are white frosted glass over it.
+ */
+.day {
+  display: none;
+}
+:global(:root[data-theme="light"]) .night {
+  display: none;
+}
+:global(:root[data-theme="light"]) .day {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: var(--glow-mesh);
+  opacity: 0.6;
+}
+:global(:root[data-theme="light"]) .pane,
+:global(:root[data-theme="light"]) .voice {
+  border-color: var(--night-line);
+  background: color-mix(in srgb, var(--night-surface) 64%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--night-surface),
+    var(--card-shadow);
+}
+@media (prefers-reduced-transparency: reduce) {
+  :global(:root[data-theme="light"]) .pane,
+  :global(:root[data-theme="light"]) .voice {
+    background: var(--night-surface);
+  }
+}
