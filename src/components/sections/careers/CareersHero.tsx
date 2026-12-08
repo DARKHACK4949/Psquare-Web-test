@@ -13,9 +13,10 @@ import styles from "./CareersHero.module.css";
 /**
  * The Careers opening: the brand light the Company page opens with, two
  * streams drifting across the night, and hanging into it from the top of the
- * page, your PSQUARE badge on its lanyard. It stays night in both themes. The
- * title sits at the bottom left like every hero on the site; beside it, the
- * card. Pick a team and it is printed on the card (and on the email you
+ * page, your PSQUARE badge on its lanyard. In the light theme the light turns to a lavender wash on paper; the badge stays a dark printed card in both. The
+ * frame is every hero's on the site: the title at the bottom left, the lead
+ * and the actions at the bottom right; the card drops in over the middle,
+ * above them. Pick a team and it is printed on the card (and on the email you
  * write to us). Grab the card, swing it, throw it: it settles back to face
  * you.
  *
@@ -164,8 +165,7 @@ export function CareersHero({
       ref={section}
       data-screen-label="01 Careers hero"
       data-noband=""
-      data-nav-dark="always"
-      data-keep-night=""
+      data-nav-dark=""
       className={styles.section}
     >
       <BrandLight data-h="light" className={styles.ground} />
@@ -180,6 +180,8 @@ export function CareersHero({
               <BlurWords text={title[1]} />
             </span>
           </h1>
+        </div>
+        <div className={styles.side}>
           <p data-h="after" className={styles.lead}>
             {lead}
           </p>
@@ -250,11 +252,10 @@ export function CareersHero({
                   <br />
                   {nameLine[1]}
                 </span>
-                <span className={styles.role}>{team}</span>
               </div>
               <div className={styles.foot} aria-hidden="true">
                 <span>{place}</span>
-                <span>Team member</span>
+                <span className={styles.role}>{team}</span>
               </div>
             </div>
           </div>

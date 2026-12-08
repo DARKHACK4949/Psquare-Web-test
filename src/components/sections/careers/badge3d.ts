@@ -237,26 +237,22 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     g.fillStyle = c.muted;
     g.textAlign = "left";
     g.fillText(opts.place, pad, footY);
+    // The team, printed at the foot like the place: the name is the card's one big thing.
     g.textAlign = "right";
-    g.fillText("Team member", w - pad, footY);
+    g.fillStyle = c.text;
+    g.font = `500 12px ${c.sansFont}`;
+    g.fillText(team, w - pad, footY);
     g.textAlign = "left";
     g.fillStyle = c.line;
     g.fillRect(pad, footY - 21, w - pad * 2, 1);
-    g.font = `500 12px ${c.sansFont}`;
-    const pw = g.measureText(team).width + 20,
-      pillTop = footY - 21 - 18 - 26;
-    g.fillStyle = c.plum;
-    g.beginPath();
-    g.roundRect(pad, pillTop, pw, 26, 13);
-    g.fill();
+    const nameFoot = footY - 21 - 4;
     g.fillStyle = c.text;
-    g.fillText(team, pad + 10, pillTop + 13.5);
     const size = Math.round(w * 0.135);
     g.font = `400 ${size}px ${c.displayFont}`;
     track(g, `${-0.04 * size}px`);
     g.textBaseline = "alphabetic";
-    g.fillText(opts.nameLine[1], pad, pillTop - 14);
-    g.fillText(opts.nameLine[0], pad, pillTop - 14 - size * 0.98);
+    g.fillText(opts.nameLine[1], pad, nameFoot - 14);
+    g.fillText(opts.nameLine[0], pad, nameFoot - 14 - size * 0.98);
     track(g, "0px");
   };
   const paintBack = () => {
@@ -562,6 +558,13 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
   let Ws = 1,
     Hs = 1;
   let anchor = { x: 0, y: 0 };
+  // Arrival: the strap's top starts high and comes down to its place, so the
+  // card drops in from above the screen and the strap catches it.
+  let homeY = 0,
+    lift = 0,
+    dropping = !still,
+    dropAt = 0;
+  const DROP_MS = 760;
   let seg = 20,
     ropeLen = 180;
   let rope: Pt[] = [];
@@ -580,8 +583,11 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     camera.position.set(0, 0, Hs / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     camera.updateProjectionMatrix();
     // Hung from just above the stage's top, over its middle.
-    anchor = { x: tr.left - sr.left + tr.width / 2 - Ws / 2, y: Hs / 2 - (tr.top - sr.top) + 24 };
+    homeY = Hs / 2 - (tr.top - sr.top) + 24;
     ropeLen = Math.max(90, (tr.height - h) * 0.62 - CLASP + 24);
+    // High enough that the whole card starts above the section's top edge.
+    if (dropping && !dropAt) lift = ropeLen + CLASP + h + 120;
+    anchor = { x: tr.left - sr.left + tr.width / 2 - Ws / 2, y: homeY + lift };
     seg = ropeLen / (N - 1);
     rope = Array.from({ length: N }, (_, i) => pt(anchor.x, anchor.y - i * seg));
     const ay = anchor.y - ropeLen - CLASP;
@@ -721,8 +727,9 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     Lp.z += turn * kT * (w / 2);
     // Everything drifts back towards the plane it hangs in.
     for (const p of [...rope, ...body4()]) p.z *= 0.997;
-    // A soft ceiling, so a hard throw bounces under the top of the section.
-    for (const p of body4()) {
+    // A soft ceiling, so a hard throw bounces under the top of the section
+    // (not while the card is still dropping in from above it).
+    if (!dropping) for (const p of body4()) {
       const top = Hs / 2 - 30;
       if (p.y > top) {
         const vy = p.y - p.py;
@@ -810,6 +817,17 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     return m;
   };
   const frame = (now: number) => {
+    if (dropping) {
+      if (!dropAt) dropAt = now + 250;
+      const t = Math.min(1, Math.max(0, (now - dropAt) / DROP_MS));
+      // Falling: slow to leave, quick to arrive, then the strap takes the weight.
+      anchor.y = homeY + lift * (1 - t * t);
+      if (t >= 1) {
+        dropping = false;
+        lift = 0;
+        anchor.y = homeY;
+      }
+    }
     acc += Math.min(100, now - (last || now - STEP));
     last = now;
     for (let n = 0; acc >= STEP && n < 6; n++) {
@@ -818,7 +836,7 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     }
     if (acc > STEP) acc = 0;
     draw();
-    calm = motion() < 0.06 && !grab ? calm + 1 : 0;
+    calm = motion() < 0.06 && !grab && !dropping ? calm + 1 : 0;
     if (calm > 45 || !inView) {
       awake = false;
       return;

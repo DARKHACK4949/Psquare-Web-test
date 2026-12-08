@@ -30,8 +30,7 @@ export function CareersLife({
     <section
       data-screen-label="04 Life at PSQUARE"
       data-noband=""
-      data-nav-dark="always"
-      data-keep-night=""
+      data-nav-dark=""
       className={styles.section}
     >
       <div aria-hidden="true" className={styles.bg}>

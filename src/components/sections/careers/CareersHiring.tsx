@@ -1,18 +1,16 @@
 "use client";
 
 import { useRef } from "react";
-import { BrandLight } from "@/components/ui/BrandLight";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import styles from "./CareersHiring.module.css";
 
 type Step = { t: string; when: string; d: string };
 
 /**
- * How we hire, in the brand light: the two weeks as a line across the top
- * with a stop for each step, and under each stop a pale pane with what
- * happens there. As the section comes in, the line draws itself from the
- * first stop to the last and the panes rise in turn. Reduced motion: all of
- * it, in place.
+ * How we hire: the two weeks as a line across the top with a stop for each
+ * step, and under each stop when it happens, what it is and what happens. As
+ * the section comes in, the line draws itself from the first stop to the
+ * last and the steps rise in turn. Reduced motion: all of it, in place.
  */
 export function CareersHiring({
   title,
@@ -79,13 +77,9 @@ export function CareersHiring({
       ref={root}
       data-screen-label="05 Hiring process"
       data-noband=""
-      data-nav-dark="always"
-      data-keep-night=""
+      data-nav-dark=""
       className={styles.section}
     >
-      <div aria-hidden="true" className={styles.bg}>
-        <BrandLight only="top" />
-      </div>
       <div className={styles.inner}>
         <div className={styles.head}>
           <h2 className={styles.h2}>{title}</h2>
@@ -96,15 +90,18 @@ export function CareersHiring({
             <span data-h="fill" className={styles.fill} />
           </span>
           <ol className={styles.steps}>
-            {steps.map((s, i) => (
+            {steps.map((s) => (
               <li key={s.t} data-h="step" className={styles.step}>
                 <span aria-hidden="true" data-h="dot" className={styles.dot} />
-                <span data-h="rise" className={styles.when}>{s.when}</span>
-                <div data-h="rise" className={styles.pane}>
-                  <span className={styles.n}>Step {i + 1}</span>
-                  <h3 className={styles.h3}>{s.t}</h3>
-                  <p className={styles.p}>{s.d}</p>
-                </div>
+                <span data-h="rise" className={styles.when}>
+                  {s.when}
+                </span>
+                <h3 data-h="rise" className={styles.h3}>
+                  {s.t}
+                </h3>
+                <p data-h="rise" className={styles.p}>
+                  {s.d}
+                </p>
               </li>
             ))}
           </ol>

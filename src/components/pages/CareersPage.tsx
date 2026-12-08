@@ -98,7 +98,7 @@ export function CareersPage({ region }: { region: Region }) {
           </a>
         </CareersHero>
 
-        <ScrollStatement text={careersStatement} label="02 Statement" keepNight />
+        <ScrollStatement text={careersStatement} label="02 Statement" />
 
         <CareersTeams
           title={teams.title}

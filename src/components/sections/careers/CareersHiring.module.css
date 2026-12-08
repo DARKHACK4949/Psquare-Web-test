@@ -1,47 +1,13 @@
 /*
- * How we hire, in the brand light. Kept night in both themes: the steps on
- * panes of night glass over the violet stream.
+ * How we hire: on the page's own ground (night or paper), the two weeks as a
+ * line with a stop for each step. Under each stop, one clear stack: when it
+ * happens (quiet), what it is (large), what happens (body). No boxes: the
+ * line and its stops are the structure.
  */
 .section {
   position: relative;
-  overflow: hidden;
   background: var(--night);
   color: var(--night-text);
-}
-.bg {
-  position: absolute;
-  inset: 0;
-  /* Its fades stack inside it, under the words and panes. */
-  isolation: isolate;
-}
-/* The light rises out of the night the last section ends in, and settles at
-   its foot into the page's own ground (paper in the light theme), so the
-   night chapter ends in one soft fall instead of a cut. */
-.bg::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 1;
-  height: min(22%, 200px);
-  background: linear-gradient(
-    to top,
-    var(--page) 0%,
-    color-mix(in srgb, var(--page) 60%, transparent) 35%,
-    transparent 100%
-  );
-}
-/* It rises out of the night the last section ends in: no seam. */
-.bg::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 40%;
-  background: linear-gradient(
-    to bottom,
-    var(--night) 0%,
-    color-mix(in srgb, var(--night) 55%, transparent) 40%,
-    transparent 100%
-  );
 }
 .inner {
   position: relative;
@@ -50,7 +16,7 @@
   padding: var(--section) var(--gutter);
   display: flex;
   flex-direction: column;
-  gap: clamp(48px, 7vw, 96px);
+  gap: clamp(56px, 7vw, 112px);
 }
 .head {
   display: grid;
@@ -73,13 +39,14 @@
 }
 .lead {
   margin: 0;
+  max-width: 34ch;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
   color: var(--night-body);
   text-wrap: pretty;
 }
 
-/* The two weeks: a line along the top of the panes (down their left on phones). */
+/* The two weeks: a line along the top of the steps (down their left on phones). */
 .track {
   position: relative;
 }
@@ -89,42 +56,36 @@
   top: 6px;
   bottom: 0;
   width: 1px;
-  background: color-mix(in srgb, var(--night-text) 30%, transparent);
+  background: var(--night-line);
 }
 .fill {
   position: absolute;
   inset: 0;
-  background: var(--night-text);
+  background: var(--night-accent);
   transform-origin: 50% 0;
 }
 .steps {
   list-style: none;
   margin: 0;
-  padding: 0 0 0 32px;
+  padding: 0 0 0 36px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
+  gap: 48px;
 }
 .step {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 16px;
 }
 .dot {
   position: absolute;
-  left: -32px;
-  top: 2px;
+  left: -36px;
+  top: 1px;
   width: 11px;
   height: 11px;
   border-radius: var(--r-pill);
-  background: var(--night-text);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--night-text) 18%, transparent);
-}
-.when {
-  font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--night-text);
+  background: var(--night);
+  border: 2px solid var(--night-accent);
 }
 @media (min-width: 900px) {
   .rail {
@@ -141,10 +102,10 @@
   .steps {
     padding: 0;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    gap: clamp(24px, 3vw, 56px);
   }
   .step {
-    padding-top: 32px;
+    padding-top: 40px;
   }
   .dot {
     left: 0;
@@ -152,54 +113,25 @@
   }
 }
 
-/* The panes: the same night glass as the rest of the page, over the light. */
-.pane {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 220px;
-  padding: 22px 22px 24px;
-  border-radius: var(--r-card);
-  color: var(--night-text);
-  border: 1px solid color-mix(in srgb, var(--night-text) 16%, transparent);
-  background:
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--night-text) 14%, transparent) 0%,
-      color-mix(in srgb, var(--night-text) 4%, transparent) 45%,
-      transparent 100%
-    ),
-    color-mix(in srgb, var(--night) 30%, transparent);
-  -webkit-backdrop-filter: blur(26px) saturate(150%);
-  backdrop-filter: blur(26px) saturate(150%);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--night-text) 24%, transparent),
-    0 40px 80px -30px color-mix(in srgb, var(--night) 90%, transparent);
-}
-@media (prefers-reduced-transparency: reduce) {
-  .pane {
-    background: var(--night-surface);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-.n {
+/* When: the quiet label that ties the step to the line. */
+.when {
   font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--night-accent);
+  font-variant-numeric: tabular-nums;
+  color: var(--night-muted);
 }
+/* What it is: the one large thing in each step. */
 .h3 {
-  margin: auto 0 0;
-  padding-top: 32px;
+  margin: 14px 0 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: var(--fs-h3);
+  font-size: var(--fs-item);
   line-height: 1.15;
   letter-spacing: var(--ls-title);
 }
+/* What happens: body, held to a readable measure. */
 .p {
-  margin: 0;
+  margin: 12px 0 0;
+  max-width: 32ch;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--night-body);

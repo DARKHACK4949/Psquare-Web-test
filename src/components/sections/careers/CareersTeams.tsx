@@ -66,8 +66,7 @@ export function CareersTeams({
       ref={root}
       data-screen-label="03 Teams"
       data-noband=""
-      data-nav-dark="always"
-      data-keep-night=""
+      data-nav-dark=""
       aria-labelledby="teams-title"
       className={styles.section}
       style={{ "--n": scenes.length } as CSSProperties}

@@ -1,7 +1,8 @@
 /*
- * The Careers hero: one screen of the Company page's moving brand light, the
- * title and the team picker at the bottom left, and on the right a stage the
- * full height of the screen, where the badge hangs from above the top edge.
+ * The Careers hero: one screen of the Company page's moving brand light in
+ * the site's hero frame (title bottom left; lead, team picker and actions
+ * bottom right), and over the middle, above them, a stage where the badge
+ * hangs from above the top edge.
  * On phones the title and lead come first, the badge hangs under them, and
  * the team picker sits right under the card, so picking a team is seen.
  */
@@ -40,13 +41,20 @@
   padding-top: calc(var(--nav-h) + clamp(24px, 6svh, 56px));
   padding-bottom: 56px;
 }
+/*
+ * Wide screens: the site's hero frame. The stage is the whole screen above
+ * the words, the card hung over its middle; under it, the title at the
+ * bottom left and the lead, the team picker and the actions at the bottom
+ * right.
+ */
 @media (min-width: 900px) {
   .inner {
     padding-top: 0;
     padding-bottom: 0;
-    min-height: max(100svh, 720px);
-    grid-template-areas: "copy stage";
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    min-height: max(100svh, 760px);
+    grid-template-areas: "stage stage" "copy side";
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+    grid-template-rows: minmax(0, 1fr) auto;
     column-gap: var(--hero-gap);
   }
 }
@@ -54,19 +62,19 @@
 .copy {
   grid-area: copy;
   align-self: end;
+  padding: 8px 0 clamp(48px, 5vw, 72px);
+}
+.side {
+  grid-area: side;
+  align-self: end;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 28px;
-  padding: 8px 0 clamp(48px, 5vw, 72px);
-}
-@media (min-width: 900px) {
-  .copy {
-    padding-top: var(--hero-top);
-  }
+  gap: 24px;
+  padding: 0 0 clamp(48px, 5vw, 72px);
 }
 .title {
-  margin: 0 0 4px;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-display);
@@ -80,7 +88,7 @@
 }
 .lead {
   margin: 0;
-  max-width: 40ch;
+  max-width: 34ch;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
   color: var(--night-body);
@@ -89,58 +97,76 @@
 .pick {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
 }
 .pickLabel {
   font-size: var(--fs-small);
   color: var(--night-muted);
 }
+/* The teams as plain type, like the site's section navs: the one picked bright
+   and underlined, the rest quiet. The button stays the one filled thing. */
 .teams {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 8px 24px;
 }
 .team {
-  height: 40px;
-  padding: 0 18px;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--night-border);
-  background: color-mix(in srgb, var(--night) 24%, transparent);
-  color: var(--night-body);
+  position: relative;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--night-text);
   font: inherit;
-  font-size: var(--fs-small);
+  font-size: var(--fs-body);
   font-weight: 500;
+  opacity: 0.5;
   cursor: pointer;
   transition:
-    background-color var(--t-color) ease,
-    color var(--t-color) ease,
-    border-color var(--t-color) ease,
+    opacity var(--t-color) ease,
     transform 160ms var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.team::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--t-move) var(--ease);
 }
 @media (hover: hover) {
   .team:hover {
-    color: var(--night-text);
-    border-color: var(--night-text);
+    opacity: 0.85;
   }
 }
 .team:active {
   transform: scale(0.97);
 }
 .team[aria-pressed="true"] {
-  background: var(--night-text);
-  border-color: var(--night-text);
-  color: var(--night);
+  opacity: 1;
+}
+.team[aria-pressed="true"]::after {
+  transform: none;
 }
 .team:focus-visible {
   outline: 2px solid var(--night-accent);
   outline-offset: 3px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .team::after {
+    transition: none;
+  }
 }
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 28px;
-  margin-top: 4px;
 }
 
 /* The stage: the strap hangs from just above its top edge, the card from the strap. */
@@ -154,6 +180,29 @@
   .stage {
     height: auto;
     min-height: 100%;
+  }
+}
+/*
+ * Wide enough that the gap between the title and the side holds the card:
+ * the stage is the whole screen, so the badge hangs on a long strap down into
+ * that gap, between the words. It takes no clicks (the words under it do).
+ */
+@media (min-width: 960px) {
+  .stage {
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+    pointer-events: none;
+  }
+  .card {
+    top: auto;
+    bottom: clamp(140px, 22svh, 220px);
+  }
+  /* How to hold it: at the foot of the screen, under the card. */
+  .inner .hint {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    align-self: end;
+    padding: 0 0 20px;
   }
 }
 /* The strap comes down out of a haze under the nav, so it never crosses the nav's words. */
@@ -194,7 +243,7 @@
 @media (min-width: 900px) {
   .hint {
     grid-area: stage;
-    padding: 0 0 clamp(32px, 4vw, 56px);
+    padding: 0 0 12px;
   }
 }
 .section[data-three] .hint {
@@ -204,7 +253,7 @@
 /* With motion: the arrival's starting state, from the first paint, so nothing flashes. */
 @media (prefers-reduced-motion: no-preference) {
   .section [data-h="light"],
-  .copy > [data-h="after"],
+  .side > [data-h="after"],
   .title [data-w="sharp"] {
     opacity: 0;
   }
@@ -217,10 +266,15 @@
   left: 50%;
   top: 30%;
   translate: -50% 0;
-  width: clamp(220px, 19vw, 272px);
+  width: clamp(208px, 16vw, 248px);
   aspect-ratio: 5 / 7.4;
   user-select: none;
   -webkit-user-select: none;
+}
+@media (min-width: 900px) {
+  .card {
+    top: calc(var(--nav-h) + 48px);
+  }
 }
 .face {
   position: absolute;
@@ -297,15 +351,7 @@
   letter-spacing: var(--ls-h2);
 }
 .role {
-  align-self: flex-start;
-  height: 26px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 10px;
-  border-radius: var(--r-pill);
-  background: var(--plum);
   color: var(--night-text);
-  font-size: var(--fs-caption);
   font-weight: 500;
 }
 .foot {
@@ -335,7 +381,8 @@
 /* Phones (after the base rules, so it wins): */
 @media (max-width: 899px) {
   /* The words join the grid one by one, around the badge. */
-  .copy {
+  .copy,
+  .side {
     display: contents;
   }
   .title {

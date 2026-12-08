@@ -306,3 +306,10 @@
     transform: none;
   }
 }
+
+/* Light theme: the glass scenes are violet light in a black studio; the site's daylight film turns them to a lavender wash on paper. */
+:global(:root[data-theme="light"]) .img,
+:global(:root[data-theme="light"]) .imgM {
+  filter: var(--glow-film);
+  mix-blend-mode: multiply;
+}
