@@ -665,7 +665,11 @@
 .film {
   max-width: var(--container);
   margin: 0 auto;
-  padding: var(--section) var(--gutter) 0;
+  padding: var(--section) var(--gutter);
+}
+/* The quote brings its own space above; the film's below covers it. */
+.film + .quote {
+  padding-top: 0;
 }
 .filmFrame {
   position: relative;
