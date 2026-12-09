@@ -12,28 +12,45 @@ type Feature = CaseStudy["features"][number];
  * The screen with numbered pins on the parts the feature is about. The camera
  * layer holds the screen and its pins together, so zooming moves them as one.
  */
-function Pinned({ f, sizes }: { f: Feature; sizes: string }) {
+function Pinned({ f, sizes, product }: { f: Feature; sizes: string; product: string }) {
+  const screen = (
+    <div className={styles.fClip}>
+      <div className={styles.fCam} data-cam="">
+        <CaseShot img={f.img} sizes={sizes} />
+        {f.notes?.map((n, k) => (
+          <span
+            key={n.text}
+            data-pin=""
+            className={styles.fPin}
+            style={{ left: `${n.x * 100}%`, top: `${n.y * 100}%` }}
+          >
+            <span className={styles.fPinDot}>{k + 1}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
   return (
     <div
       className={styles.fPinned}
       data-kind={f.img.kind}
       style={{ "--ar": f.img.w / f.img.h } as React.CSSProperties}
     >
-      <div className={styles.fClip}>
-        <div className={styles.fCam} data-cam="">
-          <CaseShot img={f.img} sizes={sizes} />
-          {f.notes?.map((n, k) => (
-            <span
-              key={n.text}
-              data-pin=""
-              className={styles.fPin}
-              style={{ left: `${n.x * 100}%`, top: `${n.y * 100}%` }}
-            >
-              <span className={styles.fPinDot}>{k + 1}</span>
+      {f.img.kind === "screen" ? (
+        <div className={styles.fWin}>
+          <div className={styles.fBar} aria-hidden="true">
+            <span className={styles.fDots}>
+              <span />
+              <span />
+              <span />
             </span>
-          ))}
+            <span className={styles.fUrl}>{product}</span>
+          </div>
+          {screen}
         </div>
-      </div>
+      ) : (
+        screen
+      )}
     </div>
   );
 }
@@ -52,7 +69,13 @@ const MOTION = "(min-width: 900px) and (prefers-reduced-motion: no-preference)";
  * pin on that screen. Phones and reduced motion: each feature stacks with its
  * own still screen.
  */
-export function CaseFeatures({ features }: { features: CaseStudy["features"] }) {
+export function CaseFeatures({
+  features,
+  product,
+}: {
+  features: CaseStudy["features"];
+  product: string;
+}) {
   const [active, setActive] = useState(0);
   const list = useRef<HTMLOListElement>(null);
   const section = useRef<HTMLElement>(null);
@@ -134,7 +157,7 @@ export function CaseFeatures({ features }: { features: CaseStudy["features"] }) 
               className={styles.fShot}
               data-on={active === i || undefined}
             >
-              <Pinned f={f} sizes="(min-width: 900px) 90vw, 1px" />
+              <Pinned f={f} product={product} sizes="(min-width: 900px) 90vw, 1px" />
             </div>
           ))}
         </div>
@@ -149,7 +172,7 @@ export function CaseFeatures({ features }: { features: CaseStudy["features"] }) 
             data-on={active === i || undefined}
           >
             <div className={styles.fStill}>
-              <Pinned f={f} sizes="(min-width: 900px) 1px, 92vw" />
+              <Pinned f={f} product={product} sizes="(min-width: 900px) 1px, 92vw" />
             </div>
             <div className={styles.fCopy}>
               <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>

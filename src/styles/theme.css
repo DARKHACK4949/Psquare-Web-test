@@ -71,6 +71,10 @@
   --t-reveal: 0.65s;
   --lift-shadow: 0 12px 28px rgba(51, 1, 82, 0.24);
   --card-shadow: 0 30px 60px -36px rgba(51, 1, 82, 0.24);
+  /* A browser window around a web screen: the macOS window buttons. */
+  --win-close: #ff5f57;
+  --win-min: #febc2e;
+  --win-max: #28c840;
 }
 
 /*
@@ -89,6 +93,11 @@
   --link-hover: var(--plum);
   --night-line: rgba(15, 14, 19, 0.1);
   --night-border: rgba(15, 14, 19, 0.16);
+  /* The window's title bar, edge and shadow on paper. */
+  --win-bar: #f1f0f3;
+  --win-field: #e4e3e8;
+  --win-edge: rgba(15, 14, 19, 0.12);
+  --win-shadow: 0 2px 6px rgba(15, 14, 19, 0.06), 0 40px 80px -36px rgba(51, 1, 82, 0.32);
   --work-tathasthu: oklch(0.95 0.02 60);
   --work-sline: oklch(0.95 0.02 262);
   --work-arcgrow: oklch(0.95 0.008 285);
@@ -148,6 +157,11 @@
   --link-hover: var(--night-accent);
   --night-line: rgba(250, 250, 248, 0.14);
   --night-border: rgba(250, 250, 248, 0.24);
+  /* The window's title bar, edge and shadow on night. */
+  --win-bar: #2a2830;
+  --win-field: #3a3841;
+  --win-edge: rgba(250, 250, 248, 0.14);
+  --win-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
   /*
    * Landing preview: each project's own dark background in the work section,
    * a deep tint of the product's colour. The hero gradient's light sources.

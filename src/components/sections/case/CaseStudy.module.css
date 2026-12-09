@@ -368,7 +368,6 @@
 .fClip {
   position: relative;
 }
-.fPinned[data-kind="screen"] .fClip,
 .fPinned[data-kind="phone"] .fClip {
   overflow: hidden;
   border-radius: var(--r-media);
@@ -382,6 +381,61 @@
 .fCam {
   position: relative;
   transform-origin: 50% 50%;
+}
+/* A web screen sits in a browser window: title bar with the window buttons
+   and the product's name, the screen beneath. The camera zooms inside the
+   window; the bar stays put. */
+.fWin {
+  overflow: hidden;
+  border-radius: var(--r-item);
+  background: var(--win-bar);
+  box-shadow:
+    0 0 0 1px var(--win-edge),
+    var(--win-shadow);
+}
+.fWin .fClip {
+  overflow: hidden;
+}
+.fBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: clamp(24px, 2.6vw, 38px);
+  padding: 0 clamp(9px, 1vw, 14px);
+  border-bottom: 1px solid var(--win-edge);
+}
+.fDots {
+  display: flex;
+  gap: clamp(5px, 0.55vw, 8px);
+}
+.fDots span {
+  width: clamp(7px, 0.8vw, 12px);
+  aspect-ratio: 1;
+  border-radius: var(--r-pill);
+  background: var(--win-close);
+}
+.fDots span:nth-child(2) {
+  background: var(--win-min);
+}
+.fDots span:nth-child(3) {
+  background: var(--win-max);
+}
+.fUrl {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(42%, 320px);
+  padding: 0.25em 1em;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: clamp(9px, 0.8vw, 12px);
+  line-height: 1.4;
+  color: var(--night-muted);
+  background: var(--win-field);
 }
 /* Numbered pins on the screen, keyed to the notes under the text. A pin keeps
    its size while the camera zooms (--inv undoes the zoom). */

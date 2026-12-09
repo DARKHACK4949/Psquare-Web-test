@@ -166,7 +166,7 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
           </section>
         )}
 
-        <CaseFeatures features={cs.features} />
+        <CaseFeatures features={cs.features} product={item.name} />
 
         {/* The client's words */}
         {!isHeld(cs.quote.text) && (
