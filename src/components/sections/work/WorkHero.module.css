@@ -96,7 +96,7 @@
  * No dimming at the top or the left (paper over dark reads as grey haze);
  * only the foot dissolves into the page, quickly, under the title.
  */
-:global(:root[data-theme="light"]) .film::after {
+:global(:root[data-theme="light"]) .hero:not([data-keep-night]) .film::after {
   background: linear-gradient(
     to top,
     var(--night) 0%,

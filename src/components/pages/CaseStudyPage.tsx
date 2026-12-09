@@ -64,10 +64,12 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
         <WorkHero
           hero={{ title: item.name, lead: cs.services, film: item.video }}
           label="01 Case hero"
+          night
         />
 
-        {/* What we did, resolving as the page scrolls; the facts beneath it. */}
-        <ScrollStatement text={cs.statement} label="02 Case intro">
+        {/* What we did, resolving as the page scrolls; the facts beneath it.
+            It keeps the film's night, so the opening runs dark into the scenes. */}
+        <ScrollStatement text={cs.statement} label="02 Case intro" keepNight>
           <dl className={styles.facts}>
             <div>
               <dt>Industry</dt>
