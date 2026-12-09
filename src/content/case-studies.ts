@@ -594,7 +594,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     features: [
       {
         title: "SOS from the phone",
-        body: "A client presses once and the breakdown is logged, with the building and lift attached.",
+        body: "A client presses and holds, and the breakdown is logged, with the building and lift attached.",
         img: {
           src: "/images/work/sline-services/sos-iphone.webp",
           w: 1077,
