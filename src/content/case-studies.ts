@@ -125,10 +125,43 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
     services: "Strategy, design and engineering",
+    story: {
+      client:
+        "Tathasthu is an interior design tool for people who want to see a room before they build it, and for the designers who help them.",
+      challenge:
+        "Most people cannot describe a room in a designer's words, and one idea at a time makes choosing slow. A first look at a room used to mean a brief, a designer and days of drafts.",
+      built:
+        "A conversation that asks which room and what mood, then returns three designs side by side. Pick one and keep refining it in plain words, or start from a trending design.",
+    },
+    hardParts: [
+      "People describe rooms in feelings, not design terms, and the tool has to understand both.",
+      "Three takes have to differ enough to be a real choice.",
+      "Designs take time to generate, so the wait has to read as progress, not a stall.",
+    ],
+    scenes: [
+      {
+        src: "/images/work/tathasthu/scene-home.webp",
+        alt: "A laptop showing the Tathasthu home screen on a coffee table in a living room halfway through a renovation",
+        place: "At home",
+        line: "A room described in plain words, before the first wall is painted.",
+      },
+      {
+        src: "/images/work/tathasthu/scene-studio.webp",
+        alt: "A wide monitor in an interior design studio showing three Tathasthu bedroom designs, beside fabric and wood samples",
+        place: "In the studio",
+        line: "Three takes side by side, chosen with the samples on the table.",
+      },
+      {
+        src: "/images/work/tathasthu/scene-room.webp",
+        alt: "Hands holding a tablet showing a finished Tathasthu living room design, inside an empty room being redone",
+        place: "In the room",
+        line: "The chosen design, seen where it will be built.",
+      },
+    ],
     objectives: [
-      "Placeholder: the first thing the client needed this product to do.",
-      "Placeholder: the second objective, in one line.",
-      "Placeholder: the third objective, in one line.",
+      "Turn a plain sentence into a designed room.",
+      "Show three directions at once, so choosing is quick.",
+      "Let a design be refined until the room feels right.",
     ],
     quote: {
       text: "Placeholder: a short quote from the client about working with us.",
@@ -232,6 +265,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         },
         notes: [
           { x: 0.354, y: 0.229, text: "Who is in, on leave or on site today." },
+          { x: 0.37, y: 0.414, text: "Filter the team by role." },
           { x: 0.763, y: 0.524, text: "Each person's check-in and check-out." },
         ],
       },
@@ -383,10 +417,43 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
     services: "Strategy, design and engineering",
+    story: {
+      client:
+        "ArcGrow is for architecture and interior design studios that run many projects at once, each with its own client, team and site.",
+      challenge:
+        "A studio's work lives in drawings, site visits, client calls and messages. Tasks, dates and decisions end up scattered across chat threads, so a deadline slips before anyone sees it.",
+      built:
+        "One studio on web and phone: every project and its gallery, a task board from to do to done, one calendar for site visits and reviews, and conversations kept beside the drawings they are about.",
+    },
+    hardParts: [
+      "Every project has its own client, team and consultants, and each needs a different view.",
+      "The work happens on site as much as at the desk, so the phone has to do real work.",
+      "Decisions are made in conversation and have to stay findable next to the drawings.",
+    ],
+    scenes: [
+      {
+        src: "/images/work/arcgrow/scene-site.webp",
+        alt: "An architect holding a phone showing the ArcGrow task board on a concrete floor of a house under construction at dusk",
+        place: "On site",
+        line: "The next visit and the day's tasks, in the architect's hand.",
+      },
+      {
+        src: "/images/work/arcgrow/scene-studio.webp",
+        alt: "A monitor in an architecture studio showing an ArcGrow project gallery, beside a white scale model of a house",
+        place: "In the studio",
+        line: "Every project and its gallery, on one screen.",
+      },
+      {
+        src: "/images/work/arcgrow/scene-review.webp",
+        alt: "A laptop showing an ArcGrow project conversation on a table covered in printed floor plans during a client review",
+        place: "In the review",
+        line: "The client's comments and the revised drawings, in one thread.",
+      },
+    ],
     objectives: [
-      "Placeholder: the first thing the client needed this product to do.",
-      "Placeholder: the second objective, in one line.",
-      "Placeholder: the third objective, in one line.",
+      "Keep every project, task and deadline in one place.",
+      "Put site visits and reviews on one calendar, on the desk and on the phone.",
+      "Keep each decision next to the drawing it is about.",
     ],
     quote: {
       text: "Placeholder: a short quote from the client about working with us.",
@@ -605,6 +672,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         notes: [
           { x: 0.74, y: 0.167, text: "Says plainly what the button does." },
           { x: 0.75, y: 0.47, text: "Press and hold to call for help." },
+          { x: 0.5, y: 0.57, text: "One large target, easy to find in a hurry." },
         ],
       },
       {
@@ -641,10 +709,43 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
     services: "Strategy, design and engineering",
+    story: {
+      client:
+        "Sline Elevator services the lifts it installs, in residential and commercial buildings across the city.",
+      challenge:
+        "When a lift stops, people call whoever they can reach. The call has to find the right technician, the technician has to find the building and the lift, and operations has to know it is being handled.",
+      built:
+        "Three apps that work as one: an SOS button for residents and building managers, turn-by-turn routing for technicians to the right lift, and a live map for operations with every call and visit on record.",
+    },
+    hardParts: [
+      "A stopped lift is urgent, so calling for help has to be one action, not a form.",
+      "The technician has to reach the right building and the right lift, not just the address.",
+      "Operations needs every open call live, and every visit on record afterwards.",
+    ],
+    scenes: [
+      {
+        src: "/images/work/sline-services/scene-lobby.webp",
+        alt: "A resident holding a phone showing the Sline SOS screen in front of closed elevator doors in a building lobby at night",
+        place: "In the lobby",
+        line: "A stopped lift, and help called with a press and hold.",
+      },
+      {
+        src: "/images/work/sline-services/scene-van.webp",
+        alt: "A phone in a dashboard mount in a service van at night showing Sline turn-by-turn directions to a lift",
+        place: "On the way",
+        line: "The technician, routed turn by turn to the right lift.",
+      },
+      {
+        src: "/images/work/sline-services/scene-ops.webp",
+        alt: "A monitor in an operations room at night showing the Sline live map of open service calls and technicians",
+        place: "In operations",
+        line: "Every open call and every technician, live on the map.",
+      },
+    ],
     objectives: [
-      "Placeholder: the first thing the client needed this product to do.",
-      "Placeholder: the second objective, in one line.",
-      "Placeholder: the third objective, in one line.",
+      "Let anyone report a stopped lift in one action.",
+      "Send the right technician, with the way to the right lift.",
+      "See every call live and keep every visit on record.",
     ],
     quote: {
       text: "Placeholder: a short quote from the client about working with us.",
