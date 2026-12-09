@@ -1,7 +1,8 @@
 /*
- * More work: the other projects as a row of tall cards, each the product
- * itself, its name and one line beneath. The row scrolls sideways when it is
- * wider than the page. Follows the theme; the cards keep their own colours.
+ * More work: the other projects as a row of cards, each the project's own
+ * film, its name and one line beneath. The row scrolls sideways; arrows and a
+ * line that fills as it moves sit beside the heading. Follows the theme; the
+ * cards keep their own colours.
  */
 .more {
   max-width: var(--container);
@@ -11,9 +12,15 @@
 }
 .head {
   display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.titles {
+  display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-bottom: clamp(28px, 4vw, 48px);
 }
 .label {
   font-size: var(--fs-small);
@@ -26,21 +33,94 @@
   font-size: var(--fs-h3);
   letter-spacing: var(--ls-title);
 }
+
+/* Arrows and the line that fills as the row moves along. */
+.ctrl {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.track {
+  position: relative;
+  width: clamp(80px, 10vw, 140px);
+  height: 2px;
+  margin-right: 10px;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  background: var(--night-line);
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--night-text);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform var(--t-color) var(--ease);
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--night-border);
+  border-radius: var(--r-pill);
+  color: var(--night-text);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    opacity var(--t-color) var(--ease),
+    transform 0.16s var(--ease);
+}
+.arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.arrow:not(:disabled):active {
+  transform: scale(0.94);
+}
+.arrow:focus-visible {
+  outline: 2px solid var(--night-accent);
+  outline-offset: 3px;
+}
+@media (min-width: 700px) {
+  .ctrl {
+    display: flex;
+  }
+}
+
 .row {
   list-style: none;
   margin: 0 calc(-1 * var(--gutter));
   padding: 0 var(--gutter) 8px;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: clamp(260px, 27vw, 440px);
+  grid-auto-columns: clamp(280px, 36vw, 560px);
   gap: clamp(14px, 1.6vw, 24px);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--gutter);
   scrollbar-width: none;
 }
 .row::-webkit-scrollbar {
   display: none;
+}
+/* Grab and drag with the mouse. */
+@media (hover: hover) and (pointer: fine) {
+  .row {
+    cursor: grab;
+  }
+  .row[data-drag] {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+  }
+  .row[data-drag] .link {
+    pointer-events: none;
+  }
 }
 .item {
   scroll-snap-align: start;
@@ -51,43 +131,38 @@
   gap: 6px;
   color: inherit;
   text-decoration: none;
+  -webkit-user-drag: none;
 }
 .link:hover {
   color: inherit;
 }
 
-/* The picture: the product on its own colour, or a photograph of it in place. */
+/* The picture: the project's film, held on its first frame. */
 .pic {
   position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 5;
+  display: block;
+  aspect-ratio: 16 / 10;
   margin-bottom: 12px;
   border-radius: var(--r-media);
   overflow: hidden;
 }
-.photo {
+.poster,
+.film {
   object-fit: cover;
   transition: transform 1.2s var(--ease);
 }
-.phone {
-  width: 42%;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--ink) 45%, transparent);
-  transition: transform 1.2s var(--ease);
-}
-.screen {
-  width: 86%;
-  border-radius: var(--r-item);
-  overflow: hidden;
-  box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--ink) 40%, transparent);
-  transition: transform 1.2s var(--ease);
-}
-.img {
-  display: block;
+.film {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  opacity: 0;
+  transition:
+    opacity var(--t-move) var(--ease),
+    transform 1.2s var(--ease);
+}
+.film[data-on] {
+  opacity: 1;
 }
 .tag {
   position: absolute;
@@ -111,12 +186,9 @@
   color: var(--night-body);
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .link:hover .photo {
-    transform: scale(1.04);
-  }
-  .link:hover .phone,
-  .link:hover .screen {
-    transform: translateY(-6px);
+  .link:hover .poster,
+  .link:hover .film {
+    transform: scale(1.03);
   }
 }
 .link:focus-visible {

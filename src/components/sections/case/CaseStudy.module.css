@@ -374,7 +374,7 @@
   border-radius: var(--r-media);
   box-shadow:
     0 0 0 1px var(--night-line),
-    0 40px 80px -40px color-mix(in srgb, var(--ink) 70%, transparent);
+    0 40px 80px -40px color-mix(in srgb, var(--night) 80%, transparent);
 }
 .fPinned[data-kind="phone"] .fClip {
   border-radius: 13% / 6%;
