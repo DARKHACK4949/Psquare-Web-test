@@ -37,6 +37,11 @@ export type CaseStudy = {
    * with the real screen on its device, held full screen in turn.
    */
   scenes?: { src: string; alt: string; place: string; line: string }[];
+  /**
+   * The product film, hosted on YouTube and played only when the visitor asks:
+   * until then the page shows a frame of it and loads nothing from YouTube.
+   */
+  film?: { youtube: string; poster: string; heading: string; length: string };
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
@@ -450,6 +455,12 @@ export const caseStudies: Record<string, CaseStudy> = {
         line: "The client's comments and the revised drawings, in one thread.",
       },
     ],
+    film: {
+      youtube: "WcfrJyFXPUc",
+      poster: "/images/work/arcgrow/film-poster.webp",
+      heading: "ArcGrow on the desk, from the first project to the whole firm.",
+      length: "1:56",
+    },
     objectives: [
       "Keep every project, task and deadline in one place.",
       "Put site visits and reviews on one calendar, on the desk and on the phone.",
@@ -784,6 +795,8 @@ export const caseLabels = {
   objectivesHeading: "What it had to do",
   product: "The product",
   quote: "In their words",
+  film: "The film",
+  play: "Play the film",
   results: "Results",
   more: "More work",
   moreHeading: "Other products we designed and built",

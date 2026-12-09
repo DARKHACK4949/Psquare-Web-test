@@ -9,6 +9,7 @@ import { CaseFeatures } from "@/components/sections/case/CaseFeatures";
 import { CaseObjectives } from "@/components/sections/case/CaseObjectives";
 import { CaseMore } from "@/components/sections/case/CaseMore";
 import { CaseScene } from "@/components/sections/case/CaseScene";
+import { CaseFilm } from "@/components/sections/case/CaseFilm";
 import { caseLabels as L, caseStudies } from "@/content/case-studies";
 import { homeContent } from "@/content/home";
 import { regions, type Region } from "@/lib/region";
@@ -167,6 +168,9 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
         )}
 
         <CaseFeatures features={cs.features} product={item.name} />
+
+        {/* The film, played only when asked for. */}
+        {cs.film && <CaseFilm film={cs.film} product={item.name} label="08 Film" />}
 
         {/* The client's words */}
         {!isHeld(cs.quote.text) && (

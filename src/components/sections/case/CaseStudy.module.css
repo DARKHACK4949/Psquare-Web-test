@@ -660,3 +660,105 @@
 
 /* The next project, as one large picture with its name over it. */
 
+
+/* The film: a still of it and a play button until the visitor asks for it. */
+.film {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--section) var(--gutter) 0;
+}
+.filmFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--r-item);
+  background: var(--night-surface);
+  box-shadow: 0 0 0 1px var(--night-line);
+}
+.filmPlayer,
+.filmPoster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.filmPoster {
+  display: block;
+  padding: 0;
+  background: none;
+  color: var(--night-text);
+  cursor: pointer;
+}
+.filmStill {
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.filmPlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 22px 8px 8px;
+  border-radius: 999px;
+  background: var(--night-surface);
+  box-shadow: 0 0 0 1px var(--night-border);
+  transform: translate(-50%, -50%);
+  transition: transform 0.16s var(--ease);
+}
+.filmDisc {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--night-accent);
+  color: var(--night);
+}
+.filmDisc svg {
+  margin-left: 2px;
+}
+.filmText {
+  display: inline-flex;
+  gap: 10px;
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+.filmLength {
+  color: var(--night-muted);
+  font-variant-numeric: tabular-nums;
+}
+.filmPoster:focus-visible {
+  outline: none;
+}
+.filmPoster:focus-visible .filmPlay {
+  outline: 2px solid var(--night-accent);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .filmPoster:hover .filmStill {
+    transform: scale(1.02);
+  }
+  .filmPoster:hover .filmPlay {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+.filmPoster:active .filmPlay {
+  transform: translate(-50%, -50%) scale(0.97);
+}
+@media (max-width: 599px) {
+  .filmPlay {
+    gap: 10px;
+    padding: 5px 16px 5px 5px;
+  }
+  .filmDisc {
+    width: 36px;
+    height: 36px;
+  }
+  .filmDisc svg {
+    width: 16px;
+    height: 16px;
+  }
+}

@@ -42,6 +42,38 @@ function cx(...c: (string | false | undefined | null)[]) {
  * turns translucent-solid once the page scrolls. Desktop mega menus for
  * Solutions / Industries / Capabilities; full-screen accordion menu on mobile.
  */
+/**
+ * True when the page right under the bar is painted dark, so a section nobody
+ * marked [data-nav-dark] still gets the light-on-dark bar instead of a light
+ * glass that turns grey over it. Reads the first solid background beneath.
+ */
+function darkBehind(header: HTMLElement | null) {
+  const y = 40;
+  for (const el of document.elementsFromPoint(window.innerWidth / 2, y)) {
+    if (header?.contains(el)) continue;
+    // The product films are shot on night: one that is showing counts as dark.
+    if (el instanceof HTMLVideoElement) {
+      let o = 1;
+      for (let n: Element | null = el; n; n = n.parentElement) o *= +getComputedStyle(n).opacity;
+      if (o > 0.5) return true;
+      continue;
+    }
+    const bg = getComputedStyle(el).backgroundColor;
+    const m = bg.match(/[\d.]+/g);
+    if (!m) continue;
+    const n = m.map(Number);
+    // oklch()/oklab() give lightness 0 to 1; color(srgb …) gives channels 0 to 1; rgb() 0 to 255.
+    const ok = bg.startsWith("okl");
+    const srgb = bg.startsWith("color(");
+    const a = ok ? (bg.includes("/") ? n[3] : 1) : (n[3] ?? 1);
+    if (a < 0.5) continue;
+    if (ok) return n[0] < 0.45;
+    const [r, g, b] = srgb ? n.slice(0, 3).map((v) => v * 255) : n;
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b < 96;
+  }
+  return false;
+}
+
 export function SiteNav({
   region,
   current = "none",
@@ -106,7 +138,7 @@ export function SiteNav({
         ).some((el) => {
           const r = el.getBoundingClientRect();
           return r.top < 40 && r.bottom > 40;
-        }),
+        }) || darkBehind(headerRef.current),
       );
       setHidden((h) => (y < 120 ? false : dy > 6 ? true : dy < -6 ? false : h));
       if (Math.abs(y - openedAt.current) > 24) setOpen(null);
