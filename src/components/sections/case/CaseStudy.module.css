@@ -675,7 +675,6 @@
   background: var(--night-surface);
   box-shadow: 0 0 0 1px var(--night-line);
 }
-.filmPlayer,
 .filmPoster {
   position: absolute;
   inset: 0;

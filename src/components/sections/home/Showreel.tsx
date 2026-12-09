@@ -30,21 +30,29 @@ export function reelBoxFrom(card: HTMLElement): ReelBox {
 /**
  * Full showreel lightbox. Mounted when opened: expands a clip-path from the
  * hero card's rect to a centred 16:9 frame and plays with sound and controls.
+ * Given a YouTube id instead of a file, it plays YouTube's privacy-enhanced
+ * player in the same frame (a case study's film).
  */
 export function Showreel({
   box,
   src,
+  youtube,
+  label = "PSQUARE COMPANY showreel",
   poster,
   onClose,
 }: {
   box: ReelBox;
-  src: string;
+  src?: string;
+  youtube?: string;
+  /** What the dialog is called by assistive tech; the close button names it too. */
+  label?: string;
   /** Shown while the film loads. */
   poster?: string;
   onClose: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
+  const player = useRef<HTMLIFrameElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const closing = useRef(false);
   const { lock } = useSmoothScroll();
@@ -87,7 +95,9 @@ export function Showreel({
       if (e.key === "Escape") close();
       if (e.key === "Tab") {
         // Keep focus inside the dialog (close button + video controls).
-        const items = [closeBtn.current, video.current].filter(Boolean) as HTMLElement[];
+        const items = [closeBtn.current, video.current, player.current].filter(
+          Boolean,
+        ) as HTMLElement[];
         const i = items.indexOf(document.activeElement as HTMLElement);
         e.preventDefault();
         items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length]?.focus();
@@ -102,7 +112,7 @@ export function Showreel({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="PSQUARE COMPANY showreel"
+        aria-label={label}
         className={styles.frame}
         onClick={(e) => e.stopPropagation()}
         style={{
@@ -113,19 +123,36 @@ export function Showreel({
           clipPath: open ? "inset(0px 0px 0px 0px round 20px)" : box.from,
         }}
       >
-        <video
-          ref={video}
-          src={src}
-          poster={poster}
-          controls
-          playsInline
-          className={styles.video}
-        />
+        {youtube && poster && (
+          // The still shows until YouTube's player paints over it.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={poster} alt="" className={styles.still} />
+        )}
+        {youtube ? (
+          <iframe
+            ref={player}
+            src={`https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
+            title={label}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            className={styles.video}
+          />
+        ) : (
+          <video
+            ref={video}
+            src={src}
+            poster={poster}
+            controls
+            playsInline
+            className={styles.video}
+          />
+        )}
       </div>
       <button
         ref={closeBtn}
         type="button"
-        aria-label="Close showreel"
+        aria-label={`Close ${label}`}
         onClick={close}
         className={styles.close}
       >
