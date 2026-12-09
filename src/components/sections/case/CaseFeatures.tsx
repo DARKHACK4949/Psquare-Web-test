@@ -16,7 +16,7 @@ function Pinned({ f, sizes, product }: { f: Feature; sizes: string; product: str
   const screen = (
     <div className={styles.fClip}>
       <div className={styles.fCam} data-cam="">
-        <CaseShot img={f.img} sizes={sizes} />
+        <CaseShot img={f.img} sizes={sizes} eager />
         {f.notes?.map((n, k) => (
           <span
             key={n.text}
