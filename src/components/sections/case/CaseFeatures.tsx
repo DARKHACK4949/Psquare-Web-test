@@ -1,27 +1,61 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { gsap, useGSAP, EASE } from "@/lib/motion";
 import { CaseShot } from "./CaseShot";
 import type { CaseStudy } from "@/content/case-studies";
 import styles from "./CaseStudy.module.css";
 
+type Feature = CaseStudy["features"][number];
+
+/**
+ * The screen with numbered pins on the parts the feature is about. The camera
+ * layer holds the screen and its pins together, so zooming moves them as one.
+ */
+function Pinned({ f, sizes }: { f: Feature; sizes: string }) {
+  return (
+    <div
+      className={styles.fPinned}
+      data-kind={f.img.kind}
+      style={{ "--ar": f.img.w / f.img.h } as React.CSSProperties}
+    >
+      <div className={styles.fClip}>
+        <div className={styles.fCam} data-cam="">
+          <CaseShot img={f.img} sizes={sizes} />
+          {f.notes?.map((n, k) => (
+            <span
+              key={n.text}
+              data-pin=""
+              className={styles.fPin}
+              style={{ left: `${n.x * 100}%`, top: `${n.y * 100}%` }}
+            >
+              <span className={styles.fPinDot}>{k + 1}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* Scroll per feature: a short look at the whole screen, then the camera moves
+   to each pin in turn, holds, and pulls back out to the whole screen. */
+const HOLD = 0.6;
+const MOVE = 1;
+const MOTION = "(min-width: 900px) and (prefers-reduced-motion: no-preference)";
+
 /**
  * Three features of the product. Wide screens: the screen holds on the left
  * while the features scroll past on the right; the one crossing the middle of
- * the screen comes forward and its screen takes the frame. Phones and reduced
- * motion: each feature stacks with its own screen.
+ * the screen comes forward and its screen takes the stage, pinned where the
+ * feature lives. Scrolling through a feature moves the camera from pin to
+ * pin on that screen. Phones and reduced motion: each feature stacks with its
+ * own still screen.
  */
-export function CaseFeatures({
-  features,
-  backdrop,
-}: {
-  features: CaseStudy["features"];
-  /** A photograph of where the product is used, softened behind the screens. */
-  backdrop?: string;
-}) {
+export function CaseFeatures({ features }: { features: CaseStudy["features"] }) {
   const [active, setActive] = useState(0);
   const list = useRef<HTMLOListElement>(null);
+  const section = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const items = Array.from(list.current?.querySelectorAll<HTMLElement>("[data-i]") ?? []);
@@ -37,31 +71,103 @@ export function CaseFeatures({
     return () => io.disconnect();
   }, []);
 
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION, () => {
+        const shots = section.current?.querySelectorAll<HTMLElement>("[data-shot]") ?? [];
+        const items = list.current?.querySelectorAll<HTMLElement>("[data-i]") ?? [];
+        features.forEach((f, i) => {
+          const notes = f.notes ?? [];
+          const shot = shots[i];
+          const item = items[i];
+          const cam = shot?.querySelector<HTMLElement>("[data-cam]");
+          if (!notes.length || !cam || !item) return;
+          const pins = cam.querySelectorAll<HTMLElement>("[data-pin]");
+          const keys = item.querySelectorAll<HTMLElement>("[data-note]");
+          const device = f.img.kind === "device";
+          const s = device ? 1.6 : 1.9;
+          // A wide screen stays inside its own edges, so it never shows a gap.
+          const lim = device ? Infinity : ((s - 1) / 2) * 100;
+          const aim = (v: number) => gsap.utils.clamp(-lim, lim, -s * (v - 0.5) * 100);
+          const cur = { s: 1, x: 0, y: 0 };
+          const arrive: number[] = [];
+          const draw = () => {
+            gsap.set(cam, { scale: cur.s, xPercent: cur.x, yPercent: cur.y });
+            cam.style.setProperty("--inv", String(1 / cur.s));
+          };
+          const tl = gsap.timeline({
+            scrollTrigger: { trigger: item, start: "top center", end: "bottom center", scrub: 0.8 },
+            onUpdate: () => {
+              draw();
+              const t = tl.time();
+              const at = arrive.findIndex((a) => t >= a - 0.3 && t < a + HOLD + 0.3);
+              pins.forEach((p, k) => p.toggleAttribute("data-on", t >= arrive[k] - 0.3));
+              keys.forEach((n, k) => n.toggleAttribute("data-on", k === at));
+            },
+          });
+          tl.to({}, { duration: HOLD });
+          notes.forEach((n) => {
+            tl.to(cur, { s, x: aim(n.x), y: aim(n.y), duration: MOVE, ease: EASE });
+            arrive.push(tl.duration());
+            tl.to({}, { duration: HOLD });
+          });
+          tl.to(cur, { s: 1, x: 0, y: 0, duration: MOVE, ease: EASE });
+          tl.to({}, { duration: HOLD });
+          draw();
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: section, dependencies: [features] },
+  );
+
   return (
-    <section data-screen-label="07 Features" className={styles.features}>
+    <section ref={section} data-screen-label="07 Features" className={styles.features}>
       <div className={styles.fStage} aria-hidden="true">
-        <div className={styles.fFrame} data-backdrop={backdrop ? "" : undefined}>
-          {backdrop && (
-            <div data-keep-night="" className={styles.fBack}>
-              <Image src={backdrop} alt="" fill sizes="60vw" className={styles.fBackImg} />
-            </div>
-          )}
+        <div className={styles.fFrame}>
           {features.map((f, i) => (
-            <div key={f.title} className={styles.fShot} data-on={active === i || undefined}>
-              <CaseShot img={f.img} sizes="(min-width: 900px) 50vw, 1px" />
+            <div
+              key={f.title}
+              data-shot=""
+              data-kind={f.img.kind}
+              className={styles.fShot}
+              data-on={active === i || undefined}
+            >
+              <Pinned f={f} sizes="(min-width: 900px) 90vw, 1px" />
             </div>
           ))}
         </div>
       </div>
       <ol ref={list} className={styles.fList}>
         {features.map((f, i) => (
-          <li key={f.title} data-i={i} className={styles.fItem} data-on={active === i || undefined}>
+          <li
+            key={f.title}
+            data-i={i}
+            data-notes={f.notes?.length ? "" : undefined}
+            className={styles.fItem}
+            data-on={active === i || undefined}
+          >
             <div className={styles.fStill}>
-              <CaseShot img={f.img} sizes="(min-width: 900px) 1px, 92vw" />
+              <Pinned f={f} sizes="(min-width: 900px) 1px, 92vw" />
             </div>
-            <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
-            <h3 className={styles.fTitle}>{f.title}</h3>
-            <p className={styles.fBody}>{f.body}</p>
+            <div className={styles.fCopy}>
+              <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
+              <h3 className={styles.fTitle}>{f.title}</h3>
+              <p className={styles.fBody}>{f.body}</p>
+              {f.notes && (
+                <ol className={styles.fNotes}>
+                  {f.notes.map((n, k) => (
+                    <li key={n.text} data-note="">
+                      <span className={styles.fPinKey} aria-hidden="true">
+                        {k + 1}
+                      </span>
+                      {n.text}
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
           </li>
         ))}
       </ol>

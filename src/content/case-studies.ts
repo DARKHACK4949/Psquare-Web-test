@@ -9,7 +9,8 @@ export type CaseImage = {
   w: number;
   h: number;
   alt: string;
-  kind: "screen" | "phone";
+  /** device: the screen already sits in a real phone, so it gets no plate. */
+  kind: "screen" | "phone" | "device";
 };
 
 export type CaseStudy = {
@@ -19,7 +20,11 @@ export type CaseStudy = {
   overview: { heading: string; body: string[] };
   wide: CaseImage;
   pair: [CaseImage, CaseImage];
-  features: { title: string; body: string; img: CaseImage }[];
+  /**
+   * Notes pin the parts of the screen a feature is about: x and y are where on
+   * the image (0 to 1 across and down), text is what that part does.
+   */
+  features: { title: string; body: string; img: CaseImage; notes?: { x: number; y: number; text: string }[] }[];
   objectives: string[];
   quote: { text: string; name: string; role: string };
   results: { value: string; label: string; body: string }[];
@@ -80,6 +85,11 @@ export const caseStudies: Record<string, CaseStudy> = {
           alt: "The prompt bar with a room description typed in",
           kind: "screen",
         },
+        notes: [
+          { x: 0.23, y: 0.455, text: "Plain words: the room as you would describe it." },
+          { x: 0.705, y: 0.47, text: "Or say it out loud." },
+          { x: 0.77, y: 0.47, text: "Send, and three takes start." },
+        ],
       },
       {
         title: "Three takes, side by side",
@@ -91,6 +101,11 @@ export const caseStudies: Record<string, CaseStudy> = {
           alt: "Three generated room designs side by side",
           kind: "screen",
         },
+        notes: [
+          { x: 0.685, y: 0.15, text: "The prompt, as it was written." },
+          { x: 0.03, y: 0.44, text: "Three directions from one prompt." },
+          { x: 0.272, y: 0.335, text: "The one you pick is outlined." },
+        ],
       },
       {
         title: "Refine the one you like",
@@ -102,6 +117,11 @@ export const caseStudies: Record<string, CaseStudy> = {
           alt: "The Tathasthu workspace",
           kind: "screen",
         },
+        notes: [
+          { x: 0.235, y: 0.64, text: "Describe the next change here." },
+          { x: 0.33, y: 0.795, text: "Or start from a trending design." },
+          { x: 0.072, y: 0.21, text: "Past chats and images, one tap away." },
+        ],
       },
     ],
     services: "Strategy, design and engineering",
@@ -178,6 +198,11 @@ export const caseStudies: Record<string, CaseStudy> = {
           alt: "The leads pipeline board, from new lead to job won",
           kind: "screen",
         },
+        notes: [
+          { x: 0.085, y: 0.148, text: "Every lead starts here." },
+          { x: 0.15, y: 0.255, text: "The value of each deal, on its card." },
+          { x: 0.9, y: 0.148, text: "And ends here, as a job won." },
+        ],
       },
       {
         title: "The catalogue in the conversation",
@@ -189,17 +214,26 @@ export const caseStudies: Record<string, CaseStudy> = {
           alt: "The elevator catalogue",
           kind: "screen",
         },
+        notes: [
+          { x: 0.145, y: 0.284, text: "Models by maker: KONE, Mitsubishi Electric, Otis, Schindler." },
+          { x: 0.354, y: 0.497, text: "Capacity, speed, stops and travel for each." },
+          { x: 0.424, y: 0.422, text: "The price, ready to quote." },
+        ],
       },
       {
         title: "Team performance in the field",
         body: "Each salesperson sees their day, their targets and their next visit on the phone.",
         img: {
-          src: "/images/work/sline/team.webp",
-          w: 900,
-          h: 1951,
-          alt: "The team view on mobile",
-          kind: "phone",
+          src: "/images/work/sline/team-iphone.webp",
+          w: 1077,
+          h: 2210,
+          alt: "The team view on an iPhone",
+          kind: "device",
         },
+        notes: [
+          { x: 0.354, y: 0.229, text: "Who is in, on leave or on site today." },
+          { x: 0.763, y: 0.524, text: "Each person's check-in and check-out." },
+        ],
       },
     ],
     services: "Strategy, design and engineering",
@@ -303,23 +337,33 @@ export const caseStudies: Record<string, CaseStudy> = {
         title: "A board for every project",
         body: "Tasks move from to-do to done, with owners and dates the whole studio can see.",
         img: {
-          src: "/images/work/arcgrow/board.webp",
-          w: 900,
-          h: 1951,
-          alt: "The task board",
-          kind: "phone",
+          src: "/images/work/arcgrow/board-iphone.webp",
+          w: 1077,
+          h: 2210,
+          alt: "The task board on an iPhone",
+          kind: "device",
         },
+        notes: [
+          { x: 0.215, y: 0.168, text: "The next site visit, on top." },
+          { x: 0.31, y: 0.385, text: "From to do to done, as tabs." },
+          { x: 0.52, y: 0.613, text: "Each task with its type and dates." },
+        ],
       },
       {
         title: "Site visits on the calendar",
         body: "Visits, reviews and deadlines in one schedule, on the desk and on the phone.",
         img: {
-          src: "/images/work/arcgrow/calendar.webp",
-          w: 900,
-          h: 1951,
-          alt: "The project calendar",
-          kind: "phone",
+          src: "/images/work/arcgrow/calendar-iphone.webp",
+          w: 1077,
+          h: 2210,
+          alt: "The project calendar on an iPhone",
+          kind: "device",
         },
+        notes: [
+          { x: 0.42, y: 0.16, text: "One calendar per project." },
+          { x: 0.555, y: 0.225, text: "Pick the day." },
+          { x: 0.36, y: 0.585, text: "Now, on the day's timeline." },
+        ],
       },
       {
         title: "Conversations beside the work",
@@ -331,6 +375,11 @@ export const caseStudies: Record<string, CaseStudy> = {
           alt: "Project chats with shared images",
           kind: "screen",
         },
+        notes: [
+          { x: 0.28, y: 0.344, text: "Who is speaking: client, PM or architect." },
+          { x: 0.455, y: 0.6, text: "Revised drawings, shared in the thread." },
+          { x: 0.9, y: 0.212, text: "Channels for the client, the team and the PMC." },
+        ],
       },
     ],
     services: "Strategy, design and engineering",
@@ -407,6 +456,11 @@ export const caseStudies: Record<string, CaseStudy> = {
           alt: "Low inventory sites",
           kind: "screen",
         },
+        notes: [
+          { x: 0.48, y: 0.21, text: "Five sites running low." },
+          { x: 0.47, y: 0.33, text: "Each site by name and code." },
+          { x: 0.65, y: 0.355, text: "How many items are low there." },
+        ],
       },
       {
         title: "Approvals without the chasing",
@@ -418,6 +472,11 @@ export const caseStudies: Record<string, CaseStudy> = {
           alt: "Pending approvals",
           kind: "screen",
         },
+        notes: [
+          { x: 0.395, y: 0.226, text: "The vendor and its purchase order." },
+          { x: 0.585, y: 0.36, text: "The amount, against the site it is for." },
+          { x: 0.8, y: 0.47, text: "Approved, declined or still pending." },
+        ],
       },
       {
         title: "Orders and quality in view",
@@ -429,6 +488,11 @@ export const caseStudies: Record<string, CaseStudy> = {
           alt: "The order list",
           kind: "screen",
         },
+        notes: [
+          { x: 0.18, y: 0.345, text: "Each order against its site." },
+          { x: 0.785, y: 0.345, text: "What was ordered, and how much." },
+          { x: 0.79, y: 0.47, text: "Delivery: on time, days late or upcoming." },
+        ],
       },
     ],
     services: "Strategy, design and engineering",
@@ -532,23 +596,32 @@ export const caseStudies: Record<string, CaseStudy> = {
         title: "SOS from the phone",
         body: "A client presses once and the breakdown is logged, with the building and lift attached.",
         img: {
-          src: "/images/work/sline-services/sos.webp",
-          w: 900,
-          h: 1951,
-          alt: "The SOS button",
-          kind: "phone",
+          src: "/images/work/sline-services/sos-iphone.webp",
+          w: 1077,
+          h: 2210,
+          alt: "The SOS button on an iPhone",
+          kind: "device",
         },
+        notes: [
+          { x: 0.74, y: 0.167, text: "Says plainly what the button does." },
+          { x: 0.75, y: 0.47, text: "Press and hold to call for help." },
+        ],
       },
       {
         title: "The nearest technician, routed",
         body: "The right technician gets the job and the way there, turn by turn.",
         img: {
-          src: "/images/work/sline-services/navigation.webp",
-          w: 900,
-          h: 1951,
-          alt: "Technician navigation",
-          kind: "phone",
+          src: "/images/work/sline-services/navigation-iphone.webp",
+          w: 1077,
+          h: 2210,
+          alt: "Technician navigation on an iPhone",
+          kind: "device",
         },
+        notes: [
+          { x: 0.53, y: 0.115, text: "The next turn, in metres." },
+          { x: 0.33, y: 0.835, text: "Time and distance to the lift." },
+          { x: 0.62, y: 0.918, text: "The building and lift, from the SOS." },
+        ],
       },
       {
         title: "Every service, live",
@@ -560,6 +633,11 @@ export const caseStudies: Record<string, CaseStudy> = {
           alt: "The live service map",
           kind: "screen",
         },
+        notes: [
+          { x: 0.425, y: 0.585, text: "A new SOS, live on the map." },
+          { x: 0.46, y: 0.707, text: "The technician on the way, with distance and time." },
+          { x: 0.81, y: 0.345, text: "SOS calls and callbacks, each with its building." },
+        ],
       },
     ],
     services: "Strategy, design and engineering",

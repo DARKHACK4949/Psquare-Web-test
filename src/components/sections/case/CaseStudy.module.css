@@ -53,6 +53,12 @@
     0 40px 80px -40px color-mix(in srgb, var(--night) 80%, transparent);
 }
 
+/* A screen already set in a real device: the device is the frame. */
+.device {
+  width: min(100%, 380px);
+  margin: 0 auto;
+}
+
 /* The facts, in a row under the statement. */
 .facts {
   margin: 0 auto;
@@ -330,13 +336,97 @@
   display: grid;
   gap: clamp(64px, 10vw, 112px);
 }
-.fItem {
+.fItem,
+.fCopy {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 .fStill {
   margin-bottom: 10px;
+}
+/* A screen in this section: flat, hairline edged, no ring. */
+.fPinned {
+  position: relative;
+  margin: 0 auto;
+}
+.fPinned[data-kind="phone"],
+.fPinned[data-kind="device"] {
+  width: min(100%, 300px);
+}
+.fPinned .device {
+  width: 100%;
+}
+.fPinned .screen,
+.fPinned .phone {
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* The screen's own edge: the camera zooms inside it, never past it. A screen
+   already set in a device has the device as its edge, so it is not clipped. */
+.fClip {
+  position: relative;
+}
+.fPinned[data-kind="screen"] .fClip,
+.fPinned[data-kind="phone"] .fClip {
+  overflow: hidden;
+  border-radius: var(--r-media);
+  box-shadow:
+    0 0 0 1px var(--night-line),
+    0 40px 80px -40px color-mix(in srgb, var(--ink) 70%, transparent);
+}
+.fPinned[data-kind="phone"] .fClip {
+  border-radius: 13% / 6%;
+}
+.fCam {
+  position: relative;
+  transform-origin: 50% 50%;
+}
+/* Numbered pins on the screen, keyed to the notes under the text. A pin keeps
+   its size while the camera zooms (--inv undoes the zoom). */
+.fPinDot,
+.fPinKey {
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--night);
+  background: var(--night-accent);
+}
+.fPin {
+  position: absolute;
+  display: grid;
+  transform: translate(-50%, -50%) scale(var(--inv, 1));
+}
+.fPinDot {
+  width: 22px;
+  height: 22px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--night-accent) 25%, transparent);
+}
+.fPinKey {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.fNotes {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 16px 0 0;
+  display: grid;
+  gap: 10px;
+  max-width: 40ch;
+  border-top: 1px solid var(--night-line);
+}
+.fNotes li {
+  transition: opacity var(--t-reveal) var(--ease);
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--night-body);
 }
 .fTitle {
   margin: 0;
@@ -365,52 +455,13 @@
     height: 100svh;
     align-self: start;
     align-items: center;
+    /* A device is zoomed whole, so the screen's edges are its frame. */
+    overflow: clip;
   }
   .fFrame {
     position: relative;
     width: 100%;
-    height: 78svh;
-  }
-  /* The place behind the screens: blurred and sunk into the night, so the screen leads. */
-  .fFrame[data-backdrop] {
-    border-radius: var(--r-card);
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .fBack {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--night);
-  }
-  .fBackImg {
-    object-fit: cover;
-    filter: blur(28px) saturate(120%);
-    transform: scale(1.15);
-    opacity: 0.75;
-  }
-  .fBack::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      ellipse 70% 70% at 50% 50%,
-      color-mix(in srgb, var(--night) 20%, transparent),
-      color-mix(in srgb, var(--night) 70%, transparent)
-    );
-  }
-  .fFrame[data-backdrop] .fShot {
-    padding: clamp(32px, 5vw, 72px);
-  }
-  /* Held well inside the frame: a wide screen takes the width, a squarer
-     card is held by its height, so none crowds the edges. Rounded to the
-     card's own corners. */
-  .fFrame[data-backdrop] .screen {
-    width: min(82%, calc(50svh * var(--ar, 1.6)));
-    border-radius: var(--r-card);
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--paper) 14%, transparent),
-      0 50px 100px -30px color-mix(in srgb, var(--ink) 90%, transparent);
+    height: 82svh;
   }
   .fShot {
     position: absolute;
@@ -418,7 +469,7 @@
     display: grid;
     place-items: center;
     opacity: 0;
-    transform: scale(0.97);
+    transform: translateY(16px);
     transition:
       opacity 0.8s var(--ease),
       transform 0.8s var(--ease);
@@ -427,17 +478,30 @@
     opacity: 1;
     transform: none;
   }
-  .fShot .screen {
-    max-height: 78svh;
+  /* Large and flat on the night: a wide screen takes the width, a phone is
+     held by its height. Whole, never cropped. */
+  .fShot .fPinned {
+    width: min(100%, calc(66svh * var(--ar, 1.6)));
   }
-  .fShot .phone {
-    width: auto;
-    height: 74svh;
-    aspect-ratio: 900 / 1951;
+  .fShot .fPinned[data-kind="phone"],
+  .fShot .fPinned[data-kind="device"] {
+    width: calc(76svh * var(--ar, 0.46));
   }
-  .fShot .phone .img {
-    height: 100%;
-    object-fit: cover;
+  /* Each pin arrives with the camera. */
+  .fShot .fPinDot {
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease);
+  }
+  .fShot .fPin[data-on] .fPinDot {
+    opacity: 1;
+    transform: none;
+  }
+  /* The note the camera is on stays bright; the others step back. */
+  .fNotes:has(li[data-on]) li:not([data-on]) {
+    opacity: 0.4;
   }
   .fList {
     gap: 0;
@@ -451,6 +515,17 @@
   }
   .fItem[data-on] {
     opacity: 1;
+  }
+  /* A feature with pins gets room to scroll through them; its text holds in
+     the middle of the screen meanwhile. */
+  .fItem[data-notes] {
+    display: block;
+    min-height: 150svh;
+  }
+  .fItem[data-notes] .fCopy {
+    position: sticky;
+    top: 50svh;
+    transform: translateY(-50%);
   }
   .fStill {
     display: none;
