@@ -227,9 +227,9 @@ const projects = {
     bg: "oklch(0.95 0.03 125)",
     ratio: "16/9",
     video: {
-      webm: "/media/work-fitx.webm",
-      mp4: "/media/work-fitx.mp4",
-      poster: "/media/work-fitx-poster.jpg",
+      webm: "/media/work-fitx-v2.webm",
+      mp4: "/media/work-fitx-v2.mp4",
+      poster: "/media/work-fitx-v2-poster.jpg",
     },
   },
   homie: {
@@ -242,9 +242,9 @@ const projects = {
     bg: "oklch(0.95 0.025 85)",
     ratio: "16/9",
     video: {
-      webm: "/media/work-homie.webm",
-      mp4: "/media/work-homie.mp4",
-      poster: "/media/work-homie-poster.jpg",
+      webm: "/media/work-homie-v2.webm",
+      mp4: "/media/work-homie-v2.mp4",
+      poster: "/media/work-homie-v2-poster.jpg",
     },
   },
   ceppl: {
@@ -257,9 +257,9 @@ const projects = {
     bg: "oklch(0.95 0.025 50)",
     ratio: "16/9",
     video: {
-      webm: "/media/work-ceppl.webm",
-      mp4: "/media/work-ceppl.mp4",
-      poster: "/media/work-ceppl-poster.jpg",
+      webm: "/media/work-ceppl-v2.webm",
+      mp4: "/media/work-ceppl-v2.mp4",
+      poster: "/media/work-ceppl-v2-poster.jpg",
     },
   },
 } satisfies Record<string, Project>;
