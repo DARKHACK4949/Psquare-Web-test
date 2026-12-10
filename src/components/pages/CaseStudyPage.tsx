@@ -172,7 +172,9 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
         <CaseFeatures features={cs.features} product={item.name} />
 
         {/* The film, played only when asked for. */}
-        {cs.film && <CaseFilm film={cs.film} product={item.name} label="08 Film" />}
+        {cs.films && cs.filmHeading && (
+          <CaseFilm films={cs.films} heading={cs.filmHeading} product={item.name} label="08 Film" />
+        )}
 
         {/* The client's words */}
         {!isHeld(cs.quote.text) && (

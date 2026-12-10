@@ -24,7 +24,12 @@ export type CaseStudy = {
    * Notes pin the parts of the screen a feature is about: x and y are where on
    * the image (0 to 1 across and down), text is what that part does.
    */
-  features: { title: string; body: string; img: CaseImage; notes?: { x: number; y: number; text: string }[] }[];
+  features: {
+    title: string;
+    body: string;
+    img: CaseImage;
+    notes?: { x: number; y: number; text: string }[];
+  }[];
   objectives: string[];
   quote: { text: string; name: string; role: string };
   results: { value: string; label: string; body: string }[];
@@ -38,10 +43,13 @@ export type CaseStudy = {
    */
   scenes?: { src: string; alt: string; place: string; line: string }[];
   /**
-   * The product film, hosted on YouTube and played only when the visitor asks:
-   * until then the page shows a frame of it and loads nothing from YouTube.
+   * The product's films, one for each app, played only when the visitor asks:
+   * until then the page shows a frame of each and loads none of them. A film
+   * lives on YouTube (youtube: its id) or in /media (src: the file).
    */
-  film?: { youtube: string; poster: string; heading: string; length: string };
+  films?: { label: string; youtube?: string; src?: string; poster: string }[];
+  /** The line over the films. */
+  filmHeading?: string;
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
@@ -253,7 +261,11 @@ export const caseStudies: Record<string, CaseStudy> = {
           kind: "screen",
         },
         notes: [
-          { x: 0.145, y: 0.284, text: "Models by maker: KONE, Mitsubishi Electric, Otis, Schindler." },
+          {
+            x: 0.145,
+            y: 0.284,
+            text: "Models by maker: KONE, Mitsubishi Electric, Otis, Schindler.",
+          },
           { x: 0.354, y: 0.497, text: "Capacity, speed, stops and travel for each." },
           { x: 0.424, y: 0.422, text: "The price, ready to quote." },
         ],
@@ -307,6 +319,19 @@ export const caseStudies: Record<string, CaseStudy> = {
         alt: "A monitor in the sales office showing the Sline Sales dashboard with revenue, shipments, project health and payments",
         place: "At the sales desk",
         line: "Revenue, shipments, installations and payments, on one screen.",
+      },
+    ],
+    filmHeading: "Sline Sales at the desk and on the phone, from the first lead to the handover.",
+    films: [
+      {
+        label: "Dashboard",
+        src: "/media/film-sline-sales-web.mp4",
+        poster: "/images/work/sline/film-web.webp",
+      },
+      {
+        label: "Phone app",
+        src: "/media/film-sline-sales-mobile.mp4",
+        poster: "/images/work/sline/film-mobile.webp",
       },
     ],
     objectives: [
@@ -455,12 +480,15 @@ export const caseStudies: Record<string, CaseStudy> = {
         line: "The client's comments and the revised drawings, in one thread.",
       },
     ],
-    film: {
-      youtube: "WcfrJyFXPUc",
-      poster: "/images/work/arcgrow/film-poster.webp",
-      heading: "ArcGrow on the desk, from the first project to the whole firm.",
-      length: "1:56",
-    },
+    filmHeading: "ArcGrow on the desk and on site, from the first project to the whole firm.",
+    films: [
+      { label: "Web app", youtube: "WcfrJyFXPUc", poster: "/images/work/arcgrow/film-web.webp" },
+      {
+        label: "Phone app",
+        youtube: "ogslzZL6yF8",
+        poster: "/images/work/arcgrow/film-mobile.webp",
+      },
+    ],
     objectives: [
       "Keep every project, task and deadline in one place.",
       "Put site visits and reviews on one calendar, on the desk and on the phone.",
@@ -606,6 +634,11 @@ export const caseStudies: Record<string, CaseStudy> = {
         place: "At head office",
         line: "Every site, its stock, approvals and orders, on one screen.",
       },
+    ],
+    filmHeading:
+      "Suryacon in the project manager's hand, from the daily report to the check-in on site.",
+    films: [
+      { label: "Phone app", youtube: "dzBxpnBSC1c", poster: "/images/work/suryacon/film.webp" },
     ],
     objectives: [
       "See every site's stock in one place, before it runs out.",
@@ -753,6 +786,24 @@ export const caseStudies: Record<string, CaseStudy> = {
         line: "Every open call and every technician, live on the map.",
       },
     ],
+    filmHeading: "Sline Services from every side: the office, the client and the technician.",
+    films: [
+      {
+        label: "Dashboard",
+        youtube: "DWbp2JnNgIA",
+        poster: "/images/work/sline-services/film-dashboard.webp",
+      },
+      {
+        label: "Client app",
+        youtube: "wq6gBZm1K78",
+        poster: "/images/work/sline-services/film-client.webp",
+      },
+      {
+        label: "Technician app",
+        youtube: "IJNe9qjinG8",
+        poster: "/images/work/sline-services/film-technician.webp",
+      },
+    ],
     objectives: [
       "Let anyone report a stopped lift in one action.",
       "Send the right technician, with the way to the right lift.",
@@ -796,6 +847,7 @@ export const caseLabels = {
   product: "The product",
   quote: "In their words",
   film: "The film",
+  films: "The films",
   play: "Play the film",
   results: "Results",
   more: "More work",

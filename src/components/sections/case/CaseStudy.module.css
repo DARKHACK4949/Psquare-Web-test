@@ -695,12 +695,70 @@
 }
 .filmStill {
   object-fit: cover;
-  transition: transform 0.8s var(--ease);
+  opacity: 0;
+  transition:
+    opacity 0.4s ease,
+    transform 0.8s var(--ease);
 }
+.filmStill[data-on] {
+  opacity: 1;
+}
+/* The heading, and beside it on wide screens the switch between the films. */
+.filmHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.filmHead .sideHead {
+  flex: 1 1 520px;
+  max-width: 760px;
+  margin-bottom: 0;
+}
+.filmTabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 1px var(--night-line);
+}
+.filmTab {
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--night-muted);
+  font: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+  transition:
+    color var(--t-color) ease,
+    background-color var(--t-color) ease;
+}
+.filmTab:hover {
+  color: var(--night-text);
+}
+.filmTab[aria-pressed="true"] {
+  background: var(--night-surface);
+  color: var(--night-text);
+  box-shadow: inset 0 0 0 1px var(--night-border);
+}
+.filmTab:focus-visible {
+  outline: 2px solid var(--night-accent);
+  outline-offset: 2px;
+}
+.filmTab:active {
+  transform: scale(0.97);
+}
+/* Bottom left, like the showreel's button: the still stays clear to read. */
 .filmPlay {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  left: clamp(12px, 2vw, 28px);
+  bottom: clamp(12px, 2vw, 28px);
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -708,7 +766,6 @@
   border-radius: 999px;
   background: var(--night-surface);
   box-shadow: 0 0 0 1px var(--night-border);
-  transform: translate(-50%, -50%);
   transition: transform 0.16s var(--ease);
 }
 .filmDisc {
@@ -745,11 +802,11 @@
     transform: scale(1.02);
   }
   .filmPoster:hover .filmPlay {
-    transform: translate(-50%, -50%) scale(1.04);
+    transform: scale(1.04);
   }
 }
 .filmPoster:active .filmPlay {
-  transform: translate(-50%, -50%) scale(0.97);
+  transform: scale(0.97);
 }
 @media (max-width: 599px) {
   .filmPlay {
