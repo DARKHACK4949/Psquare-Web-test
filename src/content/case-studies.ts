@@ -832,6 +832,452 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
   },
+  fitx: {
+    platforms: "iOS and Android",
+    statement:
+      "We designed and built FitX, a gym membership, a trainer and a training feed in one app.",
+    overview: {
+      heading: "Your gym, in your pocket",
+      body: [
+        "One membership for gyms across cities, trainers to book and a feed to train with.",
+        "Placeholder: the story of the project. How members, gyms and trainers worked before.",
+      ],
+    },
+    wide: {
+      src: "/images/work/fitx/home.webp",
+      w: 900,
+      h: 1951,
+      alt: "The FitX home screen",
+      kind: "phone",
+    },
+    pair: [
+      {
+        src: "/images/work/fitx/course.webp",
+        w: 900,
+        h: 1951,
+        alt: "A FitX course and its four weeks",
+        kind: "phone",
+      },
+      {
+        src: "/images/work/fitx/programs.webp",
+        w: 900,
+        h: 1951,
+        alt: "Trainers on FitX",
+        kind: "phone",
+      },
+    ],
+    features: [
+      {
+        title: "The day at a glance",
+        body: "The streak, today's stats and the workout planned for today, on the home screen.",
+        img: {
+          src: "/images/work/fitx/home-iphone.webp",
+          w: 1077,
+          h: 2210,
+          alt: "The FitX home screen on an iPhone",
+          kind: "device",
+        },
+        notes: [
+          { x: 0.5, y: 0.24, text: "The streak, and where the week stands." },
+          { x: 0.5, y: 0.5, text: "Calories, steps, heart rate and workouts today." },
+          { x: 0.36, y: 0.79, text: "Today's workout, ready to start." },
+        ],
+      },
+      {
+        title: "A trainer, booked in a tap",
+        body: "Every trainer with their gym, rating, clients and speciality, and a session one tap away.",
+        img: {
+          src: "/images/work/fitx/trainer-iphone.webp",
+          w: 1077,
+          h: 2210,
+          alt: "A trainer's profile in FitX on an iPhone",
+          kind: "device",
+        },
+        notes: [
+          { x: 0.42, y: 0.17, text: "Who they are, and the gym they work at." },
+          { x: 0.55, y: 0.32, text: "Rating, clients and speciality." },
+          { x: 0.3, y: 0.4, text: "A session booked in a tap." },
+        ],
+      },
+      {
+        title: "One membership, many gyms",
+        body: "Plans compared by how many gyms, in how many cities, and what they cost for a year.",
+        img: {
+          src: "/images/work/fitx/plans-iphone.webp",
+          w: 1077,
+          h: 2210,
+          alt: "FitX membership plans on an iPhone",
+          kind: "device",
+        },
+        notes: [
+          { x: 0.25, y: 0.16, text: "A FitX pass, or a regular gym." },
+          { x: 0.42, y: 0.34, text: "How many gyms, in how many cities." },
+          { x: 0.8, y: 0.41, text: "The price for a year." },
+        ],
+      },
+    ],
+    services: "Strategy, design and engineering",
+    story: {
+      client:
+        "FitX sells gym memberships that work across partner gyms in several cities, alongside trainers who coach and sell courses.",
+      challenge:
+        "Members kept a gym card, a trainer's number and a notes app for their workouts. Gyms and trainers had no single place to reach them, and members drifted away after the first month.",
+      built:
+        "One app for members: their day and streak on the home screen, memberships across partner gyms, trainers and courses to book, and a feed of reels and channel updates from the people they train with.",
+    },
+    hardParts: [
+      "A membership has to work at many gyms, in many cities.",
+      "Trainers sell sessions and courses alongside the gym.",
+      "Members join, then drift after the first month.",
+    ],
+    scenes: [
+      {
+        src: "/images/work/fitx/scene-gym.webp",
+        alt: "A man on a gym bench holding a phone showing the FitX home screen with today's stats and workout",
+        place: "Between sets",
+        line: "Today's stats and workout, checked between sets.",
+      },
+      {
+        src: "/images/work/fitx/scene-floor.webp",
+        alt: "A phone propped against a water bottle on a plyo box, showing a trainer's profile in FitX, a trainer coaching behind",
+        place: "On the gym floor",
+        line: "A trainer's profile, and a session booked in a tap.",
+      },
+      {
+        src: "/images/work/fitx/scene-desk.webp",
+        alt: "A hand at a gym counter holding a phone showing FitX membership plans, treadmills by the window behind",
+        place: "At the front desk",
+        line: "Memberships compared before signing up.",
+      },
+    ],
+    filmHeading: "FitX on a member's phone, from the day at a glance to a trainer's course.",
+    films: [
+      { label: "Phone app", src: "/media/film-fitx.mp4", poster: "/images/work/fitx/film.webp" },
+    ],
+    objectives: [
+      "Show members their day, their streak and today's workout at a glance.",
+      "Let them pick a membership and book a trainer in the app.",
+      "Give trainers a channel to post updates and sell courses.",
+    ],
+    quote: {
+      text: "Placeholder: a short quote from the client about working with us.",
+      name: "Client name",
+      role: "Role, Company",
+    },
+    results: [
+      {
+        value: "00",
+        label: "Placeholder result",
+        body: "Placeholder: what this number measures and where it comes from.",
+      },
+      {
+        value: "00",
+        label: "Placeholder result",
+        body: "Placeholder: what this number measures and where it comes from.",
+      },
+      {
+        value: "00",
+        label: "Placeholder result",
+        body: "Placeholder: what this number measures and where it comes from.",
+      },
+    ],
+  },
+  homie: {
+    platforms: "iOS and Android",
+    statement:
+      "We designed and built Homie, the app that runs a housing society, from the gate to the marketplace.",
+    overview: {
+      heading: "Everything your society needs. One app.",
+      body: [
+        "Visitors approved from the phone, notices, services and a marketplace of neighbours.",
+        "Placeholder: the story of the project. How the society ran before.",
+      ],
+    },
+    wide: {
+      src: "/images/work/homie/home.webp",
+      w: 900,
+      h: 1951,
+      alt: "The Homie home screen",
+      kind: "phone",
+    },
+    pair: [
+      {
+        src: "/images/work/homie/services.webp",
+        w: 900,
+        h: 1951,
+        alt: "Home services in Homie",
+        kind: "phone",
+      },
+      {
+        src: "/images/work/homie/amenities.webp",
+        w: 900,
+        h: 1951,
+        alt: "Amenities to book in Homie",
+        kind: "phone",
+      },
+    ],
+    features: [
+      {
+        title: "The gate, from the phone",
+        body: "Visitors waiting at the gate show up on the home screen, to let in or turn away.",
+        img: {
+          src: "/images/work/homie/home-iphone.webp",
+          w: 1077,
+          h: 2210,
+          alt: "The Homie home screen on an iPhone",
+          kind: "device",
+        },
+        notes: [
+          { x: 0.3, y: 0.43, text: "Who is waiting, and how long." },
+          { x: 0.85, y: 0.43, text: "Let them in, or not, in one tap." },
+          { x: 0.26, y: 0.75, text: "Notices from the society office." },
+        ],
+      },
+      {
+        title: "Every visitor on record",
+        body: "Guests registered ahead, entries at the gate and regular visitors saved for next time.",
+        img: {
+          src: "/images/work/homie/visitors-iphone.webp",
+          w: 1077,
+          h: 2210,
+          alt: "Visitors in Homie on an iPhone",
+          kind: "device",
+        },
+        notes: [
+          { x: 0.42, y: 0.33, text: "A guest registered before they arrive." },
+          { x: 0.36, y: 0.49, text: "Who is at the gate, and why." },
+          { x: 0.36, y: 0.77, text: "Regular visitors, saved." },
+        ],
+      },
+      {
+        title: "A marketplace of neighbours",
+        body: "Things to buy and sell inside the society, each with the seller's flat and a chat.",
+        img: {
+          src: "/images/work/homie/market-iphone.webp",
+          w: 1077,
+          h: 2210,
+          alt: "Buy and sell in Homie on an iPhone",
+          kind: "device",
+        },
+        notes: [
+          { x: 0.74, y: 0.32, text: "A listing posted in a minute." },
+          { x: 0.32, y: 0.58, text: "Every seller is a neighbour, by flat." },
+          { x: 0.75, y: 0.67, text: "The full listing, and a chat." },
+        ],
+      },
+    ],
+    services: "Strategy, design and engineering",
+    story: {
+      client:
+        "Homie is an app for gated housing societies, used by residents, the security desk and the society office.",
+      challenge:
+        "Visitors were approved with a call from the gate to the flat, notices went up on a board few people read, and things for sale were lost in a busy group chat.",
+      built:
+        "One app for the whole society: visitors approved from the phone, notices from the office, home services and amenity bookings, and a marketplace of neighbours with chat.",
+    },
+    hardParts: [
+      "Letting a visitor in without a call from the gate.",
+      "Reaching every resident, not only those who pass the board.",
+      "Buying and selling between neighbours, outside the group chat.",
+    ],
+    scenes: [
+      {
+        src: "/images/work/homie/scene-home.webp",
+        alt: "A man on a sofa holding a phone showing the Homie home screen with visitors waiting, apartment towers outside",
+        place: "At home",
+        line: "Visitors waiting at the gate, let in from the sofa.",
+      },
+      {
+        src: "/images/work/homie/scene-gate.webp",
+        alt: "A security guard at a society gate holding a phone showing the Homie visitor list, a delivery rider waiting",
+        place: "At the gate",
+        line: "The security desk sees who is expected, and why.",
+      },
+      {
+        src: "/images/work/homie/scene-lobby.webp",
+        alt: "A hand in a society lobby holding a phone showing Homie's marketplace, an office chair by the lift",
+        place: "In the lobby",
+        line: "A neighbour's listing, a chat, and the chair changes flats.",
+      },
+    ],
+    filmHeading: "Homie for residents, from the gate to the marketplace.",
+    films: [{ label: "Phone app", youtube: "-si35YYjrNg", poster: "/images/work/homie/film.webp" }],
+    objectives: [
+      "Let residents approve visitors from anywhere.",
+      "Put notices, services and amenities in one place.",
+      "Give neighbours a marketplace and a way to talk.",
+    ],
+    quote: {
+      text: "Placeholder: a short quote from the client about working with us.",
+      name: "Client name",
+      role: "Role, Company",
+    },
+    results: [
+      {
+        value: "00",
+        label: "Placeholder result",
+        body: "Placeholder: what this number measures and where it comes from.",
+      },
+      {
+        value: "00",
+        label: "Placeholder result",
+        body: "Placeholder: what this number measures and where it comes from.",
+      },
+      {
+        value: "00",
+        label: "Placeholder result",
+        body: "Placeholder: what this number measures and where it comes from.",
+      },
+    ],
+  },
+  ceppl: {
+    platforms: "Web",
+    statement:
+      "We designed and built PPC Lite for CEPPL, production planning for every assembly, part and plant.",
+    overview: {
+      heading: "Every day. Every assembly.",
+      body: [
+        "Daily targets, part shortages and planned against actual output for every assembly.",
+        "Placeholder: the story of the project. How production was planned before.",
+      ],
+    },
+    wide: {
+      src: "/images/work/ceppl/dashboard.webp",
+      w: 2000,
+      h: 1293,
+      alt: "The PPC Lite dashboard",
+      kind: "screen",
+    },
+    pair: [
+      {
+        src: "/images/work/ceppl/assembly.webp",
+        w: 2000,
+        h: 1293,
+        alt: "An assembly in PPC Lite",
+        kind: "screen",
+      },
+      {
+        src: "/images/work/ceppl/plants.webp",
+        w: 2000,
+        h: 1293,
+        alt: "Plants in PPC Lite",
+        kind: "screen",
+      },
+    ],
+    features: [
+      {
+        title: "Targets and shortages, every morning",
+        body: "Each assembly with its target for the day, and every part it is short of.",
+        img: {
+          src: "/images/work/ceppl/dashboard.webp",
+          w: 2000,
+          h: 1293,
+          alt: "The PPC Lite dashboard",
+          kind: "screen",
+        },
+        notes: [
+          { x: 0.27, y: 0.27, text: "Every assembly and its target today." },
+          { x: 0.47, y: 0.26, text: "The parts the assembly needs." },
+          { x: 0.585, y: 0.29, text: "How many are short." },
+        ],
+      },
+      {
+        title: "Planned against actual",
+        body: "Output for each assembly, day by day, beside its stock, rejections and bill of material.",
+        img: {
+          src: "/images/work/ceppl/assembly.webp",
+          w: 2000,
+          h: 1293,
+          alt: "An assembly in PPC Lite",
+          kind: "screen",
+        },
+        notes: [
+          { x: 0.37, y: 0.26, text: "Stock on hand, and parts rejected." },
+          { x: 0.64, y: 0.36, text: "Planned against actual, by day." },
+          { x: 0.28, y: 0.68, text: "Each part, short or in stock." },
+        ],
+      },
+      {
+        title: "Every plant on record",
+        body: "The plants that make the parts, who runs each one, and what it makes.",
+        img: {
+          src: "/images/work/ceppl/plants.webp",
+          w: 2000,
+          h: 1293,
+          alt: "Plants in PPC Lite",
+          kind: "screen",
+        },
+        notes: [
+          { x: 0.2, y: 0.2, text: "Each plant and who runs it." },
+          { x: 0.47, y: 0.27, text: "Child parts and sub-assemblies made there." },
+          { x: 0.75, y: 0.33, text: "Where it is." },
+        ],
+      },
+    ],
+    services: "Strategy, design and engineering",
+    story: {
+      client:
+        "CEPPL makes brake assemblies and parts for vehicle makers, with work spread across its own plants and outside vendors.",
+      challenge:
+        "Targets, shortages and stock were kept in spreadsheets, plant by plant. A missing part showed up only when an assembly stopped.",
+      built:
+        "PPC Lite: a daily target for every assembly, the shortage of every part in its bill of material, planned against actual output by day, and every plant and vendor on record.",
+    },
+    hardParts: [
+      "One missing part out of dozens stops an assembly.",
+      "Parts come from plants in-house and from outside vendors.",
+      "Planned and actual output drift apart, day by day, unseen.",
+    ],
+    scenes: [
+      {
+        src: "/images/work/ceppl/scene-office.webp",
+        alt: "A monitor in a plant's production office showing the PPC Lite dashboard, machines on the shop floor behind the glass",
+        place: "In the production office",
+        line: "Every assembly's target and shortage, on one screen.",
+      },
+      {
+        src: "/images/work/ceppl/scene-floor.webp",
+        alt: "A laptop on a workbench beside a brake assembly line showing an assembly in PPC Lite, calipers in a crate beside it",
+        place: "On the line",
+        line: "Planned against actual, beside the line.",
+      },
+      {
+        src: "/images/work/ceppl/scene-room.webp",
+        alt: "A wall display in a head office meeting room showing the plants in PPC Lite",
+        place: "At head office",
+        line: "Every plant, who runs it and what it makes.",
+      },
+    ],
+    filmHeading: "PPC Lite, from the daily target to the plant that makes the part.",
+    films: [{ label: "Web app", youtube: "OCLBF0qQPt4", poster: "/images/work/ceppl/film.webp" }],
+    objectives: [
+      "Set a daily target for every assembly.",
+      "See every part's shortage before it stops the line.",
+      "Track planned against actual output, plant by plant.",
+    ],
+    quote: {
+      text: "Placeholder: a short quote from the client about working with us.",
+      name: "Client name",
+      role: "Role, Company",
+    },
+    results: [
+      {
+        value: "00",
+        label: "Placeholder result",
+        body: "Placeholder: what this number measures and where it comes from.",
+      },
+      {
+        value: "00",
+        label: "Placeholder result",
+        body: "Placeholder: what this number measures and where it comes from.",
+      },
+      {
+        value: "00",
+        label: "Placeholder result",
+        body: "Placeholder: what this number measures and where it comes from.",
+      },
+    ],
+  },
 };
 
 /** The labels every case study shares, so each section says where you are. */

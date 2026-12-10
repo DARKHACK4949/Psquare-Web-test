@@ -217,10 +217,56 @@ const projects = {
       poster: "/media/work-sline-services-v3-poster.jpg",
     },
   },
+  fitx: {
+    key: "fitx",
+    anchor: "fitx",
+    name: "FitX",
+    sector: "Gym and fitness",
+    title: ["Train.", "Track.", "Connect."],
+    copy: "One membership for gyms across cities, trainers to book and a feed to train with.",
+    bg: "oklch(0.95 0.03 125)",
+    ratio: "16/9",
+    video: {
+      webm: "/media/work-fitx.webm",
+      mp4: "/media/work-fitx.mp4",
+      poster: "/media/work-fitx-poster.jpg",
+    },
+  },
+  homie: {
+    key: "homie",
+    anchor: "homie",
+    name: "Homie",
+    sector: "Housing societies",
+    title: ["Everything", "your society needs.", "One app."],
+    copy: "Visitors approved from the phone, notices, services and a marketplace of neighbours.",
+    bg: "oklch(0.95 0.025 85)",
+    ratio: "16/9",
+    video: {
+      webm: "/media/work-homie.webm",
+      mp4: "/media/work-homie.mp4",
+      poster: "/media/work-homie-poster.jpg",
+    },
+  },
+  ceppl: {
+    key: "ceppl",
+    anchor: "ceppl",
+    name: "CEPPL",
+    sector: "Automotive manufacturing",
+    title: ["Every day.", "Every assembly.", "Every plant."],
+    copy: "Daily targets, part shortages and planned against actual output for every assembly.",
+    bg: "oklch(0.95 0.025 50)",
+    ratio: "16/9",
+    video: {
+      webm: "/media/work-ceppl.webm",
+      mp4: "/media/work-ceppl.mp4",
+      poster: "/media/work-ceppl-poster.jpg",
+    },
+  },
 } satisfies Record<string, Project>;
 
 /** One project as a work item (its film and case-study link), by key. */
-export const projectFor = (r: Routes, key: keyof typeof projects): WorkItem => project(r, projects[key]);
+export const projectFor = (r: Routes, key: keyof typeof projects): WorkItem =>
+  project(r, projects[key]);
 
 export const work = (r: Routes, keys: (keyof typeof projects)[]): HomeContent["work"] => ({
   ...workIntro,

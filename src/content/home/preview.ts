@@ -59,6 +59,9 @@ export const workThemes: Record<string, string> = {
   arcgrow: "var(--work-arcgrow)",
   suryacon: "var(--work-suryacon)",
   "sline-services": "var(--work-sline-services)",
+  fitx: "var(--work-fitx)",
+  homie: "var(--work-homie)",
+  ceppl: "var(--work-ceppl)",
 };
 
 export const whatWeDo = {

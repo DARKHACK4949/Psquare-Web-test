@@ -17,7 +17,7 @@ export const globalHome = (r: Routes): HomeContent => ({
   },
   wall: s.wall,
   what: { ...s.what(r), enquiry: true },
-  work: s.work(r, ["tathasthu", "sline", "arcgrow", "suryacon", "slineServices"]),
+  work: s.work(r, ["tathasthu", "sline", "arcgrow", "suryacon", "slineServices", "fitx", "homie", "ceppl"]),
   howWeWork: {
     title: "The work behind the work.",
     lead: "Every product we ship starts the same way: understand the operation, then build around the people who run it.",

@@ -103,6 +103,9 @@
   --work-arcgrow: oklch(0.95 0.008 285);
   --work-suryacon: oklch(0.95 0.02 205);
   --work-sline-services: oklch(0.95 0.025 295);
+  --work-fitx: oklch(0.95 0.03 125);
+  --work-homie: oklch(0.95 0.025 85);
+  --work-ceppl: oklch(0.95 0.025 50);
   --aurora-a: oklch(0.8 0.11 305);
   --aurora-b: oklch(0.88 0.07 290);
   --aurora-c: oklch(0.76 0.13 318);
@@ -171,6 +174,9 @@
   --work-arcgrow: oklch(0.2 0.012 285);
   --work-suryacon: oklch(0.23 0.045 205);
   --work-sline-services: oklch(0.19 0.07 295);
+  --work-fitx: oklch(0.21 0.045 125);
+  --work-homie: oklch(0.21 0.035 85);
+  --work-ceppl: oklch(0.21 0.04 50);
   --aurora-a: oklch(0.42 0.2 305);
   --aurora-b: oklch(0.32 0.16 290);
   --aurora-c: oklch(0.5 0.2 318);

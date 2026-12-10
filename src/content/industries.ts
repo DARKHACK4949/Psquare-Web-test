@@ -186,6 +186,7 @@ export function industriesContent(region: Region) {
               ["Track", "Progress members can see"],
               ["Renew", "Reminders before a plan lapses"],
             ],
+            project: p("fitx"),
           },
         ];
 
