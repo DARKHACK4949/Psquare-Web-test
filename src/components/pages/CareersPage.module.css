@@ -14,7 +14,7 @@
   background: var(--night);
   color: var(--night-text);
 }
-/* Hero "Introduce yourself ↓": the text link on the night band. */
+/* Hero "Introduce yourself", arrow down: the text link on the night band. */
 .heroLink {
   display: inline-flex;
   align-items: center;

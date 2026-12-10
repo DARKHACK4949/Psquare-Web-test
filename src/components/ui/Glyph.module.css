@@ -1,0 +1,10 @@
+/* Sits on the line like a letter would; centred when its parent is a flex row. */
+.glyph {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  vertical-align: -0.15em;
+}
+.glyph svg {
+  display: block;
+}

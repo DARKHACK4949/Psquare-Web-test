@@ -1,6 +1,6 @@
+import type { Metadata } from "next";
 import { SiteNav } from "@/components/layout/SiteNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { OrganizationJsonLd } from "@/components/pages/HomePage";
 import { PageReveal } from "@/components/providers/PageReveal";
 import { HeroAurora } from "@/components/sections/home/HeroAurora";
 import { ReelReveal } from "@/components/sections/home/ReelReveal";
@@ -20,7 +20,43 @@ import {
   workIntro,
   workThemes,
 } from "@/content/home/preview";
-import type { Region } from "@/lib/region";
+import { regions, type Region } from "@/lib/region";
+import { alternates } from "@/lib/seo";
+import { CONTACT_EMAIL, SITE_NAME, SITE_URL, social } from "@/lib/site";
+
+export function homeMetadata(region: Region): Metadata {
+  const { title, description } = homeContent(region).meta;
+  const alt = alternates(region, "/");
+  return {
+    title: { absolute: title },
+    description,
+    alternates: alt,
+    openGraph: { title, description, url: alt.canonical },
+    twitter: { title, description },
+  };
+}
+
+/** The site's Organization structured data, for the homepage of each edition. */
+function OrganizationJsonLd({ region }: { region: Region }) {
+  const { areaServed } = regions[region];
+  const home = alternates(region, "/").canonical;
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: `${SITE_URL}${home === "/" ? "" : home}`,
+    logo: `${SITE_URL}/images/psquare-mark.svg`,
+    email: CONTACT_EMAIL,
+    ...(areaServed && { areaServed }),
+    sameAs: social.map((s) => s.href),
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }}
+    />
+  );
+}
 
 /**
  * The homepage (/ and /na), in the dark design: dark aurora hero, the

@@ -1,6 +1,7 @@
 import { AppLink as Link } from "@/components/ui/AppLink";
 import type { ComponentProps, ReactNode } from "react";
 import styles from "./Button.module.css";
+import { Glyph } from "@/components/ui/Glyph";
 
 type Size = "lg" | "nav";
 type Tone = "plum" | "light";
@@ -22,9 +23,7 @@ function Inner({ children, arrow = true }: { children: ReactNode; arrow?: boolea
     <>
       {children}
       {arrow && (
-        <span aria-hidden="true" className={styles.arrow}>
-          →
-        </span>
+        <Glyph className={styles.arrow} />
       )}
     </>
   );
@@ -46,21 +45,6 @@ export function ButtonLink({
   );
 }
 
-export function Button({
-  children,
-  size = "lg",
-  tone = "plum",
-  arrow = false,
-  className,
-  ...rest
-}: Common & Omit<ComponentProps<"button">, "children">) {
-  return (
-    <button {...rest} className={cx(styles.btn, styles[size], styles[tone], className)}>
-      <Inner arrow={arrow}>{children}</Inner>
-    </button>
-  );
-}
-
 /** Text link: underline grows on hover, arrow moves right. */
 export function TextLink({
   children,
@@ -74,23 +58,6 @@ export function TextLink({
   return (
     <Link {...rest} className={cx(styles.text, className)}>
       <Inner arrow={arrow}>{children}</Inner>
-    </Link>
-  );
-}
-
-/** Plum inline link ("See our work →"): turns ink on hover. */
-export function AccentLink({
-  children,
-  className,
-  size = "md",
-  ...rest
-}: { children: ReactNode; className?: string; size?: "md" | "sm" } & Omit<
-  ComponentProps<typeof Link>,
-  "children"
->) {
-  return (
-    <Link {...rest} className={cx(styles.accent, size === "sm" && styles.accentSm, className)}>
-      <Inner>{children}</Inner>
     </Link>
   );
 }

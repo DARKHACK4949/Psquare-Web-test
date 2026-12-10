@@ -275,12 +275,7 @@ export function WorkFolds({
             style={{ background: themes[it.key] ?? "var(--night)" }}
           >
             <div data-w="media" className={styles.media}>
-              {it.placeholder ? (
-                <div className={styles.hold}>
-                  <span>Project film</span>
-                </div>
-              ) : (
-                <video
+              <video
                   muted
                   loop
                   playsInline
@@ -291,7 +286,6 @@ export function WorkFolds({
                   <source src={it.video.webm} type="video/webm" />
                   <source src={it.video.mp4} type="video/mp4" />
                 </video>
-              )}
             </div>
             <div className={styles.scrim} />
           </div>
@@ -367,23 +361,13 @@ export function WorkFolds({
               </div>
               <div data-w="meta" className={styles.bottom}>
                 <p className={styles.line}>{it.copy}</p>
-                {it.placeholder ? (
-                  <span className={styles.soon}>Case study coming soon</span>
-                ) : (
-                  <ButtonLink href={it.href} tone="light" size="nav" arrow>
+                <ButtonLink href={it.href} tone="light" size="nav" arrow>
                     Explore
                   </ButtonLink>
-                )}
               </div>
             </div>
             <div className={styles.stage}>
-              {it.placeholder ? (
-                <div className={`${styles.video} ${styles.hold}`}>
-                  <span>Project film</span>
-                </div>
-              ) : (
-                <LoopVideo src={it.video} className={styles.video} label={`${it.name} in use`} />
-              )}
+              <LoopVideo src={it.video} className={styles.video} label={`${it.name} in use`} />
             </div>
           </article>
         ))}

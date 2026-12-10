@@ -10,7 +10,7 @@ let registered = false;
 /** The single design easing, cubic-bezier(.16,1,.3,1), as a GSAP ease. */
 export const EASE = "psq";
 
-export function registerGsap() {
+function registerGsap() {
   if (registered || typeof window === "undefined") return;
   gsap.registerPlugin(ScrollTrigger, CustomEase, useGSAP);
   CustomEase.create(EASE, ".16,1,.3,1");

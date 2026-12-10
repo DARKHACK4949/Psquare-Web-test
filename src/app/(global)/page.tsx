@@ -1,5 +1,5 @@
 import { LandingPreview } from "@/components/pages/LandingPreview";
-import { homeMetadata } from "@/components/pages/HomePage";
+import { homeMetadata } from "@/components/pages/LandingPreview";
 
 export const metadata = homeMetadata("global");
 

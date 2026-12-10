@@ -6,6 +6,7 @@ import { Words } from "@/components/ui/Words";
 import { openRoles, roleHref, roles } from "@/content/careers";
 import { track } from "@/lib/analytics";
 import styles from "./OpenRoles.module.css";
+import { Glyph } from "@/components/ui/Glyph";
 
 /**
  * Open roles, driven by careers-roles.json:
@@ -66,9 +67,7 @@ export function OpenRoles() {
                 <span className={styles.roleT}>{r.t}</span>
                 <span className={styles.meta}>{r.team}</span>
                 <span className={styles.meta}>{r.type}</span>
-                <span aria-hidden="true" className={styles.go}>
-                  →
-                </span>
+                <Glyph className={styles.go} />
               </a>
             </li>
           ))}

@@ -7,6 +7,7 @@ import { sitemapGroups, sitemapPage as page } from "@/content/sitemap";
 import type { Region } from "@/lib/region";
 import { globalPageMetadata } from "@/lib/seo";
 import styles from "./SitemapPage.module.css";
+import { Glyph } from "@/components/ui/Glyph";
 
 export function sitemapMetadata(region: Region) {
   return globalPageMetadata(region, page.path, page.title, page.description);
@@ -34,9 +35,7 @@ export function SitemapPage({ region }: { region: Region }) {
                     <li key={l.label}>
                       <Link href={l.href} className={styles.link}>
                         <span className={styles.label}>{l.label}</span>
-                        <span aria-hidden="true" className={styles.arrow}>
-                          →
-                        </span>
+                        <Glyph className={styles.arrow} />
                       </Link>
                     </li>
                   ))}

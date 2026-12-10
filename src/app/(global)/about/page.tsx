@@ -1,5 +1,5 @@
 import { CompanyPreview } from "@/components/pages/CompanyPreview";
-import { aboutMetadata } from "@/components/pages/AboutPage";
+import { aboutMetadata } from "@/components/pages/CompanyPreview";
 
 export const metadata = aboutMetadata("global");
 

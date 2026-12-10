@@ -11,6 +11,7 @@ import { BlurWords, resolveWords } from "@/components/sections/company/BlurText"
 import { Glyph, animateGlyph } from "./Glyph";
 import { SectionIndex } from "@/components/ui/SectionIndex";
 import styles from "./CapabilityBento.module.css";
+import { Glyph as Icon } from "@/components/ui/Glyph";
 
 /**
  * What we do: the five capabilities (as named in the Capabilities menu), each
@@ -189,7 +190,7 @@ export function CapabilityBento({
                     <Link href={`${work}/${c.media.anchor}`} className={styles.credit}>
                       <span className={styles.creditLabel}>{what.onScreen}</span>
                       {c.media.product}
-                      <span aria-hidden="true">→</span>
+                      <Icon />
                     </Link>
                   ) : null}
                 </div>

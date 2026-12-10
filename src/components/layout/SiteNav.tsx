@@ -23,8 +23,19 @@ import { REGIONS, regionPath, regions, type Region } from "@/lib/region";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { THEME_EVENT, ThemeToggle } from "@/components/ui/ThemeToggle";
 import styles from "./SiteNav.module.css";
+import { Glyph } from "@/components/ui/Glyph";
 
 const WIDE = 1100;
+
+/** The menu triggers' plus: two equal strokes; the upright one turns flat to make a minus. */
+function Plus({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 10 10" className={className}>
+      <path d="M1 5h8" />
+      <path d="M5 1v8" data-upright="" />
+    </svg>
+  );
+}
 const SOCIAL_ICONS = {
   linkedin: LinkedinLogo,
   instagram: InstagramLogo,
@@ -277,10 +288,7 @@ export function SiteNav({
                 )}
               >
                 {m.label}
-                <span aria-hidden="true" className={styles.plus}>
-                  <span />
-                  <span />
-                </span>
+                <Plus className={styles.plus} />
                 <span aria-hidden="true" className={styles.underline} />
               </button>
             ))}
@@ -347,7 +355,7 @@ export function SiteNav({
                         className={styles.all}
                         style={{ "--d": "260ms" } as CSSProperties}
                       >
-                        {m.all.label} <span aria-hidden="true">→</span>
+                        {m.all.label} <Glyph />
                       </Link>
                     </div>
                     <div className={styles.aside} style={{ "--d": "120ms" } as CSSProperties}>
@@ -360,7 +368,7 @@ export function SiteNav({
                           className={styles.asideLink}
                         >
                           <span className={styles.asideLabel}>
-                            {a.label} <span aria-hidden="true">→</span>
+                            {a.label} <Glyph />
                           </span>
                           <span className={styles.asideDesc}>{a.desc}</span>
                         </Link>
@@ -423,7 +431,7 @@ export function SiteNav({
                   className={cx(styles.mItem, styles.mTrigger, on && styles.mOn)}
                 >
                   {m.label}
-                  <span aria-hidden="true">+</span>
+                  <Plus className={styles.mPlus} />
                 </button>
                 <div id={`m-${m.key}`} className={cx(styles.mPanel, on && styles.mPanelOn)}>
                   <div inert={!on}>
@@ -437,7 +445,7 @@ export function SiteNav({
                       onClick={() => setMenuOpen(false)}
                       className={styles.mAll}
                     >
-                      {m.all.label} →
+                      {m.all.label} <Glyph />
                     </Link>
                   </div>
                 </div>

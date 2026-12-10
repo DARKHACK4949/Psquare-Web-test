@@ -8,8 +8,6 @@ export type WorkItem = {
   bg: string;
   ratio: string;
   video: { webm: string; mp4: string; poster: string };
-  /** A slot held for a case study that is not ready: no film, no link. */
-  placeholder?: boolean;
 };
 
 export type Link = { label: string; href: string };
@@ -45,40 +43,9 @@ export type HomeContent = {
       phone: { webm: string; mp4: string; poster: string };
     };
   };
-  /** Device wall after the hero: pinned tiles of product clips. */
-  wall: {
-    /** Headline words; the last `accent` words render in the accent colour. */
-    title: string;
-    accent: number;
-    tiles: WallTile[][];
-  };
-  what: {
-    lines: [string, string];
-    lead: string;
-    cards: {
-      title: string;
-      icon: "target" | "pen-nib" | "code" | "sparkle";
-      lead: string;
-      body: string;
-    }[];
-    all: Link;
-    /** British spelling in the capability illustrations ("enquiry"). */
-    enquiry?: boolean;
-  };
   work: { title: string; lead: string; items: WorkItem[]; all: Link };
-  howWeWork?: {
-    title: string;
-    lead: string;
-    steps: { title: string; desc: string }[];
-    link: Link;
-  };
-  industries: {
-    eyebrow: string;
-    title: string;
-    tabs: IndustryTab[];
-    footer: string;
-    all: Link;
-  };
+  /** Every project, for the Work page (the landing shows a selection). */
+  allWork: WorkItem[];
   trusted: {
     title: string;
     titleShort: string;
@@ -94,6 +61,14 @@ export type HomeContent = {
     leadShort: string;
     cta: Link;
   };
+};
+
+/** A device wall: pinned tiles of product clips. */
+export type WallContent = {
+  /** Headline words; the last `accent` words render in the accent colour. */
+  title: string;
+  accent: number;
+  tiles: WallTile[][];
 };
 
 export type WallTile = {

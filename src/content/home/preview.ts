@@ -1,8 +1,7 @@
 /**
  * Copy and themes for the dark homepage.
  */
-import { wall } from "./shared";
-import type { HomeContent, WallTile } from "./types";
+import type { HomeContent, WallContent, WallTile } from "./types";
 
 export const previewHero = {
   lead: "We turn complex business processes into clear, useful digital products and systems.",
@@ -50,7 +49,11 @@ export const showreel = {
 export const workIntro = "Built for real work.";
 
 /** In-section navigation (theme preview): the accessible names of its bars. */
-export const sectionIndex = { work: "Selected work", capabilities: "What we do" };
+export const sectionIndex = {
+  work: "Selected work",
+  allWork: "Projects",
+  capabilities: "What we do",
+};
 
 /** Each project's background while it fills the screen (tokens in theme.css). */
 export const workThemes: Record<string, string> = {
@@ -240,9 +243,9 @@ const tile = (name: string, ratio: WallTile["ratio"], hero = false): WallTile =>
  * cuts) turns left. The phones turn slowly in place; laptops hold still while
  * their screens play.
  */
-export const studioWall: HomeContent["wall"] = {
-  title: wall.title,
-  accent: wall.accent,
+export const studioWall: WallContent = {
+  title: "We design the products behind ambitious businesses.",
+  accent: 2,
   // The first row is the entry point, so it carries the most vivid tiles, all
   // moving: the SOS press, Tathasthu's design renders and the turning ArcGrow
   // phone. The 3/4 laptops flank the hero phone as a mirrored pair.

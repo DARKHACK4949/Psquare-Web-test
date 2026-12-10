@@ -1297,6 +1297,9 @@ export const caseLabels = {
   play: "Play the film",
   results: "Results",
   more: "More work",
+  /** The in-page navigation's heading and the names of its stops. */
+  index: "On this page",
+  features: "Features",
   moreHeading: "Other products we designed and built",
   morePrev: "Previous projects",
   moreNext: "Next projects",

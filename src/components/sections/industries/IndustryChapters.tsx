@@ -7,6 +7,7 @@ import type { IndustryChapter } from "@/content/industries";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import { BlurWords, resolveWords } from "@/components/sections/company/BlurText";
 import styles from "./IndustryChapters.module.css";
+import { Glyph } from "@/components/ui/Glyph";
 
 /**
  * The industries, told the way Selected work tells the projects: the place
@@ -87,7 +88,9 @@ export function IndustryChapters({
           if (i > 0) arrive.to(shots[i - 1], { opacity: 0, duration: 0.5 }, 0.25);
           arrive.fromTo(top, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3 }, 0.3);
           resolveWords(arrive, problem, 0.4, 0.06, 0.3);
-          arrive.fromTo(after, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.65);
+          // Only chapters with a project carry the line after the problem.
+          if (after.length)
+            arrive.fromTo(after, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.65);
           arrive.fromTo(card, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.4 }, 0.55);
 
           // The hold: the place drifts slowly closer; the step in hand is lit
@@ -232,9 +235,7 @@ export function IndustryChapters({
                       aria-label={`${projectLink}: ${c.project.name}`}
                     >
                       <span className={styles.pName}>{c.project.name}</span>
-                      <span aria-hidden="true" className={styles.pArrow}>
-                        →
-                      </span>
+                      <Glyph className={styles.pArrow} />
                     </Link>
                   </p>
                 )}

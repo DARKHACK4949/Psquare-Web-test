@@ -1,5 +1,5 @@
 import type { Routes } from "@/lib/site";
-import type { HomeContent, Logo, WallTile, WorkItem } from "./types";
+import type { HomeContent, Logo, WorkItem } from "./types";
 
 /** Copy both editions share; each region file composes its homepage from these. */
 
@@ -14,90 +14,6 @@ export const reel = {
     poster: "/media/hero-reel-m-poster.jpg",
   },
 };
-
-// Each clip ships a full cut and a lighter phone cut (720px, 30fps).
-const clip = (name: string) => ({
-  webm: `/media/home/wall/${name}.webm`,
-  mp4: `/media/home/wall/${name}.mp4`,
-  poster: `/media/home/wall/${name}-poster.jpg`,
-  phone: { webm: `/media/home/wall/${name}-m.webm`, mp4: `/media/home/wall/${name}-m.mp4` },
-});
-
-const t = (name: string, ratio: WallTile["ratio"], extra = {}): WallTile => ({
-  src: clip(name),
-  ratio,
-  ...extra,
-});
-
-export const wall: HomeContent["wall"] = {
-  title: "We design the products behind ambitious businesses.",
-  accent: 2,
-  // Three columns, left to right, on every screen size. Up to seven tiles each:
-  // the CSS shows fewer on wider screens so the wall is always about the same
-  // number of screens tall. Clips repeat (never next to themselves) until each
-  // tile has its own.
-  tiles: [
-    [
-      t("phone-portrait", "portrait", { cover: true }),
-      t("fintech-mobile", "45"),
-      t("arcgrow-mobile", "45"),
-      t("laptop-dashboard", "45"),
-      t("sline-tablet", "45"),
-      t("sline-mobile", "45"),
-      t("phone-portrait", "portrait", { cover: true }),
-    ],
-    [
-      t("arcgrow-mobile", "43"),
-      t("psquare-glass", "916", { cover: true, hero: true }),
-      t("sline-mobile", "43"),
-      t("fintech-mobile", "43"),
-      t("laptop-dashboard", "43"),
-      t("arcgrow-mobile", "43"),
-      t("sline-mobile", "43"),
-    ],
-    [
-      t("sline-tablet", "45"),
-      t("laptop-dashboard", "45"),
-      t("fintech-mobile", "45"),
-      t("sline-mobile", "45"),
-      t("phone-portrait", "portrait", { cover: true }),
-      t("arcgrow-mobile", "45"),
-      t("sline-tablet", "45"),
-    ],
-  ],
-};
-
-export const what = (r: Routes): HomeContent["what"] => ({
-  lines: ["From problem", "to production."],
-  lead: "One team takes a product from the first conversation to software running in your business.",
-  cards: [
-    {
-      title: "Strategy",
-      icon: "target",
-      lead: "Field research, process mapping and requirements.",
-      body: "A shared understanding of what the business needs, before the build begins.",
-    },
-    {
-      title: "Design",
-      icon: "pen-nib",
-      lead: "User journeys, UX, UI and system architecture.",
-      body: "Interfaces shaped around the people who will use them every day.",
-    },
-    {
-      title: "Engineering",
-      icon: "code",
-      lead: "Web and mobile software, integrations and testing.",
-      body: "A considered foundation for your product.",
-    },
-    {
-      title: "AI & Automation",
-      icon: "sparkle",
-      lead: "AI, connected systems and automation.",
-      body: "Practical intelligence designed around real workflows.",
-    },
-  ],
-  all: { label: "All capabilities", href: r.capabilities },
-});
 
 export const faq: HomeContent["faq"] = {
   title: "Questions, answered.",
@@ -129,7 +45,7 @@ export const nextStep = (r: Routes, cta: string): HomeContent["nextStep"] => ({
   cta: { label: cta, href: r.contact },
 });
 
-export const workIntro = {
+const workIntro = {
   title: "Built for real work.",
   lead: "A closer look at the products behind the possibilities.",
 };
@@ -273,17 +189,6 @@ export const work = (r: Routes, keys: (keyof typeof projects)[]): HomeContent["w
   items: keys.map((k) => project(r, projects[k])),
   all: { label: "See our work", href: r.work },
 });
-
-export const architectureTab: HomeContent["industries"]["tabs"][number] = {
-  label: "Architecture",
-  title: ["Many drawings.", "One version of the truth."],
-  steps: [
-    ["Brief", "Client requirements in one record"],
-    ["Design", "Every revision tracked"],
-    ["Coordinate", "Consultants and site in sync"],
-    ["Hand over", "Drawings and approvals archived"],
-  ],
-};
 
 export const industriesIntro = {
   eyebrow: "Industries",

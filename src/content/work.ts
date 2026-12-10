@@ -1,5 +1,3 @@
-import type { WorkItem } from "@/content/home/types";
-
 /** The Work page: the full index of projects, each as its own full-screen chapter. */
 export const workMeta = {
   title: "Work | PSQUARE COMPANY",
@@ -19,34 +17,3 @@ export const workHero = {
 };
 
 export const workIntroLine = "Every project starts with how the business really works.";
-
-/**
- * Held places for case studies still in production. Replace each with the real
- * project (name, line, colour, film, case study link) when it is ready.
- */
-export const workPlaceholders: WorkItem[] = [
-  {
-    key: "placeholder-1",
-    name: "Project name",
-    sector: "Sector",
-    title: ["Headline line one.", "Line two.", "Line three."],
-    copy: "One line on what changed for the client.",
-    href: "#",
-    bg: "var(--night-surface)",
-    ratio: "16/9",
-    video: { webm: "", mp4: "", poster: "" },
-    placeholder: true,
-  },
-  {
-    key: "placeholder-2",
-    name: "Project name",
-    sector: "Sector",
-    title: ["Headline line one.", "Line two.", "Line three."],
-    copy: "One line on what changed for the client.",
-    href: "#",
-    bg: "var(--night-surface)",
-    ratio: "16/9",
-    video: { webm: "", mp4: "", poster: "" },
-    placeholder: true,
-  },
-];

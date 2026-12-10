@@ -402,28 +402,6 @@
   }
 }
 
-/* A held slot for a case study still in production: a quiet plate where the film will go. */
-.hold {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(
-      70% 60% at 65% 45%,
-      color-mix(in oklab, var(--night-text) 7%, transparent),
-      transparent 70%
-    ),
-    var(--night-surface);
-  color: var(--night-muted);
-  font-size: var(--fs-small);
-  letter-spacing: 0.02em;
-}
-.soon {
-  font-size: var(--fs-small);
-  color: var(--night-muted);
-}
-
 /*
  * The project tabs: the same row as the capabilities', held under the nav,
  * here over the films (no ground of its own) and taking no room, so each

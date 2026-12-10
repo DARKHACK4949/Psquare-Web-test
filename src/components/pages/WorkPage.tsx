@@ -7,8 +7,8 @@ import { WorkShelf } from "@/components/sections/work/HeroBackdrops";
 import { WorkFolds } from "@/components/sections/home/WorkFolds";
 import { homeContent } from "@/content/home";
 import { projectIndustries } from "@/content/industries";
-import { workThemes } from "@/content/home/preview";
-import { workHero, workIntroLine, workMeta, workPlaceholders } from "@/content/work";
+import { sectionIndex, workThemes } from "@/content/home/preview";
+import { workHero, workIntroLine, workMeta } from "@/content/work";
 import { regions, type Region } from "@/lib/region";
 
 /** In review: reachable by URL, not indexed and not yet linked from the live site. */
@@ -31,11 +31,7 @@ export function workMetadata(region: Region): Metadata {
  */
 export function WorkPage({ region }: { region: Region }) {
   const c = homeContent(region);
-  // Held places (workPlaceholders) stay off the page until their projects are real.
-  const work = {
-    ...c.work,
-    items: [...c.work.items, ...workPlaceholders.filter((w) => !w.placeholder)],
-  };
+  const work = { ...c.work, items: c.allWork };
   return (
     <div id="psq-page" className="page" data-night-page="">
       <SiteNav region={region} current="work" startDark />
@@ -47,6 +43,7 @@ export function WorkPage({ region }: { region: Region }) {
           themes={workThemes}
           industries={projectIndustries(region, work.items)}
           exit="dark"
+          index={sectionIndex.allWork}
         />
       </main>
       <SiteFooter region={region} path="/work" tone="night" />

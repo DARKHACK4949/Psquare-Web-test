@@ -8,6 +8,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 import { regions, type Region } from "@/lib/region";
 import { alternates } from "@/lib/seo";
 import styles from "./ContactPage.module.css";
+import { Glyph } from "@/components/ui/Glyph";
 
 const PATH = "/start-a-project";
 
@@ -81,7 +82,7 @@ export function ContactPage({ region }: { region: Region }) {
               </h1>
               <p className={styles.lead}>{contactHero.lead}</p>
               <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>
-                {CONTACT_EMAIL} <span aria-hidden="true">→</span>
+                {CONTACT_EMAIL} <Glyph />
               </a>
             </div>
             <div className={styles.formCol} aria-label="Enquiry form">

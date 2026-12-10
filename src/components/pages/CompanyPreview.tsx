@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { SiteNav } from "@/components/layout/SiteNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageReveal } from "@/components/providers/PageReveal";
@@ -10,7 +11,27 @@ import { Founders } from "@/components/sections/company/Founders";
 import { Leaders } from "@/components/sections/company/Leaders";
 import { CareersClose } from "@/components/sections/company/CareersClose";
 import { routesFor } from "@/lib/site";
-import type { Region } from "@/lib/region";
+import { regions, type Region } from "@/lib/region";
+import { alternates } from "@/lib/seo";
+import { aboutMeta } from "@/content/about";
+
+const PATH = "/about";
+
+export function aboutMetadata(region: Region): Metadata {
+  const title = aboutMeta.title.replace(
+    "PSQUARE COMPANY",
+    `PSQUARE COMPANY${regions[region].titleSuffix}`,
+  );
+  const { description } = aboutMeta;
+  const alt = alternates(region, PATH);
+  return {
+    title: { absolute: title },
+    description,
+    alternates: alt,
+    openGraph: { title, description, url: alt.canonical },
+    twitter: { title, description },
+  };
+}
 
 /**
  * The Company page (/about and /na/about), in the dark design: all night,

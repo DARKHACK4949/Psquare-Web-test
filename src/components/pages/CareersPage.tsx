@@ -29,6 +29,7 @@ import type { Region } from "@/lib/region";
 import { globalPageMetadata } from "@/lib/seo";
 import { SITE_NAME, SITE_URL, routesFor } from "@/lib/site";
 import styles from "./CareersPage.module.css";
+import { Glyph } from "@/components/ui/Glyph";
 
 export function careersMetadata(region: Region) {
   return globalPageMetadata(region, careersMeta.path, careersMeta.title, careersMeta.description);
@@ -93,7 +94,7 @@ export function CareersPage({ region }: { region: Region }) {
             data-track={hasRoles ? undefined : "careers_introduce_click"}
           >
             {hasRoles ? careersHero.linkRoles : careersHero.linkIntro}
-            <span aria-hidden="true">↓</span>
+            <Glyph name="down" />
           </a>
         </CareersHero>
 

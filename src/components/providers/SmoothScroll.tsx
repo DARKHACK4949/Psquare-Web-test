@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useRef, type ReactNode } from "react";
 import Lenis from "lenis";
+import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/motion";
 
 type ScrollTarget = number | string | HTMLElement;
@@ -24,6 +25,8 @@ export const useSmoothScroll = () => useContext(ScrollContext);
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const lenis = useRef<Lenis | null>(null);
   const locks = useRef(0);
+  const pathname = usePathname();
+  const lastPath = useRef(pathname);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -40,6 +43,18 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       lenis.current = null;
     };
   }, []);
+
+  // A new page starts at its top. Next resets the window, but Lenis keeps
+  // easing towards the old position, so a click on a card near the foot of
+  // one case study would land near the foot of the next. Hash links keep
+  // their target.
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    if (window.location.hash) return;
+    lenis.current?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const api = useMemo<ScrollApi>(
     () => ({

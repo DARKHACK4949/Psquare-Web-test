@@ -24,6 +24,7 @@ import { CONTACT_EMAIL, routesFor } from "@/lib/site";
 import { regions, type Region } from "@/lib/region";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import styles from "./ContactForm.module.css";
+import { Glyph } from "@/components/ui/Glyph";
 
 type HashState = { type: EnquiryType; products: ProductKey[] };
 
@@ -507,7 +508,7 @@ export function ContactForm({ region }: { region: Region }) {
                     onClick={clearFile}
                     className={styles.fileX}
                   >
-                    ×
+                    <Glyph name="close" />
                   </button>
                 </span>
               ) : (

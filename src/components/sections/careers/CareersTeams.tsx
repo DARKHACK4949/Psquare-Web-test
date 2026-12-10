@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { prefersReducedMotion } from "@/lib/motion";
 import styles from "./CareersTeams.module.css";
+import { Glyph } from "@/components/ui/Glyph";
 
 type Scene = {
   name: string;
@@ -129,7 +130,7 @@ export function CareersTeams({
                   data-track="careers_introduce_click"
                 >
                   {writeTo}
-                  <span aria-hidden="true">→</span>
+                  <Glyph />
                 </a>
               </article>
             ))}

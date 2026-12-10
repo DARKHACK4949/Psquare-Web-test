@@ -41,7 +41,7 @@ function Card({ it }: { it: WorkItem }) {
             alt=""
             fill
             sizes="(min-width: 900px) 36vw, 82vw"
-            quality={85}
+            quality={90}
             draggable={false}
             className={styles.poster}
           />

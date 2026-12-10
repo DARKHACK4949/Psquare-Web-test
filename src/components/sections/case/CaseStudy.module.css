@@ -822,3 +822,12 @@
     height: 16px;
   }
 }
+
+/*
+ * The in-page navigation: a row held under the site nav, full bleed (this page
+ * has no gutter around it to bleed out of). Doubled to outrank the row's own margin.
+ */
+.index.index {
+  --tabs-h: 52px;
+  margin: 0;
+}

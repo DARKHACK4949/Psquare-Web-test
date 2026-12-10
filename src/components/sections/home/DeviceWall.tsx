@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { HomeContent } from "@/content/home";
+import type { WallContent } from "@/content/home";
 import { LoopVideo } from "@/components/sections/about/LoopVideo";
 import { useTheme } from "@/components/ui/ThemeToggle";
 import { gsap, ScrollTrigger, useGSAP, FULL } from "@/lib/motion";
@@ -32,7 +32,7 @@ export function DeviceWall({
   exit = "light",
   studio = false,
 }: {
-  wall: HomeContent["wall"];
+  wall: WallContent;
   /**
    * What comes before the wall. "light": the page goes dark as the wall
    * arrives. "dark": a dark section precedes it, so the page is already

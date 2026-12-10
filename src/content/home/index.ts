@@ -4,7 +4,7 @@ import { caHome } from "./ca";
 import { globalHome } from "./global";
 import type { HomeContent } from "./types";
 
-export type { HomeContent, WorkItem } from "./types";
+export type { HomeContent, WallContent, WorkItem } from "./types";
 
 export function homeContent(region: Region): HomeContent {
   const r = routesFor(region);
