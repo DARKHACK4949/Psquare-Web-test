@@ -11,32 +11,31 @@ export const capabilitiesHero = {
 };
 
 /**
- * How a project runs, as a rise: the same four steps whatever the size of the
- * work (the words of the Custom software chapter on the Industries page).
+ * How a project runs: the same four steps whatever the size of the work, each
+ * led by the discipline (a card above on this page) that carries it.
  */
 export const capabilitiesProcess = {
-  title: "How a project runs.",
-  lead: "The same four steps every time, whether it is one app or the system a business runs on.",
+  statement: ["How a project runs.", "Four steps, every time."],
   steps: [
     {
       title: "Map",
       copy: "Time with your team where the work happens, until we can draw how it really moves.",
-      meta: "Strategy",
+      lead: { label: "Strategy & consulting", anchor: "strategy" },
     },
     {
       title: "Design",
-      copy: "Screens shaped around that workflow, tested with the people who will use them.",
-      meta: "Product design",
+      copy: "Screens shaped around that workflow and tested with the people who will use them.",
+      lead: { label: "Product design", anchor: "design" },
     },
     {
       title: "Build",
       copy: "Shipped in focused releases, connected to the systems you already run.",
-      meta: "Engineering",
+      lead: { label: "Engineering", anchor: "engineering" },
     },
     {
       title: "Evolve",
       copy: "Measured in use and improved as the business grows, with AI where it saves real hours.",
-      meta: "AI & automation",
+      lead: { label: "AI & automation", anchor: "ai" },
     },
   ],
 };

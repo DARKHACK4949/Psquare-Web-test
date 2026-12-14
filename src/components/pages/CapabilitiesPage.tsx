@@ -9,7 +9,7 @@ import { CapabilityBento } from "@/components/sections/home/what-we-do/Capabilit
 import { IndustryRow } from "@/components/sections/home/IndustryRow";
 import { Faq } from "@/components/sections/home/Faq";
 import { LogoMoment } from "@/components/sections/home/LogoMoment";
-import { RiseSteps } from "@/components/sections/company/RiseSteps";
+import { ProcessSteps } from "@/components/sections/capabilities/ProcessSteps";
 import { capabilitiesHero, capabilitiesMeta, capabilitiesProcess } from "@/content/capabilities";
 import { homeContent } from "@/content/home";
 import { whatWeDo } from "@/content/home/preview";
@@ -48,14 +48,7 @@ export function CapabilitiesPage({ region }: { region: Region }) {
         />
         <ScrollStatement text={whatWeDo.statement} label="02 Statement" />
         <CapabilityBento what={whatWeDo} region={region} />
-        <RiseSteps
-          title={capabilitiesProcess.title}
-          lead={capabilitiesProcess.lead}
-          steps={capabilitiesProcess.steps.map((s, i) => ({ ...s, top: `Step ${i + 1}` }))}
-          on={[3, 5, 7, 10]}
-          cardWidth="clamp(240px, 19vw, 320px)"
-          label="04 Process"
-        />
+        <ProcessSteps process={capabilitiesProcess} />
         <IndustryRow industries={whatWeDo.industries} region={region} />
         <ScrollStatement text={c.trusted.title} label="06 Trusted by">
           <LogoMoment logos={c.trusted.logos} />

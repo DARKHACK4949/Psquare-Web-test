@@ -278,6 +278,10 @@
 .section:not([data-glass]) .glassCanvas {
   visibility: hidden;
 }
+/* Without the glass, the lines stay: they are the drawing, and the flat mark lands on them. */
+/* With the glass running, the glass itself is the line: no stroke down its middle. */
+.section[data-glass] .strokeLine,
+.section[data-glass] .glowLine,
 .section[data-glass] .markGlow,
 .section[data-glass] .markSoft {
   visibility: hidden;

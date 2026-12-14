@@ -1,0 +1,166 @@
+/* How a project runs: the statement, then four steps on one hairline. */
+.section {
+  position: relative;
+  background: var(--night);
+  color: var(--night-text);
+  padding: var(--section) 0;
+}
+.inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+/* The same statement as the industries that follow: two lines, the second quieter. */
+.statement {
+  margin: 0 0 clamp(56px, 7vw, 112px);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-statement);
+  line-height: 1.05;
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
+}
+.statement span {
+  display: block;
+}
+.dim {
+  color: var(--night-muted);
+}
+
+.rowWrap {
+  position: relative;
+}
+/* One hairline under all four steps' numbers (phones: down their left edge). */
+.line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--night-border);
+  transform-origin: left center;
+}
+.row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(24px, 3vw, 56px);
+}
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(24px, 2.4vw, 32px);
+}
+/* Where the step sits on the line. */
+.step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--night-accent);
+}
+.num {
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--night-muted);
+}
+.title {
+  margin: clamp(28px, 3vw, 44px) 0 14px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  letter-spacing: var(--ls-title);
+}
+.copy {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--night-body);
+  text-wrap: pretty;
+}
+/* The discipline that carries the step: a quiet link to its card above. */
+.lead {
+  margin-top: 24px;
+  align-self: flex-start;
+  font-size: var(--fs-small);
+  color: var(--night-text);
+  text-decoration: underline;
+  text-decoration-color: var(--night-border);
+  text-underline-offset: 5px;
+  transition:
+    color var(--t-color) var(--ease),
+    text-decoration-color var(--t-color) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lead:hover {
+    color: var(--link-hover);
+    text-decoration-color: currentColor;
+  }
+}
+.lead:focus-visible {
+  outline: 2px solid var(--night-accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Tablets: two by two. */
+@media (max-width: 1099px) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 64px;
+  }
+  .line {
+    display: none;
+  }
+  .step {
+    border-top: 1px solid var(--night-border);
+  }
+  .title {
+    margin-top: 28px;
+  }
+}
+/* Phones: one column, the line down the left edge. */
+@media (max-width: 639px) {
+  .rowWrap {
+    padding-left: 24px;
+  }
+  .line {
+    display: block;
+    width: 1px;
+    height: 100%;
+    transform-origin: center top;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    row-gap: 48px;
+  }
+  .step {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .step::before {
+    left: -27px;
+    top: 4px;
+  }
+  .title {
+    margin-top: 10px;
+  }
+}
+
+/* The starting state from the first paint, so nothing shows before the script. */
+@media (prefers-reduced-motion: no-preference) {
+  .step {
+    opacity: 0;
+  }
+  .line {
+    transform: scale(0);
+  }
+}

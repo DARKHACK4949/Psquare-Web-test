@@ -118,8 +118,16 @@ export function JourneyIntro() {
   /** How far each line of the mark has drawn (0 to 1): the glass grows behind them. */
   const drawn = useRef<number[]>(MARK.map(() => 0));
   const theme = useTheme();
+  const paperRef = useRef(false);
 
-  // The glass mark, loaded after first paint and rebuilt when the theme changes.
+  // The theme only recolours the glass: no new WebGL context, so it never
+  // drops back to the flat mark while a new one builds (or fails to).
+  useEffect(() => {
+    paperRef.current = theme === "light";
+    glass.current?.setPaper(paperRef.current);
+  }, [theme]);
+
+  // The glass mark, loaded once after first paint.
   useEffect(() => {
     const el = root.current;
     const cv = canvas.current;
@@ -139,17 +147,18 @@ export function JourneyIntro() {
         const { mountGlass, cssColor } = await import("./glass3d");
         if (dead) return;
         const cs = getComputedStyle(el);
-        const paper = theme === "light";
         g = await mountGlass(cv, {
           // The glass's colours come from the night light's saturated streams, in both themes.
           light: "/media/company/journey-light-dark.webp",
           mark: "/images/psquare-mark-glass.svg",
           segments: MARK,
           tint: cssColor(cs.getPropertyValue("--night-accent")),
-          paper,
+          paper: paperRef.current,
         });
         if (dead) return g.dispose();
         glass.current = g;
+        // The theme may have changed while it loaded.
+        g.setPaper(paperRef.current);
         fit();
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         g.setDrawn(reduce ? MARK.map(() => 1) : drawn.current);
@@ -168,7 +177,7 @@ export function JourneyIntro() {
       glass.current = null;
       g?.dispose();
     };
-  }, [theme]);
+  }, []);
 
   useGSAP(
     () => {
