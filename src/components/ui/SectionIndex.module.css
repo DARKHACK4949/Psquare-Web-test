@@ -41,8 +41,9 @@
   opacity: 1;
 }
 @media (hover: hover) {
+  /* Pointed at: a step up, never as bright as the chapter on screen. */
   .item:hover .label {
-    opacity: 0.85;
+    opacity: 0.68;
   }
   .item[aria-current]:hover .label {
     opacity: 1;
@@ -188,7 +189,7 @@
 }
 @media (hover: hover) {
   .rail .item:hover .mark {
-    opacity: 0.7;
+    opacity: 0.5;
   }
   .rail .item[aria-current]:hover .mark {
     opacity: 1;
@@ -270,7 +271,8 @@
   position: absolute;
   z-index: -1;
   inset: -40px -220px -56px -56px;
-  background: color-mix(in oklch, var(--night) 62%, transparent);
+  /* Blur only, no fill: a dark pane read as a grey box over the lighter films. */
+  background: none;
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   --fade: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 240px), transparent);

@@ -272,7 +272,13 @@ export function WorkFolds({
             key={it.key}
             data-w="theme"
             className={styles.theme}
-            style={{ background: themes[it.key] ?? "var(--night)" }}
+            // The film's own deep tint: its background, and the shade that keeps the copy readable.
+            style={
+              {
+                background: themes[it.key] ?? "var(--night)",
+                "--tone": themes[it.key] ?? "var(--night)",
+              } as React.CSSProperties
+            }
           >
             <div data-w="media" className={styles.media}>
               <video
