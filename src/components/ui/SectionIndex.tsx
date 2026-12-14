@@ -107,7 +107,8 @@ export function SectionIndex({
       setMounted(true);
       setNight(isNight);
       const r = section.getBoundingClientRect();
-      setShown(r.top < vh * showAt && r.bottom > vh * 0.5);
+      // Gone before the next section (often paper) reaches the list and its haze.
+      setShown(r.top < vh * showAt && r.bottom > vh * 0.85);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);

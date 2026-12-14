@@ -230,16 +230,20 @@ export function JourneyIntro() {
           .to(segs, { opacity: 0.35, duration: 0.3 }, Y4 + 0.6);
 
         // Then the mark turns to glass: it arrives tilted, settles flat, and a sheen crosses it once.
-        tl.to(segs, { opacity: 0, duration: 0.3 }, GLASS_AT)
-          .to(q("[data-j=mark-glow]"), { opacity: 0.12, duration: 0.45 }, GLASS_AT + 0.05)
-          .fromTo(all("[data-j=glass-layer]"), { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.out" }, GLASS_AT)
+        // The flat mark melts into a soft blur and is gone before the glass is
+        // strongly there, so the two never stand sharp over each other.
+        tl.to(segs, { opacity: 0, duration: 0.25 }, GLASS_AT)
+          .to(q("[data-j=mark-soft]"), { opacity: 0.7, duration: 0.18 }, GLASS_AT)
+          .to(q("[data-j=mark-glow]"), { opacity: 0, duration: 0.22, ease: "power1.in" }, GLASS_AT)
+          .to(q("[data-j=mark-soft]"), { opacity: 0, duration: 0.3 }, GLASS_AT + 0.2)
+          .fromTo(all("[data-j=glass-layer]"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, GLASS_AT + 0.18)
           .fromTo(
             q("[data-j=glass]"),
-            { rotateY: -34, rotateX: 16, scale: 0.88, transformPerspective: 1400 },
-            { rotateY: 0, rotateX: 0, scale: 1, duration: 0.95, ease: "power2.out" },
-            GLASS_AT,
+            { rotateY: -20, rotateX: 9, scale: 0.94, transformPerspective: 1400 },
+            { rotateY: 0, rotateX: 0, scale: 1, duration: 0.8, ease: "power2.out" },
+            GLASS_AT + 0.18,
           )
-          .fromTo(q("[data-j=sheen]"), { xPercent: -110 }, { xPercent: 110, duration: 0.75, ease: "power1.inOut" }, GLASS_AT + 0.7);
+          .fromTo(q("[data-j=sheen]"), { xPercent: -110 }, { xPercent: 110, duration: 0.75, ease: "power1.inOut" }, GLASS_AT + 0.8);
         tl.to({}, { duration: Math.max(0.3, END - tl.duration()) });
       });
       return () => mm.revert();
