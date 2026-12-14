@@ -8,7 +8,9 @@ import { ScrollStatement } from "@/components/sections/home/ScrollStatement";
 import { CapabilityBento } from "@/components/sections/home/what-we-do/CapabilityBento";
 import { IndustryRow } from "@/components/sections/home/IndustryRow";
 import { Faq } from "@/components/sections/home/Faq";
-import { capabilitiesHero, capabilitiesMeta } from "@/content/capabilities";
+import { LogoMoment } from "@/components/sections/home/LogoMoment";
+import { RiseSteps } from "@/components/sections/company/RiseSteps";
+import { capabilitiesHero, capabilitiesMeta, capabilitiesProcess } from "@/content/capabilities";
 import { homeContent } from "@/content/home";
 import { whatWeDo } from "@/content/home/preview";
 import { regions, type Region } from "@/lib/region";
@@ -29,8 +31,9 @@ export function capabilitiesMetadata(region: Region): Metadata {
 
 /**
  * Capabilities, in the landing's night chapter: a film under a very large title,
- * the statement, the three disciplines with their points, the industries we
- * build for, the questions people ask first, then the close.
+ * the statement, the disciplines with their points, how a project runs, the
+ * industries we build for, the clients, the questions people ask first, then
+ * the close.
  */
 export function CapabilitiesPage({ region }: { region: Region }) {
   const c = homeContent(region);
@@ -45,7 +48,18 @@ export function CapabilitiesPage({ region }: { region: Region }) {
         />
         <ScrollStatement text={whatWeDo.statement} label="02 Statement" />
         <CapabilityBento what={whatWeDo} region={region} />
+        <RiseSteps
+          title={capabilitiesProcess.title}
+          lead={capabilitiesProcess.lead}
+          steps={capabilitiesProcess.steps.map((s, i) => ({ ...s, top: `Step ${i + 1}` }))}
+          on={[3, 5, 7, 10]}
+          cardWidth="clamp(240px, 19vw, 320px)"
+          label="04 Process"
+        />
         <IndustryRow industries={whatWeDo.industries} region={region} />
+        <ScrollStatement text={c.trusted.title} label="06 Trusted by">
+          <LogoMoment logos={c.trusted.logos} />
+        </ScrollStatement>
         <Faq faq={c.faq} tone="night" />
       </main>
       <SiteFooter region={region} path="/capabilities" tone="night" />

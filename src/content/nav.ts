@@ -162,7 +162,12 @@ function industryItems(region: Region, routes: Routes): MegaItem[] {
       desc: "Service calls, technicians and history",
       href: `${i}#elevator`,
     },
-    { label: "Automobile service", desc: "Vehicles, job cards and parts", href: `${i}#automobile` },
+    { label: "Automobile", desc: "Assembly lines, plants and parts", href: `${i}#automobile` },
+    {
+      label: "Housing & real estate",
+      desc: "Residents, visitors and services",
+      href: `${i}#real-estate`,
+    },
     {
       label: "Architecture",
       desc: "Projects, clients and design coordination",

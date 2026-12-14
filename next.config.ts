@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // One id per deploy (Vercel sets it at build). A tab still open on an older
+  // deploy then reloads on its next click instead of asking for code the new
+  // deploy no longer has, which showed the error screen until a refresh.
+  deploymentId: process.env.VERCEL_DEPLOYMENT_ID || undefined,
   // Two root layouts (global at /, North America at /na), so unmatched URLs need a global 404.
   experimental: { globalNotFound: true },
   images: {

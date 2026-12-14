@@ -49,17 +49,33 @@ export function CompanyHero({
         const end = resolveWords(intro, lineA, 0.5, 0.11, 0.6);
         intro.fromTo(after, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, stagger: 0.12, ease: "psq" }, end - 0.4);
 
-        // Scroll: line one melts, line two resolves. The light is never scaled:
+        // Scroll: line one melts, then line two resolves. The light is never scaled:
         // resizing a layer this large makes the browser redraw it, which flashes.
+        // Both timelines move line one's words, so the moment the page scrolls
+        // the arrival jumps to its end and the scroll alone drives them: two
+        // animations on the same words left both lines (or a blur) on screen.
+        const settle = () => {
+          if (intro.progress() < 1) intro.progress(1);
+        };
         gsap.set(lineB.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
         const tl = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.6 },
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.6,
+            onUpdate: (st) => {
+              if (st.progress > 0) settle();
+            },
+          },
         });
         tl.to({}, { duration: 0.12 });
         const t1 = dissolveWords(tl, lineA, 0.12, 0.06, 0.2);
-        resolveWords(tl, lineB, t1 - 0.12, 0.08, 0.22);
+        // Line two starts only once line one has fully gone: they share one place.
+        resolveWords(tl, lineB, t1, 0.08, 0.22);
         tl.to({}, { duration: 0.35 });
+        if ((tl.scrollTrigger?.progress ?? 0) > 0) settle();
         return () => intro.kill();
       });
       return () => mm.revert();

@@ -196,7 +196,7 @@ export function JourneyIntro() {
 
         // The words change as the first year arrives.
         const t1 = dissolveWords(tl, lineA, 0.55, 0.05, 0.18);
-        resolveWords(tl, lineB, t1 - 0.1, 0.06, 0.2);
+        resolveWords(tl, lineB, t1, 0.06, 0.2);
 
         // The light behind the mark grows with the company, year by year.
         const light = q<HTMLElement>("[data-j=light]");

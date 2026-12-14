@@ -46,7 +46,8 @@ export function dissolveWords(tl: Timeline, scope: Element, at = 0, step = 0.08,
   const { sharp, soft } = parts(scope);
   sharp.forEach((s, i) => {
     const t = at + i * step;
-    tl.to(s, { opacity: 0, duration: len }, t)
+    // From an explicit 1, so the melt never depends on what the arrival left behind.
+    tl.fromTo(s, { opacity: 1 }, { opacity: 0, duration: len, immediateRender: false }, t)
       .fromTo(soft[i], { opacity: 0 }, { opacity: 1, duration: len * 0.5, immediateRender: false }, t)
       .to(soft[i], { opacity: 0, duration: len * 0.9 }, t + len * 0.5);
   });

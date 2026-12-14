@@ -27,7 +27,7 @@ const img = (name: string, alt: string) => ({ src: `/media/industries/scene-${na
 export const industriesMeta = {
   title: "Industries | PSQUARE COMPANY",
   description:
-    "Software built around how each industry actually runs: elevator services, construction, architecture, interiors, automobile service, gyms and more.",
+    "Software built around how each industry actually runs: elevator services, construction, architecture, interiors, automobile, housing, gyms and more.",
 };
 
 export function industriesContent(region: Region) {
@@ -85,6 +85,7 @@ export function industriesContent(region: Region) {
               ["Close", "Offers, documents and deadlines tracked"],
               ["Follow up", "Relationships that last past the sale"],
             ],
+            project: p("homie"),
           },
           {
             id: "custom-software",
@@ -101,6 +102,7 @@ export function industriesContent(region: Region) {
               ["Build", "Shipped in focused releases"],
               ["Evolve", "Improved as you grow"],
             ],
+            project: p("ceppl"),
           },
         ]
       : [
@@ -161,15 +163,30 @@ export function industriesContent(region: Region) {
               "automobile",
               "A car raised on a lift in a service bay under a single light",
             ),
-            name: "Automobile service",
-            line: "Car in the bay, status where everyone can see it.",
-            problem: ["Car in the bay.", "Status in someone’s head."],
+            name: "Automobile",
+            line: "From the assembly line to the service bay.",
+            problem: ["Targets on the board.", "Shortages found too late."],
             steps: [
-              ["Check in", "Vehicle and job card in seconds"],
-              ["Diagnose", "Findings shared with the customer"],
-              ["Repair", "Parts and technician time tracked"],
-              ["Deliver", "Customer told the moment it’s ready"],
+              ["Plan", "Daily targets for every assembly"],
+              ["Track", "Planned against actual, as it happens"],
+              ["Flag", "Part shortages before the line stops"],
+              ["Review", "Every plant in one view"],
             ],
+            project: p("ceppl"),
+          },
+          {
+            id: "real-estate",
+            image: img("real-estate", "A modern family house at dusk, its windows lit"),
+            name: "Housing & real estate",
+            line: "Residents, visitors and services in one app.",
+            problem: ["Hundreds of homes.", "One gate, one notice board."],
+            steps: [
+              ["Approve", "Visitors cleared from the phone"],
+              ["Notify", "Notices that reach every home"],
+              ["Serve", "Repairs and services booked in the app"],
+              ["Connect", "A marketplace of neighbours"],
+            ],
+            project: p("homie"),
           },
           {
             id: "gym",

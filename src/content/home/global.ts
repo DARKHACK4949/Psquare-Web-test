@@ -15,9 +15,8 @@ export const globalHome = (r: Routes): HomeContent => ({
     secondary: { label: "See our work", href: "#work" },
     reel: s.reel,
   },
-  work: s.work(r, ["tathasthu", "sline", "arcgrow", "suryacon", "slineServices"]),
+  work: s.work(r, ["sline", "arcgrow", "suryacon", "slineServices", "tathasthu"]),
   allWork: s.work(r, [
-    "tathasthu",
     "sline",
     "arcgrow",
     "suryacon",
@@ -25,6 +24,7 @@ export const globalHome = (r: Routes): HomeContent => ({
     "fitx",
     "homie",
     "ceppl",
+    "tathasthu",
   ]).items,
   trusted: {
     ...s.trustedIntro,
