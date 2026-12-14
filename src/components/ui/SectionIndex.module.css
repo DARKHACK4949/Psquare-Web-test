@@ -260,6 +260,37 @@
 .rail[data-bare] .head {
   min-width: 200px;
 }
+/*
+ * Bare, it still keeps a soft frost of its own just behind the names: a
+ * title rising past the list blurs out under it instead of colliding with
+ * the words. Feathered at every edge, so it reads as haze, not a pane.
+ */
+.rail[data-bare]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40px -220px -56px -56px;
+  background: color-mix(in oklch, var(--night) 62%, transparent);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  --fade: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 240px), transparent);
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 56px), transparent),
+    var(--fade);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 56px), transparent),
+    var(--fade);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .rail[data-bare]::before {
+    background: color-mix(in oklch, var(--night) 88%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 /* Bare on the left: it slides in from the edge with the glass it sits on. */
 @media (prefers-reduced-motion: no-preference) {
   .rail[data-bare][data-side="left"] {

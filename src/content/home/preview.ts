@@ -1,7 +1,7 @@
 /**
  * Copy and themes for the dark homepage.
  */
-import type { HomeContent, WallContent, WallTile } from "./types";
+import type { WallContent, WallTile } from "./types";
 
 export const previewHero = {
   lead: "We turn complex business processes into clear, useful digital products and systems.",

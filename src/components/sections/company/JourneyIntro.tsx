@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import { journey } from "@/content/about";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import { useTheme } from "@/components/ui/ThemeToggle";
@@ -12,7 +12,9 @@ type Seg = { a: P; b: P; at: number; len: number; dot?: "top" | "bottom" };
 
 /** When each year arrives on the scroll timeline. */
 const YEAR_AT = [0.7, 1.6, 2.5, 3.4, 4.3];
-const END = 5.1;
+/** The finished mark turns to glass, then the screen holds it. */
+const GLASS_AT = 5.3;
+const END = 7;
 
 /*
  * The PSQUARE mark as centrelines (in the logo's own 4071 x 4071 units). Each
@@ -61,6 +63,45 @@ function Light() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img data-j="stream-bottom" src="/media/company/hero-light-bottom.webp" alt="" className={`${styles.stream} ${styles.sBottom}`} />
       <div className={styles.grain} />
+    </div>
+  );
+}
+
+/**
+ * The finished mark as a piece of glass: the brand light behind it seen
+ * blurred through the letterform, a bevel lit from the top left (an SVG
+ * lighting filter on the mark's own shape), a darker back edge for depth, and
+ * a sheen that crosses it once. It arrives tilted and settles flat.
+ */
+function GlassMark() {
+  const id = useId().replace(/:/g, "");
+  return (
+    <div aria-hidden="true" className={styles.glass}>
+      <div data-j="glass" className={styles.glassBody}>
+        <div data-j="glass-layer" className={styles.glassDepth} />
+        <div data-j="glass-layer" className={styles.glassFace} />
+        <svg data-j="glass-layer" className={styles.glassBevel} viewBox="0 0 4071.2 4071.2">
+          <filter id={`bevel-${id}`} x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="46" result="soft" />
+            <feSpecularLighting in="soft" surfaceScale="10" specularConstant="1.15" specularExponent="26" className={styles.light1} result="spec">
+              <feDistantLight azimuth="225" elevation="42" />
+            </feSpecularLighting>
+            <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn" />
+            <feMorphology in="SourceAlpha" operator="erode" radius="14" result="thin" />
+            <feComposite in="SourceAlpha" in2="thin" operator="out" result="rim" />
+            <feFlood className={styles.light1} floodOpacity="0.55" result="rimInk" />
+            <feComposite in="rimInk" in2="rim" operator="in" result="rimLit" />
+            <feMerge>
+              <feMergeNode in="rimLit" />
+              <feMergeNode in="specIn" />
+            </feMerge>
+          </filter>
+          <image href="/images/psquare-mark-white.svg" width="4071.2" height="4071.2" filter={`url(#bevel-${id})`} />
+        </svg>
+        <div data-j="glass-layer" className={styles.glassSheen}>
+          <span data-j="sheen" className={styles.sheenBand} />
+        </div>
+      </div>
     </div>
   );
 }
@@ -187,7 +228,19 @@ export function JourneyIntro() {
           .to(q("[data-j=mark-soft]"), { opacity: 0, duration: 0.3 }, Y4 + 0.63)
           .fromTo(q("[data-j=mark-glow]"), { opacity: 0, scale: 0.97, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35 }, Y4 + 0.53)
           .to(segs, { opacity: 0.35, duration: 0.3 }, Y4 + 0.6);
-        tl.to({}, { duration: END - tl.duration() > 0 ? END - tl.duration() + 0.5 : 0.5 });
+
+        // Then the mark turns to glass: it arrives tilted, settles flat, and a sheen crosses it once.
+        tl.to(segs, { opacity: 0, duration: 0.3 }, GLASS_AT)
+          .to(q("[data-j=mark-glow]"), { opacity: 0.12, duration: 0.45 }, GLASS_AT + 0.05)
+          .fromTo(all("[data-j=glass-layer]"), { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.out" }, GLASS_AT)
+          .fromTo(
+            q("[data-j=glass]"),
+            { rotateY: -34, rotateX: 16, scale: 0.88, transformPerspective: 1400 },
+            { rotateY: 0, rotateX: 0, scale: 1, duration: 0.95, ease: "power2.out" },
+            GLASS_AT,
+          )
+          .fromTo(q("[data-j=sheen]"), { xPercent: -110 }, { xPercent: 110, duration: 0.75, ease: "power1.inOut" }, GLASS_AT + 0.7);
+        tl.to({}, { duration: Math.max(0.3, END - tl.duration()) });
       });
       return () => mm.revert();
     },
@@ -239,7 +292,10 @@ export function JourneyIntro() {
           </div>
           <div className={styles.visual}>
             <Light />
-            {drawing}
+            <div className={styles.markBox}>
+              {drawing}
+              <GlassMark />
+            </div>
           </div>
         </div>
       </div>

@@ -4,11 +4,12 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageReveal } from "@/components/providers/PageReveal";
 import { WorkHero } from "@/components/sections/work/WorkHero";
 import { WorkShelf } from "@/components/sections/work/HeroBackdrops";
+import { CareersClose } from "@/components/sections/company/CareersClose";
 import { WorkFolds } from "@/components/sections/home/WorkFolds";
 import { homeContent } from "@/content/home";
 import { projectIndustries } from "@/content/industries";
 import { sectionIndex, workThemes } from "@/content/home/preview";
-import { workHero, workIntroLine, workMeta } from "@/content/work";
+import { workClose, workHero, workIntroLine, workMeta } from "@/content/work";
 import { regions, type Region } from "@/lib/region";
 
 /** In review: reachable by URL, not indexed and not yet linked from the live site. */
@@ -32,6 +33,7 @@ export function workMetadata(region: Region): Metadata {
 export function WorkPage({ region }: { region: Region }) {
   const c = homeContent(region);
   const work = { ...c.work, items: c.allWork };
+  const close = workClose(region);
   return (
     <div id="psq-page" className="page" data-night-page="">
       <SiteNav region={region} current="work" startDark />
@@ -45,8 +47,9 @@ export function WorkPage({ region }: { region: Region }) {
           exit="dark"
           index={sectionIndex.allWork}
         />
+        <CareersClose href={close.href} content={close} label="Work close" />
       </main>
-      <SiteFooter region={region} path="/work" tone="night" />
+      <SiteFooter region={region} path="/work" tone="night" closing={false} />
       <PageReveal />
     </div>
   );
