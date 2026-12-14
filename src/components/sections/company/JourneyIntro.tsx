@@ -249,8 +249,9 @@ export function JourneyIntro() {
         // Then the lines give way to the glass mark (three.js, over the light): it
         // fades in tilted and small, and turns to face you as the page scrolls.
         const r = reveal.current;
-        tl.to(segs, { opacity: 0, duration: 0.35 }, GLASS_AT + 0.05)
-          .fromTo(q("[data-j=glass]"), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, GLASS_AT)
+        // The lines stay above the glass and fade once it has formed behind them.
+        tl.fromTo(q("[data-j=glass]"), { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.out" }, GLASS_AT)
+          .to(segs, { opacity: 0, duration: 0.4, ease: "power1.out" }, GLASS_AT + 0.4)
           .fromTo(
             r,
             { v: 0 },

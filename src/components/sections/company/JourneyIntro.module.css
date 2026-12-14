@@ -128,7 +128,8 @@
 }
 .markBox {
   position: relative;
-  z-index: 1;
+  /* Above the glass canvas: the drawn lines hand over to the glass forming behind them. */
+  z-index: 3;
   width: min(78vw, 36svh);
 }
 .svg {

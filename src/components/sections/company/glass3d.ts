@@ -41,8 +41,8 @@ export type Glass = {
 };
 
 const UNITS = 4071.2; // the logo's own viewBox
-const DEPTH = 150;
-const BEVEL = 54;
+const DEPTH = 130;
+const BEVEL = 30;
 
 async function markGeometry(src: string) {
   const text = await (await fetch(src)).text();
@@ -229,8 +229,8 @@ function compose(
     x.globalCompositeOperation = blend;
   }
 
-  // Wide and soft only: light behind the glass, never a fill inside it.
-  x.globalAlpha = paper ? 0.4 : 0.9;
+  // Wide and soft only: a little light behind the glass, never a fill inside it.
+  x.globalAlpha = paper ? 0.25 : 0.4;
   x.filter = `blur(${Math.round(w * 0.06)}px)`;
   x.drawImage(g, 0, 0);
   x.globalAlpha = 1;
@@ -260,25 +260,25 @@ export async function mountGlass(canvas: HTMLCanvasElement, o: GlassOpts): Promi
   const room = studio(upper, lower);
   const env = pmrem.fromScene(room, 0.04).texture;
   scene.environment = env;
-  scene.environmentIntensity = o.paper ? 0.8 : 1;
+  scene.environmentIntensity = o.paper ? 0.9 : 1.6;
 
-  // Frosted, tinted glass: rough transmission diffuses the light behind it,
-  // a glossy clear coat keeps sharp highlights on top, a thin iridescent film
-  // shifts colour at the edges.
+  // Clear glass: smooth transmission with real thickness, so the light behind
+  // it visibly bends; a glossy clear coat for crisp highlights, a thin
+  // iridescent film and a little dispersion at the edges.
   const material = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(o.tint).lerp(new THREE.Color(1, 1, 1), o.paper ? 0.92 : 0.8),
+    color: 0xffffff,
     metalness: 0,
-    roughness: o.paper ? 0.32 : 0.16,
+    roughness: o.paper ? 0.08 : 0.04,
     transmission: 1,
-    thickness: 0.14,
-    ior: 1.45,
-    dispersion: 0.6,
+    thickness: 0.22,
+    ior: 1.5,
+    dispersion: 0.8,
     clearcoat: 1,
-    clearcoatRoughness: 0.04,
+    clearcoatRoughness: 0.02,
     specularIntensity: 1,
-    attenuationColor: new THREE.Color(o.tint).lerp(new THREE.Color(1, 1, 1), o.paper ? 0.75 : 0),
-    attenuationDistance: o.paper ? 1.2 : 0.6,
-    iridescence: 0.35,
+    attenuationColor: new THREE.Color(o.tint).lerp(new THREE.Color(1, 1, 1), o.paper ? 0.6 : 0.2),
+    attenuationDistance: o.paper ? 0.9 : 0.7,
+    iridescence: 0.3,
     iridescenceIOR: 1.3,
     iridescenceThicknessRange: [200, 400],
   });
@@ -286,6 +286,45 @@ export async function mountGlass(canvas: HTMLCanvasElement, o: GlassOpts): Promi
     // On paper, mirror a darker studio so the edges and faces read as glass, not as nothing.
     material.specularColor = new THREE.Color(o.shade);
   }
+
+  /*
+   * The reveal: the glass forms along a diagonal, from the upper right (where
+   * the light comes from) to the lower left. Ahead of the front there is no
+   * glass; at the front a narrow band of the brand light glows, so the light
+   * reads as turning into glass. uSpan is the mark's half-diagonal in world units.
+   */
+  const reveal = {
+    uWipe: { value: 1 },
+    uSpan: { value: 1 },
+    uFront: { value: upper.clone().lerp(lower, 0.35).multiplyScalar(o.paper ? 1.2 : 2.6) },
+  };
+  material.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, reveal);
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec2 vRevealXY;")
+      .replace(
+        "#include <begin_vertex>",
+        "#include <begin_vertex>\nvRevealXY = (modelMatrix * vec4(transformed, 1.0)).xy;",
+      );
+    sh.fragmentShader = sh.fragmentShader
+      .replace(
+        "#include <common>",
+        "#include <common>\nvarying vec2 vRevealXY;\nuniform float uWipe;\nuniform float uSpan;\nuniform vec3 uFront;",
+      )
+      .replace(
+        "#include <clipping_planes_fragment>",
+        `#include <clipping_planes_fragment>
+        float rA = dot(vRevealXY, vec2(0.7071, 0.7071));
+        float rEdge = mix(uSpan * 1.08, -uSpan * 1.08, uWipe);
+        if (rA < rEdge) discard;`,
+      )
+      .replace(
+        "#include <emissivemap_fragment>",
+        `#include <emissivemap_fragment>
+        float rBand = 1.0 - smoothstep(0.0, uSpan * 0.16, rA - rEdge);
+        totalEmissiveRadiance += uFront * rBand * (1.0 - smoothstep(0.85, 1.0, uWipe));`,
+      );
+  };
 
   const mesh = new THREE.Mesh(geometry, material);
   const group = new THREE.Group();
@@ -302,13 +341,17 @@ export async function mountGlass(canvas: HTMLCanvasElement, o: GlassOpts): Promi
 
   const draw = () => {
     raf = 0;
-    const e = 1 - Math.pow(1 - progress, 3);
-    const s = 2 * fit * (0.9 + 0.1 * e);
+    // The first two thirds of the reveal form the glass; the last third sends
+    // one highlight across it before it rests.
+    const wipe = Math.min(1, progress / 0.68);
+    const glint = Math.min(1, Math.max(0, (progress - 0.5) / 0.5));
+    const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+    reveal.uWipe.value = ease(wipe);
+    const s = 2 * fit * (0.985 + 0.015 * ease(wipe));
     group.scale.setScalar(s);
-    // It settles almost face-on, a few degrees off, so light keeps running along its edges.
-    group.rotation.set(0.32 * (1 - e) + 0.07, -0.62 * (1 - e) - 0.12, 0.04 * (1 - e));
-    // The studio turns a little with the reveal, so highlights travel across the glass.
-    scene.environmentRotation.set(0.15, -0.9 + 0.65 * e, 0);
+    // The mark spans about two thirds of its box; its half-diagonal in world units.
+    reveal.uSpan.value = s * 0.48;
+    scene.environmentRotation.set(0.12, -1.1 + 1.7 * ease(glint), 0);
     renderer.render(scene, camera);
   };
   const request = () => {
