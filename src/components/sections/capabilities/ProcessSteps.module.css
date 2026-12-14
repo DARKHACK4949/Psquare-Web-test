@@ -79,7 +79,7 @@
   letter-spacing: var(--ls-title);
 }
 .copy {
-  margin: 0;
+  margin: 0 0 24px;
   max-width: 34ch;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -87,8 +87,9 @@
   text-wrap: pretty;
 }
 /* The discipline that carries the step: a quiet link to its card above. */
+/* Pinned to the foot of the step, so all four sit on one line whatever the copy's length. */
 .lead {
-  margin-top: 24px;
+  margin-top: auto;
   align-self: flex-start;
   font-size: var(--fs-small);
   color: var(--night-text);
