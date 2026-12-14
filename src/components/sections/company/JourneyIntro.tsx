@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useEffect, useRef } from "react";
+import type { Glass } from "./glass3d";
 import { journey } from "@/content/about";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import { useTheme } from "@/components/ui/ThemeToggle";
@@ -12,9 +13,10 @@ type Seg = { a: P; b: P; at: number; len: number; dot?: "top" | "bottom" };
 
 /** When each year arrives on the scroll timeline. */
 const YEAR_AT = [0.7, 1.6, 2.5, 3.4, 4.3];
-/** The finished mark turns to glass, then the screen holds it. */
-const GLASS_AT = 5.3;
-const END = 7;
+/** Once the lines have drawn the mark, it turns to glass; then the screen holds it. */
+const GLASS_AT = 4.85;
+const GLASS_LEN = 1.1;
+const END = 6.5;
 
 /*
  * The PSQUARE mark as centrelines (in the logo's own 4071 x 4071 units). Each
@@ -68,45 +70,6 @@ function Light() {
 }
 
 /**
- * The finished mark as a piece of glass: the brand light behind it seen
- * blurred through the letterform, a bevel lit from the top left (an SVG
- * lighting filter on the mark's own shape), a darker back edge for depth, and
- * a sheen that crosses it once. It arrives tilted and settles flat.
- */
-function GlassMark() {
-  const id = useId().replace(/:/g, "");
-  return (
-    <div aria-hidden="true" className={styles.glass}>
-      <div data-j="glass" className={styles.glassBody}>
-        <div data-j="glass-layer" className={styles.glassDepth} />
-        <div data-j="glass-layer" className={styles.glassFace} />
-        <svg data-j="glass-layer" className={styles.glassBevel} viewBox="0 0 4071.2 4071.2">
-          <filter id={`bevel-${id}`} x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="46" result="soft" />
-            <feSpecularLighting in="soft" surfaceScale="10" specularConstant="1.15" specularExponent="26" className={styles.light1} result="spec">
-              <feDistantLight azimuth="225" elevation="42" />
-            </feSpecularLighting>
-            <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn" />
-            <feMorphology in="SourceAlpha" operator="erode" radius="14" result="thin" />
-            <feComposite in="SourceAlpha" in2="thin" operator="out" result="rim" />
-            <feFlood className={styles.light1} floodOpacity="0.55" result="rimInk" />
-            <feComposite in="rimInk" in2="rim" operator="in" result="rimLit" />
-            <feMerge>
-              <feMergeNode in="rimLit" />
-              <feMergeNode in="specIn" />
-            </feMerge>
-          </filter>
-          <image href="/images/psquare-mark-white.svg" width="4071.2" height="4071.2" filter={`url(#bevel-${id})`} />
-        </svg>
-        <div data-j="glass-layer" className={styles.glassSheen}>
-          <span data-j="sheen" className={styles.sheenBand} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/**
  * The years and their story: the five years (lit up to the current one, a
  * marker beside it on wide screens) and what happened that year.
  */
@@ -148,6 +111,60 @@ function Captions() {
  */
 export function JourneyIntro() {
   const root = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const glass = useRef<Glass | null>(null);
+  /** Where the glass reveal is (0 to 1); kept so a late-loading scene starts at the scroll's place. */
+  const reveal = useRef({ v: 0 });
+  const theme = useTheme();
+
+  // The glass mark, loaded after first paint and rebuilt when the theme changes.
+  useEffect(() => {
+    const el = root.current;
+    const cv = canvas.current;
+    if (!el || !cv) return;
+    let dead = false;
+    let g: Glass | null = null;
+    const markEl = el.querySelector<SVGImageElement>("[data-j=mark-glow]");
+    const fit = () => {
+      if (!g || !markEl) return;
+      const m = markEl.getBoundingClientRect();
+      const c = cv.getBoundingClientRect();
+      if (c.width) g.setFit(m.width / c.width);
+      g.resize();
+    };
+    (async () => {
+      try {
+        const { mountGlass, cssColor } = await import("./glass3d");
+        if (dead) return;
+        const cs = getComputedStyle(el);
+        const paper = theme === "light";
+        g = await mountGlass(cv, {
+          background: paper ? "/media/company/journey-light-light.webp" : "/media/company/journey-light-dark.webp",
+          mark: "/images/psquare-mark-glass.svg",
+          tint: cssColor(cs.getPropertyValue("--night-accent")),
+          shade: cssColor(cs.getPropertyValue("--night-muted")),
+          paper,
+        });
+        if (dead) return g.dispose();
+        glass.current = g;
+        fit();
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        g.setProgress(reduce ? 1 : reveal.current.v);
+        el.dataset.glass = "";
+      } catch {
+        // No WebGL: the flat mark finishes the drawing instead.
+      }
+    })();
+    const ro = new ResizeObserver(fit);
+    ro.observe(cv);
+    return () => {
+      dead = true;
+      ro.disconnect();
+      delete el.dataset.glass;
+      glass.current = null;
+      g?.dispose();
+    };
+  }, [theme]);
 
   useGSAP(
     () => {
@@ -229,21 +246,17 @@ export function JourneyIntro() {
           .fromTo(q("[data-j=mark-glow]"), { opacity: 0, scale: 0.97, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35 }, Y4 + 0.53)
           .to(segs, { opacity: 0.35, duration: 0.3 }, Y4 + 0.6);
 
-        // Then the mark turns to glass: it arrives tilted, settles flat, and a sheen crosses it once.
-        // The flat mark melts into a soft blur and is gone before the glass is
-        // strongly there, so the two never stand sharp over each other.
-        tl.to(segs, { opacity: 0, duration: 0.25 }, GLASS_AT)
-          .to(q("[data-j=mark-soft]"), { opacity: 0.7, duration: 0.18 }, GLASS_AT)
-          .to(q("[data-j=mark-glow]"), { opacity: 0, duration: 0.22, ease: "power1.in" }, GLASS_AT)
-          .to(q("[data-j=mark-soft]"), { opacity: 0, duration: 0.3 }, GLASS_AT + 0.2)
-          .fromTo(all("[data-j=glass-layer]"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, GLASS_AT + 0.18)
+        // Then the lines give way to the glass mark (three.js, over the light): it
+        // fades in tilted and small, and turns to face you as the page scrolls.
+        const r = reveal.current;
+        tl.to(segs, { opacity: 0, duration: 0.35 }, GLASS_AT + 0.05)
+          .fromTo(q("[data-j=glass]"), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, GLASS_AT)
           .fromTo(
-            q("[data-j=glass]"),
-            { rotateY: -20, rotateX: 9, scale: 0.94, transformPerspective: 1400 },
-            { rotateY: 0, rotateX: 0, scale: 1, duration: 0.8, ease: "power2.out" },
-            GLASS_AT + 0.18,
-          )
-          .fromTo(q("[data-j=sheen]"), { xPercent: -110 }, { xPercent: 110, duration: 0.75, ease: "power1.inOut" }, GLASS_AT + 0.8);
+            r,
+            { v: 0 },
+            { v: 1, duration: GLASS_LEN, ease: "none", onUpdate: () => glass.current?.setProgress(r.v) },
+            GLASS_AT,
+          );
         tl.to({}, { duration: Math.max(0.3, END - tl.duration()) });
       });
       return () => mm.revert();
@@ -251,8 +264,8 @@ export function JourneyIntro() {
     { scope: root },
   );
 
-  // The mark that lands: white on night, the brand plum on paper.
-  const markSrc = useTheme() === "light" ? "/images/psquare-mark.svg" : "/images/psquare-mark-white.svg";
+  // The mark that lands (only without WebGL): white on night, the brand plum on paper.
+  const markSrc = theme === "light" ? "/images/psquare-mark.svg" : "/images/psquare-mark-white.svg";
   const size = 520;
   const k = size / 4071;
   const ox = 300 - 2048 * k;
@@ -296,10 +309,8 @@ export function JourneyIntro() {
           </div>
           <div className={styles.visual}>
             <Light />
-            <div className={styles.markBox}>
-              {drawing}
-              <GlassMark />
-            </div>
+            <div className={styles.markBox}>{drawing}</div>
+            <canvas ref={canvas} aria-hidden="true" data-j="glass" className={styles.glassCanvas} />
           </div>
         </div>
       </div>
