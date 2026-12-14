@@ -261,9 +261,9 @@
 }
 
 /*
- * The glass mark (three.js): a canvas laid exactly over the light, which it
- * redraws (baked) behind the glass, so only the glass appears as it fades in.
- * Until WebGL is ready, and without it, the flat mark finishes the drawing.
+ * The glass mark (three.js): a transparent canvas over the light, where the
+ * glass grows behind each line as it draws. Until WebGL is ready, and without
+ * it, the flat mark finishes the drawing.
  */
 .glassCanvas {
   position: absolute;
@@ -273,9 +273,6 @@
   width: min(150%, 92svh);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
-  opacity: 0;
   pointer-events: none;
 }
 .section:not([data-glass]) .glassCanvas {

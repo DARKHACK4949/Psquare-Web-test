@@ -115,6 +115,8 @@ export function JourneyIntro() {
   const glass = useRef<Glass | null>(null);
   /** Where the glass reveal is (0 to 1); kept so a late-loading scene starts at the scroll's place. */
   const reveal = useRef({ v: 0 });
+  /** How far each line of the mark has drawn (0 to 1): the glass grows behind them. */
+  const drawn = useRef<number[]>(MARK.map(() => 0));
   const theme = useTheme();
 
   // The glass mark, loaded after first paint and rebuilt when the theme changes.
@@ -139,16 +141,17 @@ export function JourneyIntro() {
         const cs = getComputedStyle(el);
         const paper = theme === "light";
         g = await mountGlass(cv, {
-          background: paper ? "/media/company/journey-light-light.webp" : "/media/company/journey-light-dark.webp",
+          light: paper ? "/media/company/journey-light-light.webp" : "/media/company/journey-light-dark.webp",
           mark: "/images/psquare-mark-glass.svg",
+          segments: MARK,
           tint: cssColor(cs.getPropertyValue("--night-accent")),
-          shade: cssColor(cs.getPropertyValue("--night-muted")),
           paper,
         });
         if (dead) return g.dispose();
         glass.current = g;
         fit();
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        g.setDrawn(reduce ? MARK.map(() => 1) : drawn.current);
         g.setProgress(reduce ? 1 : reveal.current.v);
         el.dataset.glass = "";
       } catch {
@@ -217,7 +220,21 @@ export function JourneyIntro() {
         const o = { x: Number(g.dataset.ox), y: Number(g.dataset.oy) };
         const segs = all("[data-j=seg]");
         MARK.forEach((s, i) => {
-          tl.fromTo(segs[i], { scaleX: 0 }, { scaleX: 1, duration: s.len, transformOrigin: "0% 50%" }, s.at);
+          tl.fromTo(
+            segs[i],
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              duration: s.len,
+              transformOrigin: "0% 50%",
+              // The glass grows behind the line as it draws.
+              onUpdate() {
+                drawn.current[i] = this.progress();
+                glass.current?.setDrawn(drawn.current);
+              },
+            },
+            s.at,
+          );
           if (!s.dot) return;
           const d = dots[s.dot];
           const t = { v: 0 };
@@ -244,14 +261,12 @@ export function JourneyIntro() {
           .fromTo(q("[data-j=mark-soft]"), { opacity: 0 }, { opacity: 0.9, duration: 0.18 }, Y4 + 0.45)
           .to(q("[data-j=mark-soft]"), { opacity: 0, duration: 0.3 }, Y4 + 0.63)
           .fromTo(q("[data-j=mark-glow]"), { opacity: 0, scale: 0.97, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35 }, Y4 + 0.53)
-          .to(segs, { opacity: 0.35, duration: 0.3 }, Y4 + 0.6);
+          .to(segs, { opacity: 0.6, duration: 0.3 }, Y4 + 0.6);
 
-        // Then the lines give way to the glass mark (three.js, over the light): it
-        // fades in tilted and small, and turns to face you as the page scrolls.
+        // The glass has grown behind every line; the lines that built it leave,
+        // so only the finished glass mark stands, and one highlight crosses it.
         const r = reveal.current;
-        // The lines stay above the glass and fade once it has formed behind them.
-        tl.fromTo(q("[data-j=glass]"), { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.out" }, GLASS_AT)
-          .to(segs, { opacity: 0, duration: 0.4, ease: "power1.out" }, GLASS_AT + 0.4)
+        tl.to(segs, { opacity: 0, duration: 0.45, ease: "power1.out" }, GLASS_AT + 0.1)
           .fromTo(
             r,
             { v: 0 },

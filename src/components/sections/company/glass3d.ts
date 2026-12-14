@@ -4,35 +4,40 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 /**
- * The PSQUARE mark as a real piece of glass (three.js): the mark's own shapes
- * extruded with a rounded bevel, in a physical glass material (transmission,
- * index of refraction, a little dispersion at the edges, a clear coat) lit by
- * a studio environment.
+ * The PSQUARE mark in coloured, frosted glass (three.js), built by the
+ * Journey: the mark's outline is one extruded, bevelled shape, and each part
+ * of it only exists where the Journey's lines have already drawn, so the glass
+ * grows behind each year's bright point until the logo stands whole.
  *
- * Behind it is the Journey's brand light, baked from the page at its final
- * state, drawn full frame. The canvas sits exactly over that light, so when it
- * fades in only the glass appears, and the glass refracts the very light the
- * visitor was looking at.
+ * The glass: a translucent body in the brand light's two colours (blue-violet
+ * above, violet below), a soft frost, a bright rim where the surface turns
+ * away, a clear coat for highlights and a faint iridescent film. The canvas is
+ * transparent, so the page's own light (which grows year by year) shows
+ * through it.
  *
- * Nothing renders on its own: the page sets the reveal (0 to 1) as it scrolls
- * and the mark's place in the frame on resize, and each change draws one frame.
+ * Nothing renders on its own: the page reports how far each line has drawn,
+ * the closing highlight's progress and the mark's place in the frame, and each
+ * change draws one frame.
  */
 
+export type Segment = { a: { x: number; y: number }; b: { x: number; y: number } };
+
 export type GlassOpts = {
-  /** The baked light behind the mark (square, the canvas's own box). */
-  background: string;
-  /** The mark's outline, as the logo's SVG. */
+  /** The Journey's light, baked: its two stream colours are read from it. */
+  light: string;
+  /** The mark's outline (one fused shape), as SVG. */
   mark: string;
-  /** The glass's body colour, seen where it is thickest. */
+  /** The lines that build the mark, in the logo's own units. */
+  segments: Segment[];
+  /** The brand's deep accent (used on paper, where the glass needs more body). */
   tint: string;
-  /** What the glass mirrors on paper (a mid grey), so its edges read; unused at night. */
-  shade: string;
-  /** Daylight: darker studio reflections so the glass reads on paper. */
   paper: boolean;
 };
 
 export type Glass = {
-  /** The reveal: tilted and small at 0, flat and whole at 1. */
+  /** How far each line has drawn, 0 to 1, in the order of `segments`. */
+  setDrawn: (drawn: number[]) => void;
+  /** The closing highlight, 0 to 1. */
   setProgress: (p: number) => void;
   /** The mark's width as a share of the canvas's width. */
   setFit: (share: number) => void;
@@ -41,8 +46,11 @@ export type Glass = {
 };
 
 const UNITS = 4071.2; // the logo's own viewBox
-const DEPTH = 130;
-const BEVEL = 30;
+const DEPTH = 150;
+const BEVEL = 46;
+/** How far glass reaches from a drawn line, in logo units (bars are ~250 wide, plus their round ends). */
+const REACH = 200;
+const MAX_SEGS = 16;
 
 async function markGeometry(src: string) {
   const text = await (await fetch(src)).text();
@@ -73,7 +81,7 @@ async function markGeometry(src: string) {
   g.boundingBox!.getCenter(c);
   g.translate(-c.x, -c.y, -c.z);
   g.computeVertexNormals();
-  return g;
+  return { geometry: g, centre: c };
 }
 
 /** Any CSS colour (oklch included) as a hex three.js can read, via one painted pixel. */
@@ -87,72 +95,6 @@ export function cssColor(value: string) {
   return `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 }
 
-/**
- * The brand light's two colours, read from the baked image itself: the
- * brightest pixel in its upper right (the blue-violet stream) and in its
- * lower left (the violet one).
- */
-function streamColours(img: HTMLImageElement | ImageBitmap) {
-  const n = 64;
-  const c = document.createElement("canvas");
-  c.width = c.height = n;
-  const x = c.getContext("2d")!;
-  x.drawImage(img as CanvasImageSource, 0, 0, n, n);
-  const d = x.getImageData(0, 0, n, n).data;
-  const best = (x0: number, y0: number, x1: number, y1: number) => {
-    let top = -1;
-    let col = new THREE.Color();
-    for (let y = y0; y < y1; y++)
-      for (let xx = x0; xx < x1; xx++) {
-        const i = (y * n + xx) * 4;
-        const [r, g, b] = [d[i], d[i + 1], d[i + 2]];
-        // The most coloured pixel: the stream's core, not the ground.
-        const chroma = Math.max(r, g, b) - Math.min(r, g, b);
-        if (chroma > top) {
-          top = chroma;
-          col = new THREE.Color(r / 255, g / 255, b / 255).convertSRGBToLinear();
-        }
-      }
-    return col;
-  };
-  return { upper: best(n / 2, 0, n, n / 2), lower: best(0, n / 2, n / 2, n) };
-}
-
-/**
- * The studio the glass mirrors: the neutral room (soft white key light) with
- * two long panels in the brand light's colours, upper right and lower left,
- * so the glass catches the same violet and blue it stands in.
- */
-function studio(upper: THREE.Color, lower: THREE.Color) {
-  const room = new RoomEnvironment();
-  const panel = (c: THREE.Color, k: number, pos: [number, number, number], rot: number) => {
-    const m = new THREE.MeshBasicMaterial({ color: c.clone().multiplyScalar(k) });
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(9, 3), m);
-    p.position.set(...pos);
-    p.rotation.set(0, 0, rot);
-    p.lookAt(0, 0, 0);
-    room.add(p);
-  };
-  panel(upper, 14, [5, 6, 4], 0.6);
-  panel(lower, 14, [-6, -5, 4], 0.6);
-  panel(upper, 6, [0, 0, -7], 0);
-  return room;
-}
-
-function loadTexture(src: string) {
-  return new Promise<THREE.Texture>((res, rej) =>
-    new THREE.TextureLoader().load(
-      src,
-      (t) => {
-        t.colorSpace = THREE.SRGBColorSpace;
-        res(t);
-      },
-      undefined,
-      rej,
-    ),
-  );
-}
-
 function loadImage(src: string) {
   return new Promise<HTMLImageElement>((res, rej) => {
     const im = new Image();
@@ -162,167 +104,174 @@ function loadImage(src: string) {
   });
 }
 
-const css = (c: THREE.Color, a: number) => {
-  const s = c.clone().convertLinearToSRGB();
-  return `rgba(${Math.round(s.r * 255)}, ${Math.round(s.g * 255)}, ${Math.round(s.b * 255)}, ${a})`;
-};
+/**
+ * The brand light's two colours, read from the baked light itself: the most
+ * coloured pixel in its upper right (the blue-violet stream) and in its lower
+ * left (the violet one).
+ */
+function streamColours(img: HTMLImageElement) {
+  const n = 64;
+  const c = document.createElement("canvas");
+  c.width = c.height = n;
+  const x = c.getContext("2d")!;
+  x.drawImage(img, 0, 0, n, n);
+  const d = x.getImageData(0, 0, n, n).data;
+  const best = (x0: number, y0: number, x1: number, y1: number) => {
+    let top = -1;
+    let col = new THREE.Color();
+    for (let y = y0; y < y1; y++)
+      for (let xx = x0; xx < x1; xx++) {
+        const i = (y * n + xx) * 4;
+        const [r, g, b] = [d[i], d[i + 1], d[i + 2]];
+        const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+        if (chroma > top) {
+          top = chroma;
+          col = new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
+        }
+      }
+    return col;
+  };
+  return { upper: best(n / 2, 0, n, n / 2), lower: best(0, n / 2, n / 2, n) };
+}
 
 /**
- * What the glass stands in front of: the baked light, with the brand light
- * gathered behind the mark (a soft halo, and a glow in the mark's own shape,
- * blue-violet above to violet below), so the frosted glass is lit from
- * within. It appears with the glass.
+ * The studio the glass mirrors: the neutral room (soft white key light) with
+ * long panels in the brand light's colours, so its edges catch violet and blue.
  */
-function compose(
-  out: HTMLCanvasElement,
-  bake: HTMLImageElement,
-  silhouette: HTMLImageElement,
-  fit: number,
-  upper: THREE.Color,
-  lower: THREE.Color,
-  paper: boolean,
-  shade: string,
-) {
-  const n = out.width;
-  const x = out.getContext("2d")!;
-  x.globalCompositeOperation = "source-over";
-  x.filter = "none";
-  x.drawImage(bake, 0, 0, n, n);
-  const w = n * fit;
-  const o = (n - w) / 2;
-  const blend = paper ? "multiply" : "screen";
-
-  // The halo.
-  const halo = x.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, w * 0.75);
-  halo.addColorStop(0, css(upper.clone().lerp(lower, 0.5), paper ? 0.3 : 0.42));
-  halo.addColorStop(1, css(lower, 0));
-  x.globalCompositeOperation = blend;
-  x.fillStyle = halo;
-  x.fillRect(0, 0, n, n);
-
-  // The glow in the mark's shape: the silhouette, filled with the two colours, blurred.
-  const g = document.createElement("canvas");
-  g.width = g.height = n;
-  const gx = g.getContext("2d")!;
-  gx.drawImage(silhouette, o, o, w, w);
-  gx.globalCompositeOperation = "source-in";
-  const grad = gx.createLinearGradient(o + w, o, o, o + w);
-  grad.addColorStop(0, css(upper, 1));
-  grad.addColorStop(1, css(lower, 1));
-  gx.fillStyle = grad;
-  gx.fillRect(0, 0, n, n);
-  // On paper, the glass floats just above the page: a soft shadow below and to the right.
-  if (paper) {
-    const sh = document.createElement("canvas");
-    sh.width = sh.height = n;
-    const sx = sh.getContext("2d")!;
-    sx.drawImage(silhouette, o + w * 0.02, o + w * 0.035, w, w);
-    sx.globalCompositeOperation = "source-in";
-    sx.fillStyle = shade;
-    sx.fillRect(0, 0, n, n);
-    x.globalCompositeOperation = "multiply";
-    x.globalAlpha = 0.32;
-    x.filter = `blur(${Math.round(w * 0.025)}px)`;
-    x.drawImage(sh, 0, 0);
-    x.globalAlpha = 1;
-    x.filter = "none";
-    x.globalCompositeOperation = blend;
-  }
-
-  // Wide and soft only: a little light behind the glass, never a fill inside it.
-  x.globalAlpha = paper ? 0.25 : 0.4;
-  x.filter = `blur(${Math.round(w * 0.06)}px)`;
-  x.drawImage(g, 0, 0);
-  x.globalAlpha = 1;
-  x.filter = "none";
-  x.globalCompositeOperation = "source-over";
+function studio(upper: THREE.Color, lower: THREE.Color) {
+  const room = new RoomEnvironment();
+  const panel = (c: THREE.Color, k: number, pos: [number, number, number]) => {
+    const p = new THREE.Mesh(
+      new THREE.PlaneGeometry(9, 3),
+      new THREE.MeshBasicMaterial({ color: c.clone().multiplyScalar(k) }),
+    );
+    p.position.set(...pos);
+    p.lookAt(0, 0, 0);
+    room.add(p);
+  };
+  panel(upper, 10, [5, 6, 4]);
+  panel(lower, 10, [-6, -5, 4]);
+  return room;
 }
 
 export async function mountGlass(canvas: HTMLCanvasElement, o: GlassOpts): Promise<Glass> {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, premultipliedAlpha: true });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
+  renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
-  const [bg, geometry, silhouette] = await Promise.all([
-    loadTexture(o.background),
-    markGeometry(o.mark),
-    loadImage(o.mark),
-  ]);
-  const ground = document.createElement("canvas");
-  ground.width = ground.height = 1280;
-  const groundTex = new THREE.CanvasTexture(ground);
-  groundTex.colorSpace = THREE.SRGBColorSpace;
-  scene.background = groundTex;
+  const [{ geometry, centre }, lightImg] = await Promise.all([markGeometry(o.mark), loadImage(o.light)]);
 
-  const { upper, lower } = streamColours(bg.image as HTMLImageElement);
+  const { upper, lower } = streamColours(lightImg);
   const pmrem = new THREE.PMREMGenerator(renderer);
   const room = studio(upper, lower);
   const env = pmrem.fromScene(room, 0.04).texture;
   scene.environment = env;
-  scene.environmentIntensity = o.paper ? 0.9 : 1.6;
+  scene.environmentIntensity = o.paper ? 0.8 : 1.8;
 
-  // Clear glass: smooth transmission with real thickness, so the light behind
-  // it visibly bends; a glossy clear coat for crisp highlights, a thin
-  // iridescent film and a little dispersion at the edges.
+  // The glass's two colours: the light's, lifted toward white at night (lit
+  // glass), pulled toward the deep accent on paper (so it has body on white).
+  const deep = new THREE.Color(o.tint);
+  const white = new THREE.Color(1, 1, 1);
+  const top = o.paper ? upper.clone().lerp(deep, 0.2) : upper.clone().lerp(white, 0.08);
+  const bottom = o.paper ? lower.clone().lerp(deep, 0.3) : lower.clone();
+  const rim = o.paper ? deep.clone().lerp(white, 0.1) : upper.clone().lerp(white, 0.6);
+
   const material = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
     metalness: 0,
-    roughness: o.paper ? 0.08 : 0.04,
-    transmission: 1,
-    thickness: 0.22,
-    ior: 1.5,
-    dispersion: 0.8,
+    roughness: 0.22,
+    transparent: true,
+    opacity: o.paper ? 0.5 : 0.36,
     clearcoat: 1,
-    clearcoatRoughness: 0.02,
+    clearcoatRoughness: 0.06,
     specularIntensity: 1,
-    attenuationColor: new THREE.Color(o.tint).lerp(new THREE.Color(1, 1, 1), o.paper ? 0.6 : 0.2),
-    attenuationDistance: o.paper ? 0.9 : 0.7,
-    iridescence: 0.3,
+    iridescence: 0.45,
     iridescenceIOR: 1.3,
-    iridescenceThicknessRange: [200, 400],
+    iridescenceThicknessRange: [200, 420],
+    side: THREE.FrontSide,
+    depthWrite: true,
   });
-  if (o.paper) {
-    // On paper, mirror a darker studio so the edges and faces read as glass, not as nothing.
-    material.specularColor = new THREE.Color(o.shade);
-  }
 
-  /*
-   * The reveal: the glass forms along a diagonal, from the upper right (where
-   * the light comes from) to the lower left. Ahead of the front there is no
-   * glass; at the front a narrow band of the brand light glows, so the light
-   * reads as turning into glass. uSpan is the mark's half-diagonal in world units.
-   */
-  const reveal = {
-    uWipe: { value: 1 },
-    uSpan: { value: 1 },
-    uFront: { value: upper.clone().lerp(lower, 0.35).multiplyScalar(o.paper ? 1.2 : 2.6) },
+  const segA = Array.from({ length: MAX_SEGS }, () => new THREE.Vector2());
+  const segB = Array.from({ length: MAX_SEGS }, () => new THREE.Vector2());
+  o.segments.slice(0, MAX_SEGS).forEach((s, i) => {
+    segA[i].set(s.a.x, s.a.y);
+    segB[i].set(s.a.x, s.a.y);
+  });
+  const u = {
+    uSegA: { value: segA },
+    uSegB: { value: segB },
+    uCount: { value: Math.min(o.segments.length, MAX_SEGS) },
+    uCentre: { value: new THREE.Vector2(centre.x, centre.y) },
+    uTop: { value: top },
+    uBottom: { value: bottom },
+    uRim: { value: rim },
+    uRimK: { value: o.paper ? 0.7 : 1.7 },
+    uCoreK: { value: o.paper ? 0.12 : 0.85 },
   };
+
   material.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, reveal);
+    Object.assign(sh.uniforms, u);
     sh.vertexShader = sh.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec2 vRevealXY;")
+      .replace("#include <common>", "#include <common>\nvarying vec2 vMark;\nuniform vec2 uCentre;")
       .replace(
         "#include <begin_vertex>",
-        "#include <begin_vertex>\nvRevealXY = (modelMatrix * vec4(transformed, 1.0)).xy;",
+        // Back to the logo's own units (y down), where the lines are defined.
+        `#include <begin_vertex>
+        vMark = vec2((position.x + uCentre.x) * ${UNITS.toFixed(1)}, -(position.y + uCentre.y) * ${UNITS.toFixed(1)});`,
       );
     sh.fragmentShader = sh.fragmentShader
       .replace(
         "#include <common>",
-        "#include <common>\nvarying vec2 vRevealXY;\nuniform float uWipe;\nuniform float uSpan;\nuniform vec3 uFront;",
+        `#include <common>
+        varying vec2 vMark;
+        uniform vec2 uSegA[${MAX_SEGS}];
+        uniform vec2 uSegB[${MAX_SEGS}];
+        uniform int uCount;
+        uniform vec3 uTop;
+        uniform vec3 uBottom;
+        uniform vec3 uRim;
+        uniform float uRimK;
+        uniform float uCoreK;
+        float segDist(vec2 p, vec2 a, vec2 b) {
+          vec2 ab = b - a;
+          float l = dot(ab, ab);
+          float t = l > 0.0 ? clamp(dot(p - a, ab) / l, 0.0, 1.0) : 0.0;
+          return length(p - (a + ab * t));
+        }`,
       )
       .replace(
         "#include <clipping_planes_fragment>",
+        // Glass only where a line has already drawn: the nearest drawn line decides.
         `#include <clipping_planes_fragment>
-        float rA = dot(vRevealXY, vec2(0.7071, 0.7071));
-        float rEdge = mix(uSpan * 1.08, -uSpan * 1.08, uWipe);
-        if (rA < rEdge) discard;`,
+        float dMin = 1e5;
+        for (int i = 0; i < ${MAX_SEGS}; i++) {
+          if (i >= uCount) break;
+          if (distance(uSegA[i], uSegB[i]) < 1.0) continue;
+          dMin = min(dMin, segDist(vMark, uSegA[i], uSegB[i]));
+        }
+        float grown = 1.0 - smoothstep(${(REACH * 0.7).toFixed(1)}, ${REACH.toFixed(1)}, dMin);
+        if (grown < 0.01) discard;`,
+      )
+      .replace(
+        "#include <color_fragment>",
+        // The body: blue-violet above to violet below, across the mark's diagonal.
+        `#include <color_fragment>
+        float gT = clamp((vMark.x - vMark.y) / ${(UNITS * 1.3).toFixed(1)} + 0.5, 0.0, 1.0);
+        diffuseColor.rgb *= mix(uBottom, uTop, gT);
+        diffuseColor.a *= grown;`,
       )
       .replace(
         "#include <emissivemap_fragment>",
+        // The rim: where the surface turns away, the glass lights up at its edge.
         `#include <emissivemap_fragment>
-        float rBand = 1.0 - smoothstep(0.0, uSpan * 0.16, rA - rEdge);
-        totalEmissiveRadiance += uFront * rBand * (1.0 - smoothstep(0.85, 1.0, uWipe));`,
+        float fres = pow(1.0 - clamp(abs(dot(normalize(vNormal), normalize(vViewPosition))), 0.0, 1.0), 2.4);
+        totalEmissiveRadiance += uRim * fres * uRimK * grown;
+        // Light carried inside the glass: brightest along each bar's centre line.
+        float core = pow(1.0 - clamp(dMin / ${REACH.toFixed(1)}, 0.0, 1.0), 1.6);
+        totalEmissiveRadiance += mix(uBottom, uTop, gT) * core * uCoreK * grown;`,
       );
   };
 
@@ -335,23 +284,16 @@ export async function mountGlass(canvas: HTMLCanvasElement, o: GlassOpts): Promi
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
   camera.position.set(0, 0, 1 / Math.tan(THREE.MathUtils.degToRad(14)));
 
-  let progress = 1;
-  let fit = 0;
+  let progress = 0;
+  let fit = 0.5;
   let raf = 0;
 
   const draw = () => {
     raf = 0;
-    // The first two thirds of the reveal form the glass; the last third sends
-    // one highlight across it before it rests.
-    const wipe = Math.min(1, progress / 0.68);
-    const glint = Math.min(1, Math.max(0, (progress - 0.5) / 0.5));
-    const ease = (t: number) => 1 - Math.pow(1 - t, 3);
-    reveal.uWipe.value = ease(wipe);
-    const s = 2 * fit * (0.985 + 0.015 * ease(wipe));
-    group.scale.setScalar(s);
-    // The mark spans about two thirds of its box; its half-diagonal in world units.
-    reveal.uSpan.value = s * 0.48;
-    scene.environmentRotation.set(0.12, -1.1 + 1.7 * ease(glint), 0);
+    const e = 1 - Math.pow(1 - progress, 3);
+    group.scale.setScalar(2 * fit);
+    // One highlight crosses the finished glass, then it rests.
+    scene.environmentRotation.set(0.12, -0.9 + 1.5 * e, 0);
     renderer.render(scene, camera);
   };
   const request = () => {
@@ -370,15 +312,18 @@ export async function mountGlass(canvas: HTMLCanvasElement, o: GlassOpts): Promi
   resize();
 
   return {
+    setDrawn(drawn) {
+      o.segments.slice(0, MAX_SEGS).forEach((s, i) => {
+        const t = Math.min(1, Math.max(0, drawn[i] ?? 0));
+        segB[i].set(s.a.x + (s.b.x - s.a.x) * t, s.a.y + (s.b.y - s.a.y) * t);
+      });
+      request();
+    },
     setProgress(p) {
       progress = Math.min(1, Math.max(0, p));
       request();
     },
     setFit(share) {
-      if (Math.abs(share - fit) > 0.002) {
-        compose(ground, bg.image as HTMLImageElement, silhouette, share, upper, lower, o.paper, o.shade);
-        groundTex.needsUpdate = true;
-      }
       fit = share;
       request();
     },
@@ -387,8 +332,6 @@ export async function mountGlass(canvas: HTMLCanvasElement, o: GlassOpts): Promi
       cancelAnimationFrame(raf);
       geometry.dispose();
       material.dispose();
-      bg.dispose();
-      groundTex.dispose();
       env.dispose();
       room.dispose();
       pmrem.dispose();
