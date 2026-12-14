@@ -31,6 +31,8 @@ export function IndustryRow({
   const base = routesFor(region).industries;
   const row = useRef<HTMLUListElement>(null);
   const drag = useRef({ on: false, x: 0, left: 0, moved: false });
+  /** The last few pointer positions, for the speed a drag is let go at. */
+  const trail = useRef<{ x: number; t: number }[]>([]);
   // Whether the row can move back or forward (each button dims at its end).
   const [ends, setEnds] = useState({ start: true, end: false });
   const measure = useCallback(() => {
@@ -55,24 +57,65 @@ export function IndustryRow({
     });
   };
 
+  /** Where each card starts, so a released drag can settle on one. */
+  const stops = () => {
+    const r = row.current!;
+    const pad = parseFloat(getComputedStyle(r).scrollPaddingLeft) || 0;
+    const max = r.scrollWidth - r.clientWidth;
+    return [...r.querySelectorAll<HTMLElement>("li")].map((li) =>
+      Math.min(max, Math.max(0, li.offsetLeft - pad)),
+    );
+  };
   const down = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || !row.current) return;
     drag.current = { on: true, x: e.clientX, left: row.current.scrollLeft, moved: false };
+    trail.current = [{ x: e.clientX, t: e.timeStamp }];
   };
   const move = (e: React.PointerEvent) => {
     const d = drag.current;
-    if (!d.on || !row.current) return;
+    const r = row.current;
+    if (!d.on || !r) return;
     const dx = e.clientX - d.x;
     // Take hold only once it is really a drag, so a plain click still opens a card.
     if (!d.moved && Math.abs(dx) > 4) {
       d.moved = true;
-      row.current.setPointerCapture(e.pointerId);
+      r.setPointerCapture(e.pointerId);
+      // Snapping off while held, or it fights the hand on every frame.
+      r.style.scrollSnapType = "none";
+      r.style.scrollBehavior = "auto";
     }
     if (!d.moved) return;
-    row.current.scrollLeft = d.left - dx;
+    r.scrollLeft = d.left - dx;
+    trail.current.push({ x: e.clientX, t: e.timeStamp });
+    if (trail.current.length > 6) trail.current.shift();
   };
-  const up = () => {
-    drag.current.on = false;
+  const up = (e: React.PointerEvent) => {
+    const d = drag.current;
+    const r = row.current;
+    d.on = false;
+    if (!d.moved || !r) return;
+    // Carry the hand's speed on: project where the throw would come to rest
+    // (Apple's deceleration curve), then settle on the card nearest it.
+    const tr = trail.current;
+    const a = tr[0];
+    const dt = Math.max(1, e.timeStamp - a.t);
+    const v = dt > 120 ? 0 : ((e.clientX - a.x) / dt) * 1000; // px/s
+    const rate = 0.998;
+    const rest = r.scrollLeft - ((v / 1000) * rate) / (1 - rate);
+    const s = stops();
+    const to = s.reduce((b, x) => (Math.abs(x - rest) < Math.abs(b - rest) ? x : b), s[0] ?? 0);
+    const done = () => {
+      r.style.scrollSnapType = "";
+      r.style.scrollBehavior = "";
+    };
+    if (prefersReducedMotion()) {
+      r.scrollLeft = to;
+      done();
+      return;
+    }
+    r.scrollTo({ left: to, behavior: "smooth" });
+    r.addEventListener("scrollend", done, { once: true });
+    window.setTimeout(done, 900);
   };
 
   return (
@@ -125,6 +168,9 @@ export function IndustryRow({
           }
         }}
         aria-label="Industries"
+        // Sideways swipes belong to the row (native, with the trackpad's own
+        // momentum); the page's smooth scroll keeps only the vertical ones.
+        data-lenis-prevent-horizontal=""
       >
         {industries.items.map((it) => (
           <li key={it.name} className={styles.card} data-reveal="">
