@@ -141,7 +141,8 @@ export function JourneyIntro() {
         const cs = getComputedStyle(el);
         const paper = theme === "light";
         g = await mountGlass(cv, {
-          light: paper ? "/media/company/journey-light-light.webp" : "/media/company/journey-light-dark.webp",
+          // The glass's colours come from the night light's saturated streams, in both themes.
+          light: "/media/company/journey-light-dark.webp",
           mark: "/images/psquare-mark-glass.svg",
           segments: MARK,
           tint: cssColor(cs.getPropertyValue("--night-accent")),

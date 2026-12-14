@@ -23,13 +23,13 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 export type Segment = { a: { x: number; y: number }; b: { x: number; y: number } };
 
 export type GlassOpts = {
-  /** The Journey's light, baked: its two stream colours are read from it. */
+  /** The Journey's light, baked (the night one, whose streams are the saturated brand violets): its two colours are read from it. */
   light: string;
   /** The mark's outline (one fused shape), as SVG. */
   mark: string;
   /** The lines that build the mark, in the logo's own units. */
   segments: Segment[];
-  /** The brand's deep accent (used on paper, where the glass needs more body). */
+  /** The brand's deep accent (a touch of it deepens the violet on paper). */
   tint: string;
   paper: boolean;
 };
@@ -168,22 +168,25 @@ export async function mountGlass(canvas: HTMLCanvasElement, o: GlassOpts): Promi
   const room = studio(upper, lower);
   const env = pmrem.fromScene(room, 0.04).texture;
   scene.environment = env;
-  scene.environmentIntensity = o.paper ? 0.8 : 1.8;
+  scene.environmentIntensity = o.paper ? 0.55 : 1.8;
 
   // The glass's two colours: the light's, lifted toward white at night (lit
   // glass), pulled toward the deep accent on paper (so it has body on white).
   const deep = new THREE.Color(o.tint);
   const white = new THREE.Color(1, 1, 1);
-  const top = o.paper ? upper.clone().lerp(deep, 0.2) : upper.clone().lerp(white, 0.08);
-  const bottom = o.paper ? lower.clone().lerp(deep, 0.3) : lower.clone();
-  const rim = o.paper ? deep.clone().lerp(white, 0.1) : upper.clone().lerp(white, 0.6);
+  // On paper the glass is the light's own saturated violets (jewel-toned, not
+  // greyed toward the deep accent), so it holds at least 3:1 against the page
+  // (WCAG non-text contrast) and still reads as clear, lit glass.
+  const top = o.paper ? upper.clone().lerp(white, 0.1) : upper.clone().lerp(white, 0.08);
+  const bottom = o.paper ? lower.clone().lerp(deep, 0.12) : lower.clone();
+  const rim = o.paper ? upper.clone().lerp(white, 0.55) : upper.clone().lerp(white, 0.6);
 
   const material = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
     metalness: 0,
-    roughness: 0.22,
+    roughness: o.paper ? 0.14 : 0.22,
     transparent: true,
-    opacity: o.paper ? 0.5 : 0.36,
+    opacity: o.paper ? 0.78 : 0.36,
     clearcoat: 1,
     clearcoatRoughness: 0.06,
     specularIntensity: 1,
@@ -208,8 +211,8 @@ export async function mountGlass(canvas: HTMLCanvasElement, o: GlassOpts): Promi
     uTop: { value: top },
     uBottom: { value: bottom },
     uRim: { value: rim },
-    uRimK: { value: o.paper ? 0.7 : 1.7 },
-    uCoreK: { value: o.paper ? 0.12 : 0.85 },
+    uRimK: { value: o.paper ? 0.6 : 1.7 },
+    uCoreK: { value: o.paper ? 0.4 : 0.85 },
   };
 
   material.onBeforeCompile = (sh) => {
