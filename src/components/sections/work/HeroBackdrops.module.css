@@ -60,6 +60,12 @@
   will-change: transform, opacity;
   /* The render's black is never perfectly flat: its edges fade out so no box shows. */
   mask-image: radial-gradient(closest-side at 64% 50%, #000 62%, transparent 100%);
+  /*
+   * The studio's black becomes the page's night: only the light shows. The
+   * blend sits here, not on the image: the mask isolates its contents, so a
+   * blend inside it never reaches the page and the black would show as a box.
+   */
+  mix-blend-mode: lighten;
 }
 .shot img {
   width: 100%;
@@ -68,8 +74,6 @@
   object-fit: cover;
   object-position: 80% 40%;
   display: block;
-  /* The studio's black becomes the page's night: only the light shows. */
-  mix-blend-mode: lighten;
 }
 .grain {
   position: absolute;
@@ -107,9 +111,11 @@
  * and turned half way round the colour wheel the studio turns to paper and the
  * light to lavender; multiplied, only the sculpture shows.
  */
+:global(:root[data-theme="light"]) .shot {
+  mix-blend-mode: multiply;
+}
 :global(:root[data-theme="light"]) .shot img {
   filter: var(--glow-film);
-  mix-blend-mode: multiply;
 }
 :global(:root[data-theme="light"]) .grain {
   opacity: 0.05;
