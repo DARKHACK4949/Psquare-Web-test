@@ -17,7 +17,7 @@ export function industriesMetadata(region: Region): Metadata {
     "PSQUARE COMPANY",
     `PSQUARE COMPANY${regions[region].titleSuffix}`,
   );
-  const { description } = industriesMeta;
+  const description = industriesMeta.description[region];
   const alt = alternates(region, PATH);
   return {
     title: { absolute: title },

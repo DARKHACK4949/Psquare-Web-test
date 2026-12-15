@@ -158,8 +158,8 @@ export const whatWeDo = {
   industries: {
     statement: ["Built around how each industry", "actually runs."],
     /**
-     * The same industries as the Industries page, each with its photograph and
-     * the anchor of its chapter there. `plate` shows while the photo loads.
+     * The industries of the Industries page, each with its photograph and the
+     * anchor of its chapter there; each edition shows the ones its page has. `plate` shows while the photo loads.
      */
     items: [
       {
@@ -210,6 +210,13 @@ export const whatWeDo = {
         plate: "var(--night-surface)",
         image: "/media/industries/scene-gym.webp",
         anchor: "gym",
+      },
+      {
+        name: "Custom software",
+        line: "Built around how your business runs.",
+        plate: "var(--night-surface)",
+        image: "/media/industries/scene-custom-software.webp",
+        anchor: "custom-software",
       },
     ] as { name: string; line: string; plate: string; image?: string; anchor: string }[],
   },

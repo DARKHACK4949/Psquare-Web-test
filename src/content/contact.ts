@@ -64,7 +64,7 @@ export const regionIndustries = {
     "Gym & lifestyle",
     "Something else",
   ],
-  ca: ["Field service management", "Architecture", "Realtors & real estate", "Something else"],
+  ca: ["Elevator services", "Architecture", "Custom software", "Something else"],
 } as const;
 /** Every industry either edition offers (what the form accepts). */
 export const contactIndustries = [

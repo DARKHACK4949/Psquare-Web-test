@@ -12,7 +12,7 @@ const OG = {
   ca: {
     alt: "PSQUARE COMPANY North America: software built around the way your business works",
     lines: ["Software built around", "the way your business", "works."],
-    footer: "Field service · Architecture · Real estate · North America",
+    footer: "Elevator services · Architecture · Custom software · North America",
   },
 } satisfies Record<Region, { alt: string; lines: string[]; footer: string }>;
 

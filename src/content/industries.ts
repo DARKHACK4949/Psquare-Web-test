@@ -26,8 +26,11 @@ const img = (name: string, alt: string) => ({ src: `/media/industries/scene-${na
 
 export const industriesMeta = {
   title: "Industries | PSQUARE COMPANY",
-  description:
-    "Software built around how each industry actually runs: elevator services, construction, architecture, interiors, automobile, housing, gyms and more.",
+  description: {
+    global:
+      "Software built around how each industry actually runs: elevator services, construction, architecture, interiors, automobile, housing, gyms and more.",
+    ca: "Software built around how each industry actually runs: elevator services, architecture and custom software for North America.",
+  } satisfies Record<Region, string>,
 };
 
 export function industriesContent(region: Region) {
@@ -52,41 +55,33 @@ export function industriesContent(region: Region) {
     project: p("arcgrow"),
   };
 
+  /* Elevator services: Sline Sales and Sline Services, in both editions. */
+  const elevator: IndustryChapter = {
+    id: "elevator",
+    image: img(
+      "elevator",
+      "Steel elevator doors half open in a dark lobby, light spilling from the car",
+    ),
+    name: "Elevator services",
+    line: "From the breakdown call to the signed service report.",
+    problem: ["The call comes in.", "Then the chasing starts."],
+    steps: [
+      ["Request", "Log the issue once"],
+      ["Dispatch", "Send the nearest technician, with context"],
+      ["Resolve", "Record the work on site"],
+      ["Review", "Keep a traceable service history"],
+    ],
+    project: p("slineServices"),
+  };
+
+  /* North America: only the industries its projects were built for (Sline
+     Sales and Sline Services for elevators, ArcGrow for architecture), and
+     custom software for everything else. */
   const chapters: IndustryChapter[] =
     region === "ca"
       ? [
-          {
-            id: "field-service",
-            image: img(
-              "field-service",
-              "A service van at night with its rear doors open on shelves of tools and parts",
-            ),
-            name: "Field service management",
-            line: "Service calls, technicians and history.",
-            problem: ["The call comes in.", "Then the chasing starts."],
-            steps: [
-              ["Request", "Log the job once"],
-              ["Dispatch", "Send the right technician, with context"],
-              ["Resolve", "Record the work on site"],
-              ["Review", "Keep a traceable service history"],
-            ],
-            project: p("slineServices"),
-          },
+          elevator,
           architecture,
-          {
-            id: "real-estate",
-            image: img("real-estate", "A modern family house at dusk, its windows lit"),
-            name: "Realtors & real estate",
-            line: "Leads, listings and deals in one view.",
-            problem: ["Every lead, listing and deal.", "One shared view."],
-            steps: [
-              ["Capture", "Leads from every channel in one place"],
-              ["Match", "Clients paired with the right properties"],
-              ["Close", "Offers, documents and deadlines tracked"],
-              ["Follow up", "Relationships that last past the sale"],
-            ],
-            project: p("homie"),
-          },
           {
             id: "custom-software",
             image: img(
@@ -102,27 +97,10 @@ export function industriesContent(region: Region) {
               ["Build", "Shipped in focused releases"],
               ["Evolve", "Improved as you grow"],
             ],
-            project: p("ceppl"),
           },
         ]
       : [
-          {
-            id: "elevator",
-            image: img(
-              "elevator",
-              "Steel elevator doors half open in a dark lobby, light spilling from the car",
-            ),
-            name: "Elevator services",
-            line: "From the breakdown call to the signed service report.",
-            problem: ["The call comes in.", "Then the chasing starts."],
-            steps: [
-              ["Request", "Log the issue once"],
-              ["Dispatch", "Send the nearest technician, with context"],
-              ["Resolve", "Record the work on site"],
-              ["Review", "Keep a traceable service history"],
-            ],
-            project: p("slineServices"),
-          },
+          elevator,
           {
             id: "construction",
             image: img(

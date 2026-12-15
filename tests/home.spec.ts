@@ -218,7 +218,7 @@ test("device wall scrolls at the page's pace on the dark page", async ({ page })
 
 for (const [base, first] of [
   ["", "Elevator services"],
-  ["/na", "Field service management"],
+  ["/na", "Elevator services"],
 ] as const) {
   test(`${base || "global"} industries page lists every industry with its workflow`, async ({
     page,

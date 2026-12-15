@@ -131,19 +131,14 @@ function industryItems(region: Region, routes: Routes): MegaItem[] {
   if (region === "ca")
     return [
       {
-        label: "Field service management",
+        label: "Elevator services",
         desc: "Service calls, technicians and history",
-        href: `${i}#field-service`,
+        href: `${i}#elevator`,
       },
       {
         label: "Architecture",
         desc: "Projects, clients and design coordination",
         href: `${i}#architecture`,
-      },
-      {
-        label: "Realtors & real estate",
-        desc: "Leads, listings and deals in one view",
-        href: `${i}#real-estate`,
       },
       {
         label: "Custom software",
