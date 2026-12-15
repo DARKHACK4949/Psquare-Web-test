@@ -336,6 +336,29 @@ main:focus {
     z-index: 0;
   }
 }
+/*
+ * Phones and short screens: the footer is taller than the screen, so it cannot
+ * wait whole underneath. The page keeps the same rounded foot, the footer
+ * tucks just under it (seen in the corners), and its contents rise out from
+ * behind as it scrolls in (FooterReveal).
+ */
+@media (max-width: 899px), (max-height: 639px) {
+  #psq-page > main {
+    position: relative;
+    z-index: 1;
+    background: var(--night);
+    border-radius: 0 0 calc(var(--r-card) * 1.5) calc(var(--r-card) * 1.5);
+    overflow: clip;
+    clip-path: inset(0 0 -1px 0 round 0 0 calc(var(--r-card) * 1.5) calc(var(--r-card) * 1.5));
+    box-shadow: 0 1px 0 var(--night-line);
+  }
+  #psq-page > footer {
+    position: relative;
+    z-index: 0;
+    margin-top: calc(var(--r-card) * -1.5);
+    padding-top: calc(var(--r-card) * 1.5);
+  }
+}
 
 /*
  * Light theme: the daylight wash. Every hero and close drawn with the violet

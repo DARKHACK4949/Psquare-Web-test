@@ -9,8 +9,8 @@ import { gsap, useGSAP, FULL } from "@/lib/motion";
  * comes up to meet you. While the page's last screen slides off it, the
  * footer's contents rise from a little lower and smaller and out of a
  * shade, arriving full size just as the page has gone. Scrubbed to the
- * scroll, transform and opacity only. Wide screens with room for the footer
- * only; elsewhere it simply follows the page.
+ * scroll, transform and opacity only. Where the footer is taller than the
+ * screen (phones), it follows the page and only its contents rise.
  */
 export function FooterReveal({ className, children }: { className?: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -55,6 +55,21 @@ export function FooterReveal({ className, children }: { className?: string; chil
         });
         tl.fromTo(el, { y: 90, scale: 0.94, transformOrigin: "50% 100%" }, { y: 0, scale: 1, duration: 1 }, 0);
         if (shade) tl.fromTo(shade, { opacity: 1 }, { opacity: 0, duration: 0.9 }, 0);
+      });
+      // Phones and short screens: the footer is taller than the screen, so it
+      // follows the page; its contents still rise out from behind the page's
+      // rounded foot as it scrolls in.
+      mm.add(`${FULL} and ((max-width: 899px) or (max-height: 639px))`, () => {
+        const el = root.current!;
+        const footer = el.closest("footer");
+        const shade = footer?.querySelector<HTMLElement>("[data-f=shade]");
+        if (!footer) return;
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: { trigger: footer, start: "top bottom", end: "top 30%", scrub: true },
+        });
+        tl.fromTo(el, { y: 70, scale: 0.94, transformOrigin: "50% 0%" }, { y: 0, scale: 1, duration: 1 }, 0);
+        if (shade) tl.fromTo(shade, { opacity: 0.9 }, { opacity: 0, duration: 0.8 }, 0);
       });
       return () => mm.revert();
     },
