@@ -1,11 +1,46 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import type { WallContent } from "@/content/home";
+import { useRef, type CSSProperties } from "react";
+import type { WallContent, WallTile } from "@/content/home";
 import { LoopVideo } from "@/components/sections/about/LoopVideo";
 import { useTheme } from "@/components/ui/ThemeToggle";
 import { gsap, ScrollTrigger, useGSAP, FULL } from "@/lib/motion";
 import styles from "./DeviceWall.module.css";
+
+/** Height over width of each tile shape (the CSS aspect ratios, inverted). */
+const TALL: Record<WallTile["ratio"], number> = {
+  portrait: 1080 / 608,
+  "43": 3 / 4,
+  "45": 5 / 4,
+  "916": 16 / 9,
+};
+/** Column widths and top offsets, as in the CSS (.col1 to .col3). */
+const COL = [
+  { w: "var(--cw)", top: "7vh" },
+  { w: "var(--cw2)", top: "0px" },
+  { w: "var(--cw)", top: "13vh" },
+];
+/** Tiles each screen shape shows per column (the CSS hides the rest); 0 is all of them. */
+const SHOWN = [0, 6, 5, 4, 3, 2];
+
+/**
+ * Where each column ends for every number of tiles a screen shape shows,
+ * as --cXeN custom properties, so the CSS can cut the bento at its shortest
+ * column without measuring anything.
+ */
+function columnEnds(tiles: WallTile[][]): CSSProperties {
+  const out: Record<string, string> = {};
+  tiles.forEach((col, c) => {
+    const { w, top } = COL[c] ?? COL[1];
+    for (const n of SHOWN) {
+      const shown = col.slice(0, n || col.length);
+      const tall = shown.reduce((sum, t) => sum + TALL[t.ratio], 0);
+      out[`--c${c + 1}e${n}`] =
+        `calc(${top} + ${w} * ${tall.toFixed(5)} + ${Math.max(shown.length - 1, 0)} * var(--g))`;
+    }
+  });
+  return out as CSSProperties;
+}
 
 const RATIO = {
   portrait: styles.rPortrait,
@@ -60,27 +95,9 @@ export function DeviceWall({
   const words = wall.title.split(" ");
   const accentFrom = words.length - wall.accent;
 
-  useEffect(() => {
-    const bento = root.current?.querySelector<HTMLElement>("[data-w=bento]");
-    if (!studio || !bento) return;
-    const cols = Array.from(bento.querySelectorAll<HTMLElement>("[data-w=col]"));
-    let last = "";
-    const fit = () => {
-      bento.style.height = "";
-      const ends = cols.map((c) => c.offsetTop + c.offsetHeight).filter((h) => h > 0);
-      const h = ends.length ? `${Math.min(...ends)}px` : "";
-      bento.style.height = h;
-      // The wall's scroll triggers were measured at its full height: re-measure.
-      if (h !== last) {
-        last = h;
-        ScrollTrigger.refresh();
-      }
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    cols.forEach((c) => ro.observe(c));
-    return () => ro.disconnect();
-  }, [studio]);
+  // Studio wall: the bento ends at its shortest column, worked out in CSS
+  // from the tiles' fixed shapes so the height is right from the first paint.
+  const cut = studio ? columnEnds(wall.tiles) : undefined;
 
   useGSAP(
     () => {
@@ -259,7 +276,7 @@ export function DeviceWall({
           </div>
         </div>
 
-        <div data-w="bento" aria-hidden="true" className={styles.bento}>
+        <div data-w="bento" aria-hidden="true" className={styles.bento} style={cut}>
           {wall.tiles.map((col, c) => (
             <div key={c} data-w="col" className={`${styles.col} ${styles[`col${c + 1}`]}`}>
               {col.map((tile, i) => (

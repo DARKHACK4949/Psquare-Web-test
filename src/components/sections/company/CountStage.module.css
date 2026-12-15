@@ -78,6 +78,16 @@
   letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
 }
+/* The counter and an unseen copy of its final figure share one cell, so the suffix never moves. */
+.num {
+  display: inline-grid;
+}
+.num > * {
+  grid-area: 1 / 1;
+}
+.ghost {
+  visibility: hidden;
+}
 .suffix {
   color: var(--night-accent);
 }

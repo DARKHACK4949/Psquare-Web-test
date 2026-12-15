@@ -6,6 +6,7 @@ import { team } from "@/content/about";
 import { companyPreview } from "@/content/company-preview";
 import { gsap, useGSAP, FULL, prefersReducedMotion } from "@/lib/motion";
 import { BlurWords, resolveWords } from "./BlurText";
+import { useNear } from "@/lib/useNear";
 import styles from "./Founders.module.css";
 
 /**
@@ -77,6 +78,8 @@ export function Founders() {
     setPlaying(false);
   };
 
+  // The poster waits until the film is a screen away.
+  const near = useNear(root);
   return (
     <section
       ref={root}
@@ -91,7 +94,7 @@ export function Founders() {
           <video
             ref={video}
             className={styles.video}
-            poster={f.video.poster}
+            poster={near ? f.video.poster : undefined}
             muted
             loop
             playsInline

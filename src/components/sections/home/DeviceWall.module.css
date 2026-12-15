@@ -325,8 +325,53 @@
  * own grey at the tile's exact shape, so the card shows it as is (no vignette,
  * no blend), and the bento is cut at its shortest column (see DeviceWall.tsx).
  */
+/*
+ * The studio bento ends at its shortest column, so all three run into the exit
+ * together. Each column's end for every tile count comes from the markup
+ * (--cXeN, see DeviceWall); the screen shape picks the count, matching the
+ * tiles it shows above.
+ */
 .studio .bento {
+  --e1: var(--c1e0);
+  --e2: var(--c2e0);
+  --e3: var(--c3e0);
+  height: min(var(--e1), var(--e2), var(--e3));
   overflow: clip;
+}
+@media (min-aspect-ratio: 3/4) {
+  .studio .bento {
+    --e1: var(--c1e6);
+    --e2: var(--c2e6);
+    --e3: var(--c3e6);
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  .studio .bento {
+    --e1: var(--c1e5);
+    --e2: var(--c2e5);
+    --e3: var(--c3e5);
+  }
+}
+@media (min-aspect-ratio: 13/10) {
+  .studio .bento {
+    --e1: var(--c1e4);
+    --e2: var(--c2e4);
+    --e3: var(--c3e4);
+  }
+}
+@media (min-aspect-ratio: 3/2) {
+  .studio .bento {
+    --e1: var(--c1e3);
+    --e2: var(--c2e3);
+    --e3: var(--c3e3);
+  }
+}
+@media (min-aspect-ratio: 11/5) {
+  .studio .bento {
+    --e1: var(--c1e2);
+    --e2: var(--c2e2);
+    --e3: var(--c3e2);
+  }
 }
 /* A wider pause after the section before (the showreel), so the wall arrives as its own chapter. */
 .studio.darkIn {

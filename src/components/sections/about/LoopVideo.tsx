@@ -3,6 +3,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, type CSSProperties } from "react";
 import type { VideoSrc } from "@/content/about";
 import { prefersReducedMotion } from "@/lib/motion";
+import { useNear } from "@/lib/useNear";
 
 const PHONE = "(max-width: 639px)";
 
@@ -10,8 +11,8 @@ const PHONE = "(max-width: 639px)";
 type Src = VideoSrc & { phone?: { webm: string; mp4: string } };
 
 /**
- * Muted, looping background video: loads lazily, plays only while on screen
- * and stays on its poster under reduced motion.
+ * Muted, looping background video: loads lazily (its poster too), plays only
+ * while on screen and stays on its poster under reduced motion.
  */
 export const LoopVideo = forwardRef<
   HTMLVideoElement,
@@ -27,6 +28,8 @@ export const LoopVideo = forwardRef<
 >(function LoopVideo({ src, className, style, label, eager, phoneQuery = PHONE }, ref) {
   const el = useRef<HTMLVideoElement>(null);
   useImperativeHandle(ref, () => el.current!);
+  // The poster is fetched only as the film nears the screen (at once when eager).
+  const near = useNear(el, "100% 0px", eager);
 
   useEffect(() => {
     const v = el.current;
@@ -51,7 +54,7 @@ export const LoopVideo = forwardRef<
       loop
       playsInline
       preload={eager ? "auto" : "none"}
-      poster={src.poster}
+      poster={near ? src.poster : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
       className={className}

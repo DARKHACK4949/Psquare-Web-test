@@ -28,10 +28,13 @@ import { Glyph as Icon } from "@/components/ui/Glyph";
 export function CapabilityBento({
   what,
   region = "global",
+  projects,
   index,
 }: {
   what: typeof whatWeDo;
   region?: Region;
+  /** The projects this edition has a page for: a credit links only to one of these. */
+  projects: string[];
   /** In-section navigation between the capabilities, named by this label. */
   index?: string;
 }) {
@@ -186,12 +189,17 @@ export function CapabilityBento({
                 <div data-b="panel" className={styles.dark}>
                   <span aria-hidden="true" className={styles.check} />
                   <p>{c.text}</p>
-                  {c.media ? (
+                  {c.media && projects.includes(c.media.anchor) ? (
                     <Link href={`${work}/${c.media.anchor}`} className={styles.credit}>
                       <span className={styles.creditLabel}>{what.onScreen}</span>
                       {c.media.product}
                       <Icon />
                     </Link>
+                  ) : c.media ? (
+                    <span className={styles.credit}>
+                      <span className={styles.creditLabel}>{what.onScreen}</span>
+                      {c.media.product}
+                    </span>
                   ) : null}
                 </div>
               </div>

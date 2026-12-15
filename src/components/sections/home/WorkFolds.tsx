@@ -8,10 +8,13 @@ import type { HomeContent } from "@/content/home";
 import { gsap, ScrollTrigger, useGSAP, FULL } from "@/lib/motion";
 import { AppLink as Link } from "@/components/ui/AppLink";
 import { SectionIndex } from "@/components/ui/SectionIndex";
+import { useNear } from "@/lib/useNear";
 import styles from "./WorkFolds.module.css";
 
 /** Wide screens with motion: each project fills the screen behind its copy. */
 const IMMERSIVE = "(prefers-reduced-motion: no-preference)";
+/** Phones and narrow tablets play the upright cut of each film. */
+const PHONE_FILM = "(max-width: 899px)";
 
 /** A word as a sharp copy over a pre-blurred one; the reveal crossfades them (opacity only). */
 function BlurWords({ text }: { text: string }) {
@@ -66,6 +69,8 @@ export function WorkFolds({
   index?: string;
 }) {
   const root = useRef<HTMLDivElement>(null);
+  // The films' posters wait until the work is a screen away.
+  const near = useNear(root);
   // Theme preview, light: the intro line turns to paper and ink; the project
   // films (their fixed layers and the scenes over them) keep the night.
   const day = useTheme() === "light";
@@ -295,9 +300,15 @@ export function WorkFolds({
                   loop
                   playsInline
                   preload="none"
-                  poster={it.video.poster}
+                  poster={near ? it.video.poster : undefined}
                   className={styles.film}
                 >
+                  {it.video.phone && (
+                    <>
+                      <source src={it.video.phone.webm} type="video/webm" media={PHONE_FILM} />
+                      <source src={it.video.phone.mp4} type="video/mp4" media={PHONE_FILM} />
+                    </>
+                  )}
                   <source src={it.video.webm} type="video/webm" />
                   <source src={it.video.mp4} type="video/mp4" />
                 </video>

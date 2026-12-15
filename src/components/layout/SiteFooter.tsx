@@ -60,6 +60,9 @@ export function SiteFooter({
   const invite = homeContent(region).nextStep;
   return (
     <footer
+      // Held under the page from the first paint (FooterReveal lets go where it
+      // does not fit), so the hold never shifts the layout after load.
+      data-fits=""
       data-nav-dark={tone === "night" ? "" : undefined}
       className={tone === "night" ? `${styles.footer} ${styles.night}` : styles.footer}
     >

@@ -71,6 +71,7 @@ const projects = {
       webm: "/media/work-tathasthu-v3.webm",
       mp4: "/media/work-tathasthu-v3.mp4",
       poster: "/media/work-tathasthu-v3-poster.jpg",
+      phone: { webm: "/media/work-tathasthu-v3-m.webm", mp4: "/media/work-tathasthu-v3-m.mp4" },
     },
   },
   sline: {
@@ -86,6 +87,7 @@ const projects = {
       webm: "/media/work-sline-sales-v3.webm",
       mp4: "/media/work-sline-sales-v3.mp4",
       poster: "/media/work-sline-sales-v3-poster.jpg",
+      phone: { webm: "/media/work-sline-sales-v3-m.webm", mp4: "/media/work-sline-sales-v3-m.mp4" },
     },
   },
   arcgrow: {
@@ -101,6 +103,7 @@ const projects = {
       webm: "/media/work-arcgrow-v3.webm",
       mp4: "/media/work-arcgrow-v3.mp4",
       poster: "/media/work-arcgrow-v3-poster.jpg",
+      phone: { webm: "/media/work-arcgrow-v3-m.webm", mp4: "/media/work-arcgrow-v3-m.mp4" },
     },
   },
   suryacon: {
@@ -116,6 +119,7 @@ const projects = {
       webm: "/media/work-suryacon-v3.webm",
       mp4: "/media/work-suryacon-v3.mp4",
       poster: "/media/work-suryacon-v3-poster.jpg",
+      phone: { webm: "/media/work-suryacon-v3-m.webm", mp4: "/media/work-suryacon-v3-m.mp4" },
     },
   },
   slineServices: {
@@ -131,6 +135,7 @@ const projects = {
       webm: "/media/work-sline-services-v3.webm",
       mp4: "/media/work-sline-services-v3.mp4",
       poster: "/media/work-sline-services-v3-poster.jpg",
+      phone: { webm: "/media/work-sline-services-v3-m.webm", mp4: "/media/work-sline-services-v3-m.mp4" },
     },
   },
   fitx: {
@@ -146,6 +151,7 @@ const projects = {
       webm: "/media/work-fitx-v2.webm",
       mp4: "/media/work-fitx-v2.mp4",
       poster: "/media/work-fitx-v2-poster.jpg",
+      phone: { webm: "/media/work-fitx-v2-m.webm", mp4: "/media/work-fitx-v2-m.mp4" },
     },
   },
   homie: {
@@ -161,6 +167,7 @@ const projects = {
       webm: "/media/work-homie-v2.webm",
       mp4: "/media/work-homie-v2.mp4",
       poster: "/media/work-homie-v2-poster.jpg",
+      phone: { webm: "/media/work-homie-v2-m.webm", mp4: "/media/work-homie-v2-m.mp4" },
     },
   },
   ceppl: {
@@ -176,6 +183,7 @@ const projects = {
       webm: "/media/work-ceppl-v2.webm",
       mp4: "/media/work-ceppl-v2.mp4",
       poster: "/media/work-ceppl-v2-poster.jpg",
+      phone: { webm: "/media/work-ceppl-v2-m.webm", mp4: "/media/work-ceppl-v2-m.mp4" },
     },
   },
 } satisfies Record<string, Project>;

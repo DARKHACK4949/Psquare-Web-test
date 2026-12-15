@@ -72,7 +72,11 @@ export function CountStage() {
               <span aria-hidden="true" data-c="rule" className={styles.rule} />
               <p data-c="fade" className={styles.figure} aria-label={`${s.value}${s.suffix}`}>
                 <span aria-hidden="true">
-                  <span data-c="n">{s.value}</span>
+                  {/* The final figure, unseen, holds the width while the count runs. */}
+                  <span className={styles.num}>
+                    <span className={styles.ghost}>{s.value}</span>
+                    <span data-c="n">{s.value}</span>
+                  </span>
                   <span className={styles.suffix}>{s.suffix}</span>
                 </span>
               </p>

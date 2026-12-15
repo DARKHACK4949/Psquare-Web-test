@@ -105,6 +105,7 @@ export function LandingPreview({
           <CapabilityBento
             what={whatWeDo}
             region={region}
+            projects={c.allWork.map((w) => w.key)}
             index={sectionNav ? sectionIndex.capabilities : undefined}
           />
           <ScrollStatement text={c.trusted.title} label="06 Trusted by">

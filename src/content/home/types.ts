@@ -7,7 +7,12 @@ export type WorkItem = {
   href: string;
   bg: string;
   ratio: string;
-  video: { webm: string; mp4: string; poster: string };
+  /**
+   * The product film. `phone` is an upright 720x1080 cut of the same film,
+   * cropped where phones already frame it, so a phone never downloads the
+   * full 1080p landscape film to show a slice of it.
+   */
+  video: { webm: string; mp4: string; poster: string; phone?: { webm: string; mp4: string } };
 };
 
 export type Link = { label: string; href: string };

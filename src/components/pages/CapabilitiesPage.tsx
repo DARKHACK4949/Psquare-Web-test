@@ -47,7 +47,11 @@ export function CapabilitiesPage({ region }: { region: Region }) {
           label="01 Capabilities hero"
         />
         <ScrollStatement text={whatWeDo.statement} label="02 Statement" />
-        <CapabilityBento what={whatWeDo} region={region} />
+        <CapabilityBento
+          what={whatWeDo}
+          region={region}
+          projects={c.allWork.map((w) => w.key)}
+        />
         <ProcessSteps process={capabilitiesProcess} />
         <IndustryRow industries={whatWeDo.industries} region={region} />
         <ScrollStatement text={c.trusted.title} label="06 Trusted by">

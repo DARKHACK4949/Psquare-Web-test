@@ -59,7 +59,7 @@ async function markGeometry(src: string) {
   const data = new SVGLoader().parse(text);
   const parts: THREE.BufferGeometry[] = [];
   for (const path of data.paths) {
-    for (const shape of SVGLoader.createShapes(path)) {
+    for (const shape of path.toShapes()) {
       parts.push(
         new THREE.ExtrudeGeometry(shape, {
           depth: DEPTH,

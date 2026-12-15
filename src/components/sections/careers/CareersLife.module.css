@@ -18,7 +18,8 @@
   position: sticky;
   top: 0;
   align-self: start;
-  height: 100svh;
+  /* The tallest screen (browser bar hidden), so the light never stops short of the foot. */
+  height: 100lvh;
   overflow: hidden;
 }
 .shade {
