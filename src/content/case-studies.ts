@@ -41,7 +41,16 @@ export type CaseStudy = {
    * The product where it is used: photographs of the places it works, each
    * with the real screen on its device, held full screen in turn.
    */
-  scenes?: { src: string; alt: string; place: string; line: string }[];
+  scenes?: {
+    src: string;
+    alt: string;
+    place: string;
+    line: string;
+    /** Where the device sits across the photograph (0 to 1, left and right
+     * edges). A phone held upright sees only a slice of the photograph, so
+     * its camera pans across this span. */
+    focus?: [number, number];
+  }[];
   /**
    * The product's films, one for each app, played only when the visitor asks:
    * until then the page shows a frame of each and loads none of them. A film
@@ -154,18 +163,21 @@ export const caseStudies: Record<string, CaseStudy> = {
     scenes: [
       {
         src: "/images/work/tathasthu/scene-home.webp",
+        focus: [0.14, 0.52],
         alt: "A laptop showing the Tathasthu home screen on a coffee table in a living room halfway through a renovation",
         place: "At home",
         line: "A room described in plain words, before the first wall is painted.",
       },
       {
         src: "/images/work/tathasthu/scene-studio.webp",
+        focus: [0.23, 0.53],
         alt: "A wide monitor in an interior design studio showing three Tathasthu bedroom designs, beside fabric and wood samples",
         place: "In the studio",
         line: "Three takes side by side, chosen with the samples on the table.",
       },
       {
         src: "/images/work/tathasthu/scene-room.webp",
+        focus: [0.23, 0.69],
         alt: "Hands holding a tablet showing a finished Tathasthu living room design, inside an empty room being redone",
         place: "In the room",
         line: "The chosen design, seen where it will be built.",
@@ -304,18 +316,21 @@ export const caseStudies: Record<string, CaseStudy> = {
     scenes: [
       {
         src: "/images/work/sline/scene-phone.webp",
+        focus: [0.55, 0.71],
         alt: "A salesperson holding a phone showing the Sline Sales home screen in a building lobby beside a row of elevators",
         place: "At the building",
         line: "The week's sales, passenger and freight, in the pocket.",
       },
       {
         src: "/images/work/sline/scene-models.webp",
+        focus: [0.22, 0.55],
         alt: "A laptop showing the Sline elevator catalogue on a meeting table between a salesperson and a client",
         place: "In the meeting",
         line: "Every model, its capacity and its price, in front of the client.",
       },
       {
         src: "/images/work/sline/scene-dashboard.webp",
+        focus: [0.17, 0.55],
         alt: "A monitor in the sales office showing the Sline Sales dashboard with revenue, shipments, project health and payments",
         place: "At the sales desk",
         line: "Revenue, shipments, installations and payments, on one screen.",
@@ -463,18 +478,21 @@ export const caseStudies: Record<string, CaseStudy> = {
     scenes: [
       {
         src: "/images/work/arcgrow/scene-site.webp",
+        focus: [0.48, 0.66],
         alt: "An architect holding a phone showing the ArcGrow task board on a concrete floor of a house under construction at dusk",
         place: "On site",
         line: "The next visit and the day's tasks, in the architect's hand.",
       },
       {
         src: "/images/work/arcgrow/scene-studio.webp",
+        focus: [0.13, 0.55],
         alt: "A monitor in an architecture studio showing an ArcGrow project gallery, beside a white scale model of a house",
         place: "In the studio",
         line: "Every project and its gallery, on one screen.",
       },
       {
         src: "/images/work/arcgrow/scene-review.webp",
+        focus: [0.11, 0.42],
         alt: "A laptop showing an ArcGrow project conversation on a table covered in printed floor plans during a client review",
         place: "In the review",
         line: "The client's comments and the revised drawings, in one thread.",
@@ -618,18 +636,21 @@ export const caseStudies: Record<string, CaseStudy> = {
     scenes: [
       {
         src: "/images/work/suryacon/scene-orders.webp",
+        focus: [0.42, 0.84],
         alt: "A site engineer holding a tablet showing a Suryacon order and every item in it, on a construction site at dusk",
         place: "On site",
         line: "Every order and what is in it, checked where the work happens.",
       },
       {
         src: "/images/work/suryacon/scene-vendors.webp",
+        focus: [0.15, 0.46],
         alt: "A laptop showing a Suryacon vendor record and its order history on a site office desk beside a hard hat",
         place: "In the site office",
         line: "Every vendor, its details and its orders, on the books.",
       },
       {
         src: "/images/work/suryacon/scene-dashboard.webp",
+        focus: [0.44, 0.82],
         alt: "A monitor at head office showing the Suryacon dashboard with inventory, budget, approvals, orders and quality issues",
         place: "At head office",
         line: "Every site, its stock, approvals and orders, on one screen.",
@@ -769,18 +790,21 @@ export const caseStudies: Record<string, CaseStudy> = {
     scenes: [
       {
         src: "/images/work/sline-services/scene-lobby.webp",
+        focus: [0.51, 0.68],
         alt: "A resident holding a phone showing the Sline SOS screen in front of closed elevator doors in a building lobby at night",
         place: "In the lobby",
         line: "A stopped lift, and help called with a press and hold.",
       },
       {
         src: "/images/work/sline-services/scene-van.webp",
+        focus: [0.57, 0.73],
         alt: "A phone in a dashboard mount in a service van at night showing Sline turn-by-turn directions to a lift",
         place: "On the way",
         line: "The technician, routed turn by turn to the right lift.",
       },
       {
         src: "/images/work/sline-services/scene-ops.webp",
+        focus: [0.15, 0.57],
         alt: "A monitor in an operations room at night showing the Sline live map of open service calls and technicians",
         place: "In operations",
         line: "Every open call and every technician, live on the map.",
@@ -933,18 +957,21 @@ export const caseStudies: Record<string, CaseStudy> = {
     scenes: [
       {
         src: "/images/work/fitx/scene-gym.webp",
+        focus: [0.53, 0.64],
         alt: "A man on a gym bench holding a phone showing the FitX home screen with today's stats and workout",
         place: "Between sets",
         line: "Today's stats and workout, checked between sets.",
       },
       {
         src: "/images/work/fitx/scene-floor.webp",
+        focus: [0.18, 0.34],
         alt: "A phone propped against a water bottle on a plyo box, showing a trainer's profile in FitX, a trainer coaching behind",
         place: "On the gym floor",
         line: "A trainer's profile, and a session booked in a tap.",
       },
       {
         src: "/images/work/fitx/scene-desk.webp",
+        focus: [0.4, 0.58],
         alt: "A hand at a gym counter holding a phone showing FitX membership plans, treadmills by the window behind",
         place: "At the front desk",
         line: "Memberships compared before signing up.",
@@ -1083,18 +1110,21 @@ export const caseStudies: Record<string, CaseStudy> = {
     scenes: [
       {
         src: "/images/work/homie/scene-home.webp",
+        focus: [0.53, 0.69],
         alt: "A man on a sofa holding a phone showing the Homie home screen with visitors waiting, apartment towers outside",
         place: "At home",
         line: "Visitors waiting at the gate, let in from the sofa.",
       },
       {
         src: "/images/work/homie/scene-gate.webp",
+        focus: [0.27, 0.43],
         alt: "A security guard at a society gate holding a phone showing the Homie visitor list, a delivery rider waiting",
         place: "At the gate",
         line: "The security desk sees who is expected, and why.",
       },
       {
         src: "/images/work/homie/scene-lobby.webp",
+        focus: [0.4, 0.6],
         alt: "A hand in a society lobby holding a phone showing Homie's marketplace, an office chair by the lift",
         place: "In the lobby",
         line: "A neighbour's listing, a chat, and the chair changes flats.",
@@ -1231,18 +1261,21 @@ export const caseStudies: Record<string, CaseStudy> = {
     scenes: [
       {
         src: "/images/work/ceppl/scene-office.webp",
+        focus: [0.17, 0.53],
         alt: "A monitor in a plant's production office showing the PPC Lite dashboard, machines on the shop floor behind the glass",
         place: "In the production office",
         line: "Every assembly's target and shortage, on one screen.",
       },
       {
         src: "/images/work/ceppl/scene-floor.webp",
+        focus: [0.35, 0.65],
         alt: "A laptop on a workbench beside a brake assembly line showing an assembly in PPC Lite, calipers in a crate beside it",
         place: "On the line",
         line: "Planned against actual, beside the line.",
       },
       {
         src: "/images/work/ceppl/scene-room.webp",
+        focus: [0.2, 0.55],
         alt: "A wall display in a head office meeting room showing the plants in PPC Lite",
         place: "At head office",
         line: "Every plant, who runs it and what it makes.",

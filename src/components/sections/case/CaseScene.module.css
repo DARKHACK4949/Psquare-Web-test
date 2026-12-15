@@ -28,6 +28,10 @@
   overflow: hidden;
   border-radius: var(--r-media);
 }
+.pan {
+  position: absolute;
+  inset: 0;
+}
 .pic {
   object-fit: cover;
 }
@@ -126,5 +130,68 @@
     line-height: 1.05;
     letter-spacing: var(--ls-h2);
     max-width: 20ch;
+  }
+}
+
+/* Phones with motion: the run held full screen like the wide layout. The
+   photograph keeps its own shape at the screen's full height, so it is wider
+   than the screen, and the camera pans across it (CaseScene). lvh keeps the
+   held layer still when the browser's bars slide away. */
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .scene {
+    height: calc(var(--n) * 100lvh + 30lvh);
+    padding: 0;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100lvh;
+    max-width: none;
+    display: block;
+    overflow: hidden;
+  }
+  .shot {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .shot:not(:first-child) {
+    opacity: 0;
+  }
+  .frame {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+  .pan {
+    right: auto;
+    width: calc(100lvh * 16 / 9);
+    will-change: transform;
+  }
+  .frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        to top,
+        color-mix(in srgb, var(--night) 88%, transparent) 0%,
+        color-mix(in srgb, var(--night) 40%, transparent) 30%,
+        transparent 52%
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--night) 55%, transparent) 0%,
+        transparent 16%
+      );
+  }
+  .cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0 var(--gutter) calc(clamp(32px, 8vw, 56px) + 100lvh - 100svh);
+    opacity: 0;
   }
 }

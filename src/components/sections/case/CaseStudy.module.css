@@ -345,6 +345,10 @@
 .fStill {
   margin-bottom: 10px;
 }
+/* Holds a feature's screen and words together; only phones give it a box. */
+.fHold {
+  display: contents;
+}
 /* A screen in this section: flat, hairline edged, no ring. */
 .fPinned {
   position: relative;
@@ -583,6 +587,50 @@
   }
   .fStill {
     display: none;
+  }
+}
+
+/* Phones with motion: a feature with pins is held on screen, its screen over
+   its words, for as long as the camera takes to visit each pin (CaseFeatures).
+   The whole screen shows first; each pin arrives with the camera. */
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .fItem[data-notes] {
+    display: block;
+    min-height: calc(100svh + (var(--k) + 1.5) * 55svh);
+  }
+  .fItem[data-notes] .fHold {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  .fItem[data-notes] .fStill {
+    margin-bottom: 14px;
+  }
+  /* A tall phone screen is held by its height so its words still fit. */
+  .fItem[data-notes] .fPinned[data-kind="phone"],
+  .fItem[data-notes] .fPinned[data-kind="device"] {
+    width: min(100%, calc(42svh * var(--ar, 0.46)));
+  }
+  .fItem[data-notes] .fPinned[data-kind="device"] {
+    overflow: clip;
+  }
+  .fItem[data-notes] .fPinDot {
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease);
+  }
+  .fItem[data-notes] .fPin[data-on] .fPinDot {
+    opacity: 1;
+    transform: none;
+  }
+  .fNotes:has(li[data-on]) li:not([data-on]) {
+    opacity: 0.4;
   }
 }
 
