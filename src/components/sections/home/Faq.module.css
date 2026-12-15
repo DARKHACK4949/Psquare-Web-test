@@ -47,7 +47,6 @@
   flex: 1 1 560px;
   display: flex;
   flex-direction: column;
-  border-bottom: 1px solid var(--line);
 }
 .item {
   position: relative;
@@ -212,7 +211,6 @@
 .night .note a:hover {
   border-bottom-color: var(--night-accent);
 }
-.night .list,
 .night .item {
   border-color: var(--night-line);
 }

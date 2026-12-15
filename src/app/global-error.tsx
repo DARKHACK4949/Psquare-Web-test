@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useState } from "react";
 import { THEME_KEY } from "@/lib/theme";
+import { fontVars } from "@/lib/fonts";
 import "@/app/globals.css";
 import styles from "./global-error.module.css";
 
@@ -10,9 +11,10 @@ const KEY = "psq-recovered";
 /**
  * The last safety net. Almost every error that reaches it on a site like this
  * is a page opened from an older deploy asking for code the new one no longer
- * serves, which a fresh load fixes. So it reloads the page once, quietly,
+ * serves, which a fresh load fixes. So it reloads the page, quietly,
  * showing nothing but the page's own ground in the meantime (no message
- * flashes); only if the same page fails again within a minute does it show
+ * flashes), and tries again twice more over a few seconds while a deploy
+ * settles; only if the same page still fails within a minute does it show
  * this screen, in the site's theme, with a way to try again or go home.
  */
 export default function GlobalError({ error }: { error: unknown }) {
@@ -31,11 +33,19 @@ export default function GlobalError({ error }: { error: unknown }) {
       const last = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as {
         p: string;
         t: number;
+        n: number;
       } | null;
-      if (!last || last.p !== here || Date.now() - last.t > 60_000) {
-        sessionStorage.setItem(KEY, JSON.stringify({ p: here, t: Date.now() }));
-        location.reload();
-        return;
+      const fresh = !last || last.p !== here || Date.now() - last.t > 60_000;
+      const tries = fresh ? 0 : (last.n ?? 1);
+      // A deploy can take a few seconds to switch over: up to three quiet
+      // reloads, each a little later, before the screen is shown.
+      if (tries < 3) {
+        sessionStorage.setItem(
+          KEY,
+          JSON.stringify({ p: here, t: fresh ? Date.now() : last.t, n: tries + 1 }),
+        );
+        const wait = setTimeout(() => location.reload(), [0, 1500, 4000][tries]);
+        return () => clearTimeout(wait);
       }
     } catch {
       // Storage blocked: show the screen rather than risk a reload loop.
@@ -46,7 +56,7 @@ export default function GlobalError({ error }: { error: unknown }) {
   }, [error]);
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={fontVars} suppressHydrationWarning>
       <body className={styles.body}>
         <title>Something went wrong | PSQUARE COMPANY</title>
         <main className={styles.main} hidden={!shown}>

@@ -384,7 +384,12 @@
   backdrop-filter: blur(6px);
 }
 
-/* Mobile menu: a deep plum panel that slides down from the top. */
+/*
+ * Mobile menu: the page's own night (paper in the light theme) sliding down
+ * from the top, with the footer's band of hero light rising from its foot
+ * under the same film grain, so opening the menu feels like the site, not a
+ * separate panel. Backgrounds on a scroll box stay put while its links scroll.
+ */
 .menu {
   position: fixed;
   inset: 0;
@@ -394,14 +399,14 @@
   display: flex;
   flex-direction: column;
   padding: calc(var(--nav-h) + 32px) var(--gutter) 32px;
-  color: #fff;
-  /* One smooth brand gradient: near-black plum at the top deepening into plum. */
-  background: linear-gradient(
-    180deg,
-    oklch(0.17 0.03 318) 0%,
-    oklch(0.21 0.07 318) 55%,
-    oklch(0.29 0.12 318) 100%
-  );
+  --m-glow-1: var(--aurora-a);
+  --m-glow-2: var(--aurora-c);
+  --m-glow-3: var(--shader-3);
+  --m-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --m-grain-blend: overlay;
+  --m-grain-opacity: 0.22;
+  color: var(--night-text);
+  background-color: var(--night);
   transform: translateY(-100%);
   visibility: hidden;
   transition:
@@ -414,6 +419,34 @@
   transition:
     transform 0.9s var(--ease),
     visibility 0s;
+}
+/* The light and its grain, held to the foot: strongest at the edge, gone before the links. */
+.menu::before,
+.menu::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 46%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 30%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, #000 30%, transparent 100%);
+}
+.menu::before {
+  background:
+    radial-gradient(70% 80% at 16% 100%, var(--m-glow-1) 0%, transparent 100%),
+    radial-gradient(65% 90% at 54% 100%, var(--m-glow-2) 0%, transparent 100%),
+    radial-gradient(
+      70% 80% at 92% 100%,
+      color-mix(in oklch, var(--m-glow-3) 85%, transparent) 0%,
+      transparent 100%
+    );
+  opacity: 0.85;
+}
+.menu::after {
+  background-image: var(--m-grain);
+  mix-blend-mode: var(--m-grain-blend);
+  opacity: var(--m-grain-opacity);
 }
 .mNav {
   display: flex;
@@ -454,11 +487,11 @@
   line-height: 1.1;
   letter-spacing: var(--ls-h2);
   padding: 4px 0;
-  color: #fff;
+  color: var(--night-text);
 }
 .mItem:hover,
 .mItem:focus-visible {
-  color: oklch(0.82 0.07 318);
+  color: var(--night-accent);
 }
 .mTrigger {
   display: flex;
@@ -495,13 +528,13 @@
 }
 .mPanel a {
   font-size: 18px;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--night-body);
   padding: 8px 0;
 }
 .mPanel a.mAll {
   font-size: 16px;
   font-weight: 500;
-  color: oklch(0.82 0.07 318);
+  color: var(--night-accent);
   padding: 8px 0 16px;
 }
 .mFoot {
@@ -522,16 +555,16 @@
   display: grid;
   place-items: center;
   border-radius: var(--r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #fff;
+  border: 1px solid var(--night-border);
+  color: var(--night-text);
   transition:
     background-color var(--t-color) ease,
     border-color var(--t-color) ease;
 }
 .mSocials a:hover {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.4);
-  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--night-text);
+  border-color: var(--night-text);
+  background-color: var(--night-line);
 }
 .mRegions {
   display: flex;
@@ -542,25 +575,25 @@
 .mRegions span {
   padding: 6px 12px;
   border-radius: var(--r-pill);
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--night-body);
 }
 .mRegions span {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: var(--night-line);
+  color: var(--night-text);
   font-weight: 500;
 }
 .mLegal {
   display: flex;
   gap: 24px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--night-line);
 }
 .mLegal a {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--night-muted);
 }
 .mLegal a:hover,
 .mRegions a:hover {
-  color: #fff;
+  color: var(--night-text);
 }
 
 /* Over a dark section ([data-nav-dark]) the bar turns light-on-dark. */
@@ -628,18 +661,28 @@
 .brand img {
   transition: filter var(--t-color) ease;
 }
-.onMenu .cta {
-  background: #fff;
-  color: var(--plum);
-}
+.onMenu .cta,
 .onMenu .cta:hover {
-  color: var(--plum);
+  background: var(--night-text);
+  color: var(--night);
 }
 .onMenu .burger {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--night-line);
 }
 .onMenu .burger span {
-  background: #fff;
+  background: var(--night-text);
+}
+/* Daylight: the menu is paper, so the bar keeps its ink and the light is pastel. */
+:global(:root[data-theme="light"]) .onMenu .brand img {
+  filter: none;
+}
+:global(:root[data-theme="light"]) .menu {
+  --m-glow-1: var(--glow-lilac);
+  --m-glow-2: var(--glow-peach);
+  --m-glow-3: var(--glow-sky);
+  --m-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.5 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --m-grain-blend: multiply;
+  --m-grain-opacity: 0.42;
 }
 .cta,
 .burger,
@@ -749,4 +792,10 @@
 }
 .dark .themeToggle:hover {
   box-shadow: inset 0 0 0 1px var(--night-text);
+}
+/* Over the open menu the switch takes the menu's ink, in either theme. */
+.onMenu .themeToggle {
+  color: var(--night-text);
+  box-shadow: inset 0 0 0 1px var(--night-border);
+  background: transparent;
 }

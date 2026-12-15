@@ -1,26 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Analytics } from "@/components/providers/Analytics";
 import { regions, type Region } from "@/lib/region";
 import { themeBootScript } from "@/lib/theme";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { fontVars } from "@/lib/fonts";
 import "@/app/globals.css";
-
-const display = Funnel_Display({
-  subsets: ["latin"],
-  weight: "variable",
-  variable: "--font-funnel-display",
-  display: "swap",
-});
-
-const sans = Funnel_Sans({
-  subsets: ["latin"],
-  weight: "variable",
-  variable: "--font-funnel-sans",
-  display: "swap",
-});
 
 /** Shared <html> shell for each regional edition's root layout. */
 export function rootMetadata(region: Region): Metadata {
@@ -46,7 +32,7 @@ export function RootDocument({ region, children }: { region: Region; children: R
   return (
     <html
       lang={regions[region].lang}
-      className={`${display.variable} ${sans.variable}`}
+      className={fontVars}
       suppressHydrationWarning
     >
       <body>
