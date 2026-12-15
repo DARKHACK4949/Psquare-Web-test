@@ -14,18 +14,21 @@ import { capabilitiesHero, capabilitiesMeta, capabilitiesProcess } from "@/conte
 import { homeContent } from "@/content/home";
 import { whatWeDo } from "@/content/home/preview";
 import { regions, type Region } from "@/lib/region";
+import { alternates } from "@/lib/seo";
 
-/** In review: reachable by URL, not indexed and not yet linked from the live site. */
 export function capabilitiesMetadata(region: Region): Metadata {
+  const title = capabilitiesMeta.title.replace(
+    "PSQUARE COMPANY",
+    `PSQUARE COMPANY${regions[region].titleSuffix}`,
+  );
+  const { description } = capabilitiesMeta;
+  const alt = alternates(region, "/capabilities");
   return {
-    title: {
-      absolute: capabilitiesMeta.title.replace(
-        "PSQUARE COMPANY",
-        `PSQUARE COMPANY${regions[region].titleSuffix}`,
-      ),
-    },
-    description: capabilitiesMeta.description,
-    robots: { index: false, follow: false },
+    title: { absolute: title },
+    description,
+    alternates: alt,
+    openGraph: { title, description, url: alt.canonical },
+    twitter: { title, description },
   };
 }
 

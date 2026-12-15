@@ -13,7 +13,8 @@ import { CaseFilm } from "@/components/sections/case/CaseFilm";
 import { SectionIndex } from "@/components/ui/SectionIndex";
 import { caseLabels as L, caseStudies } from "@/content/case-studies";
 import { homeContent } from "@/content/home";
-import { regions, type Region } from "@/lib/region";
+import { REGIONS, regions, type Region } from "@/lib/region";
+import { alternates } from "@/lib/seo";
 import styles from "@/components/sections/case/CaseStudy.module.css";
 
 /** Held text reads quieter, so it is never mistaken for finished copy. */
@@ -28,15 +29,20 @@ export function caseSlugs(region: Region) {
     .filter((k) => k in caseStudies);
 }
 
-/** In review: reachable by URL, not indexed and not yet linked from the live site. */
 export function caseMetadata(region: Region, slug: string): Metadata {
   const item = homeContent(region).allWork.find((w) => w.key === slug);
   const cs = caseStudies[slug];
   if (!item || !cs) return {};
+  const title = `${item.name}, case study | PSQUARE COMPANY${regions[region].titleSuffix}`;
+  const description = cs.statement;
+  // Linked only to the editions that carry this project.
+  const alt = alternates(region, `/work/${slug}`, REGIONS.filter((r) => caseSlugs(r).includes(slug)));
   return {
-    title: { absolute: `${item.name}, case study | PSQUARE COMPANY${regions[region].titleSuffix}` },
-    description: cs.statement,
-    robots: { index: false, follow: false },
+    title: { absolute: title },
+    description,
+    alternates: alt,
+    openGraph: { title, description, url: alt.canonical },
+    twitter: { title, description },
   };
 }
 

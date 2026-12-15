@@ -661,10 +661,11 @@
 .brand img {
   transition: filter var(--t-color) ease;
 }
-.onMenu .cta,
-.onMenu .cta:hover {
+/* The bar's own button over the menu: white with plum ink on the night; plum, as everywhere, on paper. */
+:global(:root:not([data-theme="light"])) .onMenu .cta,
+:global(:root:not([data-theme="light"])) .onMenu .cta:hover {
   background: var(--night-text);
-  color: var(--night);
+  color: var(--plum);
 }
 .onMenu .burger {
   background: var(--night-line);
@@ -798,4 +799,10 @@
   color: var(--night-text);
   box-shadow: inset 0 0 0 1px var(--night-border);
   background: transparent;
+}
+/* On paper the menu's button stays plum, even when the bar was over a dark section. */
+:global(:root[data-theme="light"]) .onMenu .cta,
+:global(:root[data-theme="light"]) .onMenu .cta:hover {
+  background: var(--plum);
+  color: var(--paper);
 }

@@ -11,17 +11,21 @@ import { projectIndustries } from "@/content/industries";
 import { sectionIndex, workThemes } from "@/content/home/preview";
 import { workClose, workHero, workIntroLine, workMeta } from "@/content/work";
 import { regions, type Region } from "@/lib/region";
+import { alternates } from "@/lib/seo";
 
-/** In review: reachable by URL, not indexed and not yet linked from the live site. */
 export function workMetadata(region: Region): Metadata {
   const title = workMeta.title.replace(
     "PSQUARE COMPANY",
     `PSQUARE COMPANY${regions[region].titleSuffix}`,
   );
+  const { description } = workMeta;
+  const alt = alternates(region, "/work");
   return {
     title: { absolute: title },
-    description: workMeta.description,
-    robots: { index: false, follow: false },
+    description,
+    alternates: alt,
+    openGraph: { title, description, url: alt.canonical },
+    twitter: { title, description },
   };
 }
 

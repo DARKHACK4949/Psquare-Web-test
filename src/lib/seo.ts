@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { REGIONS, regionPath, regions, type Region } from "@/lib/region";
 
 /**
- * Canonical plus hreflang alternates for a page that exists in every edition.
- * The global site doubles as x-default.
+ * Canonical plus hreflang alternates for a page that exists in every edition
+ * (or in the editions given). The global site doubles as x-default.
  */
-export function alternates(region: Region, path: string) {
+export function alternates(region: Region, path: string, editions: Region[] = REGIONS) {
   const languages: Record<string, string> = {};
-  for (const r of REGIONS) languages[regions[r].lang] = regionPath(r, path);
+  for (const r of editions) languages[regions[r].lang] = regionPath(r, path);
   languages["x-default"] = regionPath("global", path);
   return { canonical: regionPath(region, path), languages };
 }

@@ -1,6 +1,8 @@
 import type { Region } from "@/lib/region";
 import { isBuilt, routesFor } from "@/lib/site";
 import { megaMenus } from "./nav";
+import { homeContent } from "./home";
+import { caseStudies } from "./case-studies";
 
 export const sitemapPage = {
   path: "/sitemap",
@@ -23,9 +25,20 @@ export type SitemapGroup = {
  * whose page hasn't shipped is left out until it does).
  */
 export function sitemapGroups(region: Region): SitemapGroup[] {
+  const r = routesFor(region);
+  // Every project with a case study in this edition, by name.
+  const projects = homeContent(region)
+    .allWork.filter((w) => w.key in caseStudies)
+    .map((w) => ({ label: w.name, href: w.href }));
   return allGroups(region)
     .filter((g) => isBuilt(g.href))
-    .map((g) => ({ ...g, links: g.links.filter((l) => isBuilt(l.href)) }));
+    .map((g) => ({
+      ...g,
+      links: [
+        ...g.links.filter((l) => isBuilt(l.href)),
+        ...(g.href === r.work ? projects : []),
+      ],
+    }));
 }
 
 function allGroups(region: Region): SitemapGroup[] {
@@ -43,7 +56,6 @@ function allGroups(region: Region): SitemapGroup[] {
       href: r.work,
       links: [
         { label: "All work", href: r.work },
-        { label: "Case study", href: r.caseStudy },
       ],
     },
     fromMenu("sol", "Solutions", r.solutions),
