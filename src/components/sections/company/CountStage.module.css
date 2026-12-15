@@ -84,6 +84,7 @@
 }
 .num > * {
   grid-area: 1 / 1;
+  justify-self: end;
 }
 .ghost {
   visibility: hidden;

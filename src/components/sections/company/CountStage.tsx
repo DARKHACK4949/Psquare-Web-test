@@ -37,8 +37,11 @@ export function CountStage() {
         stats.forEach((s, i) => {
           const n = s.querySelector<HTMLElement>("[data-c=n]")!;
           const value = Number(s.dataset.value);
-          const count = { v: 0 };
-          n.textContent = "0";
+          // Count from the lowest figure with as many digits as the final one
+          // (100 for 150): the width never changes, so the suffix stays put.
+          const from = value >= 10 ? 10 ** (String(Math.round(value)).length - 1) : 0;
+          const count = { v: from };
+          n.textContent = String(from);
           const at = i * 0.12;
           tl.fromTo(s.querySelector("[data-c=rule]"), { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "psq" }, at)
             .fromTo(s.querySelectorAll("[data-c=fade]"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "psq", stagger: 0.08 }, at + 0.1)
