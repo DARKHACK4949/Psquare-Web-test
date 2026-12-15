@@ -242,30 +242,3 @@ export function projectIndustries(region: Region, items: { key: string; sector: 
   }
   return out;
 }
-
-/**
- * The homepage's industry tabs (North America): each sector's problem and its
- * four steps, taken from the Industries page chapters, in the order the
- * edition leads with, under the shared industries title.
- */
-export function homeIndustryTabs(region: Region) {
-  const r = routesFor(region);
-  const { chapters } = industriesContent(region);
-  const order = ["field-service", "architecture", "real-estate", "custom-software"];
-  const tabs = order
-    .map((id) => chapters.find((c) => c.id === id))
-    .filter((c): c is IndustryChapter => !!c)
-    .map((c) => ({
-      id: c.id,
-      label: c.name,
-      title: c.problem,
-      steps: c.steps,
-      href: `${r.industries}#${c.id}`,
-    }));
-  return {
-    title: industriesIntro.title,
-    footer: industriesIntro.footer,
-    tabs,
-    all: { label: "All industries", href: r.industries },
-  };
-}

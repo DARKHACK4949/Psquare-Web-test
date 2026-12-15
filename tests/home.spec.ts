@@ -84,24 +84,6 @@ test("each edition links only to its own pages, its 404 included", async ({ page
   }
 });
 
-test("the North America homepage leads with its industry tabs; the global one does not", async ({
-  page,
-}) => {
-  await page.goto("/na");
-  const tabs = page.getByRole("tablist", { name: "Industries" });
-  await expect(tabs.getByRole("tab")).toHaveText([
-    "Field service management",
-    "Architecture",
-    "Realtors & real estate",
-    "Custom software",
-  ]);
-  await expect(page.getByRole("tabpanel")).toContainText("The call comes in.");
-  await tabs.getByRole("tab", { name: "Realtors & real estate" }).click();
-  await expect(page.getByRole("tabpanel")).toContainText("One shared view.");
-  await page.goto("/");
-  await expect(page.getByRole("tablist", { name: "Industries" })).toHaveCount(0);
-});
-
 test("unknown URLs get the 404 page", async ({ page }) => {
   const res = await page.goto("/no-such-page");
   expect(res?.status()).toBe(404);
