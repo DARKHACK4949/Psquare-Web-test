@@ -145,6 +145,13 @@
   min-height: clamp(200px, 30svh, 280px);
   padding: clamp(24px, 2.4vw, 32px);
 }
+/* Phones: a stack of panes, each only as tall as its words. */
+@media (max-width: 899px) {
+  .pane {
+    min-height: 0;
+    gap: 28px;
+  }
+}
 @media (prefers-reduced-transparency: reduce) {
   .pane,
   .voice {

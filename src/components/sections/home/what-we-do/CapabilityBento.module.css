@@ -293,7 +293,7 @@
     margin-top: 20px;
   }
   .light {
-    min-height: 260px;
+    min-height: 200px;
   }
   .name {
     font-size: var(--fs-h2);

@@ -311,7 +311,7 @@
 /* Phones and narrow tablets: a shorter intro hold and a smaller line. */
 @media (max-width: 899px) {
   .intro {
-    height: 160svh;
+    height: 130svh;
   }
   .introLine {
     font-size: var(--fs-h2);
@@ -334,22 +334,22 @@
     background:
       linear-gradient(
         to bottom,
-        color-mix(in srgb, var(--night) 78%, transparent) 0%,
-        color-mix(in srgb, var(--night) 52%, transparent) 26%,
+        color-mix(in srgb, var(--tone, var(--night)) 78%, transparent) 0%,
+        color-mix(in srgb, var(--tone, var(--night)) 52%, transparent) 26%,
         transparent 50%
       ),
       linear-gradient(
         to top,
-        color-mix(in srgb, var(--night) 88%, transparent) 0%,
-        color-mix(in srgb, var(--night) 55%, transparent) 26%,
+        color-mix(in srgb, var(--tone, var(--night)) 88%, transparent) 0%,
+        color-mix(in srgb, var(--tone, var(--night)) 55%, transparent) 26%,
         transparent 52%
       ),
       radial-gradient(
         ellipse 90% 70% at 60% 50%,
         transparent 55%,
-        color-mix(in srgb, var(--night) 60%, transparent) 100%
+        color-mix(in srgb, var(--tone, var(--night)) 60%, transparent) 100%
       ),
-      color-mix(in srgb, var(--night) 22%, transparent);
+      color-mix(in srgb, var(--tone, var(--night)) 22%, transparent);
   }
   .copy {
     max-width: none;

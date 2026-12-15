@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEve
 import { LoopVideo } from "@/components/sections/about/LoopVideo";
 import { culture, type CultureMedia } from "@/content/about";
 import { companyPreview } from "@/content/company-preview";
+import { useEdgeFade } from "@/lib/useEdgeFade";
 import styles from "./CultureFold.module.css";
 
 function Media({ m, sizes, eager }: { m: CultureMedia; sizes: string; eager?: boolean }) {
@@ -26,6 +27,8 @@ export function CultureFold() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const bar = useRef<HTMLSpanElement>(null);
+  const row = useRef<HTMLDivElement>(null);
+  useEdgeFade(row);
   const n = culture.tabs.length;
 
   // The underline follows the active tab (transform only).
@@ -58,7 +61,14 @@ export function CultureFold() {
           <p className={styles.lead}>{culture.lead}</p>
         </div>
 
-        <div role="tablist" aria-label={culture.title.join(" ")} onKeyDown={onKey} className={styles.tabs}>
+        <div
+          ref={row}
+          role="tablist"
+          aria-label={culture.title.join(" ")}
+          onKeyDown={onKey}
+          data-edge-fade=""
+          className={styles.tabs}
+        >
           {culture.tabs.map((t, i) => (
             <button
               key={t.key}

@@ -35,7 +35,14 @@ export function ScrollStatement({
         const after = el.querySelector<HTMLElement>("[data-w=after]");
         const tl = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: { trigger: el, start: "top 40%", end: "bottom bottom", scrub: true },
+          scrollTrigger: {
+            trigger: el,
+            // Phones: the words start resolving as the line arrives, so no screen is left empty.
+            start: () => (window.innerWidth < 900 ? "top 85%" : "top 40%"),
+            end: "bottom bottom",
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
         });
         sharp.forEach((s, i) => {
           const at = i * 0.08;

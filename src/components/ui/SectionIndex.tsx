@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
+import { useEdgeFade } from "@/lib/useEdgeFade";
 import styles from "./SectionIndex.module.css";
 
 export type SectionIndexItem = { id: string; label: string };
@@ -60,6 +61,11 @@ export function SectionIndex({
   const [mounted, setMounted] = useState(false);
   const tops = useRef<number[]>([]);
   const bar = useRef<HTMLElement>(null);
+  const row = useRef<HTMLOListElement>(null);
+  // Where the bar would sit in the flow: it rises with the nav only once held at the top.
+  const spot = useRef<HTMLSpanElement>(null);
+  const heldAt = useRef(0);
+  useEdgeFade(row);
   const ids = items.map((it) => it.id).join(" ");
 
   useEffect(() => {
@@ -76,6 +82,7 @@ export function SectionIndex({
     // Where each chapter starts, as a scroll position.
     const measure = () => {
       const y = window.scrollY;
+      if (bar.current) heldAt.current = parseFloat(getComputedStyle(bar.current).top) || 0;
       if (!stacked) {
         tops.current = els.map((el) => el.getBoundingClientRect().top + y);
         return;
@@ -105,6 +112,10 @@ export function SectionIndex({
       });
       setActive(i);
       setMounted(true);
+      const held = bar.current;
+      if (held && spot.current) {
+        held.toggleAttribute("data-stuck", spot.current.getBoundingClientRect().top <= heldAt.current + 1);
+      }
       setNight(isNight);
       const r = section.getBoundingClientRect();
       // Gone before the next section (often paper) reaches the list and its haze.
@@ -135,7 +146,7 @@ export function SectionIndex({
 
   // On a narrow screen the bar scrolls sideways: keep the current chapter in it.
   useEffect(() => {
-    const el = bar.current;
+    const el = row.current;
     const item = el?.querySelectorAll("li")[active];
     if (!el || !item || el.scrollWidth <= el.clientWidth) return;
     el.scrollTo({
@@ -189,13 +200,14 @@ export function SectionIndex({
   return (
     <>
       {mounted && wide === "rail" && createPortal(rail, document.body)}
+      <span ref={spot} aria-hidden="true" className={styles.spot} />
       <nav
         ref={bar}
         aria-label={label}
         data-wide={wide === "tabs" ? "" : undefined}
         className={className ? `${styles.tabs} ${className}` : styles.tabs}
       >
-        <ol className={styles.list}>
+        <ol ref={row} data-edge-fade="" className={styles.list}>
           {items.map((it, i) => (
             <li key={it.id}>
               <button

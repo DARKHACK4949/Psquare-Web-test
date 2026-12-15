@@ -48,7 +48,7 @@
 /* Phones: a shorter hold. */
 @media (max-width: 899px) {
   .section {
-    height: 150svh;
+    height: 130svh;
   }
   .line {
     font-size: var(--fs-h2);

@@ -80,7 +80,11 @@ export function WorkFolds({
       const folds = gsap.utils.toArray<HTMLElement>("[data-w=fold]", el);
       const last = folds[folds.length - 1];
 
-      mm.add(FULL, () => {
+      mm.add({ full: FULL, phone: "(max-width: 899px)" }, (ctx) => {
+        if (!ctx.conditions?.full) return;
+        // Phones: the line resolves as it arrives and simply scrolls away, so
+        // no screen between it and the first project is left empty.
+        const phone = !!ctx.conditions.phone;
         // The intro line: words resolve from a blur as the line settles in the
         // middle of the screen, hold, then soften and fade as the work arrives.
         const line = introEl.querySelector<HTMLElement>("[data-w=line]")!;
@@ -88,7 +92,12 @@ export function WorkFolds({
         const soft = gsap.utils.toArray<HTMLElement>("[data-w=soft]", line);
         const tl = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: { trigger: introEl, start: "top 30%", end: "bottom bottom", scrub: true },
+          scrollTrigger: {
+            trigger: introEl,
+            start: phone ? "top 80%" : "top 30%",
+            end: "bottom bottom",
+            scrub: true,
+          },
         });
         tl.fromTo(line, { scale: 1.12 }, { scale: 1, duration: 0.5, ease: "power2.out" }, 0);
         sharp.forEach((s, i) => {
@@ -99,8 +108,8 @@ export function WorkFolds({
         });
         tl.to({}, { duration: 0.25 });
         const outAt = tl.duration();
-        tl.to(line, { scale: 1.05, duration: 0.3 }, outAt);
-        sharp.forEach((s, i) => {
+        if (!phone) tl.to(line, { scale: 1.05, duration: 0.3 }, outAt);
+        if (!phone) sharp.forEach((s, i) => {
           tl.to(soft[i], { opacity: 0.8, duration: 0.1 }, outAt + i * 0.03)
             .to(s, { opacity: 0, duration: 0.14 }, outAt + i * 0.03)
             .to(soft[i], { opacity: 0, duration: 0.18 }, outAt + 0.1 + i * 0.03);

@@ -407,3 +407,17 @@ main:focus {
   mix-blend-mode: multiply;
   opacity: 0.55;
 }
+
+/* Sideways rows (useEdgeFade): the words fade out at an edge only while more lies past it. */
+[data-edge-fade] {
+  --edge-l: 0px;
+  --edge-r: 0px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--edge-l), #000 calc(100% - var(--edge-r)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--edge-l), #000 calc(100% - var(--edge-r)), transparent);
+}
+[data-edge-fade][data-edge-l] {
+  --edge-l: 36px;
+}
+[data-edge-fade][data-edge-r] {
+  --edge-r: 48px;
+}

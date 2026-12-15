@@ -74,24 +74,33 @@
   margin: 0 calc(var(--gutter) * -1);
   padding: 0 var(--gutter);
   background: var(--night);
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 /* When the site nav slides away on the way down, the row rises into its place. */
 .tabs {
   /* The nav's own pace, so the two move as one. */
   transition: transform 0.3s var(--ease);
 }
-:global(:root:has([data-nav-hidden])) .tabs {
+/* Only once held at the top: in the flow it stays in its own place. */
+:global(:root:has([data-nav-hidden])) .tabs[data-stuck] {
   transform: translateY(calc(var(--nav-h) * -1));
 }
-.tabs::-webkit-scrollbar {
+/* Marks where the bar sits in the flow, so the script can tell when it is held. */
+.spot {
+  display: block;
+  height: 0;
+}
+.tabs .list::-webkit-scrollbar {
   display: none;
 }
+/* The words scroll sideways inside the bar; the bar and its ground stay put. */
 .tabs .list {
   max-width: var(--container);
   height: 100%;
   margin: 0 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
   gap: clamp(20px, 3vw, 40px);
   box-shadow: inset 0 -1px 0 var(--night-line);
 }
@@ -107,12 +116,6 @@
   height: 2px;
   transform: scaleX(0.4);
   transform-origin: 0 50%;
-}
-@media (max-width: 639px) {
-  .tabs {
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
-  }
 }
 
 /*

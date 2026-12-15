@@ -182,7 +182,11 @@ export function JourneyIntro() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(FULL, () => {
+      mm.add({ full: FULL, phone: "(max-width: 899px)" }, (ctx) => {
+        if (!ctx.conditions?.full) return;
+        // Phones: the quiet opening plays while the section arrives, so its
+        // first screen is never empty.
+        const phone = !!ctx.conditions.phone;
         const el = root.current!;
         const q = <T extends Element>(s: string) => el.querySelector<T>(s)!;
         const all = (s: string) => Array.from(el.querySelectorAll<HTMLElement>(s));
@@ -196,7 +200,7 @@ export function JourneyIntro() {
 
         const tl = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.6 },
+          scrollTrigger: { trigger: el, start: phone ? "top 45%" : "top top", end: "bottom bottom", scrub: 0.6 },
         });
         tl.to({}, { duration: 0.2 })
           .fromTo(q("[data-j=stream-top]"), { opacity: 0, xPercent: 8, yPercent: -6 }, { opacity: 1, xPercent: 0, yPercent: 0, duration: 1.6, ease: "power2.out" }, 0.5)
