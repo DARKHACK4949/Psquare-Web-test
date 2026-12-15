@@ -10,7 +10,8 @@ import { CapabilityBento } from "@/components/sections/home/what-we-do/Capabilit
 import { ScrollStatement } from "@/components/sections/home/ScrollStatement";
 import { LogoMoment } from "@/components/sections/home/LogoMoment";
 import { homeContent } from "@/content/home";
-import { projectIndustries } from "@/content/industries";
+import { homeIndustryTabs, projectIndustries } from "@/content/industries";
+import { IndustryTabs } from "@/components/sections/home/IndustryTabs";
 import {
   previewHero,
   sectionIndex,
@@ -102,6 +103,8 @@ export function LandingPreview({
             exit="dark"
             index={sectionNav ? sectionIndex.work : undefined}
           />
+          {/* North America leads with its sectors, as on its first site. */}
+          {region === "ca" && <IndustryTabs content={homeIndustryTabs(region)} />}
           <ScrollStatement text={whatWeDo.statement} label="05a What we do" />
           <CapabilityBento
             what={whatWeDo}

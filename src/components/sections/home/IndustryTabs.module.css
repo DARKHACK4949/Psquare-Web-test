@@ -1,0 +1,179 @@
+/*
+ * Every business has its own moving parts: the sector tabs on the North
+ * America homepage. On the homepage's night (paper in the light theme), like
+ * the sections around it. Tabs are pills; the chosen one is filled. The panel
+ * is the problem on the left and its four steps on the right, on hairlines.
+ */
+.section {
+  color: var(--night-text);
+  background: var(--night);
+  padding: var(--section) var(--gutter);
+}
+.inner {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.title {
+  margin: 0 0 clamp(32px, 4vw, 56px);
+  max-width: 20ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h2);
+  line-height: 1.05;
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
+}
+
+/* The tabs: one row; on a phone it scrolls sideways, past the gutter. */
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 2px var(--gutter);
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.tab {
+  flex: none;
+  padding: 11px 20px;
+  border: 1px solid var(--night-border);
+  border-radius: var(--r-pill);
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--night-body);
+  cursor: pointer;
+  transition:
+    color var(--t-color) ease,
+    background-color var(--t-color) ease,
+    border-color var(--t-color) ease,
+    transform 160ms var(--ease);
+}
+.tab:active {
+  transform: scale(0.97);
+}
+.tab[aria-selected="true"] {
+  border-color: var(--night-text);
+  background: var(--night-text);
+  color: var(--night);
+}
+/* Light theme: the chosen tab takes the site's plum, as its buttons do. */
+:global(:root[data-theme="light"]) .tab[aria-selected="true"] {
+  border-color: var(--plum);
+  background: var(--plum);
+  color: var(--paper);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--night-text);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .tab:not([aria-selected="true"]):hover {
+    color: var(--night-text);
+    border-color: var(--night-text);
+  }
+}
+
+/* The panel: the problem, then its steps. Side by side on wide screens. */
+.panel {
+  display: grid;
+  gap: 32px;
+  margin-top: clamp(32px, 4vw, 56px);
+  padding-top: clamp(32px, 4vw, 56px);
+  border-top: 1px solid var(--night-line);
+}
+.problem {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  letter-spacing: var(--ls-title);
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.step {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  column-gap: 12px;
+  row-gap: 4px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--night-line);
+}
+.step:first-child {
+  padding-top: 0;
+}
+.step:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.n {
+  grid-row: span 2;
+  padding-top: 0.45em;
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--night-muted);
+}
+.name {
+  font-family: var(--font-display);
+  font-size: var(--fs-item);
+  line-height: 1.2;
+  letter-spacing: var(--ls-title);
+}
+.line {
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--night-body);
+}
+
+/* A new panel rises in, its steps one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .problem,
+  .step {
+    animation: rise var(--t-reveal) var(--ease) both;
+  }
+  .step {
+    animation-delay: calc(60ms + var(--k) * 50ms);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 20px;
+  border-top: 1px solid var(--night-line);
+  font-size: var(--fs-small);
+  color: var(--night-body);
+}
+.foot p {
+  margin: 0;
+}
+.all {
+  --border: var(--night-border);
+  --plum: var(--night-accent);
+  --ink: var(--night-text);
+  color: var(--night-text);
+}
+
+@media (min-width: 900px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--hero-gap);
+  }
+}
