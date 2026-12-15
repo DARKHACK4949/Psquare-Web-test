@@ -20,7 +20,7 @@ export const careersMeta = {
 /** The capability glass (the landing page's own objects), one per team, with its phone crop. */
 const glass = (name: string) => ({
   image: `/media/capabilities/glass/${name}.webp`,
-  imageM: `/media/capabilities/glass/${name}-m.webp`,
+  imageM: `/media/capabilities/glass/${name}-m2.webp`,
 });
 
 export const careersHero = {

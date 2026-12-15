@@ -61,7 +61,7 @@ export function CapabilityMarks() {
           className={styles.shot}
           data-first={i === 0 ? "" : undefined}
         >
-          <source media="(max-width: 899px)" srcSet={`/media/capabilities/glass/${id}-m.webp`} />
+          <source media="(max-width: 899px)" srcSet={`/media/capabilities/glass/${id}-m2.webp`} />
           {}
           <img
             src={`/media/capabilities/glass/${id}.webp`}

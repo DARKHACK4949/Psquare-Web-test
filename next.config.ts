@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Browsers keep /media for a year and never ask again: a changed file
+        // must get a new name, or visitors who have the old one keep seeing it.
         source: "/media/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
