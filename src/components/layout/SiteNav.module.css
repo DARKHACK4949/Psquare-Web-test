@@ -566,22 +566,6 @@
   border-color: var(--night-text);
   background-color: var(--night-line);
 }
-.mRegions {
-  display: flex;
-  gap: 4px;
-  margin-left: -12px;
-}
-.mRegions a,
-.mRegions span {
-  padding: 6px 12px;
-  border-radius: var(--r-pill);
-  color: var(--night-body);
-}
-.mRegions span {
-  background: var(--night-line);
-  color: var(--night-text);
-  font-weight: 500;
-}
 .mLegal {
   display: flex;
   gap: 24px;
@@ -591,8 +575,7 @@
 .mLegal a {
   color: var(--night-muted);
 }
-.mLegal a:hover,
-.mRegions a:hover {
+.mLegal a:hover {
   color: var(--night-text);
 }
 

@@ -45,7 +45,7 @@ export function SitemapPage({ region }: { region: Region }) {
           ))}
         </section>
       </main>
-      <SiteFooter region={region} path={page.path} tone="night" />
+      <SiteFooter region={region} tone="night" />
       <PageReveal />
     </div>
   );

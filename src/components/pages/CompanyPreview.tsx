@@ -54,7 +54,7 @@ export function CompanyPreview({ region }: { region: Region }) {
         <CultureFold />
         <CareersClose href={routesFor(region).careers} />
       </main>
-      <SiteFooter region={region} path="/about" tone="night" closing={false} />
+      <SiteFooter region={region} tone="night" closing={false} />
       <PageReveal />
     </div>
   );

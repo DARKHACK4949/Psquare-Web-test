@@ -53,7 +53,7 @@ export function WorkPage({ region }: { region: Region }) {
         />
         <CareersClose href={close.href} content={close} label="Work close" />
       </main>
-      <SiteFooter region={region} path="/work" tone="night" closing={false} />
+      <SiteFooter region={region} tone="night" closing={false} />
       <PageReveal />
     </div>
   );

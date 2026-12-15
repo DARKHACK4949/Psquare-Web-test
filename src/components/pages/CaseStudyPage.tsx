@@ -274,7 +274,7 @@ export function CaseStudyPage({ region, slug }: { region: Region; slug: string }
           </div>
         </div>
       </main>
-      <SiteFooter region={region} path={`/work/${slug}`} tone="night" />
+      <SiteFooter region={region} tone="night" />
       <PageReveal />
     </div>
   );

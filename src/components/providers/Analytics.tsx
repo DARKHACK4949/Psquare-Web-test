@@ -2,14 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { getConsent, setConsent, track, type AnalyticsEvent } from "@/lib/analytics";
+import { routesFor } from "@/lib/site";
+import type { Region } from "@/lib/region";
 import styles from "./Analytics.module.css";
 
 /**
  * Wires declarative tracking (`data-track="cta_book_demo_click"` on any link)
  * and shows the cookie consent prompt until the visitor answers: a small
  * frosted night card that rises into place, and slides back down once answered.
+ * Its privacy link stays in the visitor's edition.
  */
-export function Analytics() {
+export function Analytics({ region }: { region: Region }) {
   const [ask, setAsk] = useState(false);
   // True while the card slides away after an answer (it unmounts once that ends).
   const [leaving, setLeaving] = useState(false);
@@ -44,7 +47,7 @@ export function Analytics() {
     >
       <p className={styles.text}>
         We use analytics cookies to understand how the site is used.{" "}
-        <a href="/privacy">Privacy policy</a>
+        <a href={routesFor(region).privacy}>Privacy policy</a>
       </p>
       <div className={styles.actions}>
         <button type="button" className={styles.decline} onClick={() => answer("denied")}>

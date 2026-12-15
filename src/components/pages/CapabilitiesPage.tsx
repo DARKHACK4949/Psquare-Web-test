@@ -62,7 +62,7 @@ export function CapabilitiesPage({ region }: { region: Region }) {
         </ScrollStatement>
         <Faq faq={c.faq} tone="night" />
       </main>
-      <SiteFooter region={region} path="/capabilities" tone="night" />
+      <SiteFooter region={region} tone="night" />
       <PageReveal />
     </div>
   );

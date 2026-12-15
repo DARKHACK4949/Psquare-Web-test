@@ -70,13 +70,18 @@ for (const [base, label] of [
   });
 }
 
-test("footer region switcher links to the same page in the other edition", async ({ page }) => {
-  await page.goto("/start-a-project");
-  const regions = page.getByRole("navigation", { name: "Region" });
-  await expect(regions.getByText("Global")).toHaveAttribute("aria-current", "true");
-  await regions.getByRole("link", { name: "North America" }).click();
-  await expect(page).toHaveURL(/\/na\/start-a-project$/);
-  await expect(page.locator("html")).toHaveAttribute("lang", "en-CA");
+test("each edition links only to its own pages, its 404 included", async ({ page }) => {
+  for (const [url, na] of [
+    ["/start-a-project", false],
+    ["/na/start-a-project", true],
+    ["/na/no-such-page", true],
+  ] as const) {
+    await page.goto(url);
+    const hrefs = await page.$$eval("a[href^='/']", (as) => as.map((a) => a.getAttribute("href")!));
+    const site = hrefs.filter((h) => !/^\/(_next|images|media)\//.test(h));
+    expect(site.length).toBeGreaterThan(5);
+    for (const h of site) expect(/^\/na(\/|#|$)/.test(h), `${url} links to ${h}`).toBe(na);
+  }
 });
 
 test("unknown URLs get the 404 page", async ({ page }) => {

@@ -30,7 +30,7 @@ export function LegalPage({ kind, region }: { kind: Kind; region: Region }) {
         </NightHero>
         <LegalDoc doc={doc} routes={routes} />
       </main>
-      <SiteFooter region={region} path={legalMeta[kind].path} tone="night" />
+      <SiteFooter region={region} tone="night" />
       <PageReveal />
     </div>
   );

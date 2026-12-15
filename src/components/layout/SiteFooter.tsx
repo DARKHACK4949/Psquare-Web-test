@@ -2,13 +2,12 @@ import Image from "next/image";
 import { AppLink as Link } from "@/components/ui/AppLink";
 import {
   FacebookLogo,
-  GlobeSimple,
   InstagramLogo,
   LinkedinLogo,
   YoutubeLogo,
 } from "@phosphor-icons/react/dist/ssr";
 import { CONTACT_EMAIL, isBuilt, routesFor, social } from "@/lib/site";
-import { REGIONS, regionPath, regions, type Region } from "@/lib/region";
+import { type Region } from "@/lib/region";
 import { ButtonLink } from "@/components/ui/Button";
 import { homeContent } from "@/content/home";
 import { FooterReveal } from "./FooterReveal";
@@ -38,7 +37,6 @@ function footerLinks(region: Region) {
   return { routes, explore, company };
 }
 
-/** `path` is the region-neutral path of this page, so the switcher lands on its twin. */
 /**
  * `tone="night"`: the footer continues the homepage's dark closing section:
  * no white card, light ink, the white mark.
@@ -47,12 +45,10 @@ function footerLinks(region: Region) {
  */
 export function SiteFooter({
   region,
-  path = "/",
   tone = "light",
   closing = true,
 }: {
   region: Region;
-  path?: string;
   tone?: "light" | "night";
   closing?: boolean;
 }) {
@@ -140,25 +136,6 @@ export function SiteFooter({
         </div>
         <div className={styles.bottom}>
           <span>© 2026 PSQUARE COMPANY. All rights reserved.</span>
-          <nav aria-label="Region" className={styles.regions}>
-            <GlobeSimple aria-hidden="true" size={16} />
-            {REGIONS.map((r) =>
-              r === region ? (
-                <span key={r} aria-current="true" className={styles.regionOn}>
-                  {regions[r].name}
-                </span>
-              ) : (
-                <a
-                  key={r}
-                  href={regionPath(r, path)}
-                  hrefLang={regions[r].lang}
-                  lang={regions[r].lang}
-                >
-                  {regions[r].name}
-                </a>
-              ),
-            )}
-          </nav>
           <div className={styles.legal}>
             <Link href={routes.privacy}>Privacy policy</Link>
             <Link href={routes.terms}>Terms of service</Link>

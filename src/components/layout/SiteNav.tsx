@@ -11,7 +11,6 @@ import {
   type CSSProperties,
 } from "react";
 import { megaMenus, NAV_MODE, type MenuKey, type NavCurrent } from "@/content/nav";
-import { usePathname } from "next/navigation";
 import {
   FacebookLogo,
   InstagramLogo,
@@ -19,7 +18,7 @@ import {
   YoutubeLogo,
 } from "@phosphor-icons/react/dist/ssr";
 import { isBuilt, routesFor, social } from "@/lib/site";
-import { REGIONS, regionPath, regions, type Region } from "@/lib/region";
+import { regions, type Region } from "@/lib/region";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { THEME_EVENT, ThemeToggle } from "@/components/ui/ThemeToggle";
 import styles from "./SiteNav.module.css";
@@ -229,9 +228,6 @@ export function SiteNav({
   const showSolid = (solid || !!open) && !menuOpen;
   // An open menu keeps the tone of the page under it: night menus on dark pages.
   const onDark = dark && !menuOpen;
-  // Region-neutral path of this page, so the menu's region switch lands on its twin.
-  const pathname = usePathname() ?? "/";
-  const neutralPath = pathname.replace(/^\/na(?=\/|$)/, "") || "/";
 
   return (
     <>
@@ -477,19 +473,6 @@ export function SiteNav({
                 </a>
               );
             })}
-          </div>
-          <div className={styles.mRegions} aria-label="Region" role="group">
-            {REGIONS.map((r) =>
-              r === region ? (
-                <span key={r} aria-current="true">
-                  {regions[r].name}
-                </span>
-              ) : (
-                <a key={r} href={regionPath(r, neutralPath)} hrefLang={regions[r].lang}>
-                  {regions[r].name}
-                </a>
-              ),
-            )}
           </div>
           <div className={styles.mLegal}>
             <Link href={routes.privacy} onClick={() => setMenuOpen(false)}>

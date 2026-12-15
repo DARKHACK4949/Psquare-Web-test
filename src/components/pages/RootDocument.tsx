@@ -42,7 +42,7 @@ export function RootDocument({ region, children }: { region: Region; children: R
           Skip to content
         </a>
         <SmoothScroll>{children}</SmoothScroll>
-        <Analytics />
+        <Analytics region={region} />
       </body>
     </html>
   );

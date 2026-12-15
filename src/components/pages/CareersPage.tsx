@@ -131,7 +131,7 @@ export function CareersPage({ region }: { region: Region }) {
           label="08 Careers close"
         />
       </main>
-      <SiteFooter region={region} path={careersMeta.path} tone="night" closing={false} />
+      <SiteFooter region={region} tone="night" closing={false} />
       <PageReveal />
     </div>
   );
