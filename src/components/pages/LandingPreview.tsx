@@ -87,7 +87,8 @@ export function LandingPreview({
         <main id="main" tabIndex={-1}>
           <HeroAurora
             hero={c.hero}
-            lead={previewHero.lead}
+            /* North America keeps its own line under the title. */
+            lead={region === "ca" ? c.hero.lead : previewHero.lead}
             look={heroLook ?? previewHero.look}
             film={previewHero.film}
           />
