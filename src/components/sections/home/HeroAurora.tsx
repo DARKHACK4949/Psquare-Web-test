@@ -17,10 +17,13 @@ export function HeroAurora({ hero, lead }: { hero: HomeContent["hero"]; lead: st
   const { scrollTo } = useSmoothScroll();
   const root = useRef<HTMLElement>(null);
 
-  // The light answers, quietly. The two streams sit at different depths: as
-  // the mouse moves they shift a little in opposite directions, so the field
-  // feels like a space, not a picture; nothing follows the cursor itself.
-  // On scroll the light trails behind the words. Never with reduced motion.
+  // The light breathes and answers. The two streams take turns brightening,
+  // slowly, so the hero is alive with no one touching it (phones included).
+  // A mouse brings up the light it is nearer: point to the top right and that
+  // stream swells; to the bottom left, the other. The whole field leans a
+  // little with it, which also moves the daylight wash. Nothing follows the
+  // cursor itself. On scroll the light trails behind the words. Never with
+  // reduced motion.
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -32,45 +35,48 @@ export function HeroAurora({ hero, lead }: { hero: HomeContent["hero"]; lead: st
           ease: "none",
           scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
         });
+        const breath = { duration: 6, yoyo: true, repeat: -1, ease: "sine.inOut" };
+        gsap.fromTo(el.querySelector("[data-a=near] img"), { opacity: 1 }, { opacity: 0.55, ...breath });
+        gsap.fromTo(el.querySelector("[data-a=far] img"), { opacity: 0.55 }, { opacity: 1, ...breath });
       });
       mm.add(`${FULL} and (hover: hover) and (pointer: fine)`, () => {
         const el = root.current!;
         const near = el.querySelector<HTMLElement>("[data-a=near]")!;
         const far = el.querySelector<HTMLElement>("[data-a=far]")!;
         const field = el.querySelector<HTMLElement>("[data-a=field]")!;
-        const to = (t: HTMLElement, p: "x" | "y" | "rotation") =>
-          gsap.quickTo(t, p, { duration: 2, ease: "power3" });
-        const nx = to(near, "x"),
-          ny = to(near, "y"),
-          nr = to(near, "rotation");
-        const fx = to(far, "x"),
-          fy = to(far, "y");
-        const wx = to(field, "x"),
-          wy = to(field, "y");
-        const leave = () => [nx, ny, nr, fx, fy, wx, wy].forEach((f) => f(0));
+        const to = (t: HTMLElement, p: string) => gsap.quickTo(t, p, { duration: 1.8, ease: "power3" });
+        const ns = to(near, "scale");
+        const fs = to(far, "scale");
+        const no = to(near, "opacity");
+        const fo = to(far, "opacity");
+        const wx = to(field, "x");
+        const wy = to(field, "y");
+        const rest = () => {
+          [ns, fs, no, fo].forEach((f) => f(1));
+          [wx, wy].forEach((f) => f(0));
+        };
         // Listened for on the window: the fixed nav sits over the hero's top.
         const move = (e: PointerEvent) => {
           if (e.pointerType !== "mouse") return;
           const r = el.getBoundingClientRect();
-          if (e.clientY < r.top || e.clientY > r.bottom) return leave();
+          if (e.clientY < r.top || e.clientY > r.bottom) return rest();
           // -1..1 from the hero's centre.
           const x = ((e.clientX - r.left) / r.width - 0.5) * 2;
           const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
-          // The near stream swings toward the pointer, turning as it goes;
-          // the far one gives way; the whole field (and the wash) follows a little.
-          nx(x * r.width * 0.09);
-          ny(y * r.height * 0.09);
-          nr(x * 5);
-          fx(x * r.width * -0.05);
-          fy(y * r.height * -0.05);
-          wx(x * r.width * 0.03);
-          wy(y * r.height * 0.03);
+          // +1 toward the top right (the violet stream), -1 toward the bottom left.
+          const t = (x - y) / 2;
+          ns(1 + 0.14 * t);
+          fs(1 - 0.14 * t);
+          no(0.75 + 0.25 * t);
+          fo(0.75 - 0.25 * t);
+          wx(x * r.width * 0.025);
+          wy(y * r.height * 0.025);
         };
         window.addEventListener("pointermove", move, { passive: true });
-        document.documentElement.addEventListener("pointerleave", leave);
+        document.documentElement.addEventListener("pointerleave", rest);
         return () => {
           window.removeEventListener("pointermove", move);
-          document.documentElement.removeEventListener("pointerleave", leave);
+          document.documentElement.removeEventListener("pointerleave", rest);
         };
       });
       return () => mm.revert();

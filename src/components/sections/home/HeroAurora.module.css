@@ -243,6 +243,8 @@
 }
 /* Scoped to the link: its underline reads these, and the light button keeps plum text. */
 .hero .link {
+  /* Text links sit at the top of a column by default; beside the button, centred on it. */
+  align-self: center;
   --border: var(--night-border);
   --plum: var(--night-accent);
   color: var(--night-text);

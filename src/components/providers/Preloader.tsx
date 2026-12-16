@@ -48,9 +48,10 @@ type Timeline = ReturnType<typeof gsap.timeline>;
  * magenta streams of the heroes) rises inside it as the page loads, drifting
  * as it fills: the fill is the real progress (the type, and the first
  * screen's pictures and films). Full, one highlight crosses it, as it does
- * the glass mark on the Company page. Then the mark goes home: it flies to
- * the navigation bar and lands on the logo there, while the night clears and
- * the hero's words resolve. The page cannot scroll until then.
+ * the glass mark on the Company page. Then it opens: the light inside the
+ * mark spills out and widens into the page, becoming the hero's light, while
+ * the night clears, the mark settles away where it stands and the hero's
+ * words resolve. The page cannot scroll until then.
  *
  * Reduced motion: the mark stands filled, still, and the screen fades once loaded.
  */
@@ -81,12 +82,11 @@ export function Preloader() {
     const fill = one("[data-pl=fill]");
     const levels = Array.from(el.querySelectorAll<HTMLElement>("[data-pl=level]"));
     const halo = one("[data-pl=halo]");
-    const solid = one("[data-pl=solid]");
     const sheen = one("[data-pl=sheen]");
     const streams = Array.from(el.querySelectorAll<HTMLElement>("[data-pl=stream]"));
     const streamsA = streams.filter((_, i) => i % 2 === 0);
     const streamsB = streams.filter((_, i) => i % 2 === 1);
-    // The logo the mark lands on: hidden until it arrives, so there is only ever one.
+    // The bar's logo: hidden while the mark holds the screen, so there is only ever one.
     const navMark = document.querySelector<HTMLElement>("[data-nav-mark]");
     if (navMark && !reduce) navMark.style.opacity = "0";
     const showNavMark = () => {
@@ -168,30 +168,17 @@ export function Preloader() {
         seen ? 0 : 0.1,
       );
 
-      const m = box.getBoundingClientRect();
-      const n = navMark?.getBoundingClientRect();
-      if (navMark && n && n.width > 0 && n.bottom > 0) {
-        // Home: the mark flies to the bar and lands on its logo, taking the
-        // logo's own colour as it arrives.
-        const dx = n.left + n.width / 2 - (m.left + m.width / 2);
-        const dy = n.top + n.height / 2 - (m.top + m.height / 2);
-        const s = n.width / m.width;
-        const onNight = getComputedStyle(navMark).filter.includes("invert");
-        solid.style.background = onNight ? "var(--night-text)" : "var(--plum)";
-        tl.addLabel("fly", ">-0.15")
-          .to(box, { x: dx, y: dy, scale: s, duration: 1.15, ease: "expo.inOut" }, "fly")
-          .to(solid, { opacity: 1, duration: 0.45, ease: "power1.inOut" }, "fly+=0.45")
-          .to([fill, ghost, halo], { opacity: 0, duration: 0.4, ease: "none" }, "fly+=0.55")
-          // The night clears beneath it, and the hero's words resolve.
-          .to(ground, { opacity: 0, duration: 0.9, ease: EASE }, "fly+=0.3")
-          .call(release, [], "fly+=0.35")
-          .call(unlock, [], "fly+=0.9");
-      } else {
-        // No bar to land on: the mark opens out and melts into the night as it clears.
-        tl.to(box, { scale: 1.12, opacity: 0, duration: 0.9, ease: EASE }, ">-0.1")
-          .to(ground, { opacity: 0, duration: 0.9, ease: EASE }, "<0.15")
-          .call(release, [], "<");
-      }
+      // Open: the light inside the mark spills out and widens into the page,
+      // becoming the hero's own light, while the night clears and the mark
+      // settles away where it stands. The bar's logo simply fades in.
+      tl.addLabel("open", ">-0.1")
+        .to(halo, { scale: 4.5, opacity: 0, duration: 1.5, ease: "power2.out" }, "open")
+        .to(box, { scale: 1.08, duration: 1.2, ease: EASE }, "open")
+        .to([fill, ghost], { opacity: 0, duration: 0.6, ease: "power1.inOut" }, "open+=0.3")
+        .to(ground, { opacity: 0, duration: 1, ease: EASE }, "open+=0.2")
+        .call(release, [], "open+=0.25")
+        .call(unlock, [], "open+=0.9");
+      if (navMark) tl.to(navMark, { opacity: 1, duration: 0.6, ease: "none" }, "open+=0.7");
       exitTl = tl;
     };
 
@@ -283,8 +270,6 @@ export function Preloader() {
         <div className={`${styles.layer} ${styles.sheenBox}`}>
           <div data-pl="sheen" className={styles.sheen} />
         </div>
-        {/* The logo's own colour, taken on as it lands in the bar. */}
-        <div data-pl="solid" className={`${styles.layer} ${styles.solid}`} />
       </div>
     </div>
   );
