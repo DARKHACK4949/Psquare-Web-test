@@ -90,13 +90,12 @@
   visibility: hidden;
 }
 /*
- * Film grain over the light. Unlike the inner heroes' still grain it moves:
- * the tile jumps to a new offset about ten times a second, like film, which
- * also hides any banding. The layer overhangs so a jump never shows an edge.
+ * Film grain over the light, still, as on the inner heroes: the light moves
+ * beneath it, the texture holds, like a print.
  */
 .grain {
   position: absolute;
-  inset: -128px;
+  inset: 0;
   background: url("/media/company/hero-grain.webp") repeat;
   background-size: 256px 256px;
   opacity: 0.09;
@@ -120,9 +119,6 @@
   }
   .bottom {
     animation: drift-bottom 14s ease-in-out infinite alternate;
-  }
-  .grain {
-    animation: grain 0.9s steps(1) infinite;
   }
   /* The daylight wash drifts further here than on the inner heroes. */
   :global(:root[data-theme="light"]) .hero .light::before {
@@ -151,35 +147,6 @@
   }
   to {
     transform: translate3d(9%, -7%, 0) rotate(6deg);
-  }
-}
-@keyframes grain {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  11% {
-    transform: translate3d(-61px, 37px, 0);
-  }
-  22% {
-    transform: translate3d(43px, -89px, 0);
-  }
-  33% {
-    transform: translate3d(-97px, -23px, 0);
-  }
-  44% {
-    transform: translate3d(71px, 53px, 0);
-  }
-  55% {
-    transform: translate3d(-19px, 101px, 0);
-  }
-  66% {
-    transform: translate3d(113px, -47px, 0);
-  }
-  77% {
-    transform: translate3d(-83px, 79px, 0);
-  }
-  88% {
-    transform: translate3d(29px, -113px, 0);
   }
 }
 .inner {
