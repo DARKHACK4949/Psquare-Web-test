@@ -151,10 +151,10 @@ export function Preloader() {
     let exitTl: Timeline | null = null;
 
     // Open: the mark becomes the page. A fine square draws itself round the
-    // mark and the night inside it clears onto the page; then the night parts
-    // (four panels of it, each keeping its grain) and the square widens with
-    // it to the edges of the screen, while the mark settles away where it
-    // stands and the bar's logo fades in.
+    // mark as the mark settles away, and the night inside it clears onto the
+    // page; then the night parts (four panels of it, each keeping its grain)
+    // and the square widens with it to the edges of the screen, and the bar's
+    // logo fades in.
     const open = (tl: Timeline) => {
       const vw = innerWidth;
       const vh = innerHeight;
@@ -185,10 +185,13 @@ export function Preloader() {
       tl.to(halo, { opacity: 0, duration: 0.5 }, "open")
         .to([top, bottom], { scaleX: 1, duration: 0.6, ease: EASE }, "open")
         .to([left, right], { scaleY: 1, duration: 0.6, ease: EASE }, "open+=0.08")
+        // The mark leaves while the square draws, so it is gone before the
+        // page shows: the square opens empty, never over the hero's words.
+        .to(box, { scale: 0.92, opacity: 0, duration: 0.45, ease: "power2.in" }, "open+=0.1")
         // The whole night stays over the panels until the square clears, so no seam shows.
-        .set(ground, { opacity: 0 }, "open+=0.45")
-        .to(cover, { opacity: 0, duration: 0.5, ease: "power1.inOut" }, "open+=0.45")
-        .call(release, [], "open+=0.6")
+        .set(ground, { opacity: 0 }, "open+=0.55")
+        .to(cover, { opacity: 0, duration: 0.45, ease: "power1.inOut" }, "open+=0.55")
+        .call(release, [], "open+=0.65")
         .addLabel("widen", "open+=0.75")
         .to(nTop, { y: -vh, ...widen }, "widen")
         .to(nBottom, { y: vh, ...widen }, "widen")
@@ -198,7 +201,6 @@ export function Preloader() {
         .to(bottom, { y: vh / 2, scaleX: sx, ...widen }, "widen")
         .to(left, { x: -vw / 2, scaleY: sy, ...widen }, "widen")
         .to(right, { x: vw / 2, scaleY: sy, ...widen }, "widen")
-        .to(box, { scale: 0.9, opacity: 0, duration: 0.7, ease: "power1.inOut" }, "widen")
         .to(edges, { opacity: 0, duration: 0.4, ease: "none" }, "widen+=0.9")
         .call(unlock, [], "widen+=0.6");
       if (navMark) tl.to(navMark, { opacity: 1, duration: 0.6, ease: "none" }, "widen+=0.7");
