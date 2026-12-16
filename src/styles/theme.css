@@ -22,6 +22,10 @@
   --shader-1: #602a98;
   --shader-2: #160626;
   --shader-3: #ac97db;
+  /* Home hero field (a ShaderGradient water plane): plum light, plum wave, night. */
+  --hero-field-1: #46105e;
+  --hero-field-2: #9e64b8;
+  --hero-field-3: #0f0e13;
   /* Deep plum gradient for feature cards. */
   --plum-deep: linear-gradient(
     160deg,
@@ -132,6 +136,10 @@
   --shader-1: #ffc49a;
   --shader-2: #cfa4ff;
   --shader-3: #9fd2ff;
+  /* Home hero field in daylight: lilac folds on paper. */
+  --hero-field-1: #dcc8f7;
+  --hero-field-2: #f4eefb;
+  --hero-field-3: #e8d9fb;
   /* The violet films, inverted to light and washed toward pastel. */
   --glow-film: invert(1) hue-rotate(180deg) saturate(0.45) brightness(1.04);
 }
