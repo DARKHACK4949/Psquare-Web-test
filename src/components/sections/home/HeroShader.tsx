@@ -28,6 +28,9 @@ uniform vec3 uBg;
 uniform vec3 uC1;
 uniform vec3 uC2;
 uniform vec3 uC3;
+uniform vec2 uPointer;
+uniform vec2 uTrail;
+uniform float uPointerOn;
 
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -58,48 +61,61 @@ float fbm(vec2 p) {
   return v;
 }
 
-void main() {
-  vec2 uv = gl_FragCoord.xy / uRes;
+// The ambient light: gathers to the upper right and drifts, with a slow sweep
+// along the mark's 45-degree slant.
+float light(vec2 uv, float t) {
   vec2 p = vec2(uv.x * uRes.x / uRes.y, uv.y);
+  float n = fbm(p * 1.1 + vec2(t * 0.6, -t * 0.4));
+  float g = smoothstep(1.3, 0.05, length((uv - vec2(1.0, 0.95)) * vec2(1.0, 1.2)));
+  float s = dot(uv - vec2(0.75 + 0.18 * sin(t * 1.3), 0.7), vec2(0.7071));
+  return g * (0.45 + 0.55 * n) + exp(-s * s / 0.03) * g * 0.6;
+}
+// Distance from p to the segment ab: the pointer and its lagging trail.
+float seg(vec2 p, vec2 a, vec2 b) {
+  vec2 pa = p - a;
+  vec2 ba = b - a;
+  float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-4), 0.0, 1.0);
+  return length(pa - ba * h);
+}
+
+void main() {
+  vec2 fc = gl_FragCoord.xy;
   float t = uTime * 0.045;
 
-  // Domain-warped noise: the slow, folding drift of the field.
-  vec2 q = vec2(fbm(p * 1.1 + vec2(0.0, t)), fbm(p * 1.1 + vec2(5.2, -t)));
-  float n = fbm(p * 1.3 + q * 1.8 + vec2(t * 0.7, -t * 0.5));
+  // A field of small squares, the P-square, each lit by the passing light.
+  float cs = uRes.x < 700.0 ? 26.0 : 34.0;
+  vec2 cell = floor(fc / cs);
+  vec2 f = fract(fc / cs) - 0.5;
+  vec2 cc = (cell + 0.5) * cs;
+  float L = light(cc / uRes, t);
+  float r = grainHash(cell * 7.1);
+  float tw = 0.6 + 0.4 * sin(uTime * 0.8 + r * 6.283);
 
-  // A soft diagonal ribbon from the top centre to the lower right, bent by the noise.
-  vec2 dir = normalize(vec2(0.62, -0.78));
-  float d = dot(uv - vec2(0.62, 1.0), vec2(-dir.y, dir.x)) + (n - 0.5) * 0.34;
-  float ribbon = exp(-d * d / 0.018);
-  float core = exp(-d * d / 0.0035);
+  // The pointer lights the squares around it, with a short trail behind.
+  float dm = seg(cc, uPointer, uTrail);
+  float P = uPointerOn * exp(-dm * dm / 9000.0) * (0.55 + 0.45 * r);
 
-  // Light gathers to the upper right and fades out toward the headline.
-  float glow = smoothstep(1.25, 0.1, length((uv - vec2(1.0, 0.95)) * vec2(1.0, 1.25)));
-  glow *= 0.55 + 0.45 * n;
+  float on = clamp(smoothstep(0.2, 1.0, L * tw) * 0.85 + P, 0.0, 1.0);
+  float d = max(abs(f.x), abs(f.y));
+  float sq = smoothstep(0.33, 0.315, d);
+  float ring = smoothstep(0.33, 0.32, d) - smoothstep(0.305, 0.295, d);
 
-  // Film grain that moves, as the old shader's did: a fresh pattern about
-  // 18 times a second, centred on zero so it adds texture and never greys.
-  float grain = grainHash(gl_FragCoord.xy + floor(uTime * 18.0) * vec2(113.0, 71.0)) - 0.5;
-
-  vec3 col;
+  vec3 c;
   if (uLight > 0.5) {
-    // Daylight: a lilac wash over the whole paper, the light gathering in the
-    // upper right, with peach and sky drifting through it.
-    vec3 m = mix(uC2, uC1, smoothstep(0.42, 0.78, n) * 0.55);
-    m = mix(m, uC3, smoothstep(0.52, 0.85, q.x) * 0.45);
-    col = mix(uBg, m, 0.2 + 0.18 * n + glow * 0.62);
-    col = mix(col, uC2, ribbon * (0.25 + 0.75 * glow) * 0.45);
-    col = mix(col, uBg, core * glow * 0.2);
-    col += grain * 0.035;
+    // Daylight: lilac squares only, pale to full; mixing peach and sky in a
+    // single square turns it grey.
+    c = mix(mix(uBg, uC2, 0.45), uC2 * 0.9, on);
   } else {
-    // Night: a plum ribbon through the glow.
-    col = mix(uBg, uC2, glow);
-    col = mix(col, uC1, ribbon * (0.25 + 0.75 * glow) * 0.85);
-    col = mix(col, uC3, core * glow * 0.32);
-    col += grain * 0.045;
+    c = mix(uC2, uC1, on);
+    c = mix(c, uC3, smoothstep(0.8, 1.3, L * tw + P * 0.6) * 0.6);
   }
-  // Dither so the long, soft ramps never band.
-  col += (grainHash(gl_FragCoord.xy + 517.0) - 0.5) / 255.0;
+  vec3 col = mix(uBg, c, sq * on * 0.95);
+  // Every square's outline, faint, so the grid is there before it is lit.
+  col = mix(col, uLight > 0.5 ? uC2 : uC1, ring * (0.05 + 0.25 * L + 0.4 * P));
+
+  float grain = grainHash(fc + floor(uTime * 18.0) * vec2(113.0, 71.0)) - 0.5;
+  col += grain * (uLight > 0.5 ? 0.03 : 0.04);
+  col += (grainHash(fc + 517.0) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -125,6 +141,10 @@ export default function HeroShader({ className }: { className?: string }) {
     let onScreen = true;
     let shown = false;
     const start = performance.now();
+    // Pointer in canvas pixels (y up): where it is, the eased light, and a slower trail.
+    const target = { x: -9999, y: -9999, on: 0 };
+    const at = { x: -9999, y: -9999, on: 0 };
+    const trail = { x: -9999, y: -9999 };
 
     const init = () => {
       gl = canvas.getContext("webgl", { antialias: false, alpha: false, depth: false });
@@ -147,7 +167,7 @@ export default function HeroShader({ className }: { className?: string }) {
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       u = Object.fromEntries(
-        ["uRes", "uTime", "uLight", "uBg", "uC1", "uC2", "uC3"].map((k) => [
+        ["uRes", "uTime", "uLight", "uBg", "uC1", "uC2", "uC3", "uPointer", "uTrail", "uPointerOn"].map((k) => [
           k,
           gl!.getUniformLocation(prog, k),
         ]),
@@ -181,6 +201,14 @@ export default function HeroShader({ className }: { className?: string }) {
         gl.viewport(0, 0, w, h);
       }
       gl.uniform2f(u.uRes, w, h);
+      at.x += (target.x - at.x) * 0.25;
+      at.y += (target.y - at.y) * 0.25;
+      at.on += (target.on - at.on) * 0.06;
+      trail.x += (at.x - trail.x) * 0.06;
+      trail.y += (at.y - trail.y) * 0.06;
+      gl.uniform2f(u.uPointer, at.x, at.y);
+      gl.uniform2f(u.uTrail, trail.x, trail.y);
+      gl.uniform1f(u.uPointerOn, still ? 0 : at.on);
       // Reduced motion: one still frame, part way into the drift.
       gl.uniform1f(u.uTime, still ? 40 : 40 + (performance.now() - start) / 1000);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -218,6 +246,26 @@ export default function HeroShader({ className }: { className?: string }) {
     document.addEventListener("visibilitychange", run);
     window.addEventListener(THEME_EVENT, colours);
 
+    // A mouse over the hero lights the squares around it (touch has no hover).
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const r = canvas.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = r.bottom - e.clientY;
+      const inside = x >= 0 && x <= r.width && y >= 0 && y <= r.height;
+      if (inside && target.on === 0) {
+        // Enter: the light starts where the pointer is, not where it left.
+        at.x = trail.x = x;
+        at.y = trail.y = y;
+      }
+      target.x = x;
+      target.y = y;
+      target.on = inside ? 1 : 0;
+    };
+    const leave = () => (target.on = 0);
+    window.addEventListener("pointermove", move, { passive: true });
+    document.documentElement.addEventListener("pointerleave", leave);
+
     // A lost context (GPU reset, too many tabs) is rebuilt as it was.
     const lost = (e: Event) => {
       e.preventDefault();
@@ -236,6 +284,8 @@ export default function HeroShader({ className }: { className?: string }) {
       ro.disconnect();
       document.removeEventListener("visibilitychange", run);
       window.removeEventListener(THEME_EVENT, colours);
+      window.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", leave);
       canvas.removeEventListener("webglcontextlost", lost);
       canvas.removeEventListener("webglcontextrestored", restored);
     };
