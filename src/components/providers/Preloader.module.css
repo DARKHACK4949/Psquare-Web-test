@@ -17,7 +17,7 @@
   background: var(--night);
 }
 .ground::after,
-.panel::after,
+.door::after,
 .cover::after {
   content: "";
   position: absolute;
@@ -27,51 +27,31 @@
   opacity: 0.075;
 }
 
-/* The night in four panels, which part to open the page. */
-.panel {
+/* The night as two doors, which part to open the page. */
+.door {
   position: absolute;
   inset: 0;
   background: var(--night);
   opacity: 0;
   will-change: transform;
 }
-.panel::after {
-  background-position: var(--gx, 0) var(--gy, 0);
+.door::after {
+  background-position: var(--gx, 0) 0;
 }
-/* The night inside the square, until it clears. */
+/* The night between the brackets, until it clears. */
 .cover {
   position: absolute;
-  left: calc(50% - var(--hole, 0px) / 2);
-  top: calc(50% - var(--hole, 0px) / 2);
-  width: var(--hole, 0px);
-  height: var(--hole, 0px);
+  top: 0;
+  bottom: 0;
+  left: var(--cl, 0px);
+  width: var(--cw, 0px);
   background: var(--night);
   opacity: 0;
 }
 .cover::after {
-  background-position: calc(var(--hole, 0px) / 2 - 50vw) calc(var(--hole, 0px) / 2 - 50vh);
+  background-position: calc(-1 * var(--cl, 0px)) 0;
 }
-/* The square's four fine sides. */
-.edge {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  background: color-mix(in oklab, var(--night-text) 45%, transparent);
-  opacity: 0;
-  will-change: transform;
-}
-.et,
-.eb {
-  width: var(--hole, 0px);
-  height: 1px;
-  margin-left: calc(var(--hole, 0px) / -2);
-}
-.el,
-.er {
-  width: 1px;
-  height: var(--hole, 0px);
-  margin-top: calc(var(--hole, 0px) / -2);
-}
+
 /* The mark, centred: everything in it is cut to the logo's own shape. */
 .box {
   position: absolute;
@@ -125,6 +105,27 @@
   top: -189%;
 }
 
+/* The mark in three parts (its brackets and its Z), each cut to its own shape
+   and turning about its own centre. */
+.partL,
+.partZ,
+.partR {
+  -webkit-mask-image: var(--part);
+  mask-image: var(--part);
+  will-change: transform;
+}
+.partL {
+  --part: url("/images/psquare-mark-part-l.svg");
+  transform-origin: 19.94% 50%;
+}
+.partZ {
+  --part: url("/images/psquare-mark-part-z.svg");
+}
+.partR {
+  --part: url("/images/psquare-mark-part-r.svg");
+  transform-origin: 80.68% 50%;
+}
+
 /* The glow: the same light, softened, spilling around the mark as it fills. */
 .halo {
   position: absolute;
@@ -135,23 +136,6 @@
 }
 .halo .layer {
   inset: 10%;
-}
-
-/* The highlight: a soft band of light, crossing once along the line of the Z. */
-.sheenBox {
-  overflow: hidden;
-}
-.sheen {
-  position: absolute;
-  inset: -20% 0;
-  background: linear-gradient(
-    105deg,
-    transparent 30%,
-    color-mix(in oklab, var(--paper) 55%, transparent) 50%,
-    transparent 70%
-  );
-  opacity: 0;
-  will-change: transform;
 }
 
 .sr {

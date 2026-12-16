@@ -47,11 +47,9 @@ type Timeline = ReturnType<typeof gsap.timeline>;
  * On the night, a ghost of the PSQUARE mark. The brand light (the violet and
  * magenta streams of the heroes) rises inside it as the page loads, drifting
  * as it fills: the fill is the real progress (the type, and the first
- * screen's pictures and films). Full, one highlight crosses it, as it does
- * the glass mark on the Company page. Then it opens: a fine square draws
- * itself round the mark, the night inside it clears onto the page, and the
- * square widens to the screen's edges, taking the night with it, while the
- * mark settles away and the hero's words resolve. The page cannot scroll until then.
+ * screen's pictures and films). Full, a breath, then it opens: the Z settles away, the mark's two brackets grow into lines
+ * of light the height of the screen, and they part to its edges like doors,
+ * taking the night with them, while the hero's words resolve. The page cannot scroll until then.
  *
  * Reduced motion: the mark stands filled, still, and the screen fades once loaded.
  */
@@ -81,10 +79,11 @@ export function Preloader() {
     const ghost = one("[data-pl=ghost]");
     const levels = Array.from(el.querySelectorAll<HTMLElement>("[data-pl=level]"));
     const halo = one("[data-pl=halo]");
-    const sheen = one("[data-pl=sheen]");
-    const edges = Array.from(el.querySelectorAll<HTMLElement>("[data-pl=edge]"));
     const cover = one("[data-pl=cover]");
-    const panels = Array.from(el.querySelectorAll<HTMLElement>("[data-pl=panel]"));
+    const [doorL, doorR] = Array.from(el.querySelectorAll<HTMLElement>("[data-pl=door]"));
+    const barL = one("[data-part=l]");
+    const barR = one("[data-part=r]");
+    const zed = one("[data-part=z]");
     const streams = Array.from(el.querySelectorAll<HTMLElement>("[data-pl=stream]"));
     const streamsA = streams.filter((_, i) => i % 2 === 0);
     const streamsB = streams.filter((_, i) => i % 2 === 1);
@@ -139,7 +138,7 @@ export function Preloader() {
     // having loaded gives the last tenth, a slow load creeps on rather than
     // stalling, and nobody waits past a few seconds. Eased by time, not by
     // frames, so a slow device is not held longer.
-    const minDur = reduce ? 0.35 : seen ? 0.6 : 1.4;
+    const minDur = reduce ? 0.35 : seen ? 0.5 : 1;
     const maxAt = 3000;
     let loaded = 0;
     const tasks = firstScreenAssets();
@@ -150,60 +149,46 @@ export function Preloader() {
     let exiting = false;
     let exitTl: Timeline | null = null;
 
-    // Open: the mark becomes the page. A fine square draws itself round the
-    // mark as the mark settles away, and the night inside it clears onto the
-    // page; then the night parts (four panels of it, each keeping its grain)
-    // and the square widens with it to the edges of the screen, and the bar's
-    // logo fades in.
+    // Open: the mark opens the page. Its Z settles away while its two
+    // brackets grow into lines of light the height of the screen; the night
+    // between them clears onto the page, and the brackets part to the
+    // screen's edges like doors, taking the night with them (two panels of
+    // it, each keeping its grain). The bar's logo fades in.
     const open = (tl: Timeline) => {
       const vw = innerWidth;
       const vh = innerHeight;
-      const h = box.getBoundingClientRect().width * 1.3;
-      el.style.setProperty("--hole", `${h}px`);
-      const [top, right, bottom, left] = edges;
-      const [nTop, nRight, nBottom, nLeft] = panels;
-      const oy = vh / 2 + h / 2;
-      const ox = vw / 2 + h / 2;
-      // Each panel's grain held where the night's was, so the swap is unseen.
-      const at = (p: HTMLElement, x: number, y: number) => {
-        gsap.set(p, { x, y });
-        p.style.setProperty("--gx", `${-x}px`);
-        p.style.setProperty("--gy", `${-y}px`);
+      const s = box.getBoundingClientRect().width;
+      // The brackets' centres, from the mark's centre (in the mark's own units).
+      const l = (0.5 - 811.96 / 4071.2) * s;
+      const r = (3284.46 / 4071.2 - 0.5) * s;
+      const stretch = (vh * 1.04) / ((2658.1 / 4071.2) * s);
+      // The doors: each panel's inner edge on its bracket, its grain held still.
+      const door = (d: HTMLElement, x: number) => {
+        gsap.set(d, { x });
+        d.style.setProperty("--gx", `${-x}px`);
       };
-      at(nTop, 0, -oy);
-      at(nBottom, 0, oy);
-      at(nLeft, -ox, 0);
-      at(nRight, ox, 0);
-      gsap.set(top, { y: -h / 2, scaleX: 0 });
-      gsap.set(bottom, { y: h / 2, scaleX: 0 });
-      gsap.set(left, { x: -h / 2, scaleY: 0 });
-      gsap.set(right, { x: h / 2, scaleY: 0 });
-      gsap.set([...panels, cover, ...edges], { opacity: 1 });
-      const sx = vw / h;
-      const sy = vh / h;
-      const widen = { duration: 1.1, ease: EASE };
-      tl.to(halo, { opacity: 0, duration: 0.5 }, "open")
-        .to([top, bottom], { scaleX: 1, duration: 0.6, ease: EASE }, "open")
-        .to([left, right], { scaleY: 1, duration: 0.6, ease: EASE }, "open+=0.08")
-        // The mark leaves while the square draws, so it is gone before the
-        // page shows: the square opens empty, never over the hero's words.
-        .to(box, { scale: 0.92, opacity: 0, duration: 0.45, ease: "power2.in" }, "open+=0.1")
-        // The whole night stays over the panels until the square clears, so no seam shows.
-        .set(ground, { opacity: 0 }, "open+=0.55")
-        .to(cover, { opacity: 0, duration: 0.45, ease: "power1.inOut" }, "open+=0.55")
-        .call(release, [], "open+=0.65")
-        .addLabel("widen", "open+=0.75")
-        .to(nTop, { y: -vh, ...widen }, "widen")
-        .to(nBottom, { y: vh, ...widen }, "widen")
-        .to(nLeft, { x: -vw, ...widen }, "widen")
-        .to(nRight, { x: vw, ...widen }, "widen")
-        .to(top, { y: -vh / 2, scaleX: sx, ...widen }, "widen")
-        .to(bottom, { y: vh / 2, scaleX: sx, ...widen }, "widen")
-        .to(left, { x: -vw / 2, scaleY: sy, ...widen }, "widen")
-        .to(right, { x: vw / 2, scaleY: sy, ...widen }, "widen")
-        .to(edges, { opacity: 0, duration: 0.4, ease: "none" }, "widen+=0.9")
-        .call(unlock, [], "widen+=0.6");
-      if (navMark) tl.to(navMark, { opacity: 1, duration: 0.6, ease: "none" }, "widen+=0.7");
+      door(doorL, -(vw / 2 + l));
+      door(doorR, vw / 2 + r);
+      el.style.setProperty("--cl", `${vw / 2 - l}px`);
+      el.style.setProperty("--cw", `${l + r}px`);
+      gsap.set([doorL, doorR, cover], { opacity: 1 });
+      const part = { duration: 1, ease: EASE };
+      tl.to(halo, { opacity: 0, duration: 0.4 }, "open")
+        .to(zed, { scale: 0.9, opacity: 0, duration: 0.4, ease: "power2.in" }, "open")
+        .to(ghost, { opacity: 0, duration: 0.2, ease: "none" }, "open")
+        .to([barL, barR], { scaleY: stretch, scaleX: 0.35, duration: 0.6, ease: EASE }, "open")
+        // The whole night stays over the doors until the gap clears, so no seam shows.
+        .set(ground, { opacity: 0 }, "open+=0.35")
+        .to(cover, { opacity: 0, duration: 0.35, ease: "power1.inOut" }, "open+=0.35")
+        .call(release, [], "open+=0.4")
+        .addLabel("part", "open+=0.5")
+        .to(doorL, { x: -vw, ...part }, "part")
+        .to(doorR, { x: vw, ...part }, "part")
+        .to(barL, { x: -(vw / 2 - l), ...part }, "part")
+        .to(barR, { x: vw / 2 - r, ...part }, "part")
+        .to([barL, barR], { opacity: 0, duration: 0.3, ease: "none" }, "part+=0.75")
+        .call(unlock, [], "part+=0.5");
+      if (navMark) tl.to(navMark, { opacity: 1, duration: 0.6, ease: "none" }, "part+=0.6");
     };
 
     const exit = () => {
@@ -218,15 +203,8 @@ export function Preloader() {
       }
       build.progress(1);
       const tl = gsap.timeline({ onComplete: finish });
-      // Full: one highlight crosses the mark, along the line of its Z.
-      tl.fromTo(
-        sheen,
-        { xPercent: -120, opacity: 1 },
-        { xPercent: 120, duration: seen ? 0.4 : 0.6, ease: "power2.inOut" },
-        seen ? 0 : 0.1,
-      );
-
-      tl.addLabel("open", ">-0.1");
+      // Full, a breath, then it opens.
+      tl.addLabel("open", seen ? 0.05 : 0.15);
       open(tl);
       exitTl = tl;
     };
@@ -272,68 +250,49 @@ export function Preloader() {
     <div ref={root} data-preloader="" className={styles.root} role="status" aria-live="polite">
       <span className={styles.sr}>Loading PSQUARE COMPANY</span>
       <div aria-hidden="true" data-pl="ground" className={styles.ground} />
-      {/* The night again, in four panels that part when it opens. */}
-      {["t", "r", "b", "l"].map((k) => (
-        <div key={k} aria-hidden="true" data-pl="panel" className={styles.panel} />
-      ))}
-      {/* The night inside the square, until it clears. */}
+      {/* The night again, as two doors that part when it opens. */}
+      <div aria-hidden="true" data-pl="door" className={styles.door} />
+      <div aria-hidden="true" data-pl="door" className={styles.door} />
+      {/* The night between the brackets, until it clears. */}
       <div aria-hidden="true" data-pl="cover" className={styles.cover} />
-      {/* The square's four fine sides. */}
-      {["t", "r", "b", "l"].map((k) => (
-        <div
-          key={k}
-          aria-hidden="true"
-          data-pl="edge"
-          className={`${styles.edge} ${styles[`e${k}`]}`}
-        />
-      ))}
       <div aria-hidden="true" data-pl="box" className={styles.box}>
         {/* The glow of the light, around the mark. */}
         <div data-pl="halo" className={styles.halo}>
-          <div className={`${styles.layer} ${styles.fill}`}>
-            <div data-pl="level" className={styles.level}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                data-pl="stream"
-                src="/media/company/hero-light-top.webp"
-                alt=""
-                className={`${styles.stream} ${styles.sTop}`}
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                data-pl="stream"
-                src="/media/company/hero-light-bottom.webp"
-                alt=""
-                className={`${styles.stream} ${styles.sBottom}`}
-              />
-            </div>
-          </div>
+          <Light />
         </div>
         {/* The mark's ghost, waiting to be filled. */}
         <div data-pl="ghost" className={`${styles.layer} ${styles.ghost}`} />
-        {/* The brand light, rising inside the mark. */}
-        <div data-pl="fill" className={`${styles.layer} ${styles.fill}`}>
-          <div data-pl="level" className={styles.level}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              data-pl="stream"
-              src="/media/company/hero-light-top.webp"
-              alt=""
-              className={`${styles.stream} ${styles.sTop}`}
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              data-pl="stream"
-              src="/media/company/hero-light-bottom.webp"
-              alt=""
-              className={`${styles.stream} ${styles.sBottom}`}
-            />
-          </div>
-        </div>
-        {/* One highlight, crossing once it is full. */}
-        <div className={`${styles.layer} ${styles.sheenBox}`}>
-          <div data-pl="sheen" className={styles.sheen} />
-        </div>
+        {/* The brand light, rising inside the mark: its two brackets and its Z, apart. */}
+        <Light part="l" />
+        <Light part="z" />
+        <Light part="r" />
+      </div>
+    </div>
+  );
+}
+
+/** The brand light inside the mark (or one part of it): plum, with the heroes' two streams. */
+function Light({ part }: { part?: "l" | "z" | "r" }) {
+  return (
+    <div
+      data-part={part}
+      className={`${styles.layer} ${styles.fill} ${part ? styles[`part${part.toUpperCase()}`] : ""}`}
+    >
+      <div data-pl="level" className={styles.level}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          data-pl="stream"
+          src="/media/company/hero-light-top.webp"
+          alt=""
+          className={`${styles.stream} ${styles.sTop}`}
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          data-pl="stream"
+          src="/media/company/hero-light-bottom.webp"
+          alt=""
+          className={`${styles.stream} ${styles.sBottom}`}
+        />
       </div>
     </div>
   );
