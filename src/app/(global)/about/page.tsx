@@ -1,8 +1,8 @@
-import { CompanyPreview } from "@/components/pages/CompanyPreview";
-import { aboutMetadata } from "@/components/pages/CompanyPreview";
+import { CompanyPage } from "@/components/pages/CompanyPage";
+import { aboutMetadata } from "@/components/pages/CompanyPage";
 
 export const metadata = aboutMetadata("global");
 
 export default function GlobalAbout() {
-  return <CompanyPreview region="global" />;
+  return <CompanyPage region="global" />;
 }

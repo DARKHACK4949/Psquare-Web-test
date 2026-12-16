@@ -1,8 +1,8 @@
-import { CompanyPreview } from "@/components/pages/CompanyPreview";
-import { aboutMetadata } from "@/components/pages/CompanyPreview";
+import { CompanyPage } from "@/components/pages/CompanyPage";
+import { aboutMetadata } from "@/components/pages/CompanyPage";
 
-export const metadata = aboutMetadata("ca");
+export const metadata = aboutMetadata("na");
 
-export default function CanadaAbout() {
-  return <CompanyPreview region="ca" />;
+export default function NorthAmericaAbout() {
+  return <CompanyPage region="na" />;
 }

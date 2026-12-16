@@ -13,7 +13,6 @@ export const globalHome = (r: Routes): HomeContent => ({
     lead: "We believe software is meant to make our lives simpler, not more complex.",
     primary: { label: "Start a project", href: r.contact },
     secondary: { label: "See our work", href: "#work" },
-    reel: s.reel,
   },
   work: s.work(r, ["sline", "arcgrow", "suryacon", "slineServices", "tathasthu"]),
   allWork: s.work(r, [
@@ -28,7 +27,6 @@ export const globalHome = (r: Routes): HomeContent => ({
   ]).items,
   trusted: {
     ...s.trustedIntro,
-    link: { label: "About PSQUARE COMPANY", href: r.about },
     logos: [
       s.logos.liftline,
       { ...s.logos.eee, size: "clamp(36px,3.5vw,50px)" },

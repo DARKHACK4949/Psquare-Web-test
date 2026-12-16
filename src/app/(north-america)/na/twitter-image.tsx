@@ -1,9 +1,9 @@
 import { ogAlt, ogImage, ogSize } from "@/lib/og";
 
-export const alt = ogAlt("ca");
+export const alt = ogAlt("na");
 export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogImage("ca");
+  return ogImage("na");
 }

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { useTheme } from "@/components/ui/ThemeToggle";
 import { ButtonLink } from "@/components/ui/Button";
-import { LoopVideo } from "@/components/sections/about/LoopVideo";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 import type { HomeContent } from "@/content/home";
 import { gsap, ScrollTrigger, useGSAP, FULL } from "@/lib/motion";
 import { AppLink as Link } from "@/components/ui/AppLink";
@@ -114,11 +114,12 @@ export function WorkFolds({
         tl.to({}, { duration: 0.25 });
         const outAt = tl.duration();
         if (!phone) tl.to(line, { scale: 1.05, duration: 0.3 }, outAt);
-        if (!phone) sharp.forEach((s, i) => {
-          tl.to(soft[i], { opacity: 0.8, duration: 0.1 }, outAt + i * 0.03)
-            .to(s, { opacity: 0, duration: 0.14 }, outAt + i * 0.03)
-            .to(soft[i], { opacity: 0, duration: 0.18 }, outAt + 0.1 + i * 0.03);
-        });
+        if (!phone)
+          sharp.forEach((s, i) => {
+            tl.to(soft[i], { opacity: 0.8, duration: 0.1 }, outAt + i * 0.03)
+              .to(s, { opacity: 0, duration: 0.14 }, outAt + i * 0.03)
+              .to(soft[i], { opacity: 0, duration: 0.18 }, outAt + 0.1 + i * 0.03);
+          });
 
         // The set (with its night base) switches on while the solid night intro
         // covers the screen, so the change is never seen; it hands back to the
@@ -296,22 +297,22 @@ export function WorkFolds({
           >
             <div data-w="media" className={styles.media}>
               <video
-                  muted
-                  loop
-                  playsInline
-                  preload="none"
-                  poster={near ? it.video.poster : undefined}
-                  className={styles.film}
-                >
-                  {it.video.phone && (
-                    <>
-                      <source src={it.video.phone.webm} type="video/webm" media={PHONE_FILM} />
-                      <source src={it.video.phone.mp4} type="video/mp4" media={PHONE_FILM} />
-                    </>
-                  )}
-                  <source src={it.video.webm} type="video/webm" />
-                  <source src={it.video.mp4} type="video/mp4" />
-                </video>
+                muted
+                loop
+                playsInline
+                preload="none"
+                poster={near ? it.video.poster : undefined}
+                className={styles.film}
+              >
+                {it.video.phone && (
+                  <>
+                    <source src={it.video.phone.webm} type="video/webm" media={PHONE_FILM} />
+                    <source src={it.video.phone.mp4} type="video/mp4" media={PHONE_FILM} />
+                  </>
+                )}
+                <source src={it.video.webm} type="video/webm" />
+                <source src={it.video.mp4} type="video/mp4" />
+              </video>
             </div>
             <div className={styles.scrim} />
           </div>
@@ -388,8 +389,8 @@ export function WorkFolds({
               <div data-w="meta" className={styles.bottom}>
                 <p className={styles.line}>{it.copy}</p>
                 <ButtonLink href={it.href} tone="light" size="nav" arrow>
-                    Explore
-                  </ButtonLink>
+                  Explore
+                </ButtonLink>
               </div>
             </div>
             <div className={styles.stage}>

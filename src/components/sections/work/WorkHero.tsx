@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
-import { LoopVideo } from "@/components/sections/about/LoopVideo";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 import { Words } from "@/components/ui/Words";
 import type { VideoSrc } from "@/content/about";
 import styles from "./WorkHero.module.css";
@@ -77,7 +77,9 @@ export function WorkHero({
     >
       <div aria-hidden={backdrop ? undefined : true} data-hero="film" className={styles.film}>
         {backdrop ??
-          (hero.film ? <LoopVideo src={hero.film} className={styles.video} phoneQuery={PHONE_FILM} eager /> : null)}
+          (hero.film ? (
+            <LoopVideo src={hero.film} className={styles.video} phoneQuery={PHONE_FILM} eager />
+          ) : null)}
       </div>
       <div className={styles.inner}>
         <h1 className={styles.title} data-split="" aria-label={hero.title}>

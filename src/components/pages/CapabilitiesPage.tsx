@@ -13,7 +13,7 @@ import { LogoMoment } from "@/components/sections/home/LogoMoment";
 import { ProcessSteps } from "@/components/sections/capabilities/ProcessSteps";
 import { capabilitiesHero, capabilitiesMeta, capabilitiesProcess } from "@/content/capabilities";
 import { homeContent } from "@/content/home";
-import { whatWeDo } from "@/content/home/preview";
+import { whatWeDo } from "@/content/home/landing";
 import { regions, type Region } from "@/lib/region";
 import { alternates } from "@/lib/seo";
 

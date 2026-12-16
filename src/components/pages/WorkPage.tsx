@@ -8,7 +8,7 @@ import { CareersClose } from "@/components/sections/company/CareersClose";
 import { WorkFolds } from "@/components/sections/home/WorkFolds";
 import { homeContent } from "@/content/home";
 import { projectIndustries } from "@/content/industries";
-import { sectionIndex, workThemes } from "@/content/home/preview";
+import { sectionIndex, workThemes } from "@/content/home/landing";
 import { workClose, workHero, workIntroLine, workMeta } from "@/content/work";
 import { regions, type Region } from "@/lib/region";
 import { alternates } from "@/lib/seo";

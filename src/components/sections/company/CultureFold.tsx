@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { LoopVideo } from "@/components/sections/about/LoopVideo";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 import { culture, type CultureMedia } from "@/content/about";
-import { companyPreview } from "@/content/company-preview";
+import { companyCopy } from "@/content/company";
 import { useEdgeFade } from "@/lib/useEdgeFade";
 import styles from "./CultureFold.module.css";
 
@@ -13,7 +13,15 @@ function Media({ m, sizes, eager }: { m: CultureMedia; sizes: string; eager?: bo
   return m.video ? (
     <LoopVideo src={m.video} label={m.alt} className={styles.media} style={pos} />
   ) : (
-    <Image src={m.src} alt={m.alt} fill sizes={sizes} className={styles.media} style={pos} priority={eager} />
+    <Image
+      src={m.src}
+      alt={m.alt}
+      fill
+      sizes={sizes}
+      className={styles.media}
+      style={pos}
+      priority={eager}
+    />
   );
 }
 
@@ -54,7 +62,12 @@ export function CultureFold() {
   };
 
   return (
-    <section data-screen-label="07 Culture" data-noband="" data-nav-dark="" className={styles.section}>
+    <section
+      data-screen-label="07 Culture"
+      data-noband=""
+      data-nav-dark=""
+      className={styles.section}
+    >
       <div className={styles.inner}>
         <div className={styles.head}>
           <h2 className={styles.h2}>{culture.title.join(" ")}</h2>
@@ -93,7 +106,7 @@ export function CultureFold() {
         <div className={styles.stage}>
           {culture.tabs.map((t, ti) => {
             const on = ti === active;
-            const [big, a, b] = companyPreview.cultureFold[t.key];
+            const [big, a, b] = companyCopy.cultureFold[t.key];
             return (
               <div
                 key={t.key}
@@ -118,13 +131,22 @@ export function CultureFold() {
                     </ul>
                   </div>
                 </div>
-                <div className={`${styles.tile} ${styles.big}`} style={{ "--d": "50ms" } as CSSProperties}>
+                <div
+                  className={`${styles.tile} ${styles.big}`}
+                  style={{ "--d": "50ms" } as CSSProperties}
+                >
                   <Media m={t.media[big]} sizes="(min-width: 900px) 45vw, 100vw" eager={ti === 0} />
                 </div>
-                <div className={`${styles.tile} ${styles.a}`} style={{ "--d": "100ms" } as CSSProperties}>
+                <div
+                  className={`${styles.tile} ${styles.a}`}
+                  style={{ "--d": "100ms" } as CSSProperties}
+                >
                   <Media m={t.media[a]} sizes="(min-width: 900px) 25vw, 50vw" />
                 </div>
-                <div className={`${styles.tile} ${styles.b}`} style={{ "--d": "150ms" } as CSSProperties}>
+                <div
+                  className={`${styles.tile} ${styles.b}`}
+                  style={{ "--d": "150ms" } as CSSProperties}
+                >
                   <Media m={t.media[b]} sizes="(min-width: 900px) 25vw, 50vw" />
                 </div>
               </div>

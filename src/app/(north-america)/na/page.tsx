@@ -1,8 +1,8 @@
-import { LandingPreview } from "@/components/pages/LandingPreview";
-import { homeMetadata } from "@/components/pages/LandingPreview";
+import { HomePage } from "@/components/pages/HomePage";
+import { homeMetadata } from "@/components/pages/HomePage";
 
-export const metadata = homeMetadata("ca");
+export const metadata = homeMetadata("na");
 
-export default function CanadaHome() {
-  return <LandingPreview region="ca" />;
+export default function NorthAmericaHome() {
+  return <HomePage region="na" />;
 }

@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 
 /** A missing page in the North America edition keeps its own menu and footer. */
 export default function NorthAmericaNotFound() {
-  return <NotFoundPage region="ca" />;
+  return <NotFoundPage region="na" />;
 }

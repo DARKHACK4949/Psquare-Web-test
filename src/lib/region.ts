@@ -3,9 +3,9 @@
  * the global site at the root and the North America site under /na. Everything
  * that differs between them hangs off this config.
  */
-export type Region = "global" | "ca";
+export type Region = "global" | "na";
 
-export const REGIONS: Region[] = ["global", "ca"];
+export const REGIONS: Region[] = ["global", "na"];
 
 type RegionConfig = {
   /** URL prefix ("" for the root edition). */
@@ -36,13 +36,13 @@ export const regions: Record<Region, RegionConfig> = {
     cta: "Start a project",
     defaultCountry: "US",
   },
-  ca: {
+  na: {
     base: "/na",
     lang: "en-CA",
     ogLocale: "en_CA",
     name: "North America",
     titleSuffix: " North America",
-    introKey: "psq-intro-ca",
+    introKey: "psq-intro-na",
     cta: "Book a demo",
     defaultCountry: "CA",
     areaServed: "CA",

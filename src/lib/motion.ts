@@ -19,7 +19,7 @@ function registerGsap() {
 
 registerGsap();
 
-export const REDUCED = "(prefers-reduced-motion: reduce)";
+const REDUCED = "(prefers-reduced-motion: reduce)";
 export const FULL = "(prefers-reduced-motion: no-preference)";
 
 export function prefersReducedMotion() {

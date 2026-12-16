@@ -2,7 +2,7 @@
 
 import { useRef, type CSSProperties } from "react";
 import type { WallContent, WallTile } from "@/content/home";
-import { LoopVideo } from "@/components/sections/about/LoopVideo";
+import { LoopVideo } from "@/components/ui/LoopVideo";
 import { useTheme } from "@/components/ui/ThemeToggle";
 import { gsap, ScrollTrigger, useGSAP, FULL } from "@/lib/motion";
 import styles from "./DeviceWall.module.css";
@@ -248,7 +248,11 @@ export function DeviceWall({
       {/* Fixed night layer: the page's dark phase. */}
       <div data-w="night" aria-hidden="true" className={styles.night} />
       {/* Spans the dark phase so the nav switches to light ink over it. */}
-      <div data-nav-dark={day ? undefined : "always"} aria-hidden="true" className={styles.navDark} />
+      <div
+        data-nav-dark={day ? undefined : "always"}
+        aria-hidden="true"
+        className={styles.navDark}
+      />
 
       {/* The stage bounds the sticky headline, so it leaves with the last tiles. */}
       <div data-w="stage" className={styles.stage}>

@@ -3,18 +3,6 @@ import type { HomeContent, Logo, WorkItem } from "./types";
 
 /** Copy both editions share; each region file composes its homepage from these. */
 
-export const reel = {
-  webm: "/media/hero-reel.webm",
-  mp4: "/media/hero-reel.mp4",
-  poster: "/media/hero-reel-poster.jpg",
-  // Phones get their own 4:3 cut of the reel.
-  phone: {
-    webm: "/media/hero-reel-m.webm",
-    mp4: "/media/hero-reel-m.mp4",
-    poster: "/media/hero-reel-m-poster.jpg",
-  },
-};
-
 export const faq: HomeContent["faq"] = {
   title: "Questions, answered.",
   items: [
@@ -38,10 +26,8 @@ export const faq: HomeContent["faq"] = {
 };
 
 export const nextStep = (r: Routes, cta: string): HomeContent["nextStep"] => ({
-  eyebrow: "The next step",
   title: ["Let’s make work", "work better."],
   lead: "Tell us what’s slowing you down.",
-  leadShort: "Tell us how your business runs. The first consultation is free.",
   cta: { label: cta, href: r.contact },
 });
 
@@ -135,7 +121,10 @@ const projects = {
       webm: "/media/work-sline-services-v3.webm",
       mp4: "/media/work-sline-services-v3.mp4",
       poster: "/media/work-sline-services-v3-poster.jpg",
-      phone: { webm: "/media/work-sline-services-v3-m.webm", mp4: "/media/work-sline-services-v3-m.mp4" },
+      phone: {
+        webm: "/media/work-sline-services-v3-m.webm",
+        mp4: "/media/work-sline-services-v3-m.mp4",
+      },
     },
   },
   fitx: {
@@ -198,17 +187,10 @@ export const work = (r: Routes, keys: (keyof typeof projects)[]): HomeContent["w
   all: { label: "See our work", href: r.work },
 });
 
-export const industriesIntro = {
-  eyebrow: "Industries",
-  title: "Every business has its own moving parts.",
-  footer: "Working in another sector? We start by mapping how it runs.",
-};
+export const industriesIntro = { title: "Every business has its own moving parts." };
 
 export const trustedIntro = {
   title: "Trusted by 50+ businesses across 20+ industries.",
-  // Phones: shorter heading; the industry count moves to the eyebrow.
-  titleShort: "Trusted by 50+ businesses.",
-  eyebrowShort: "Across 20+ industries",
 };
 
 // h: display height clamp(min, vw, max) from the design; w/h: intrinsic size of the 2x asset.

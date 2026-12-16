@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
-import type { whatWeDo } from "@/content/home/preview";
+import type { whatWeDo } from "@/content/home/landing";
 import { routesFor } from "@/lib/site";
 import type { Region } from "@/lib/region";
 import { prefersReducedMotion } from "@/lib/motion";

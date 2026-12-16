@@ -97,6 +97,8 @@ export function Preloader() {
     const release = () => {
       if (released) return;
       released = true;
+      // Once the page shows through, clicks reach it; the fading mark is only light.
+      el.style.pointerEvents = "none";
       html.removeAttribute(LOADING_ATTR);
       window.dispatchEvent(new Event(REVEAL_EVENT));
     };
@@ -151,13 +153,20 @@ export function Preloader() {
       gsap.ticker.remove(tick);
       if (reduce) {
         release();
-        exitTl = gsap.timeline({ onComplete: finish }).to(el, { opacity: 0, duration: 0.3, ease: "none" });
+        exitTl = gsap
+          .timeline({ onComplete: finish })
+          .to(el, { opacity: 0, duration: 0.3, ease: "none" });
         return;
       }
       build.progress(1);
       const tl = gsap.timeline({ onComplete: finish });
       // Full: one highlight crosses the mark, along the line of its Z.
-      tl.fromTo(sheen, { xPercent: -120, opacity: 1 }, { xPercent: 120, duration: seen ? 0.5 : 0.75, ease: "power2.inOut" }, seen ? 0 : 0.1);
+      tl.fromTo(
+        sheen,
+        { xPercent: -120, opacity: 1 },
+        { xPercent: 120, duration: seen ? 0.5 : 0.75, ease: "power2.inOut" },
+        seen ? 0 : 0.1,
+      );
 
       const m = box.getBoundingClientRect();
       const n = navMark?.getBoundingClientRect();
@@ -233,9 +242,19 @@ export function Preloader() {
           <div className={`${styles.layer} ${styles.fill}`}>
             <div data-pl="level" className={styles.level}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img data-pl="stream" src="/media/company/hero-light-top.webp" alt="" className={`${styles.stream} ${styles.sTop}`} />
+              <img
+                data-pl="stream"
+                src="/media/company/hero-light-top.webp"
+                alt=""
+                className={`${styles.stream} ${styles.sTop}`}
+              />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img data-pl="stream" src="/media/company/hero-light-bottom.webp" alt="" className={`${styles.stream} ${styles.sBottom}`} />
+              <img
+                data-pl="stream"
+                src="/media/company/hero-light-bottom.webp"
+                alt=""
+                className={`${styles.stream} ${styles.sBottom}`}
+              />
             </div>
           </div>
         </div>
@@ -245,9 +264,19 @@ export function Preloader() {
         <div data-pl="fill" className={`${styles.layer} ${styles.fill}`}>
           <div data-pl="level" className={styles.level}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img data-pl="stream" src="/media/company/hero-light-top.webp" alt="" className={`${styles.stream} ${styles.sTop}`} />
+            <img
+              data-pl="stream"
+              src="/media/company/hero-light-top.webp"
+              alt=""
+              className={`${styles.stream} ${styles.sTop}`}
+            />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img data-pl="stream" src="/media/company/hero-light-bottom.webp" alt="" className={`${styles.stream} ${styles.sBottom}`} />
+            <img
+              data-pl="stream"
+              src="/media/company/hero-light-bottom.webp"
+              alt=""
+              className={`${styles.stream} ${styles.sBottom}`}
+            />
           </div>
         </div>
         {/* One highlight, crossing once it is full. */}

@@ -6,9 +6,9 @@ import { ShaderGradient, ShaderGradientCanvas } from "@shadergradient/react";
 import { THEME_EVENT } from "@/components/ui/ThemeToggle";
 
 /*
- * The hero's background as a live ShaderGradient (a trial): a slow plane of
- * light whose three colours come from the theme (--shader-1..3), so the
- * light and dark versions are the same motion in different colours.
+ * The hero's background as a live ShaderGradient: a sphere of light seen from
+ * inside it (the "interstella" preset), whose three colours come from the
+ * theme (--shader-1..3), so light and dark are the same motion in different colours.
  */
 
 type Colours = [string, string, string];
@@ -27,56 +27,27 @@ const still = () =>
 
 const isLight = () => document.documentElement.dataset.theme === "light";
 
-/*
- * Two scenes: "plane", a slow plane of light across the hero, and
- * "interstella" (ShaderGradient's preset of that name), a sphere of light seen
- * from inside it. Same colours either way.
- */
-const SCENES = {
-  plane: {
-    type: "plane",
-    uSpeed: 0.12,
-    uStrength: 2.2,
-    uDensity: 1.1,
-    uFrequency: 5.5,
-    uAmplitude: 1,
-    positionX: 0,
-    positionY: 0,
-    positionZ: 0,
-    rotationX: 0,
-    rotationY: 10,
-    rotationZ: 50,
-    cAzimuthAngle: 180,
-    cPolarAngle: 90,
-    cDistance: 2.4,
-    cameraZoom: 1,
-    reflection: 0.1,
-    brightness: { dark: 1.2, light: 1.3 },
-  },
-  interstella: {
-    type: "sphere",
-    uSpeed: 0.2,
-    uStrength: 0.3,
-    uDensity: 0.8,
-    uFrequency: 5.5,
-    uAmplitude: 3.2,
-    positionX: -0.1,
-    positionY: 0,
-    positionZ: 0,
-    rotationX: 0,
-    rotationY: 130,
-    rotationZ: 70,
-    cAzimuthAngle: 270,
-    cPolarAngle: 180,
-    cDistance: 0.5,
-    cameraZoom: 15.1,
-    reflection: 0.4,
-    // Lit by the plain 3D light (the preset's photo lighting loads from another site): more of it.
-    brightness: { dark: 1.5, light: 1.5 },
-  },
+const SCENE = {
+  type: "sphere",
+  uSpeed: 0.2,
+  uStrength: 0.3,
+  uDensity: 0.8,
+  uFrequency: 5.5,
+  uAmplitude: 3.2,
+  positionX: -0.1,
+  positionY: 0,
+  positionZ: 0,
+  rotationX: 0,
+  rotationY: 130,
+  rotationZ: 70,
+  cAzimuthAngle: 270,
+  cPolarAngle: 180,
+  cDistance: 0.5,
+  cameraZoom: 15.1,
+  reflection: 0.4,
+  // Lit by the plain 3D light (the preset's photo lighting loads from another site): more of it.
+  brightness: { dark: 1.5, light: 1.5 },
 } as const;
-
-export type ShaderScene = keyof typeof SCENES;
 
 /**
  * Stops the render loop while the hero is off screen and restarts it on
@@ -91,13 +62,7 @@ function Pause({ paused }: { paused: boolean }) {
   return null;
 }
 
-export default function HeroShader({
-  className,
-  scene = "plane",
-}: {
-  className?: string;
-  scene?: ShaderScene;
-}) {
+export default function HeroShader({ className }: { className?: string }) {
   const key = useSyncExternalStore(subscribe, read, () => "");
   // Daylight drifts a little faster: pale colours hide motion that dark shows.
   const light = useSyncExternalStore(subscribe, isLight, () => false);
@@ -114,7 +79,7 @@ export default function HeroShader({
     return () => io.disconnect();
   }, [key]);
   if (!key) return null;
-  const { brightness, ...base } = SCENES[scene];
+  const { brightness, ...base } = SCENE;
   const parts = key.split(" ");
   const [c1, c2, c3] = (parts.length === 3 && parts.every(Boolean) ? parts : FALLBACK) as Colours;
 

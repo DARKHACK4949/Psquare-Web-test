@@ -1,7 +1,7 @@
 import { ContactPage, contactMetadata } from "@/components/pages/ContactPage";
 
-export const metadata = contactMetadata("ca");
+export const metadata = contactMetadata("na");
 
-export default function CanadaStartAProject() {
-  return <ContactPage region="ca" />;
+export default function NorthAmericaStartAProject() {
+  return <ContactPage region="na" />;
 }

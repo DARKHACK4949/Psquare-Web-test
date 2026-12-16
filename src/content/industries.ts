@@ -29,7 +29,7 @@ export const industriesMeta = {
   description: {
     global:
       "Software built around how each industry actually runs: elevator services, construction, architecture, interiors, automobile, housing, gyms and more.",
-    ca: "Software built around how each industry actually runs: elevator services, architecture and custom software for North America.",
+    na: "Software built around how each industry actually runs: elevator services, architecture and custom software for North America.",
   } satisfies Record<Region, string>,
 };
 
@@ -78,7 +78,7 @@ export function industriesContent(region: Region) {
      Sales and Sline Services for elevators, ArcGrow for architecture), and
      custom software for everything else. */
   const chapters: IndustryChapter[] =
-    region === "ca"
+    region === "na"
       ? [
           elevator,
           architecture,

@@ -106,7 +106,7 @@ export function ContactForm({ region }: { region: Region }) {
 
   // Global edition: start the phone picker on the visitor's own country.
   useEffect(() => {
-    if (region === "ca") return;
+    if (region === "na") return;
     const c = browserCountry();
     if (c) setValue("country", c as ContactInput["country"]);
   }, [region, setValue]);
@@ -447,7 +447,7 @@ export function ContactForm({ region }: { region: Region }) {
                   type="tel"
                   aria-labelledby="ph-l"
                   autoComplete="tel-national"
-                  placeholder={region === "ca" ? "416 555 0142" : "Phone number"}
+                  placeholder={region === "na" ? "416 555 0142" : "Phone number"}
                   className={styles.input}
                   {...register("phone")}
                 />

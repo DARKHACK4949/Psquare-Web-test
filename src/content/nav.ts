@@ -35,7 +35,7 @@ export function megaMenus(region: Region): MegaMenu[] {
         {
           label: "Lead management",
           desc:
-            region === "ca" ? "Every inquiry, followed through" : "Every enquiry, followed through",
+            region === "na" ? "Every inquiry, followed through" : "Every enquiry, followed through",
           href: `${routes.solutions}#leads`,
         },
         {
@@ -128,7 +128,7 @@ export function megaMenus(region: Region): MegaMenu[] {
 
 function industryItems(region: Region, routes: Routes): MegaItem[] {
   const i = routes.industries;
-  if (region === "ca")
+  if (region === "na")
     return [
       {
         label: "Elevator services",

@@ -8,7 +8,7 @@ import {
 } from "@/content/contact";
 import { countryCodes } from "@/content/countries";
 
-export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export type EnquiryType = (typeof enquiryTypes)[number]["k"];
 export type ProductKey = (typeof products)[number]["k"];
@@ -16,8 +16,7 @@ export type ProductKey = (typeof products)[number]["k"];
 const typeKeys = enquiryTypes.map((t) => t.k) as [EnquiryType, ...EnquiryType[]];
 const productKeys = products.map((p) => p.k) as [ProductKey, ...ProductKey[]];
 
-export const messageRequired = (type: EnquiryType) =>
-  enquiryTypes.find((t) => t.k === type)?.req ?? true;
+const messageRequired = (type: EnquiryType) => enquiryTypes.find((t) => t.k === type)?.req ?? true;
 
 /**
  * Shared by the form (React Hook Form resolver) and the route handler, so the

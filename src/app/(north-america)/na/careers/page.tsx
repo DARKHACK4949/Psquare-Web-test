@@ -1,7 +1,7 @@
 import { CareersPage, careersMetadata } from "@/components/pages/CareersPage";
 
-export const metadata = careersMetadata("ca");
+export const metadata = careersMetadata("na");
 
-export default function CanadaCareers() {
-  return <CareersPage region="ca" />;
+export default function NorthAmericaCareers() {
+  return <CareersPage region="na" />;
 }

@@ -3,7 +3,7 @@
 import { useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { whatWeDo } from "@/content/home/preview";
+import type { whatWeDo } from "@/content/home/landing";
 import { routesFor } from "@/lib/site";
 import type { Region } from "@/lib/region";
 import { gsap, useGSAP, FULL } from "@/lib/motion";

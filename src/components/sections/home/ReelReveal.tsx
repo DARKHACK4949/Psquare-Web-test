@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/motion";
-import type { showreel as ShowreelContent } from "@/content/home/preview";
+import type { showreel as ShowreelContent } from "@/content/home/landing";
 import { useTheme } from "@/components/ui/ThemeToggle";
 import { Showreel, reelBoxFrom, type ReelBox } from "./Showreel";
 import styles from "./ReelReveal.module.css";

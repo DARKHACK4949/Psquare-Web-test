@@ -40,30 +40,18 @@ export type HomeContent = {
     lead: string;
     primary: Link;
     secondary: Link;
-    reel: {
-      webm: string;
-      mp4: string;
-      poster: string;
-      /** 4:3 cut for phones (below 640px); tablets and desktop use the 16:9 reel. */
-      phone: { webm: string; mp4: string; poster: string };
-    };
   };
   work: { title: string; lead: string; items: WorkItem[]; all: Link };
   /** Every project, for the Work page (the landing shows a selection). */
   allWork: WorkItem[];
   trusted: {
     title: string;
-    titleShort: string;
-    eyebrowShort: string;
-    link: Link;
     logos: Logo[];
   };
   faq: { title: string; items: { q: string; a: string }[] };
   nextStep: {
-    eyebrow: string;
     title: [string, string];
     lead: string;
-    leadShort: string;
     cta: Link;
   };
 };

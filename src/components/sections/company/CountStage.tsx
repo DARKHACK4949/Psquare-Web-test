@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { numbers } from "@/content/about";
-import { companyPreview } from "@/content/company-preview";
+import { companyCopy } from "@/content/company";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import { BlurWords, resolveWords } from "./BlurText";
 import styles from "./CountStage.module.css";
@@ -32,7 +32,11 @@ export function CountStage() {
 
         const stats = gsap.utils.toArray<HTMLElement>("[data-c=stat]", el);
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: el.querySelector("[data-c=row]"), start: "top 80%", once: true },
+          scrollTrigger: {
+            trigger: el.querySelector("[data-c=row]"),
+            start: "top 80%",
+            once: true,
+          },
         });
         stats.forEach((s, i) => {
           const n = s.querySelector<HTMLElement>("[data-c=n]")!;
@@ -43,9 +47,28 @@ export function CountStage() {
           const count = { v: from };
           n.textContent = String(from);
           const at = i * 0.12;
-          tl.fromTo(s.querySelector("[data-c=rule]"), { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "psq" }, at)
-            .fromTo(s.querySelectorAll("[data-c=fade]"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "psq", stagger: 0.08 }, at + 0.1)
-            .to(count, { v: value, duration: 1.6, ease: "power3.out", onUpdate: () => (n.textContent = String(Math.round(count.v))) }, at + 0.1);
+          tl.fromTo(
+            s.querySelector("[data-c=rule]"),
+            { scaleX: 0 },
+            { scaleX: 1, duration: 1.1, ease: "psq" },
+            at,
+          )
+            .fromTo(
+              s.querySelectorAll("[data-c=fade]"),
+              { opacity: 0, y: 16 },
+              { opacity: 1, y: 0, duration: 0.9, ease: "psq", stagger: 0.08 },
+              at + 0.1,
+            )
+            .to(
+              count,
+              {
+                v: value,
+                duration: 1.6,
+                ease: "power3.out",
+                onUpdate: () => (n.textContent = String(Math.round(count.v))),
+              },
+              at + 0.1,
+            );
         });
       });
       return () => mm.revert();
@@ -66,7 +89,7 @@ export function CountStage() {
           <h2 data-c="head" className={styles.h2} aria-label={title}>
             <BlurWords text={title} />
           </h2>
-          <p className={styles.lead}>{companyPreview.numbersLead}</p>
+          <p className={styles.lead}>{companyCopy.numbersLead}</p>
         </div>
 
         <ul data-c="row" className={styles.stats}>

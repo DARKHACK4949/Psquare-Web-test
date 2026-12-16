@@ -64,11 +64,11 @@ export const regionIndustries = {
     "Gym & lifestyle",
     "Something else",
   ],
-  ca: ["Elevator services", "Architecture", "Custom software", "Something else"],
+  na: ["Elevator services", "Architecture", "Custom software", "Something else"],
 } as const;
 /** Every industry either edition offers (what the form accepts). */
 export const contactIndustries = [
-  ...new Set([...regionIndustries.global, ...regionIndustries.ca]),
+  ...new Set([...regionIndustries.global, ...regionIndustries.na]),
 ] as [string, ...string[]];
 export const MESSAGE_MAX = 500;
 export const FILE_MAX_BYTES = 10 * 1024 * 1024;

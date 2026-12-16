@@ -14,7 +14,7 @@ export const REVEAL_EVENT = "psq:revealed";
  */
 export const revealBootScript = `(function(){var d=document.documentElement;d.setAttribute("${LOADING_ATTR}","");try{if(!location.hash){history.scrollRestoration="manual";scrollTo(0,0)}}catch(e){}setTimeout(function(){if(d.hasAttribute("${LOADING_ATTR}")){d.removeAttribute("${LOADING_ATTR}");dispatchEvent(new Event("${REVEAL_EVENT}"))}},9000)})()`;
 
-export function isRevealed() {
+function isRevealed() {
   return typeof document === "undefined" || !document.documentElement.hasAttribute(LOADING_ATTR);
 }
 

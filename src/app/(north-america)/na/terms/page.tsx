@@ -1,7 +1,7 @@
 import { LegalPage, legalMetadata } from "@/components/pages/LegalPage";
 
-export const metadata = legalMetadata("terms", "ca");
+export const metadata = legalMetadata("terms", "na");
 
-export default function CanadaTerms() {
-  return <LegalPage kind="terms" region="ca" />;
+export default function NorthAmericaTerms() {
+  return <LegalPage kind="terms" region="na" />;
 }

@@ -9,7 +9,7 @@ const OG = {
     lines: ["Software, designed", "around how your business", "actually works."],
     footer: "ERP · Field service · AI · Custom software",
   },
-  ca: {
+  na: {
     alt: "PSQUARE COMPANY North America: software built around the way your business works",
     lines: ["Software built around", "the way your business", "works."],
     footer: "Elevator services · Architecture · Custom software · North America",

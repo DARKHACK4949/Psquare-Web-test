@@ -16,10 +16,10 @@ function apply(theme: Theme) {
   window.dispatchEvent(new Event(THEME_EVENT));
 }
 
-export function readTheme(): Theme {
+function readTheme(): Theme {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
-export function subscribe(cb: () => void) {
+function subscribe(cb: () => void) {
   window.addEventListener(THEME_EVENT, cb);
   return () => window.removeEventListener(THEME_EVENT, cb);
 }
@@ -36,7 +36,6 @@ export function useTheme(): Theme {
  */
 export function ThemeToggle({ className }: { className?: string }) {
   const theme = useSyncExternalStore(subscribe, readTheme, () => "dark" as Theme);
-
 
   const toggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";

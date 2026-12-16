@@ -4,17 +4,21 @@ import { CaseStudyPage, caseMetadata, caseSlugs } from "@/components/pages/CaseS
 /* A project outside this edition gets the North America 404, not the global one. */
 
 export function generateStaticParams() {
-  return caseSlugs("ca").map((slug) => ({ slug }));
+  return caseSlugs("na").map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!caseSlugs("ca").includes(slug)) return {};
-  return caseMetadata("ca", slug);
+  if (!caseSlugs("na").includes(slug)) return {};
+  return caseMetadata("na", slug);
 }
 
-export default async function CanadaCaseStudy({ params }: { params: Promise<{ slug: string }> }) {
+export default async function NorthAmericaCaseStudy({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
-  if (!caseSlugs("ca").includes(slug)) notFound();
-  return <CaseStudyPage region="ca" slug={slug} />;
+  if (!caseSlugs("na").includes(slug)) notFound();
+  return <CaseStudyPage region="na" slug={slug} />;
 }

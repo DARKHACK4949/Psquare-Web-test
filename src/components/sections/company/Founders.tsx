@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Play, X } from "@phosphor-icons/react";
 import { team } from "@/content/about";
-import { companyPreview } from "@/content/company-preview";
+import { companyCopy } from "@/content/company";
 import { gsap, useGSAP, FULL, prefersReducedMotion } from "@/lib/motion";
 import { BlurWords, resolveWords } from "./BlurText";
 import { useNear } from "@/lib/useNear";
@@ -110,14 +110,14 @@ export function Founders() {
           {playing ? (
             <button type="button" className={styles.close} onClick={stop}>
               <X size={18} weight="bold" aria-hidden="true" />
-              <span className={styles.sr}>{companyPreview.founders.close}</span>
+              <span className={styles.sr}>{companyCopy.founders.close}</span>
             </button>
           ) : (
             <button type="button" className={styles.play} onClick={play}>
               <span className={styles.playIcon}>
                 <Play size={16} weight="fill" aria-hidden="true" />
               </span>
-              {companyPreview.founders.play}
+              {companyCopy.founders.play}
             </button>
           )}
         </div>

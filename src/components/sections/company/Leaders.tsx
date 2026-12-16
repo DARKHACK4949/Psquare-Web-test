@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { team } from "@/content/about";
-import { companyPreview } from "@/content/company-preview";
+import { companyCopy } from "@/content/company";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
 import styles from "./Leaders.module.css";
 
@@ -30,7 +30,11 @@ export function Leaders() {
             duration: 1.1,
             ease: "psq",
             stagger: { each: 0.06, grid: "auto", from: "start" },
-            scrollTrigger: { trigger: root.current!.querySelector("[data-l=grid]"), start: "top 80%", once: true },
+            scrollTrigger: {
+              trigger: root.current!.querySelector("[data-l=grid]"),
+              start: "top 80%",
+              once: true,
+            },
           },
         );
       });
@@ -49,8 +53,8 @@ export function Leaders() {
     >
       <div className={styles.inner}>
         <div className={styles.head}>
-          <h2 className={styles.h2} aria-label={companyPreview.leaders.title.join(" ")}>
-            {companyPreview.leaders.title.map((t) => (
+          <h2 className={styles.h2} aria-label={companyCopy.leaders.title.join(" ")}>
+            {companyCopy.leaders.title.map((t) => (
               <span key={t} className={styles.line}>
                 {t}
               </span>
@@ -81,8 +85,20 @@ export function Leaders() {
           {team.leads.people.map((p) => (
             <li key={p.name} data-l="tile" className={styles.tile}>
               <div className={styles.photo}>
-                <Image src={p.photo} alt="" fill sizes="(min-width: 900px) 25vw, 50vw" className={styles.mono} />
-                <Image src={p.photo} alt="" fill sizes="(min-width: 900px) 25vw, 50vw" className={styles.colour} />
+                <Image
+                  src={p.photo}
+                  alt=""
+                  fill
+                  sizes="(min-width: 900px) 25vw, 50vw"
+                  className={styles.mono}
+                />
+                <Image
+                  src={p.photo}
+                  alt=""
+                  fill
+                  sizes="(min-width: 900px) 25vw, 50vw"
+                  className={styles.colour}
+                />
               </div>
               <span className={styles.name}>{p.name}</span>
               <span className={styles.role}>{p.role}</span>
