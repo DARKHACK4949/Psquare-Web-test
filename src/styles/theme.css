@@ -15,10 +15,13 @@
   --line: rgba(15, 14, 19, 0.1);
   --border: rgba(15, 14, 19, 0.14);
 
-  /* Hero shader: muted plum light in the night (ribbon, deep base, highlight). */
-  --shader-1: #6a2c91;
-  --shader-2: #1c0d26;
-  --shader-3: #c7a0de;
+  /*
+   * Hero shader: the brand plum (#330152) as light in the night, all on its
+   * hue (OKLCH ~302) so the glow never drifts pink: ribbon, deep base, highlight.
+   */
+  --shader-1: #602a98;
+  --shader-2: #160626;
+  --shader-3: #ac97db;
   /* Deep plum gradient for feature cards. */
   --plum-deep: linear-gradient(
     160deg,
