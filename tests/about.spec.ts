@@ -33,7 +33,9 @@ test("nav Company link opens the Company page", async ({ page, isMobile }) => {
     .getByRole("navigation", { name: "Primary" })
     .getByRole("link", { name: "Company", exact: true })
     .click();
-  await expect(page).toHaveURL(/\/about$/);
+  // Home's hero is WebGL; without a GPU the test browser draws it on the
+  // CPU at a few frames a second, so the route change needs longer here.
+  await expect(page).toHaveURL(/\/about$/, { timeout: 15_000 });
 });
 
 test("culture tabs switch the mosaic", async ({ page }) => {

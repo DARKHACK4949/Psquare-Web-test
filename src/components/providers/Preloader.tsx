@@ -35,7 +35,7 @@ function firstScreenAssets(): Promise<unknown>[] {
       : new Promise<void>((res) => window.addEventListener("load", () => res(), { once: true })),
   );
   // No single picture or film may hold the opening for long.
-  const cap = <T,>(t: Promise<T>) => Promise.race([t, new Promise((res) => setTimeout(res, 2500))]);
+  const cap = <T,>(t: Promise<T>) => Promise.race([t, new Promise((res) => setTimeout(res, 1500))]);
   return tasks.map(cap);
 }
 
@@ -137,8 +137,8 @@ export function Preloader() {
     // having loaded gives the last tenth, a slow load creeps on rather than
     // stalling, and nobody waits past a few seconds. Eased by time, not by
     // frames, so a slow device is not held longer.
-    const minDur = reduce ? 0.35 : seen ? 1 : 2;
-    const maxAt = 4500;
+    const minDur = reduce ? 0.35 : seen ? 0.6 : 1.4;
+    const maxAt = 3000;
     let loaded = 0;
     const tasks = firstScreenAssets();
     tasks.forEach((t) => t.then(() => (loaded += 1)));
@@ -164,7 +164,7 @@ export function Preloader() {
       tl.fromTo(
         sheen,
         { xPercent: -120, opacity: 1 },
-        { xPercent: 120, duration: seen ? 0.5 : 0.75, ease: "power2.inOut" },
+        { xPercent: 120, duration: seen ? 0.4 : 0.6, ease: "power2.inOut" },
         seen ? 0 : 0.1,
       );
 

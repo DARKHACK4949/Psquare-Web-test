@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CaretLeft, CaretRight } from "@phosphor-icons/react";
+import { ArrowRight, CaretLeft, CaretRight } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import type { whatWeDo } from "@/content/home/landing";
@@ -197,8 +197,15 @@ export function IndustryRow({
                   />
                 )}
               </div>
+              {/* The words sit on the photo: the name at its head, the line and
+                  the way in at its foot, each over its own fall of shade. */}
               <h3 className={styles.name}>{it.name}</h3>
-              <p className={styles.line}>{it.line}</p>
+              <div className={styles.foot}>
+                <p className={styles.line}>{it.line}</p>
+                <span aria-hidden="true" className={styles.go}>
+                  <ArrowRight size={16} weight="regular" />
+                </span>
+              </div>
             </Link>
           </li>
         ))}

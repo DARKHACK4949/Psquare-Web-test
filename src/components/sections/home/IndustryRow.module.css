@@ -98,28 +98,41 @@
 }
 .card {
   scroll-snap-align: start;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
-.plate {
+/* The whole card is the photo; the words are set inside it. */
+.link,
+.link:hover {
   position: relative;
-  aspect-ratio: 1 / 1;
-  margin-bottom: 8px;
+  display: block;
   border-radius: var(--r-media);
   overflow: hidden;
   isolation: isolate;
+  /* Stays light on hover (the site-wide plum link hover is for light pages); the photo answers instead. */
+  /* Type on a photo is light in both themes, over shade that stays dark. */
+  color: var(--paper);
+  text-decoration: none;
 }
-/* A soft light from the top, so a bare plate reads as a lit surface. */
+.link:focus-visible {
+  outline: 2px solid var(--night-accent);
+  outline-offset: 6px;
+}
+.plate {
+  position: relative;
+  aspect-ratio: 3 / 4;
+}
+/* Shade falls from the top for the name and rises from the foot for the line. */
 .plate::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    120% 80% at 30% 0%,
-    color-mix(in oklab, var(--night-text) 14%, transparent),
-    transparent 60%
-  );
+  background:
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--ink) 74%, transparent) 0%,
+      transparent 36%,
+      transparent 60%,
+      color-mix(in oklab, var(--ink) 84%, transparent) 100%
+    );
   pointer-events: none;
 }
 .img {
@@ -128,38 +141,59 @@
   object-position: 70% 50%;
   transition: transform 0.8s var(--ease);
 }
-.link,
-.link:hover {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  /* Stays light on hover (the site-wide plum link hover is for light pages); the photo answers instead. */
-  color: inherit;
-  text-decoration: none;
-}
-.link:focus-visible {
-  outline: 2px solid var(--night-accent);
-  outline-offset: 6px;
-  border-radius: var(--r-media);
-}
-@media (hover: hover) and (pointer: fine) {
-  .link:hover .img {
-    transform: scale(1.04);
-  }
-}
 .name {
+  position: absolute;
+  top: clamp(18px, 1.6vw, 24px);
+  left: clamp(18px, 1.6vw, 24px);
+  right: clamp(18px, 1.6vw, 24px);
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: var(--fs-item);
+  font-size: var(--fs-h3);
+  line-height: 1.04;
   letter-spacing: var(--ls-title);
+  text-wrap: balance;
+}
+.foot {
+  position: absolute;
+  left: clamp(18px, 1.6vw, 24px);
+  right: clamp(18px, 1.6vw, 24px);
+  bottom: clamp(18px, 1.6vw, 24px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
 }
 .line {
   margin: 0;
   max-width: 30ch;
   font-size: var(--fs-small);
   line-height: var(--lh-body);
-  color: var(--night-body);
+  color: color-mix(in oklab, var(--paper) 82%, transparent);
+}
+/* The way in: a ring that fills on hover. */
+.go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--paper) 45%, transparent);
+  transition:
+    background-color var(--t-color) var(--ease),
+    color var(--t-color) var(--ease),
+    border-color var(--t-color) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .img {
+    transform: scale(1.04);
+  }
+  .link:hover .go {
+    background: var(--paper);
+    border-color: var(--paper);
+    color: var(--ink);
+  }
 }
 
 /* Three or fewer: one full-width row of larger cards on wide screens, no

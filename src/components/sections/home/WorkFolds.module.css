@@ -354,7 +354,9 @@
   }
   .copy {
     max-width: none;
-    padding-top: calc(var(--nav-h) + 40px);
+    /* Below the nav and the project tabs together: the nav comes back on the
+       way up and pushes the tabs down, and the number must still clear them. */
+    padding-top: calc(var(--nav-h) + var(--tabs-h) + 28px);
     padding-bottom: 56px;
   }
   .name {
@@ -408,10 +410,23 @@
  * here over the films (no ground of its own) and taking no room, so each
  * project still fills the screen.
  */
-.work .tabs {
+.work {
   --tabs-h: 52px;
+}
+.work .tabs {
   margin: 0 0 calc(var(--tabs-h) * -1);
-  background: none;
+  /* A frost of its own, so a title passing up under the row blurs away
+     instead of crossing the names and the hairline. */
+  background: color-mix(in srgb, var(--night) 45%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .work .tabs {
+    background: var(--night);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 /* Theme preview, light: a dark blur reads as a smudge on paper; the blurred copy is a pale wash of the word's own colour. */
