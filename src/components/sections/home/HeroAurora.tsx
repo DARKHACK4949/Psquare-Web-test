@@ -38,11 +38,16 @@ export function HeroAurora({ hero, lead }: { hero: HomeContent["hero"]; lead: st
         const near = el.querySelector<HTMLElement>("[data-a=near]")!;
         const far = el.querySelector<HTMLElement>("[data-a=far]")!;
         const field = el.querySelector<HTMLElement>("[data-a=field]")!;
-        const to = (t: HTMLElement, p: "x" | "y") => gsap.quickTo(t, p, { duration: 2.6, ease: "power2" });
-        const nx = to(near, "x"), ny = to(near, "y");
-        const fx = to(far, "x"), fy = to(far, "y");
-        const wx = to(field, "x"), wy = to(field, "y");
-        const leave = () => [nx, ny, fx, fy, wx, wy].forEach((f) => f(0));
+        const to = (t: HTMLElement, p: "x" | "y" | "rotation") =>
+          gsap.quickTo(t, p, { duration: 2, ease: "power3" });
+        const nx = to(near, "x"),
+          ny = to(near, "y"),
+          nr = to(near, "rotation");
+        const fx = to(far, "x"),
+          fy = to(far, "y");
+        const wx = to(field, "x"),
+          wy = to(field, "y");
+        const leave = () => [nx, ny, nr, fx, fy, wx, wy].forEach((f) => f(0));
         // Listened for on the window: the fixed nav sits over the hero's top.
         const move = (e: PointerEvent) => {
           if (e.pointerType !== "mouse") return;
@@ -51,13 +56,15 @@ export function HeroAurora({ hero, lead }: { hero: HomeContent["hero"]; lead: st
           // -1..1 from the hero's centre.
           const x = ((e.clientX - r.left) / r.width - 0.5) * 2;
           const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
-          nx(x * 28);
-          ny(y * 18);
-          fx(x * -16);
-          fy(y * -10);
-          // The whole field (and the daylight wash) leans a touch with them.
-          wx(x * 10);
-          wy(y * 6);
+          // The near stream swings toward the pointer, turning as it goes;
+          // the far one gives way; the whole field (and the wash) follows a little.
+          nx(x * r.width * 0.09);
+          ny(y * r.height * 0.09);
+          nr(x * 5);
+          fx(x * r.width * -0.05);
+          fy(y * r.height * -0.05);
+          wx(x * r.width * 0.03);
+          wy(y * r.height * 0.03);
         };
         window.addEventListener("pointermove", move, { passive: true });
         document.documentElement.addEventListener("pointerleave", leave);
@@ -74,18 +81,33 @@ export function HeroAurora({ hero, lead }: { hero: HomeContent["hero"]; lead: st
   let i = 0;
 
   return (
-    <section ref={root} data-screen-label="01 Hero" data-noband="" data-nav-dark="" className={styles.hero}>
+    <section
+      ref={root}
+      data-screen-label="01 Hero"
+      data-noband=""
+      data-nav-dark=""
+      className={styles.hero}
+    >
       <div aria-hidden="true" className={styles.aurora}>
         <div data-a="lean" className={styles.lean}>
           {/* Two pre-blurred streams of the brand gradient drifting against each other, as on Company. */}
           <div data-a="field" data-wash="" className={styles.light}>
             <div data-a="near" className={styles.depth}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/media/company/hero-light-top.webp" alt="" fetchPriority="high" className={`${styles.stream} ${styles.top}`} />
+              <img
+                src="/media/company/hero-light-top.webp"
+                alt=""
+                fetchPriority="high"
+                className={`${styles.stream} ${styles.top}`}
+              />
             </div>
             <div data-a="far" className={styles.depth}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/media/company/hero-light-bottom.webp" alt="" className={`${styles.stream} ${styles.bottom}`} />
+              <img
+                src="/media/company/hero-light-bottom.webp"
+                alt=""
+                className={`${styles.stream} ${styles.bottom}`}
+              />
             </div>
           </div>
         </div>

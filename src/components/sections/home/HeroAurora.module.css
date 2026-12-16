@@ -89,16 +89,25 @@
 :global(:root[data-theme="light"]) .depth {
   visibility: hidden;
 }
-/* Fine grain over the light, as on Company; it also smooths any banding. */
+/*
+ * Film grain over the light. Unlike the inner heroes' still grain it moves:
+ * the tile jumps to a new offset about ten times a second, like film, which
+ * also hides any banding. The layer overhangs so a jump never shows an edge.
+ */
 .grain {
   position: absolute;
-  inset: 0;
+  inset: -128px;
   background: url("/media/company/hero-grain.webp") repeat;
   background-size: 256px 256px;
-  opacity: 0.075;
+  opacity: 0.09;
 }
-/* The daylight wash carries its own multiplied grain. */
+/* In daylight the same grain is multiplied into the wash (in place of the wash's own still grain). */
 :global(:root[data-theme="light"]) .grain {
+  z-index: 1;
+  mix-blend-mode: multiply;
+  opacity: 0.32;
+}
+:global(:root[data-theme="light"]) .hero .light::after {
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -107,26 +116,70 @@
     animation: fade 2.2s var(--ease) 0.15s backwards;
   }
   .top {
-    animation: drift-top 18s ease-in-out infinite alternate;
+    animation: drift-top 11s ease-in-out infinite alternate;
   }
   .bottom {
-    animation: drift-bottom 23s ease-in-out infinite alternate;
+    animation: drift-bottom 14s ease-in-out infinite alternate;
+  }
+  .grain {
+    animation: grain 0.9s steps(1) infinite;
+  }
+  /* The daylight wash drifts further here than on the inner heroes. */
+  :global(:root[data-theme="light"]) .hero .light::before {
+    animation: wash-sway 13s ease-in-out infinite alternate;
+  }
+}
+@keyframes wash-sway {
+  from {
+    transform: translate3d(-5%, -3%, 0) scale(1.04) rotate(-2deg);
+  }
+  to {
+    transform: translate3d(5%, 4%, 0) scale(1.12) rotate(3deg);
   }
 }
 @keyframes drift-top {
   from {
-    transform: translate3d(2%, -2%, 0) rotate(2deg);
+    transform: translate3d(4%, -4%, 0) rotate(4deg);
   }
   to {
-    transform: translate3d(-5%, 4%, 0) rotate(-4deg);
+    transform: translate3d(-9%, 7%, 0) rotate(-7deg);
   }
 }
 @keyframes drift-bottom {
   from {
-    transform: translate3d(-2%, 2%, 0) rotate(-2deg);
+    transform: translate3d(-4%, 4%, 0) rotate(-4deg);
   }
   to {
-    transform: translate3d(5%, -4%, 0) rotate(3deg);
+    transform: translate3d(9%, -7%, 0) rotate(6deg);
+  }
+}
+@keyframes grain {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  11% {
+    transform: translate3d(-61px, 37px, 0);
+  }
+  22% {
+    transform: translate3d(43px, -89px, 0);
+  }
+  33% {
+    transform: translate3d(-97px, -23px, 0);
+  }
+  44% {
+    transform: translate3d(71px, 53px, 0);
+  }
+  55% {
+    transform: translate3d(-19px, 101px, 0);
+  }
+  66% {
+    transform: translate3d(113px, -47px, 0);
+  }
+  77% {
+    transform: translate3d(-83px, 79px, 0);
+  }
+  88% {
+    transform: translate3d(29px, -113px, 0);
   }
 }
 .inner {
