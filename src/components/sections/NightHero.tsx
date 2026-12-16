@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
+import { onRevealed } from "@/lib/reveal";
 import { BlurWords, resolveWords } from "@/components/sections/company/BlurText";
 import styles from "./NightHero.module.css";
 
@@ -33,7 +34,8 @@ export function NightHero({
       mm.add(FULL, () => {
         const el = root.current!;
         const h = el.querySelector<HTMLElement>("[data-h=title]")!;
-        const intro = gsap.timeline({ delay: 0.1 });
+        // Paused until the preloader hands the page over.
+        const intro = gsap.timeline({ delay: 0.1, paused: true });
         intro.fromTo(el.querySelector("[data-h=light]"), { opacity: 0 }, { opacity: 1, duration: 1.8, ease: "psq" }, 0);
         const end = resolveWords(intro, h, 0.3, 0.1, 0.55);
         intro.fromTo(
@@ -42,7 +44,11 @@ export function NightHero({
           { opacity: 1, y: 0, duration: 0.9, ease: "psq" },
           end - 0.45,
         );
-        return () => intro.kill();
+        const off = onRevealed(() => intro.play());
+        return () => {
+          off();
+          intro.kill();
+        };
       });
       return () => mm.revert();
     },

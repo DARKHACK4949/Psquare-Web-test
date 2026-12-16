@@ -4,6 +4,7 @@ import { useRef, type ReactNode } from "react";
 import { TextLink } from "@/components/ui/Button";
 import { aboutHero } from "@/content/about";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
+import { onRevealed } from "@/lib/reveal";
 import { BlurWords, dissolveWords, resolveWords } from "./BlurText";
 import styles from "./CompanyHero.module.css";
 
@@ -43,7 +44,8 @@ export function CompanyHero({
         const light = el.querySelector<HTMLElement>("[data-h=light]")!;
 
         // Arrival: the light rises out of the dark, the first line resolves, the lead settles in.
-        const intro = gsap.timeline({ delay: 0.15 });
+        // Paused until the preloader hands the page over.
+        const intro = gsap.timeline({ delay: 0.15, paused: true });
         gsap.set(lineA.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
         intro.fromTo(light, { opacity: 0 }, { opacity: 1, duration: 2.2, ease: "psq" }, 0);
         const end = resolveWords(intro, lineA, 0.5, 0.11, 0.6);
@@ -54,8 +56,18 @@ export function CompanyHero({
         // Both timelines move line one's words, so the moment the page scrolls
         // the arrival jumps to its end and the scroll alone drives them: two
         // animations on the same words left both lines (or a blur) on screen.
+        // The arrival hands over for good: it finishes and is killed, and the
+        // scroll timeline is drawn again from its start to where it stands, so
+        // its words show exactly what the scroll says, never what the arrival
+        // left behind (a reload part-way down, or a scroll during the arrival,
+        // otherwise left both lines on screen, then none).
+        let settled = false;
         const settle = () => {
-          if (intro.progress() < 1) intro.progress(1);
+          if (settled) return;
+          settled = true;
+          intro.progress(1).kill();
+          const p = tl.progress();
+          tl.progress(0, true).progress(p, true);
         };
         gsap.set(lineB.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
         const tl = gsap.timeline({
@@ -75,8 +87,12 @@ export function CompanyHero({
         // Line two starts only once line one has fully gone: they share one place.
         resolveWords(tl, lineB, t1, 0.08, 0.22);
         tl.to({}, { duration: 0.35 });
-        if ((tl.scrollTrigger?.progress ?? 0) > 0) settle();
-        return () => intro.kill();
+        if ((tl.scrollTrigger?.progress ?? 0) > 0 || window.scrollY > 0) settle();
+        const off = onRevealed(() => intro.play());
+        return () => {
+          off();
+          intro.kill();
+        };
       });
       return () => mm.revert();
     },

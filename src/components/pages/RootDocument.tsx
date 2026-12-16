@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { Preloader } from "@/components/providers/Preloader";
+import { revealBootScript } from "@/lib/reveal";
 import { Analytics } from "@/components/providers/Analytics";
 import { regions, type Region } from "@/lib/region";
 import { themeBootScript } from "@/lib/theme";
@@ -38,10 +40,18 @@ export function RootDocument({ region, children }: { region: Region; children: R
       <body>
         {/* First in the body, before anything paints: a visitor who chose light never sees a dark flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        {/* Then the opening: the page is covered and held at its top until the preloader hands it over. */}
+        <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
+        <noscript>
+          <style>{"[data-preloader]{display:none}"}</style>
+        </noscript>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <Preloader />
+          {children}
+        </SmoothScroll>
         <Analytics region={region} />
       </body>
     </html>

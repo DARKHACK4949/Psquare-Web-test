@@ -165,7 +165,10 @@ export function JourneyIntro() {
         g.setProgress(reduce ? 1 : reveal.current.v);
         el.dataset.glass = "";
       } catch {
-        // No WebGL: the flat mark finishes the drawing instead.
+        // No WebGL: the flat mark finishes the drawing instead. Only now: while
+        // the glass loads nothing stands in for it, so the line drawing never
+        // shows first and then turns into glass.
+        if (!dead) el.dataset.flat = "";
       }
     })();
     const ro = new ResizeObserver(fit);
@@ -174,6 +177,7 @@ export function JourneyIntro() {
       dead = true;
       ro.disconnect();
       delete el.dataset.glass;
+      delete el.dataset.flat;
       glass.current = null;
       g?.dispose();
     };

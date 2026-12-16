@@ -248,7 +248,7 @@ export function SiteNav({
       >
         <nav aria-label="Primary" className={styles.bar}>
           <Link href={routes.home} aria-label="PSQUARE COMPANY home" className={styles.brand}>
-            <Image src="/images/psquare-mark.svg" alt="" width={34} height={34} priority />
+            <Image src="/images/psquare-mark.svg" alt="" width={34} height={34} priority data-nav-mark="" />
             <span>PSQUARE COMPANY</span>
           </Link>
           <span className={styles.spacer} />

@@ -444,3 +444,17 @@ main:focus {
 [data-edge-fade][data-edge-r] {
   --edge-r: 48px;
 }
+
+/*
+ * While the opening covers the page: it holds still at its top, and every CSS
+ * intro waits at its first frame, so the hero's arrival plays as the opening
+ * hands over rather than unseen behind it.
+ */
+html[data-psq-loading] {
+  overflow: hidden;
+}
+html[data-psq-loading] body *:not([data-preloader] *),
+html[data-psq-loading] body *::before,
+html[data-psq-loading] body *::after {
+  animation-play-state: paused !important;
+}

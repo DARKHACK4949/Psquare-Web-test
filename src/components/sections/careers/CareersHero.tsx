@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { BlurWords, resolveWords } from "@/components/sections/company/BlurText";
 import { gsap, useGSAP, FULL, prefersReducedMotion } from "@/lib/motion";
+import { onRevealed } from "@/lib/reveal";
 import { openRoles } from "@/content/careers";
 import { BrandLight } from "@/components/ui/BrandLight";
 import type { Lanyard } from "./badge3d";
@@ -67,7 +68,8 @@ export function CareersHero({
         const light = el.querySelector<HTMLElement>("[data-h=light]")!;
         const after = el.querySelectorAll<HTMLElement>("[data-h=after]");
         gsap.set(h1.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
-        const tl = gsap.timeline({ delay: 0.15 });
+        // Paused until the preloader hands the page over.
+        const tl = gsap.timeline({ delay: 0.15, paused: true });
         tl.fromTo(
           light,
           { opacity: 0, scale: 1.06 },
@@ -81,7 +83,11 @@ export function CareersHero({
           { opacity: 1, y: 0, duration: 1, stagger: 0.1, ease: "psq" },
           end - 0.5,
         );
-        return () => tl.kill();
+        const off = onRevealed(() => tl.play());
+        return () => {
+          off();
+          tl.kill();
+        };
       });
       return () => mm.revert();
     },

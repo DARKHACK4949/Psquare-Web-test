@@ -278,6 +278,10 @@
 .section:not([data-glass]) .glassCanvas {
   visibility: hidden;
 }
+/* While the glass loads, no stand-in: the line drawing shows only once WebGL has failed. */
+.section:not([data-glass]):not([data-flat]) .svgMark {
+  visibility: hidden;
+}
 /* Without the glass, the lines stay: they are the drawing, and the flat mark lands on them. */
 /* With the glass running, the glass itself is the line: no stroke down its middle. */
 .section[data-glass] .strokeLine,

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import type { IndustryChapter } from "@/content/industries";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
+import { onRevealed } from "@/lib/reveal";
 import { BrandLight } from "@/components/ui/BrandLight";
 import { BlurWords, resolveWords } from "@/components/sections/company/BlurText";
 import styles from "./IndustriesHero.module.css";
@@ -35,7 +36,8 @@ export function IndustriesHero({
       mm.add(FULL, () => {
         const el = root.current!;
         const h = el.querySelector<HTMLElement>("[data-h=title]")!;
-        const intro = gsap.timeline({ delay: 0.15 });
+        // Paused until the preloader hands the page over.
+        const intro = gsap.timeline({ delay: 0.15, paused: true });
         intro.fromTo(
           el.querySelector("[data-h=backs]"),
           { opacity: 0 },
@@ -49,7 +51,11 @@ export function IndustriesHero({
           { opacity: 1, y: 0, duration: 1, stagger: 0.12, ease: "psq" },
           end - 0.5,
         );
-        return () => intro.kill();
+        const off = onRevealed(() => intro.play());
+        return () => {
+          off();
+          intro.kill();
+        };
       });
       return () => mm.revert();
     },
