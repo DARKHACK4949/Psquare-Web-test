@@ -187,6 +187,11 @@ export function IndustryRow({
                     fill
                     // A 16:9 photo filling a square card is shown ~1.8x the card's width.
                     sizes="(min-width: 900px) 620px, 130vw"
+                    // The row scrolls sideways, so lazy loading would wait until a
+                    // card is nearly on screen and show an empty plate. Fetch them
+                    // all up front, behind everything the page needs first.
+                    loading="eager"
+                    fetchPriority="low"
                     className={styles.img}
                     draggable={false}
                   />

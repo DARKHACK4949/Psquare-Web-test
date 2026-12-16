@@ -458,3 +458,10 @@ html[data-psq-loading] body *::before,
 html[data-psq-loading] body *::after {
   animation-play-state: paused !important;
 }
+
+/* Sections well out of view (PageReveal marks them) hold their CSS animations. */
+[data-off] *,
+[data-off] *::before,
+[data-off] *::after {
+  animation-play-state: paused !important;
+}

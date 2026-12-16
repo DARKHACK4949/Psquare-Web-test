@@ -126,18 +126,18 @@ export function WorkFolds({
         // light page as the last project leaves.
         gsap.fromTo(
           set,
-          { opacity: 0 },
+          { autoAlpha: 0 },
           {
-            opacity: 1,
+            autoAlpha: 1,
             ease: "none",
             scrollTrigger: { trigger: introEl, start: "top 20%", end: "top top", scrub: true },
           },
         );
         gsap.fromTo(
           set,
-          { opacity: 1 },
+          { autoAlpha: 1 },
           {
-            opacity: 0,
+            autoAlpha: 0,
             ease: "none",
             immediateRender: false,
             scrollTrigger:
@@ -191,16 +191,16 @@ export function WorkFolds({
               defaults: { ease: "none" },
               scrollTrigger: { trigger: fold, start: "top 55%", end: "top top", scrub: true },
             })
-            .fromTo(layer, { opacity: 0 }, { opacity: 1, duration: 1 }, 0)
+            .fromTo(layer, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 0)
             .fromTo(media, { scale: 1.08 }, { scale: 1, duration: 1, ease: "power1.out" }, 0);
           // ...and sinks back into the dark before the next one, except the last,
           // which the whole set carries out.
           if (i < folds.length - 1)
             gsap.fromTo(
               layer,
-              { opacity: 1 },
+              { autoAlpha: 1 },
               {
-                opacity: 0,
+                autoAlpha: 0,
                 ease: "none",
                 immediateRender: false,
                 scrollTrigger: {

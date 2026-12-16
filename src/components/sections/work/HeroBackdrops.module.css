@@ -57,7 +57,6 @@
   width: 78%;
   height: 70%;
   display: block;
-  will-change: transform, opacity;
   /* The render's black is never perfectly flat: its edges fade out so no box shows. */
   mask-image: radial-gradient(closest-side at 64% 50%, #000 62%, transparent 100%);
   /*
@@ -88,6 +87,10 @@
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Faded with autoAlpha: a mark at zero is hidden, so only the one on screen is composited. */
+  .shot {
+    visibility: hidden;
+  }
   .shot[data-first] {
     opacity: 0;
   }

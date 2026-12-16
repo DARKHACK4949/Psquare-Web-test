@@ -42,18 +42,18 @@ export function IndustryChapters({
         // The photographs come up with the first industry and leave with the last.
         gsap.fromTo(
           layer,
-          { opacity: 0 },
+          { autoAlpha: 0 },
           {
-            opacity: 1,
+            autoAlpha: 1,
             ease: "none",
             scrollTrigger: { trigger: chs[0], start: "top 80%", end: "top 20%", scrub: 0.6 },
           },
         );
         gsap.fromTo(
           layer,
-          { opacity: 1 },
+          { autoAlpha: 1 },
           {
-            opacity: 0,
+            autoAlpha: 0,
             ease: "none",
             immediateRender: false,
             scrollTrigger: {
@@ -79,13 +79,17 @@ export function IndustryChapters({
 
           // Arrival: this industry's place crossfades in over the last one,
           // easing back from a slight push-in, while the words resolve.
+          // force3D off: the small parts (words, card, step lines) redraw in
+          // place instead of getting a GPU layer at every start and stop of
+          // the scrub, the churn that flashed the stage on phones. The places
+          // and photos keep standing layers (see the CSS).
           const arrive = gsap.timeline({
-            defaults: { ease: "none" },
+            defaults: { ease: "none", force3D: false },
             scrollTrigger: { trigger: stage, start: "top 85%", end: "top 10%", scrub: 0.6 },
           });
-          arrive.fromTo(shot, { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0);
+          arrive.fromTo(shot, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 0);
           arrive.fromTo(photo, { scale: 1.14 }, { scale: 1, duration: 1 }, 0);
-          if (i > 0) arrive.to(shots[i - 1], { opacity: 0, duration: 0.5 }, 0.25);
+          if (i > 0) arrive.to(shots[i - 1], { autoAlpha: 0, duration: 0.5 }, 0.25);
           arrive.fromTo(top, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3 }, 0.3);
           resolveWords(arrive, problem, 0.4, 0.06, 0.3);
           // Only chapters with a project carry the line after the problem.
@@ -96,7 +100,7 @@ export function IndustryChapters({
           // The hold: the place drifts slowly closer; the step in hand is lit
           // and a touch larger, the one before settles back, done.
           const walk = gsap.timeline({
-            defaults: { ease: "none" },
+            defaults: { ease: "none", force3D: false },
             scrollTrigger: {
               trigger: stage,
               start: "top top",

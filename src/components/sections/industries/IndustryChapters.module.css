@@ -29,17 +29,22 @@
   inset: 0;
   overflow: hidden;
   background: var(--night);
-  will-change: opacity;
 }
 .shot {
   position: absolute;
   inset: 0;
-  will-change: opacity, transform;
+  /*
+   * A standing layer: the slow zoom must never make the phone create and drop
+   * one mid-scroll (that churn flashed the place black). Hidden places
+   * (visibility, see below) hold no pixels, so this costs only the one in view.
+   */
+  will-change: transform;
 }
 .photo {
   object-fit: cover;
   /* Each place sits in the right of its frame, the dark left kept for the words. */
   object-position: 72% 50%;
+  /* Its own layer, so the slow zoom never redraws it; hidden places cost nothing. */
   will-change: transform;
 }
 @media (min-width: 1024px) {
@@ -361,6 +366,15 @@
   .after,
   .problem [data-w="sharp"] {
     opacity: 0;
+  }
+  /*
+   * The places fade with autoAlpha: one at zero is also hidden, so a phone
+   * keeps only the one or two in view on its GPU (seven full-screen layers at
+   * once ran it out of memory, and the photos flashed black as tiles dropped).
+   */
+  .layer,
+  .shot {
+    visibility: hidden;
   }
   .fill {
     transform: scaleX(0);

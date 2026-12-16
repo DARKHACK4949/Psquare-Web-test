@@ -15,7 +15,7 @@
   pointer-events: none;
   /* Off until the night intro covers the screen (the script fades it on). */
   opacity: 0;
-  will-change: opacity;
+  visibility: hidden;
   overflow: hidden;
 }
 .base {
@@ -26,8 +26,9 @@
 .theme {
   position: absolute;
   inset: 0;
+  /* Faded with autoAlpha: a theme at zero is hidden, so only the ones in view hold GPU layers. */
   opacity: 0;
-  will-change: opacity;
+  visibility: hidden;
 }
 /* The film fills the screen (wide screens only; below that the colour alone). */
 .media {
