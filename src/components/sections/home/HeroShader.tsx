@@ -10,8 +10,8 @@ import { THEME_EVENT } from "@/components/ui/ThemeToggle";
  * ground (--night) and the three theme colours (--shader-1..3).
  *
  * Both themes: light gathers at the upper right with a ribbon sweeping
- * through it. Dark is plum with film grain; light is a soft lilac on paper
- * with faint peach and sky tints.
+ * through it. Dark is plum; light is a lilac wash on paper with peach and
+ * sky drifting through it. Both carry moving film grain.
  */
 
 const VERT = `
@@ -33,6 +33,12 @@ float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
   p += dot(p, p + 45.32);
   return fract(p.x * p.y);
+}
+// Even, pattern-free noise for grain and dither (Dave Hoskins' hash12).
+float grainHash(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
 }
 float noise(vec2 p) {
   vec2 i = floor(p);
@@ -71,24 +77,29 @@ void main() {
   float glow = smoothstep(1.25, 0.1, length((uv - vec2(1.0, 0.95)) * vec2(1.0, 1.25)));
   glow *= 0.55 + 0.45 * n;
 
+  // Film grain that moves, as the old shader's did: a fresh pattern about
+  // 18 times a second, centred on zero so it adds texture and never greys.
+  float grain = grainHash(gl_FragCoord.xy + floor(uTime * 18.0) * vec2(113.0, 71.0)) - 0.5;
+
   vec3 col;
   if (uLight > 0.5) {
-    // Daylight: mostly paper, with one soft lilac light. Peach and sky are
-    // only faint tints drifting inside it, never a field of their own.
-    vec3 m = mix(uC2, uC1, smoothstep(0.45, 0.8, n) * 0.35);
-    m = mix(m, uC3, smoothstep(0.55, 0.85, q.x) * 0.3);
-    col = mix(uBg, m, glow * 0.62);
-    col = mix(col, uC2, ribbon * (0.2 + 0.8 * glow) * 0.4);
-    col = mix(col, uBg, core * glow * 0.25);
+    // Daylight: a lilac wash over the whole paper, the light gathering in the
+    // upper right, with peach and sky drifting through it.
+    vec3 m = mix(uC2, uC1, smoothstep(0.42, 0.78, n) * 0.55);
+    m = mix(m, uC3, smoothstep(0.52, 0.85, q.x) * 0.45);
+    col = mix(uBg, m, 0.2 + 0.18 * n + glow * 0.62);
+    col = mix(col, uC2, ribbon * (0.25 + 0.75 * glow) * 0.45);
+    col = mix(col, uBg, core * glow * 0.2);
+    col += grain * 0.035;
   } else {
-    // Night: a plum ribbon through the glow, with film grain.
+    // Night: a plum ribbon through the glow.
     col = mix(uBg, uC2, glow);
     col = mix(col, uC1, ribbon * (0.25 + 0.75 * glow) * 0.85);
     col = mix(col, uC3, core * glow * 0.32);
-    col += (hash(gl_FragCoord.xy) - 0.5) * 0.045;
+    col += grain * 0.045;
   }
   // Dither so the long, soft ramps never band.
-  col += (hash(gl_FragCoord.xy + 17.0) - 0.5) / 255.0;
+  col += (grainHash(gl_FragCoord.xy + 517.0) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);
 }
 `;
