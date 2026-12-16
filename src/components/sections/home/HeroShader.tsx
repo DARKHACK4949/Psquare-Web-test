@@ -4,14 +4,11 @@ import { useEffect, useRef } from "react";
 import { THEME_EVENT } from "@/components/ui/ThemeToggle";
 
 /*
- * The hero's background: a slow field of light drawn by one small fragment
- * shader on a flat full-screen quad. It has no geometry, camera or lighting,
- * so nothing can show an edge or go grey: every pixel is a mix of the page's
- * ground (--night) and the three theme colours (--shader-1..3).
- *
- * Both themes: light gathers at the upper right with a ribbon sweeping
- * through it. Dark is plum; light is a lilac wash on paper with peach and
- * sky drifting through it. Both carry moving film grain.
+ * The hero's background: plum silk, folds of satin lit from the upper right,
+ * with moving film grain. It recreates the earlier ShaderGradient look in one
+ * small fragment shader on a flat quad, so there is no 3D sphere whose edge
+ * could show as a grey band. Every pixel mixes the page's ground (--night)
+ * with the theme colours (--shader-1..3); light theme is lilac silk on paper.
  */
 
 const VERT = `
@@ -29,7 +26,6 @@ uniform vec3 uC1;
 uniform vec3 uC2;
 uniform vec3 uC3;
 uniform vec2 uPointer;
-uniform vec2 uTrail;
 uniform float uPointerOn;
 
 float hash(vec2 p) {
@@ -61,60 +57,56 @@ float fbm(vec2 p) {
   return v;
 }
 
-// The ambient light: gathers to the upper right and drifts, with a slow sweep
-// along the mark's 45-degree slant.
-float light(vec2 uv, float t) {
-  vec2 p = vec2(uv.x * uRes.x / uRes.y, uv.y);
-  float n = fbm(p * 1.1 + vec2(t * 0.6, -t * 0.4));
-  float g = smoothstep(1.3, 0.05, length((uv - vec2(1.0, 0.95)) * vec2(1.0, 1.2)));
-  float s = dot(uv - vec2(0.75 + 0.18 * sin(t * 1.3), 0.7), vec2(0.7071));
-  return g * (0.45 + 0.55 * n) + exp(-s * s / 0.03) * g * 0.6;
-}
-// Distance from p to the segment ab: the pointer and its lagging trail.
-float seg(vec2 p, vec2 a, vec2 b) {
-  vec2 pa = p - a;
-  vec2 ba = b - a;
-  float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-4), 0.0, 1.0);
-  return length(pa - ba * h);
+// The silk's surface: two slow layers of folds along a diagonal. Built from
+// sines, not noise, so the folds stay large and smooth like satin.
+float silk(vec2 q, float t) {
+  return sin(q.x * 2.4 + 1.5 * sin(q.y * 1.1 + t * 0.8) + 0.9 * sin(q.x * 1.2 - t * 0.55))
+    + 0.45 * sin(q.x * 4.6 + 1.8 * sin(q.y * 0.8 - t * 0.5) + 1.7);
 }
 
 void main() {
   vec2 fc = gl_FragCoord.xy;
-  float t = uTime * 0.045;
+  vec2 uv = fc / uRes;
+  float t = uTime * 0.06;
 
-  // A field of small squares, the P-square, each lit by the passing light.
-  float cs = uRes.x < 700.0 ? 26.0 : 34.0;
-  vec2 cell = floor(fc / cs);
-  vec2 f = fract(fc / cs) - 0.5;
-  vec2 cc = (cell + 0.5) * cs;
-  float L = light(cc / uRes, t);
-  float r = grainHash(cell * 7.1);
-  float tw = 0.6 + 0.4 * sin(uTime * 0.8 + r * 6.283);
+  // Silk folds seen at a slant, lit like satin: the shading comes from the
+  // surface's slope, so the light rolls over each fold as it moves.
+  vec2 p = vec2(uv.x * uRes.x / uRes.y, uv.y);
+  vec2 r = mat2(0.6967, -0.7174, 0.7174, 0.6967) * p;
+  float e = 0.002;
+  float h0 = silk(r, t);
+  float hx = silk(r + vec2(e, 0.0), t);
+  float hy = silk(r + vec2(0.0, e), t);
+  vec3 nrm = normalize(vec3(-(hx - h0) / e * 0.16, -(hy - h0) / e * 0.16, 1.0));
 
-  // The pointer lights the squares around it, with a short trail behind.
-  float dm = seg(cc, uPointer, uTrail);
-  float P = uPointerOn * exp(-dm * dm / 9000.0) * (0.55 + 0.45 * r);
+  // The light leans a little toward the pointer when there is one.
+  vec2 lean = clamp((uPointer / uRes - 0.5) * 2.0, -1.0, 1.0) * uPointerOn;
+  vec3 ld = normalize(vec3(0.55 + lean.x * 0.35, 0.7 + lean.y * 0.35, 0.55));
+  float dif = clamp(dot(nrm, ld), 0.0, 1.0);
+  float spec = pow(clamp(dot(reflect(-ld, nrm), vec3(0.0, 0.0, 1.0)), 0.0, 1.0), 18.0);
+  float lit = smoothstep(0.25, 0.97, dif);
 
-  float on = clamp(smoothstep(0.2, 1.0, L * tw) * 0.85 + P, 0.0, 1.0);
-  float d = max(abs(f.x), abs(f.y));
-  float sq = smoothstep(0.33, 0.315, d);
-  float ring = smoothstep(0.33, 0.32, d) - smoothstep(0.305, 0.295, d);
+  // The light gathers to the upper right; the headline's corner stays deep.
+  float g = smoothstep(1.75, 0.05, length((uv - vec2(1.02, 1.0)) * vec2(1.0, 1.15)));
 
-  vec3 c;
+  vec3 col;
   if (uLight > 0.5) {
-    // Daylight: lilac squares only, pale to full; mixing peach and sky in a
-    // single square turns it grey.
-    c = mix(mix(uBg, uC2, 0.45), uC2 * 0.9, on);
+    // Daylight: lilac silk with paper-white sheens and a blush of peach.
+    vec3 c = mix(uC2 * 0.92, mix(uC2, uBg, 0.55), smoothstep(0.2, 0.85, lit));
+    c = mix(c, uC1, smoothstep(0.35, 0.7, h0 * 0.5 + 0.5) * 0.35);
+    c = mix(c, uBg, spec * 0.6);
+    col = mix(uBg, c, 0.35 + 0.6 * g);
   } else {
-    c = mix(uC2, uC1, on);
-    c = mix(c, uC3, smoothstep(0.8, 1.3, L * tw + P * 0.6) * 0.6);
+    // Night: plum silk, its crests catching a pale violet.
+    col = mix(uBg, uC2, g * 0.85);
+    col = mix(col, uC1, g * smoothstep(0.05, 0.8, lit) * 0.8);
+    col = mix(col, uC3, g * pow(lit, 3.0) * 0.45 + spec * g * 0.2);
   }
-  vec3 col = mix(uBg, c, sq * on * 0.95);
-  // Every square's outline, faint, so the grid is there before it is lit.
-  col = mix(col, uLight > 0.5 ? uC2 : uC1, ring * (0.05 + 0.25 * L + 0.4 * P));
 
+  // Film grain that moves, as the old shader's did: a fresh pattern about
+  // 18 times a second, centred on zero so it adds texture and never greys.
   float grain = grainHash(fc + floor(uTime * 18.0) * vec2(113.0, 71.0)) - 0.5;
-  col += grain * (uLight > 0.5 ? 0.03 : 0.04);
+  col += grain * (uLight > 0.5 ? 0.045 : 0.07);
   col += (grainHash(fc + 517.0) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);
 }
@@ -141,10 +133,9 @@ export default function HeroShader({ className }: { className?: string }) {
     let onScreen = true;
     let shown = false;
     const start = performance.now();
-    // Pointer in canvas pixels (y up): where it is, the eased light, and a slower trail.
-    const target = { x: -9999, y: -9999, on: 0 };
-    const at = { x: -9999, y: -9999, on: 0 };
-    const trail = { x: -9999, y: -9999 };
+    // Pointer in canvas pixels (y up): where it is, and where the light has eased to.
+    const target = { x: 0, y: 0, on: 0 };
+    const at = { x: 0, y: 0, on: 0 };
 
     const init = () => {
       gl = canvas.getContext("webgl", { antialias: false, alpha: false, depth: false });
@@ -167,7 +158,7 @@ export default function HeroShader({ className }: { className?: string }) {
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       u = Object.fromEntries(
-        ["uRes", "uTime", "uLight", "uBg", "uC1", "uC2", "uC3", "uPointer", "uTrail", "uPointerOn"].map((k) => [
+        ["uRes", "uTime", "uLight", "uBg", "uC1", "uC2", "uC3", "uPointer", "uPointerOn"].map((k) => [
           k,
           gl!.getUniformLocation(prog, k),
         ]),
@@ -201,13 +192,11 @@ export default function HeroShader({ className }: { className?: string }) {
         gl.viewport(0, 0, w, h);
       }
       gl.uniform2f(u.uRes, w, h);
-      at.x += (target.x - at.x) * 0.25;
-      at.y += (target.y - at.y) * 0.25;
-      at.on += (target.on - at.on) * 0.06;
-      trail.x += (at.x - trail.x) * 0.06;
-      trail.y += (at.y - trail.y) * 0.06;
+      // Critically damped easing: the light follows the pointer without overshoot.
+      at.x += (target.x - at.x) * 0.05;
+      at.y += (target.y - at.y) * 0.05;
+      at.on += (target.on - at.on) * 0.04;
       gl.uniform2f(u.uPointer, at.x, at.y);
-      gl.uniform2f(u.uTrail, trail.x, trail.y);
       gl.uniform1f(u.uPointerOn, still ? 0 : at.on);
       // Reduced motion: one still frame, part way into the drift.
       gl.uniform1f(u.uTime, still ? 40 : 40 + (performance.now() - start) / 1000);
@@ -246,18 +235,13 @@ export default function HeroShader({ className }: { className?: string }) {
     document.addEventListener("visibilitychange", run);
     window.addEventListener(THEME_EVENT, colours);
 
-    // A mouse over the hero lights the squares around it (touch has no hover).
+    // A mouse over the hero leans the light toward it (touch has no hover).
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       const r = canvas.getBoundingClientRect();
       const x = e.clientX - r.left;
       const y = r.bottom - e.clientY;
       const inside = x >= 0 && x <= r.width && y >= 0 && y <= r.height;
-      if (inside && target.on === 0) {
-        // Enter: the light starts where the pointer is, not where it left.
-        at.x = trail.x = x;
-        at.y = trail.y = y;
-      }
       target.x = x;
       target.y = y;
       target.on = inside ? 1 : 0;
