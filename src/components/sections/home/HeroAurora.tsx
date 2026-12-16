@@ -1,30 +1,95 @@
 "use client";
 
-import type { CSSProperties } from "react";
-import dynamic from "next/dynamic";
+import { useRef, type CSSProperties } from "react";
 import type { HomeContent } from "@/content/home";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
+import { gsap, useGSAP, FULL } from "@/lib/motion";
 import styles from "./HeroAurora.module.css";
 
-// The background shader runs in the browser only.
-const HeroShader = dynamic(() => import("./HeroShader"), { ssr: false });
-
 /**
- * Dark hero over a live shader background (the plain night shows until it
- * draws). Headline
+ * Dark hero over the brand light (the same drifting gradient and grain as
+ * the inner heroes; daylight wash in light theme). Headline
  * bottom-left, line and actions bottom-right. The headline resolves from blur
  * word by word on load.
  */
 export function HeroAurora({ hero, lead }: { hero: HomeContent["hero"]; lead: string }) {
   const { scrollTo } = useSmoothScroll();
+  const root = useRef<HTMLElement>(null);
+
+  // The light answers, quietly. The two streams sit at different depths: as
+  // the mouse moves they shift a little in opposite directions, so the field
+  // feels like a space, not a picture; nothing follows the cursor itself.
+  // On scroll the light trails behind the words. Never with reduced motion.
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(FULL, () => {
+        const el = root.current!;
+        const lean = el.querySelector<HTMLElement>("[data-a=lean]")!;
+        gsap.to(lean, {
+          yPercent: 12,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
+        });
+      });
+      mm.add(`${FULL} and (hover: hover) and (pointer: fine)`, () => {
+        const el = root.current!;
+        const near = el.querySelector<HTMLElement>("[data-a=near]")!;
+        const far = el.querySelector<HTMLElement>("[data-a=far]")!;
+        const field = el.querySelector<HTMLElement>("[data-a=field]")!;
+        const to = (t: HTMLElement, p: "x" | "y") => gsap.quickTo(t, p, { duration: 2.6, ease: "power2" });
+        const nx = to(near, "x"), ny = to(near, "y");
+        const fx = to(far, "x"), fy = to(far, "y");
+        const wx = to(field, "x"), wy = to(field, "y");
+        const leave = () => [nx, ny, fx, fy, wx, wy].forEach((f) => f(0));
+        // Listened for on the window: the fixed nav sits over the hero's top.
+        const move = (e: PointerEvent) => {
+          if (e.pointerType !== "mouse") return;
+          const r = el.getBoundingClientRect();
+          if (e.clientY < r.top || e.clientY > r.bottom) return leave();
+          // -1..1 from the hero's centre.
+          const x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          nx(x * 28);
+          ny(y * 18);
+          fx(x * -16);
+          fy(y * -10);
+          // The whole field (and the daylight wash) leans a touch with them.
+          wx(x * 10);
+          wy(y * 6);
+        };
+        window.addEventListener("pointermove", move, { passive: true });
+        document.documentElement.addEventListener("pointerleave", leave);
+        return () => {
+          window.removeEventListener("pointermove", move);
+          document.documentElement.removeEventListener("pointerleave", leave);
+        };
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
   const title = hero.lines.join(" ");
   let i = 0;
 
   return (
-    <section data-screen-label="01 Hero" data-noband="" data-nav-dark="" className={styles.hero}>
+    <section ref={root} data-screen-label="01 Hero" data-noband="" data-nav-dark="" className={styles.hero}>
       <div aria-hidden="true" className={styles.aurora}>
-        <HeroShader className={styles.shader} />
+        <div data-a="lean" className={styles.lean}>
+          {/* Two pre-blurred streams of the brand gradient drifting against each other, as on Company. */}
+          <div data-a="field" data-wash="" className={styles.light}>
+            <div data-a="near" className={styles.depth}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/media/company/hero-light-top.webp" alt="" fetchPriority="high" className={`${styles.stream} ${styles.top}`} />
+            </div>
+            <div data-a="far" className={styles.depth}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/media/company/hero-light-bottom.webp" alt="" className={`${styles.stream} ${styles.bottom}`} />
+            </div>
+          </div>
+        </div>
+        <div className={styles.grain} />
       </div>
 
       <div className={styles.inner}>

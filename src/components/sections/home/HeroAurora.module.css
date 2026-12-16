@@ -8,7 +8,7 @@
   overflow: hidden;
 }
 
-/* The background layer: plain night until the live background draws. */
+/* The background layer: the brand light over the night. */
 .aurora {
   position: absolute;
   inset: 0;
@@ -51,18 +51,83 @@
     transparent 50%
   );
 }
-/* The live field: fills the hero and fades in over the plain ground once its first frame is drawn. */
-.shader {
+/*
+ * The brand light, as the Company hero opens with it: two pre-blurred streams,
+ * each an image with a quarter of margin on every side, so they drift without
+ * showing an edge. Light theme swaps them for the daylight wash ([data-wash]
+ * in globals.css).
+ */
+.light {
+  position: absolute;
+  left: -25%;
+  top: -25%;
+  width: 150%;
+  height: 150%;
+}
+.stream {
   position: absolute;
   inset: 0;
-  display: block;
   width: 100%;
   height: 100%;
-  opacity: 0;
-  transition: opacity 0.6s var(--ease);
+  max-width: none;
+  object-fit: fill;
+  will-change: transform;
 }
-.shader[data-on] {
-  opacity: 1;
+/* Trails on scroll; a margin keeps its edges off screen as it moves. */
+.lean {
+  position: absolute;
+  inset: -40px;
+  will-change: transform;
+}
+/* One layer per stream, so each can sit at its own depth under the mouse. */
+.depth {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+/* Light theme draws the daylight wash instead of the streams. */
+:global(:root[data-theme="light"]) .depth {
+  visibility: hidden;
+}
+/* Fine grain over the light, as on Company; it also smooths any banding. */
+.grain {
+  position: absolute;
+  inset: 0;
+  background: url("/media/company/hero-grain.webp") repeat;
+  background-size: 256px 256px;
+  opacity: 0.075;
+}
+/* The daylight wash carries its own multiplied grain. */
+:global(:root[data-theme="light"]) .grain {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The light rises out of the night as the headline resolves, then drifts. */
+  .light {
+    animation: fade 2.2s var(--ease) 0.15s backwards;
+  }
+  .top {
+    animation: drift-top 18s ease-in-out infinite alternate;
+  }
+  .bottom {
+    animation: drift-bottom 23s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift-top {
+  from {
+    transform: translate3d(2%, -2%, 0) rotate(2deg);
+  }
+  to {
+    transform: translate3d(-5%, 4%, 0) rotate(-4deg);
+  }
+}
+@keyframes drift-bottom {
+  from {
+    transform: translate3d(-2%, 2%, 0) rotate(-2deg);
+  }
+  to {
+    transform: translate3d(5%, -4%, 0) rotate(3deg);
+  }
 }
 .inner {
   position: relative;
