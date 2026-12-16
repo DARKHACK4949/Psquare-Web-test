@@ -19,7 +19,8 @@ type Industries = (typeof whatWeDo)["industries"];
  * point it took hold of; on wide screens two buttons beside the statement
  * move it one card at a time (as on Apple's pages). Each card is the industry's photograph (someone at
  * work, our product on the device), its name and one line, and opens its
- * chapter on the Industries page.
+ * chapter on the Industries page. An edition with three industries or fewer
+ * lays them across the full width on wide screens, with no buttons.
  */
 export function IndustryRow({
   industries,
@@ -123,6 +124,9 @@ export function IndustryRow({
       data-screen-label="05b Industries"
       data-noband=""
       data-nav-dark=""
+      // Three or fewer: they fit across a wide screen, so they take the full
+      // width and there is nothing for the buttons to move.
+      data-fit={industries.items.length <= 3 || undefined}
       className={styles.section}
     >
       <div className={styles.head}>
