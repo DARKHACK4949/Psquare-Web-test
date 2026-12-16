@@ -48,10 +48,10 @@ type Timeline = ReturnType<typeof gsap.timeline>;
  * magenta streams of the heroes) rises inside it as the page loads, drifting
  * as it fills: the fill is the real progress (the type, and the first
  * screen's pictures and films). Full, one highlight crosses it, as it does
- * the glass mark on the Company page. Then it opens: the light inside the
- * mark spills out and widens into the page, becoming the hero's light, while
- * the night clears, the mark settles away where it stands and the hero's
- * words resolve. The page cannot scroll until then.
+ * the glass mark on the Company page. Then it opens: a fine square draws
+ * itself round the mark, the night inside it clears onto the page, and the
+ * square widens to the screen's edges, taking the night with it, while the
+ * mark settles away and the hero's words resolve. The page cannot scroll until then.
  *
  * Reduced motion: the mark stands filled, still, and the screen fades once loaded.
  */
@@ -79,10 +79,12 @@ export function Preloader() {
     const ground = one("[data-pl=ground]");
     const box = one("[data-pl=box]");
     const ghost = one("[data-pl=ghost]");
-    const fill = one("[data-pl=fill]");
     const levels = Array.from(el.querySelectorAll<HTMLElement>("[data-pl=level]"));
     const halo = one("[data-pl=halo]");
     const sheen = one("[data-pl=sheen]");
+    const edges = Array.from(el.querySelectorAll<HTMLElement>("[data-pl=edge]"));
+    const cover = one("[data-pl=cover]");
+    const panels = Array.from(el.querySelectorAll<HTMLElement>("[data-pl=panel]"));
     const streams = Array.from(el.querySelectorAll<HTMLElement>("[data-pl=stream]"));
     const streamsA = streams.filter((_, i) => i % 2 === 0);
     const streamsB = streams.filter((_, i) => i % 2 === 1);
@@ -148,6 +150,60 @@ export function Preloader() {
     let exiting = false;
     let exitTl: Timeline | null = null;
 
+    // Open: the mark becomes the page. A fine square draws itself round the
+    // mark and the night inside it clears onto the page; then the night parts
+    // (four panels of it, each keeping its grain) and the square widens with
+    // it to the edges of the screen, while the mark settles away where it
+    // stands and the bar's logo fades in.
+    const open = (tl: Timeline) => {
+      const vw = innerWidth;
+      const vh = innerHeight;
+      const h = box.getBoundingClientRect().width * 1.3;
+      el.style.setProperty("--hole", `${h}px`);
+      const [top, right, bottom, left] = edges;
+      const [nTop, nRight, nBottom, nLeft] = panels;
+      const oy = vh / 2 + h / 2;
+      const ox = vw / 2 + h / 2;
+      // Each panel's grain held where the night's was, so the swap is unseen.
+      const at = (p: HTMLElement, x: number, y: number) => {
+        gsap.set(p, { x, y });
+        p.style.setProperty("--gx", `${-x}px`);
+        p.style.setProperty("--gy", `${-y}px`);
+      };
+      at(nTop, 0, -oy);
+      at(nBottom, 0, oy);
+      at(nLeft, -ox, 0);
+      at(nRight, ox, 0);
+      gsap.set(top, { y: -h / 2, scaleX: 0 });
+      gsap.set(bottom, { y: h / 2, scaleX: 0 });
+      gsap.set(left, { x: -h / 2, scaleY: 0 });
+      gsap.set(right, { x: h / 2, scaleY: 0 });
+      gsap.set([...panels, cover, ...edges], { opacity: 1 });
+      const sx = vw / h;
+      const sy = vh / h;
+      const widen = { duration: 1.1, ease: EASE };
+      tl.to(halo, { opacity: 0, duration: 0.5 }, "open")
+        .to([top, bottom], { scaleX: 1, duration: 0.6, ease: EASE }, "open")
+        .to([left, right], { scaleY: 1, duration: 0.6, ease: EASE }, "open+=0.08")
+        // The whole night stays over the panels until the square clears, so no seam shows.
+        .set(ground, { opacity: 0 }, "open+=0.45")
+        .to(cover, { opacity: 0, duration: 0.5, ease: "power1.inOut" }, "open+=0.45")
+        .call(release, [], "open+=0.6")
+        .addLabel("widen", "open+=0.75")
+        .to(nTop, { y: -vh, ...widen }, "widen")
+        .to(nBottom, { y: vh, ...widen }, "widen")
+        .to(nLeft, { x: -vw, ...widen }, "widen")
+        .to(nRight, { x: vw, ...widen }, "widen")
+        .to(top, { y: -vh / 2, scaleX: sx, ...widen }, "widen")
+        .to(bottom, { y: vh / 2, scaleX: sx, ...widen }, "widen")
+        .to(left, { x: -vw / 2, scaleY: sy, ...widen }, "widen")
+        .to(right, { x: vw / 2, scaleY: sy, ...widen }, "widen")
+        .to(box, { scale: 0.9, opacity: 0, duration: 0.7, ease: "power1.inOut" }, "widen")
+        .to(edges, { opacity: 0, duration: 0.4, ease: "none" }, "widen+=0.9")
+        .call(unlock, [], "widen+=0.6");
+      if (navMark) tl.to(navMark, { opacity: 1, duration: 0.6, ease: "none" }, "widen+=0.7");
+    };
+
     const exit = () => {
       exiting = true;
       gsap.ticker.remove(tick);
@@ -168,17 +224,8 @@ export function Preloader() {
         seen ? 0 : 0.1,
       );
 
-      // Open: the light inside the mark spills out and widens into the page,
-      // becoming the hero's own light, while the night clears and the mark
-      // settles away where it stands. The bar's logo simply fades in.
-      tl.addLabel("open", ">-0.1")
-        .to(halo, { scale: 4.5, opacity: 0, duration: 1.5, ease: "power2.out" }, "open")
-        .to(box, { scale: 1.08, duration: 1.2, ease: EASE }, "open")
-        .to([fill, ghost], { opacity: 0, duration: 0.6, ease: "power1.inOut" }, "open+=0.3")
-        .to(ground, { opacity: 0, duration: 1, ease: EASE }, "open+=0.2")
-        .call(release, [], "open+=0.25")
-        .call(unlock, [], "open+=0.9");
-      if (navMark) tl.to(navMark, { opacity: 1, duration: 0.6, ease: "none" }, "open+=0.7");
+      tl.addLabel("open", ">-0.1");
+      open(tl);
       exitTl = tl;
     };
 
@@ -223,6 +270,21 @@ export function Preloader() {
     <div ref={root} data-preloader="" className={styles.root} role="status" aria-live="polite">
       <span className={styles.sr}>Loading PSQUARE COMPANY</span>
       <div aria-hidden="true" data-pl="ground" className={styles.ground} />
+      {/* The night again, in four panels that part when it opens. */}
+      {["t", "r", "b", "l"].map((k) => (
+        <div key={k} aria-hidden="true" data-pl="panel" className={styles.panel} />
+      ))}
+      {/* The night inside the square, until it clears. */}
+      <div aria-hidden="true" data-pl="cover" className={styles.cover} />
+      {/* The square's four fine sides. */}
+      {["t", "r", "b", "l"].map((k) => (
+        <div
+          key={k}
+          aria-hidden="true"
+          data-pl="edge"
+          className={`${styles.edge} ${styles[`e${k}`]}`}
+        />
+      ))}
       <div aria-hidden="true" data-pl="box" className={styles.box}>
         {/* The glow of the light, around the mark. */}
         <div data-pl="halo" className={styles.halo}>

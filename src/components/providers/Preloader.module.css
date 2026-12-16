@@ -3,6 +3,7 @@
  * over, then gone from the page. Night in the dark theme, paper in the light.
  */
 .root {
+  --size: clamp(140px, 24vmin, 240px);
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -15,7 +16,9 @@
   inset: 0;
   background: var(--night);
 }
-.ground::after {
+.ground::after,
+.panel::after,
+.cover::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -24,9 +27,53 @@
   opacity: 0.075;
 }
 
+/* The night in four panels, which part to open the page. */
+.panel {
+  position: absolute;
+  inset: 0;
+  background: var(--night);
+  opacity: 0;
+  will-change: transform;
+}
+.panel::after {
+  background-position: var(--gx, 0) var(--gy, 0);
+}
+/* The night inside the square, until it clears. */
+.cover {
+  position: absolute;
+  left: calc(50% - var(--hole, 0px) / 2);
+  top: calc(50% - var(--hole, 0px) / 2);
+  width: var(--hole, 0px);
+  height: var(--hole, 0px);
+  background: var(--night);
+  opacity: 0;
+}
+.cover::after {
+  background-position: calc(var(--hole, 0px) / 2 - 50vw) calc(var(--hole, 0px) / 2 - 50vh);
+}
+/* The square's four fine sides. */
+.edge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: color-mix(in oklab, var(--night-text) 45%, transparent);
+  opacity: 0;
+  will-change: transform;
+}
+.et,
+.eb {
+  width: var(--hole, 0px);
+  height: 1px;
+  margin-left: calc(var(--hole, 0px) / -2);
+}
+.el,
+.er {
+  width: 1px;
+  height: var(--hole, 0px);
+  margin-top: calc(var(--hole, 0px) / -2);
+}
 /* The mark, centred: everything in it is cut to the logo's own shape. */
 .box {
-  --size: clamp(140px, 24vmin, 240px);
   position: absolute;
   left: calc(50% - var(--size) / 2);
   top: calc(50% - var(--size) / 2);
