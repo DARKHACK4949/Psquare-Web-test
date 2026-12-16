@@ -7,7 +7,7 @@ import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import styles from "./HeroAurora.module.css";
 
-// The shader's 3D runtime loads only where it is used.
+// The background shader runs in the browser only.
 const HeroShader = dynamic(() => import("./HeroShader"), { ssr: false });
 
 /**
