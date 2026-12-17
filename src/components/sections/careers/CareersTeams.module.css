@@ -173,6 +173,10 @@
 .scenes {
   display: grid;
 }
+/* The scene itself never fades: a see-through parent stops the glass cards
+   blurring what is behind them until it is fully opaque, so the frost
+   arrived late. Its words and each card fade on their own instead, and the
+   cards are frosted from their first frame. */
 .scene {
   grid-area: 1 / 1;
   align-self: end;
@@ -180,17 +184,29 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
-  opacity: 0;
+  visibility: hidden;
   transform: translateY(16px);
   pointer-events: none;
   transition:
-    opacity 0.5s var(--ease),
-    transform 0.8s var(--ease);
+    transform 0.8s var(--ease),
+    visibility 0s linear 0.5s;
 }
 .scene[data-on] {
-  opacity: 1;
+  visibility: visible;
   transform: none;
   pointer-events: auto;
+  transition:
+    transform 0.8s var(--ease) 0.15s,
+    visibility 0s;
+}
+.scene > :not(.work),
+.card {
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+.scene[data-on] > :not(.work),
+.scene[data-on] .card {
+  opacity: 1;
   transition-delay: 0.15s;
 }
 .name {
@@ -302,8 +318,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pic,
-  .scene {
+  .scene > :not(.work),
+  .card {
     transition: opacity 0.2s linear;
+    transform: none;
+  }
+  .scene,
+  .scene[data-on] {
     transform: none;
   }
 }
