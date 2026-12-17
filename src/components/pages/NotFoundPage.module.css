@@ -131,12 +131,15 @@
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* The two copies share one clock: the blurred one comes up first, then
+     hands over to the sharp one on the same curve, so the word never shows
+     sharp and then blooms again (that read as a flicker). */
   .sharp {
-    animation: fade 0.9s var(--ease) backwards;
-    animation-delay: calc(0.5s + var(--i, 0) * 0.09s);
+    animation: sharp-in 1.2s var(--ease) both;
+    animation-delay: calc(0.35s + var(--i, 0) * 0.09s);
   }
   .soft {
-    animation: soft-in 1.1s var(--ease) both;
+    animation: soft-in 1.2s var(--ease) both;
     animation-delay: calc(0.35s + var(--i, 0) * 0.09s);
   }
   .code,
@@ -148,11 +151,20 @@
   0% {
     opacity: 0;
   }
-  35% {
+  40% {
     opacity: 1;
   }
   100% {
     opacity: 0;
+  }
+}
+@keyframes sharp-in {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
   }
 }
 @keyframes fade {
