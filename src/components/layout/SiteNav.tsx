@@ -23,7 +23,7 @@ import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { THEME_EVENT, ThemeToggle } from "@/components/ui/ThemeToggle";
 import styles from "./SiteNav.module.css";
 import { Glyph } from "@/components/ui/Glyph";
-import { PlusToggle } from "@/components/ui/PlusToggle";
+import { MenuToggle, PlusToggle } from "@/components/ui/PlusToggle";
 
 const WIDE = 1100;
 
@@ -301,10 +301,9 @@ export function SiteNav({
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label="Menu"
-            className={cx(styles.burger, menuOpen && styles.burgerOpen)}
+            className={styles.burger}
           >
-            <span />
-            <span />
+            <MenuToggle open={menuOpen} className={styles.burgerIcon} />
           </button>
         </nav>
 

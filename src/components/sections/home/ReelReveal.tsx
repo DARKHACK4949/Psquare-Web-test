@@ -1,5 +1,6 @@
 "use client";
 
+import { Play } from "@phosphor-icons/react/dist/ssr";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/motion";
 import type { showreel as ShowreelContent } from "@/content/home/landing";
@@ -143,7 +144,7 @@ export function ReelReveal({ reel }: { reel: typeof ShowreelContent }) {
         <div aria-hidden="true" className={styles.hit} onClick={open} />
         <div aria-hidden="true" className={styles.shade} />
         <button type="button" onClick={open} className={styles.play}>
-          <span aria-hidden="true" className={styles.icon} />
+          <Play aria-hidden="true" size={14} weight="fill" className={styles.icon} />
           {reel.play}
         </button>
       </div>

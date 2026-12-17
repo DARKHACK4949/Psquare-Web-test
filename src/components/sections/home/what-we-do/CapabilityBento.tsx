@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "@phosphor-icons/react/dist/ssr";
 import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -203,12 +204,16 @@ export function CapabilityBento({
                   </figure>
                 ) : (
                   <div data-b="panel" className={`${styles.evidence} ${styles.violet}`}>
-                    <span aria-hidden="true" className={styles.check} />
+                    <span aria-hidden="true" className={styles.check}>
+                      <Check size={12} weight="bold" />
+                    </span>
                     <p>{c.chips.join(", ")}.</p>
                   </div>
                 )}
                 <div data-b="panel" className={styles.dark}>
-                  <span aria-hidden="true" className={styles.check} />
+                  <span aria-hidden="true" className={styles.check}>
+                    <Check size={12} weight="bold" />
+                  </span>
                   <p>{c.text}</p>
                   {c.media && projects.includes(c.media.anchor) ? (
                     <Link href={`${work}/${c.media.anchor}`} className={styles.credit}>

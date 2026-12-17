@@ -102,10 +102,7 @@
   outline-offset: 3px;
 }
 .icon {
-  width: 10px;
-  height: 12px;
-  background: currentColor;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  flex: none;
 }
 
 /* Small phones: a smaller button. */
@@ -131,4 +128,3 @@
     max-height: 100svh;
   }
 }
-

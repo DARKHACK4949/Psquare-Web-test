@@ -329,13 +329,10 @@
 }
 .caret {
   position: absolute;
-  right: 4px;
+  right: 2px;
   top: 50%;
-  width: 7px;
-  height: 7px;
-  border-right: 1.5px solid var(--night-body);
-  border-bottom: 1.5px solid var(--night-body);
-  transform: translateY(-70%) rotate(45deg);
+  color: var(--night-body);
+  transform: translateY(-50%);
   pointer-events: none;
 }
 

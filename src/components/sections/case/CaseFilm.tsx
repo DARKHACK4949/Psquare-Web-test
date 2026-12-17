@@ -1,5 +1,6 @@
 "use client";
 
+import { Play } from "@phosphor-icons/react/dist/ssr";
 import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import type { CaseStudy } from "@/content/case-studies";
@@ -83,9 +84,7 @@ export function CaseFilm({
           ))}
           <span className={styles.filmPlay}>
             <span className={styles.filmDisc} aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22">
-                <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
-              </svg>
+              <Play size={20} weight="fill" />
             </span>
             <span className={styles.filmText}>
               {L.play}

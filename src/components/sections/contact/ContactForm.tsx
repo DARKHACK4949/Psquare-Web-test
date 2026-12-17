@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "@phosphor-icons/react/dist/ssr";
+import { CaretDown, Check, Plus } from "@phosphor-icons/react/dist/ssr";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -214,18 +214,7 @@ export function ContactForm({ region }: { region: Region }) {
       {sent ? (
         <div role="status" className={styles.success}>
           <span aria-hidden="true" className={styles.check}>
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 12.5l4.5 4.5L19 7.5" />
-            </svg>
+            <Check size={22} weight="bold" />
           </span>
           <h2 className={styles.successH}>
             Thanks, {sent.name.trim().split(" ")[0] || "there"}. <span>We’ve got it.</span>
@@ -334,18 +323,7 @@ export function ContactForm({ region }: { region: Region }) {
                           <span className={styles.prodTag}>{p.tag}</span>
                         </span>
                         <span aria-hidden="true" className={styles.tick}>
-                          <svg
-                            width="11"
-                            height="11"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M5 12.5l4.5 4.5L19 7.5" />
-                          </svg>
+                          <Check size={12} weight="bold" />
                         </span>
                       </button>
                     );
@@ -442,7 +420,7 @@ export function ContactForm({ region }: { region: Region }) {
                       </option>
                     ))}
                   </select>
-                  <span aria-hidden="true" className={styles.caret} />
+                  <CaretDown aria-hidden="true" size={12} className={styles.caret} />
                 </label>
                 <input
                   type="tel"
