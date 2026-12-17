@@ -16,6 +16,10 @@
   padding: var(--gutter);
   padding-bottom: clamp(48px, 8vw, 96px);
 }
+.main[hidden] {
+  /* display: flex above would otherwise keep it on screen during the quiet reload. */
+  display: none;
+}
 .title {
   margin: 0;
   font-family: var(--font-display);
