@@ -6,6 +6,7 @@ Source of truth: `PSquare Design System.dc.html`. Use ONLY these tokens/componen
 - `<dc-import name="SiteNav" current="work|sol|ind|cap|co" hint-size="100%,0px">` at top; `<dc-import name="SiteFooter" hint-size="100%,480px">` at bottom. Never inline nav/footer.
 - Helmet body reset: bg #fafaf8, ink #0f0e13, Funnel Sans body, a:hover #330152, focus ring 2px #330152.
 - Container: max-width 1680px; gutter `clamp(20px,3.2vw,56px)`; section spacing `clamp(120px,14vw,208px)`.
+- Spacing: 8px grid. Every margin, padding and gap is a multiple of 8px (4px half-steps only for tight UI: chips, labels, icon gaps); scale tokens `--s-1`…`--s-12` in `theme.css`. Control and box sizes sit on the same grid (nav button 40px, icon button 48px, logo 32px). Exempt: 1–2px hairlines, icon/dot sizes and optical nudges. `npm run lint` checks it.
 - Cursor fog (`fog.js`) is ONLY on the homepage hero and the 404 page. Never elsewhere.
 - Inner-page hero: plum aurora glow, eyebrow, headline word-reveal, lead, top padding `calc(80px + clamp(48px,7vw,112px))`.
 - Hero layout (all pages): 2-col grid — eyebrow + H1 left, lead (+ link/CTA) right, `align-items:end`, cols `minmax(0,1fr) clamp(320px,30vw,440px)`, column-gap `clamp(32px,7.5vw,128px)`. Stacks below 900px. Never stack lead under H1 on desktop.

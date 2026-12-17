@@ -76,7 +76,7 @@
   bottom: clamp(12px, 1.8vw, 28px);
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   height: 44px;
   padding: 0 20px 0 16px;
   border-radius: var(--r-pill);
@@ -109,7 +109,7 @@
 @media (max-width: 479px) {
   .play {
     height: 36px;
-    padding: 0 14px 0 12px;
+    padding: 0 16px 0 12px;
     gap: 8px;
   }
 }

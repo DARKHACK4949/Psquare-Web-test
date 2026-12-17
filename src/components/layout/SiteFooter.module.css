@@ -84,7 +84,7 @@
   align-self: flex-start;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 18px;
@@ -92,8 +92,8 @@
   color: var(--ink);
 }
 .brand img {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   display: block;
 }
 .tag {
@@ -142,8 +142,8 @@
 }
 .link {
   display: inline-flex;
-  gap: 6px;
-  padding: 6px 0;
+  gap: 8px;
+  padding: 8px 0;
   font-size: 16px;
   color: var(--body);
   transition: color var(--t-color) ease;
@@ -160,7 +160,7 @@
 .social {
   display: inline-flex;
   align-items: center;
-  padding: 6px 0;
+  padding: 8px 0;
   font-size: 16px;
   color: var(--body);
   transition:

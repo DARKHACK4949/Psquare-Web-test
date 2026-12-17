@@ -64,7 +64,7 @@
   margin: 0 auto;
   width: min(100%, 880px);
   display: grid;
-  gap: 18px clamp(20px, 3vw, 40px);
+  gap: 16px clamp(20px, 3vw, 40px);
   text-align: left;
 }
 @media (min-width: 700px) {
@@ -75,7 +75,7 @@
 .facts div {
   display: grid;
   gap: 4px;
-  padding-top: 14px;
+  padding-top: 16px;
   border-top: 1px solid var(--night-line);
 }
 .facts dt {
@@ -124,7 +124,7 @@
 }
 .body {
   display: grid;
-  gap: 18px;
+  gap: 16px;
   max-width: 56ch;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
@@ -198,7 +198,7 @@
 .parts div {
   display: grid;
   gap: 12px;
-  padding-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--night-line);
 }
 .parts dt {
@@ -241,7 +241,7 @@
   justify-content: space-between;
   gap: clamp(40px, 6vw, 96px);
   min-height: clamp(200px, 18vw, 280px);
-  padding: clamp(22px, 2.2vw, 32px);
+  padding: clamp(24px, 2.2vw, 32px);
   border-radius: var(--r-card);
   border: 1px solid var(--night-line);
   background: var(--night-surface);
@@ -340,10 +340,10 @@
 .fCopy {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 .fStill {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 /* Holds a feature's screen and words together; only phones give it a box. */
 .fHold {
@@ -404,13 +404,13 @@
   position: relative;
   display: flex;
   align-items: center;
-  height: clamp(24px, 2.6vw, 38px);
-  padding: 0 clamp(9px, 1vw, 14px);
+  height: clamp(24px, 2.6vw, 40px);
+  padding: 0 clamp(8px, 1vw, 16px);
   border-bottom: 1px solid var(--win-edge);
 }
 .fDots {
   display: flex;
-  gap: clamp(5px, 0.55vw, 8px);
+  gap: clamp(4px, 0.55vw, 8px);
 }
 .fDots span {
   width: clamp(7px, 0.8vw, 12px);
@@ -473,7 +473,7 @@
   margin: 8px 0 0;
   padding: 16px 0 0;
   display: grid;
-  gap: 10px;
+  gap: 8px;
   max-width: 40ch;
   border-top: 1px solid var(--night-line);
 }
@@ -605,10 +605,10 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 14px;
+    gap: 16px;
   }
   .fItem[data-notes] .fStill {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   /* A tall phone screen is held by its height so its words still fit. */
   .fItem[data-notes] .fPinned[data-kind="phone"],
@@ -695,7 +695,7 @@
   letter-spacing: var(--ls-display);
 }
 .rLabel {
-  padding-top: 18px;
+  padding-top: 16px;
   font-size: var(--fs-small);
   font-weight: 600;
 }
@@ -775,7 +775,7 @@
 }
 .filmTab {
   height: 40px;
-  padding: 0 18px;
+  padding: 0 16px;
   border: 0;
   border-radius: var(--r-pill);
   background: transparent;
@@ -809,8 +809,8 @@
   bottom: clamp(12px, 2vw, 28px);
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 8px 22px 8px 8px;
+  gap: 16px;
+  padding: 8px 24px 8px 8px;
   border-radius: 999px;
   background: var(--night-surface);
   box-shadow: 0 0 0 1px var(--night-border);
@@ -830,7 +830,7 @@
 }
 .filmText {
   display: inline-flex;
-  gap: 10px;
+  gap: 8px;
   font-size: var(--fs-small);
   white-space: nowrap;
 }
@@ -858,8 +858,8 @@
 }
 @media (max-width: 599px) {
   .filmPlay {
-    gap: 10px;
-    padding: 5px 16px 5px 5px;
+    gap: 8px;
+    padding: 4px 16px 4px 4px;
   }
   .filmDisc {
     width: 36px;

@@ -39,7 +39,7 @@ export function ogImage(region: Region) {
         style={{
           display: "flex",
           alignItems: "center",
-          gap: 14,
+          gap: 16,
           fontSize: 28,
           fontWeight: 600,
           letterSpacing: 1,

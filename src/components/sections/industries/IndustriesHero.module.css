@@ -71,8 +71,8 @@
 .index a {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 7px 0;
+  gap: 16px;
+  padding: 8px 0;
   font-size: var(--fs-body);
   color: var(--night-muted);
   text-decoration: none;
@@ -85,8 +85,8 @@
 /* A small print of the industry's photograph, quiet until pointed at. */
 .thumb {
   flex: none;
-  width: 36px;
-  height: 45px;
+  width: 32px;
+  height: 40px;
   overflow: hidden;
   border-radius: calc(var(--r-item) / 2);
   background: var(--night-surface);

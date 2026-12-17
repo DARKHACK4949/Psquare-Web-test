@@ -130,14 +130,14 @@
   letter-spacing: var(--ls-title);
 }
 .when {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: var(--fs-small);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--night-accent);
 }
 .p {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   max-width: 30ch;
   font-size: var(--fs-body);
   line-height: var(--lh-body);

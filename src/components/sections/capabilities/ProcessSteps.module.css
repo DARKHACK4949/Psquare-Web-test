@@ -71,7 +71,7 @@
   color: var(--night-muted);
 }
 .title {
-  margin: clamp(28px, 3vw, 44px) 0 14px;
+  margin: clamp(28px, 3vw, 44px) 0 16px;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h3);
@@ -152,7 +152,7 @@
     top: 4px;
   }
   .title {
-    margin-top: 10px;
+    margin-top: 8px;
   }
 }
 

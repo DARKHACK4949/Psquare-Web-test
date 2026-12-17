@@ -34,7 +34,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 0 10px 0 22px;
+  padding: 0 8px 0 24px;
   border-radius: var(--r-pill);
   background: var(--surface);
   color: var(--ink);
@@ -60,7 +60,7 @@
 .count {
   min-width: 24px;
   height: 24px;
-  padding: 0 7px;
+  padding: 0 8px;
   border-radius: var(--r-pill);
   background: rgba(15, 14, 19, 0.06);
   display: inline-flex;
@@ -191,9 +191,9 @@
 .status {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   height: 32px;
-  padding: 0 14px 0 12px;
+  padding: 0 16px 0 12px;
   border-radius: var(--r-pill);
   border: 1px solid var(--night-line);
   font-size: var(--fs-small);

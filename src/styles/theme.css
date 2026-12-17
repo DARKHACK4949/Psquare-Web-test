@@ -52,6 +52,22 @@
   --lh-lead: 1.46;
   --lh-body: 1.6;
 
+  /* Spacing: an 8px grid. Margins, padding and gaps take these steps;
+     the 4px and 12px half-steps are for tight UI (chips, labels, icon gaps).
+     scripts/check-grid.mjs (run by npm run lint) fails on anything off it. */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 40px;
+  --s-8: 48px;
+  --s-9: 64px;
+  --s-10: 80px;
+  --s-11: 96px;
+  --s-12: 128px;
+
   /* Layout */
   --container: 1680px;
   --gutter: clamp(20px, 3.2vw, 56px);
@@ -123,8 +139,7 @@
   --glow-mesh:
     radial-gradient(42% 40% at 28% 72%, var(--glow-peach) 0%, transparent 100%),
     radial-gradient(40% 42% at 70% 64%, var(--glow-lilac) 0%, transparent 100%),
-    radial-gradient(44% 38% at 58% 30%, var(--glow-sky) 0%, transparent 100%),
-    var(--night-surface);
+    radial-gradient(44% 38% at 58% 30%, var(--glow-sky) 0%, transparent 100%), var(--night-surface);
   /*
    * Hero shader in daylight: the capability cards' glows (peach, lilac, sky),
    * as the hero field's colours.

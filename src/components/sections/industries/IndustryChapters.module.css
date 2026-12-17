@@ -139,7 +139,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 26px;
+  gap: 24px;
 }
 /* Wide: the copy on the left, the steps on the right, split like the work. */
 @media (min-width: 1024px) {
@@ -155,7 +155,7 @@
 .copy {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   min-width: 0;
 }
 @media (min-width: 1024px) {
@@ -173,7 +173,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 .n {
   font-size: var(--fs-small);
@@ -228,7 +228,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 14px;
+  gap: 8px 16px;
 }
 .pLabel {
   font-size: var(--fs-small);
@@ -237,7 +237,7 @@
 .pLink {
   display: inline-flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   color: var(--night-text);
 }
 .pName {
@@ -284,7 +284,7 @@
     align-self: end;
     justify-self: end;
     width: min(100%, 440px);
-    padding: 26px 28px 10px;
+    padding: 24px 28px 8px;
     border-radius: var(--r-card);
     border: 1px solid color-mix(in srgb, var(--night-text) 12%, transparent);
     background: color-mix(in srgb, var(--night) 40%, transparent);
@@ -313,7 +313,7 @@
   grid-template-areas: "track track" "n name" ". desc";
   column-gap: 8px;
   row-gap: 4px;
-  padding-bottom: clamp(14px, 1.5vw, 18px);
+  padding-bottom: 16px;
 }
 .track {
   grid-area: track;
@@ -403,7 +403,7 @@
 /* Short phones: tighter steps, so the longest chapters still fit the held screen. */
 @media (max-width: 699px) and (max-height: 760px) {
   .inner {
-    gap: 18px;
+    gap: 16px;
   }
   .step {
     padding-bottom: 8px;

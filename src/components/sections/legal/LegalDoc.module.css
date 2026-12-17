@@ -136,8 +136,8 @@
 }
 .list li {
   display: flex;
-  gap: 14px;
-  padding: 10px 0;
+  gap: 16px;
+  padding: 8px 0;
   border-top: 1px solid var(--line);
   font-size: var(--fs-body);
   line-height: 1.5;
@@ -147,7 +147,7 @@
   flex: none;
   width: 6px;
   height: 6px;
-  margin-top: 9px;
+  margin-top: 8px;
   border-radius: var(--r-pill);
   background: var(--plum);
 }

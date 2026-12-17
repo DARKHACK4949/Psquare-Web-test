@@ -199,7 +199,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 /* The industry, as quiet type beside the number: underlined only on hover. */
 .sep {

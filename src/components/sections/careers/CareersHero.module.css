@@ -103,11 +103,11 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 22px;
+  gap: 8px 24px;
 }
 .team {
   position: relative;
-  padding: 6px 0;
+  padding: 8px 0;
   border: 0;
   background: none;
   color: var(--night-text);
@@ -302,7 +302,7 @@
     0 12px 24px -8px var(--night);
   display: grid;
   grid-template-rows: auto 1fr auto;
-  padding: 22px;
+  padding: 24px;
   color: var(--night-text);
 }
 /* The brand light, held in the top of the card like a photograph of it. */
@@ -336,7 +336,7 @@
 .brand {
   position: relative;
   align-self: start;
-  margin-top: 18px;
+  margin-top: 16px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -354,8 +354,8 @@
   align-self: end;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-bottom: 18px;
+  gap: 8px;
+  padding-bottom: 16px;
 }
 .name {
   font-family: var(--font-display);
@@ -371,7 +371,7 @@
   position: relative;
   display: flex;
   justify-content: space-between;
-  padding-top: 14px;
+  padding-top: 16px;
   border-top: 1px solid var(--night-line);
   font-size: var(--fs-caption);
   color: var(--night-muted);

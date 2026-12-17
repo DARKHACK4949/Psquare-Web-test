@@ -129,7 +129,7 @@
   z-index: 40;
   top: 50%;
   right: clamp(16px, calc(var(--gutter) * 0.5), 32px);
-  padding: 14px 16px 14px 20px;
+  padding: 16px 16px 16px 20px;
   border: 1px solid var(--night-border);
   border-radius: var(--r-card);
   background: color-mix(in oklch, var(--night-surface) 58%, transparent);
@@ -155,8 +155,8 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 24px;
-  margin-bottom: 6px;
-  padding-bottom: 10px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--night-line);
   font-size: var(--fs-caption);
   line-height: 1.2;
@@ -174,7 +174,7 @@
 .rail .item {
   justify-content: flex-end;
   gap: 12px;
-  padding: 7px 0;
+  padding: 8px 0;
   color: var(--night-text);
 }
 .rail .mark {
@@ -208,7 +208,7 @@
   top: calc(var(--nav-h) + clamp(32px, 6vw, 96px) + clamp(124px, 9.2vw, 168px));
   right: auto;
   left: var(--gutter);
-  padding: 14px 20px 14px 16px;
+  padding: 16px 20px 16px 16px;
   transform: translateX(-16px);
 }
 .rail[data-side="left"][data-shown] {

@@ -20,7 +20,7 @@
 }
 .shot {
   display: grid;
-  gap: 18px;
+  gap: 16px;
 }
 .frame {
   position: relative;
@@ -37,7 +37,7 @@
 }
 .cap {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 .place {
   display: flex;

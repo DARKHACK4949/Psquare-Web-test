@@ -16,7 +16,7 @@
 }
 .controls {
   display: none;
-  gap: 10px;
+  gap: 8px;
   flex: none;
 }
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
@@ -80,7 +80,7 @@
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: clamp(240px, 21vw, 340px);
-  gap: clamp(14px, 1.6vw, 24px);
+  gap: clamp(16px, 1.6vw, 24px);
   padding: 0 max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -143,9 +143,9 @@
 }
 .name {
   position: absolute;
-  top: clamp(18px, 1.6vw, 24px);
-  left: clamp(18px, 1.6vw, 24px);
-  right: clamp(18px, 1.6vw, 24px);
+  top: clamp(16px, 1.6vw, 24px);
+  left: clamp(16px, 1.6vw, 24px);
+  right: clamp(16px, 1.6vw, 24px);
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
@@ -156,9 +156,9 @@
 }
 .foot {
   position: absolute;
-  left: clamp(18px, 1.6vw, 24px);
-  right: clamp(18px, 1.6vw, 24px);
-  bottom: clamp(18px, 1.6vw, 24px);
+  left: clamp(16px, 1.6vw, 24px);
+  right: clamp(16px, 1.6vw, 24px);
+  bottom: clamp(16px, 1.6vw, 24px);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;

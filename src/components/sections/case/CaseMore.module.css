@@ -38,14 +38,14 @@
 .ctrl {
   display: none;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex: none;
 }
 .track {
   position: relative;
   width: clamp(80px, 10vw, 140px);
   height: 2px;
-  margin-right: 10px;
+  margin-right: 8px;
   border-radius: var(--r-pill);
   overflow: hidden;
   background: var(--night-line);
@@ -98,7 +98,7 @@
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: clamp(280px, 36vw, 560px);
-  gap: clamp(14px, 1.6vw, 24px);
+  gap: clamp(16px, 1.6vw, 24px);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -128,7 +128,7 @@
 .link {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   color: inherit;
   text-decoration: none;
   -webkit-user-drag: none;
@@ -166,9 +166,9 @@
 }
 .tag {
   position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 5px 10px;
+  top: 16px;
+  left: 16px;
+  padding: 4px 8px;
   border-radius: var(--r-pill);
   font-size: var(--fs-caption);
   color: var(--ink);
