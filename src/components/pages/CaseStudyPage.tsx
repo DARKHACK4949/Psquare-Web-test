@@ -22,12 +22,9 @@ import styles from "@/components/sections/case/CaseStudy.module.css";
 const isHeld = (s: string) => s.startsWith("Placeholder");
 const real = (list: string[]) => list.filter((s) => !isHeld(s));
 
-/** Projects that have a case study in this region, in the order of the work index. */
-export function caseSlugs(region: Region) {
-  return homeContent(region)
-    .allWork.map((w) => w.key)
-    .filter((k) => k in caseStudies);
-}
+import { caseSlugs } from "@/lib/case-slugs";
+
+export { caseSlugs };
 
 export function caseMetadata(region: Region, slug: string): Metadata {
   const item = homeContent(region).allWork.find((w) => w.key === slug);

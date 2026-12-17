@@ -77,8 +77,6 @@ test("each edition links only to its own pages, its 404 included", async ({ page
     ["/na/no-such-page", true],
   ] as const) {
     await page.goto(url);
-    // The /na 404 draws in the browser (its server HTML has an empty body), so wait for the page.
-    await page.getByRole("main").waitFor();
     const hrefs = await page.$$eval("a[href^='/']", (as) => as.map((a) => a.getAttribute("href")!));
     const site = hrefs.filter((h) => !/^\/(_next|images|media)\//.test(h));
     expect(site.length).toBeGreaterThan(5);
@@ -93,6 +91,22 @@ test("unknown URLs get the 404 page", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
     "This page took a different route.",
   );
+});
+
+test("a missing /na page gets the North America 404, drawn on the server", async ({ request }) => {
+  for (const url of ["/na/no-such-page", "/na/work/no-such-project", "/na/about/extra"]) {
+    const res = await request.get(url);
+    expect(res.status(), url).toBe(404);
+    // The page arrives built: its links are in the HTML, not only in the data the browser draws from.
+    const html = (await res.text()).replace(/<script[\s\S]*?<\/script>/g, "");
+    expect(html, url).not.toContain("__next_error__");
+    expect(html, url).toContain('href="/na/work"');
+    expect(html, url).toContain('name="robots" content="noindex');
+  }
+  // Real pages still get through.
+  for (const url of ["/na", "/na/work", "/na/work/sline", "/na/start-a-project"]) {
+    expect((await request.get(url)).status(), url).toBe(200);
+  }
 });
 
 test("What we do shows the five capabilities from the menu", async ({ page }) => {
