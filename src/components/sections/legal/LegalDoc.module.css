@@ -110,7 +110,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h3);
-  line-height: 1.15;
+  line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
   text-wrap: balance;
 }
@@ -140,7 +140,7 @@
   padding: 8px 0;
   border-top: 1px solid var(--line);
   font-size: var(--fs-body);
-  line-height: 1.5;
+  line-height: var(--lh-small);
   color: var(--body);
 }
 .dot {

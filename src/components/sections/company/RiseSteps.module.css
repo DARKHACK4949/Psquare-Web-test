@@ -31,7 +31,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h2);
-  line-height: 1.02;
+  line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
 }
 .lead {

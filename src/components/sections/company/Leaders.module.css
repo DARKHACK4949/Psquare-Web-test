@@ -27,7 +27,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h2);
-  line-height: 1.02;
+  line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
 }
 .line {
@@ -102,11 +102,11 @@
   font-family: var(--font-display);
   font-size: var(--fs-item);
   letter-spacing: var(--ls-title);
-  line-height: 1.2;
+  line-height: var(--lh-title);
 }
 .role {
   font-size: var(--fs-small);
-  line-height: 1.4;
+  line-height: var(--lh-small);
   color: var(--night-muted);
 }
 
@@ -154,7 +154,7 @@
   max-width: 24ch;
   font-family: var(--font-display);
   font-size: var(--fs-h3);
-  line-height: 1.18;
+  line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
   text-wrap: pretty;
 }

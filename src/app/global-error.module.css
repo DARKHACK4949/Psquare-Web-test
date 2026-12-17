@@ -31,7 +31,7 @@
 .lead {
   margin: 0;
   color: var(--night-body);
-  font-size: 18px;
+  font-size: var(--fs-large);
 }
 .actions {
   display: flex;
@@ -41,7 +41,7 @@
 }
 .primary {
   font: inherit;
-  font-size: 16px;
+  font-size: var(--fs-body);
   padding: 16px 24px;
   border: 0;
   border-radius: var(--r-pill);
@@ -55,14 +55,14 @@
 }
 .link {
   color: var(--night-text);
-  font-size: 16px;
+  font-size: var(--fs-body);
   text-underline-offset: 4px;
 }
 .detail {
   margin: 16px 0 0;
   max-width: 60ch;
   color: var(--night-muted);
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-small);
   overflow-wrap: anywhere;
 }

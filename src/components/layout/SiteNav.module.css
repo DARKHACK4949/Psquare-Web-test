@@ -67,9 +67,9 @@
 .brand span {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 18px;
-  line-height: 1;
-  letter-spacing: 0.02em;
+  font-size: var(--fs-large);
+  line-height: var(--lh-solid);
+  letter-spacing: var(--ls-caps);
   white-space: nowrap;
   padding-top: 1px;
 }
@@ -82,9 +82,9 @@
   display: none;
   align-items: center;
   gap: clamp(24px, 2.4vw, 36px);
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--ls-ui);
 }
 @media (min-width: 1100px) {
   .links {
@@ -125,7 +125,7 @@
 }
 
 .plus {
-  font-size: 11px;
+  font-size: 11px; /* type-exempt: icon size */
 }
 
 .cta {
@@ -139,9 +139,9 @@
   border-radius: var(--r-pill);
   background: var(--plum);
   color: #fff;
-  font-size: 14px;
+  font-size: var(--fs-small);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--ls-ui);
   transition:
     box-shadow 0.35s ease,
     transform 0.35s var(--ease);
@@ -182,7 +182,7 @@
   transform: scale(0.97);
 }
 .burgerIcon {
-  font-size: 20px;
+  font-size: 20px; /* type-exempt: icon size */
   color: var(--ink);
 }
 @media (min-width: 1100px) {
@@ -265,7 +265,7 @@
   background-color: rgba(51, 1, 82, 0.06);
 }
 .itemNum {
-  font-size: 12px;
+  font-size: var(--fs-caption);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
@@ -278,14 +278,14 @@
 }
 .itemLabel {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: var(--fs-large);
   font-weight: 400;
-  letter-spacing: -0.015em;
+  letter-spacing: var(--ls-ui);
   color: var(--ink);
 }
 .itemDesc {
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
   color: var(--muted);
 }
 
@@ -295,7 +295,7 @@
   gap: 8px;
   margin-left: 16px;
   padding: 8px 0;
-  font-size: 14px;
+  font-size: var(--fs-small);
   font-weight: 500;
   color: var(--plum);
 }
@@ -311,9 +311,9 @@
   border-left: 1px solid rgba(51, 1, 82, 0.1);
 }
 .asideTitle {
-  font-size: 12px;
+  font-size: var(--fs-caption);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
   color: var(--muted);
   padding-bottom: 8px;
@@ -328,7 +328,7 @@
   opacity: 0.7;
 }
 .asideLabel {
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 500;
   color: var(--ink);
 }
@@ -336,8 +336,8 @@
   color: var(--plum);
 }
 .asideDesc {
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
   color: var(--muted);
   max-width: 30ch;
 }
@@ -455,9 +455,9 @@
 }
 .mItem {
   font-family: var(--font-display);
-  font-size: 44px;
+  font-size: var(--fs-h1);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
   padding: 4px 0;
   color: var(--night-text);
@@ -474,7 +474,7 @@
   text-align: left;
 }
 .mPlus {
-  font-size: 16px;
+  font-size: var(--fs-body);
 }
 .mPanel {
   display: grid;
@@ -490,12 +490,12 @@
   flex-direction: column;
 }
 .mPanel a {
-  font-size: 18px;
+  font-size: var(--fs-large);
   color: var(--night-body);
   padding: 8px 0;
 }
 .mPanel a.mAll {
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 500;
   color: var(--night-accent);
   padding: 8px 0 16px;

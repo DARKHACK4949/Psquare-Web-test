@@ -19,7 +19,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h2);
-  line-height: 1.05;
+  line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
 }
 
@@ -55,7 +55,7 @@
 }
 .pillName {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: var(--fs-large);
 }
 .count {
   min-width: 24px;
@@ -110,7 +110,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-h3);
   letter-spacing: var(--ls-title);
-  line-height: 1.15;
+  line-height: var(--lh-title);
 }
 .meta {
   font-size: var(--fs-body);
@@ -125,7 +125,7 @@
   border: 1px solid var(--border);
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: var(--fs-large);
   color: var(--night-accent);
 }
 @media (min-width: 900px) {
@@ -233,7 +233,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-statement);
-  line-height: 1.08;
+  line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
   max-width: 20ch;
   text-wrap: balance;

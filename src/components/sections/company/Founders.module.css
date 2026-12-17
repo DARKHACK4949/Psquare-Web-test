@@ -132,7 +132,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h3);
-  line-height: 1.15;
+  line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
   color: var(--night-muted);
 }
@@ -148,8 +148,8 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-statement);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-h2);
   text-wrap: pretty;
 }
 .people {

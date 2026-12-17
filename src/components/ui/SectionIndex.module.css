@@ -18,7 +18,7 @@
   background: none;
   font: inherit;
   font-size: var(--fs-small);
-  line-height: 1.2;
+  line-height: var(--lh-title);
   white-space: nowrap;
   color: var(--night-text);
   cursor: pointer;
@@ -159,7 +159,7 @@
   padding-bottom: 8px;
   border-bottom: 1px solid var(--night-line);
   font-size: var(--fs-caption);
-  line-height: 1.2;
+  line-height: var(--lh-title);
   white-space: nowrap;
   color: var(--night-muted);
 }

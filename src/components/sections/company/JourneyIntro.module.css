@@ -43,7 +43,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h2);
-  line-height: 1.02;
+  line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
 }
 .line {
@@ -99,7 +99,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h3);
-  line-height: 1.15;
+  line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
   color: var(--night-accent);
 }
@@ -221,7 +221,7 @@
   }
   .tick {
     height: 1.9em;
-    line-height: 1.9em;
+    line-height: 1.9em; /* type-exempt: spaces the tick marks, not text */
   }
   .marker {
     display: block;

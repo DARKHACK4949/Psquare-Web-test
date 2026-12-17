@@ -267,7 +267,7 @@ video {
   border-radius: var(--r-pill);
   background: var(--plum);
   color: #fff;
-  font-size: 14px;
+  font-size: var(--fs-small);
   font-weight: 500;
   transition: top var(--t-color) ease;
 }
@@ -435,8 +435,20 @@ main:focus {
 [data-edge-fade] {
   --edge-l: 0px;
   --edge-r: 0px;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--edge-l), #000 calc(100% - var(--edge-r)), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 var(--edge-l), #000 calc(100% - var(--edge-r)), transparent);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--edge-l),
+    #000 calc(100% - var(--edge-r)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--edge-l),
+    #000 calc(100% - var(--edge-r)),
+    transparent
+  );
 }
 [data-edge-fade][data-edge-l] {
   --edge-l: 36px;

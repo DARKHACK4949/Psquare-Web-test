@@ -141,7 +141,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h1);
-  line-height: 1;
+  line-height: var(--lh-solid);
   letter-spacing: var(--ls-h2);
   color: var(--night-text);
 }
@@ -180,7 +180,7 @@
   flex-direction: column;
   gap: 8px;
   font-size: var(--fs-small);
-  line-height: 1.4;
+  line-height: var(--lh-small);
   color: var(--muted);
 }
 
@@ -212,7 +212,7 @@
   padding: clamp(20px, 2vw, 32px);
   background: color-mix(in srgb, var(--aurora-a) 70%, var(--night-accent));
   font-size: var(--fs-small);
-  line-height: 1.5;
+  line-height: var(--lh-small);
 }
 .violet p {
   margin: 0;
@@ -233,7 +233,7 @@
     ),
     var(--night-surface);
   font-size: var(--fs-small);
-  line-height: 1.55;
+  line-height: var(--lh-small);
   color: var(--night-body);
 }
 .dark p {

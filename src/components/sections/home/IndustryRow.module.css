@@ -62,7 +62,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-statement);
-  line-height: 1.05;
+  line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
   text-wrap: balance;
 }
@@ -125,14 +125,13 @@
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--ink) 74%, transparent) 0%,
-      transparent 36%,
-      transparent 60%,
-      color-mix(in oklab, var(--ink) 84%, transparent) 100%
-    );
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--ink) 74%, transparent) 0%,
+    transparent 36%,
+    transparent 60%,
+    color-mix(in oklab, var(--ink) 84%, transparent) 100%
+  );
   pointer-events: none;
 }
 .img {
@@ -150,7 +149,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h3);
-  line-height: 1.04;
+  line-height: var(--lh-heading);
   letter-spacing: var(--ls-title);
   text-wrap: balance;
 }

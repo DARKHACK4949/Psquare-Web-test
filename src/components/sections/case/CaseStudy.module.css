@@ -9,7 +9,7 @@
 .num {
   font-size: var(--fs-caption);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--ls-eyebrow);
   color: var(--night-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -18,7 +18,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h2);
-  line-height: 1.05;
+  line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
   text-wrap: balance;
 }
@@ -251,7 +251,7 @@
   max-width: 22ch;
   font-family: var(--font-display);
   font-size: var(--fs-item);
-  line-height: 1.22;
+  line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
   text-wrap: balance;
 }
@@ -310,7 +310,7 @@
   max-width: 26ch;
   font-family: var(--font-display);
   font-size: var(--fs-h3);
-  line-height: 1.18;
+  line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
   text-wrap: balance;
 }
@@ -436,8 +436,8 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   text-align: center;
-  font-size: clamp(9px, 0.8vw, 12px);
-  line-height: 1.4;
+  font-size: clamp(9px, 0.8vw, 12px); /* type-exempt: scales with the drawn browser */
+  line-height: var(--lh-small);
   color: var(--night-muted);
   background: var(--win-field);
 }
@@ -649,7 +649,7 @@
   text-wrap: balance;
   font-family: var(--font-display);
   font-size: var(--fs-statement);
-  line-height: 1.1;
+  line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
 }
 .quote p::before {
@@ -689,9 +689,9 @@
 }
 .rValue {
   font-family: var(--font-display);
-  font-size: clamp(64px, 8vw, 140px);
+  font-size: var(--fs-mega);
   color: var(--night-accent);
-  line-height: 1;
+  line-height: var(--lh-solid);
   letter-spacing: var(--ls-display);
 }
 .rLabel {
@@ -707,7 +707,6 @@
 }
 
 /* The next project, as one large picture with its name over it. */
-
 
 /* The film: a still of it and a play button until the visitor asks for it. */
 .film {

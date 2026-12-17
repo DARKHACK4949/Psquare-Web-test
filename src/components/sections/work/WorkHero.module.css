@@ -85,8 +85,8 @@
   font-family: var(--font-display);
   font-weight: 400;
   /* Very large, but always fits beside the line. */
-  font-size: clamp(64px, 9vw, 168px);
-  line-height: 0.86;
+  font-size: var(--fs-mega);
+  line-height: var(--lh-mega);
   letter-spacing: var(--ls-display);
 }
 .lead {

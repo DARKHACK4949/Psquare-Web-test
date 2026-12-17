@@ -22,6 +22,9 @@ Funnel Display (headings, weight 400) / Funnel Sans (UI + body).
 - Lead clamp(18px,1.4vw,21px)/1.46 #4b4a52
 - Body 16px/1.6 · Small 14px · Caption 12px
 - Eyebrow 12px/600, .16em, uppercase, #330152
+- Large UI 18px (`--fs-large`) · Mega figures clamp(64px,8vw,144px)/.9 (`--fs-mega`)
+- Line heights: solid 1 · heading 1.05 · title 1.15 · lead 1.46 · small 1.5 · body 1.6 (`--lh-*`). Letter spacing: ui -.01em · caps .04em · eyebrow .16em (`--ls-*`).
+- Every font-size, line-height and letter-spacing is a token; `npm run lint` checks it.
 
 ## Shape & motion
 Radius: pill 999px · card 20px · media 16px · item 12px. Ease `cubic-bezier(.16,1,.3,1)`; durations .25s (color) / .5s (move) / .65s (reveal). Hover lift: translateY(-1px) + shadow 0 12px 28px rgba(51,1,82,.24). Active scale(.97–.98).

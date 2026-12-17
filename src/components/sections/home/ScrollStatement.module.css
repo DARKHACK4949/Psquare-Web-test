@@ -53,7 +53,7 @@
   .line {
     font-size: var(--fs-h2);
     letter-spacing: var(--ls-h2);
-    line-height: 1.05;
+    line-height: var(--lh-heading);
   }
 }
 

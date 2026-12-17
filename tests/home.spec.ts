@@ -77,6 +77,8 @@ test("each edition links only to its own pages, its 404 included", async ({ page
     ["/na/no-such-page", true],
   ] as const) {
     await page.goto(url);
+    // The /na 404 draws in the browser (its server HTML has an empty body), so wait for the page.
+    await page.getByRole("main").waitFor();
     const hrefs = await page.$$eval("a[href^='/']", (as) => as.map((a) => a.getAttribute("href")!));
     const site = hrefs.filter((h) => !/^\/(_next|images|media)\//.test(h));
     expect(site.length).toBeGreaterThan(5);

@@ -34,7 +34,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h2);
-  line-height: 1.05;
+  line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
 }
 .lead {
@@ -116,7 +116,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h2);
-  line-height: 1;
+  line-height: var(--lh-solid);
   letter-spacing: var(--ls-h2);
   font-variant-numeric: tabular-nums;
   color: color-mix(in srgb, var(--night-text) 32%, transparent);
@@ -126,7 +126,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h3);
-  line-height: 1.15;
+  line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
 }
 .when {

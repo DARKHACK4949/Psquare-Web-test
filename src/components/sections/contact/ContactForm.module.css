@@ -55,7 +55,7 @@
   display: block;
   min-height: 21px;
   font-size: var(--fs-small);
-  line-height: 1.5;
+  line-height: var(--lh-small);
   color: var(--night-body);
   text-wrap: pretty;
 }
@@ -200,9 +200,9 @@
   gap: 2px;
 }
 .prodName {
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--ls-ui);
   color: var(--night-text);
 }
 .prodTag {
@@ -250,8 +250,8 @@
   border-radius: 0;
   border-bottom: 1px solid color-mix(in srgb, var(--night-text) 20%, transparent);
   background: transparent;
-  font-size: 18px;
-  letter-spacing: -0.005em;
+  font-size: var(--fs-large);
+  letter-spacing: var(--ls-ui);
   color: var(--night-text);
   transition:
     border-color var(--t-color) ease,
@@ -267,7 +267,7 @@
 .textarea {
   min-height: 104px;
   padding: 16px 0;
-  line-height: 1.5;
+  line-height: var(--lh-small);
   resize: none;
 }
 .input:focus,
@@ -311,7 +311,7 @@
 .dialIso {
   font-size: var(--fs-caption);
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--ls-caps);
   color: var(--night-body);
 }
 .dial select {
@@ -362,7 +362,7 @@
 }
 .fileIcon {
   flex: none;
-  font-size: 16px;
+  font-size: var(--fs-body);
 }
 .fileAdd:hover {
   border-color: var(--night-accent);
@@ -396,8 +396,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
-  line-height: 1;
+  font-size: var(--fs-body);
+  line-height: var(--lh-solid);
   color: var(--night-text);
   transition: background-color var(--t-color) ease;
 }
@@ -413,9 +413,9 @@
   border-radius: var(--r-pill);
   background: var(--night-text);
   color: var(--plum);
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--ls-ui);
   white-space: nowrap;
   transition:
     box-shadow 0.4s ease,
@@ -433,7 +433,7 @@
 .privacy {
   margin-top: -16px;
   font-size: var(--fs-small);
-  line-height: 1.5;
+  line-height: var(--lh-small);
   color: var(--night-body);
 }
 .privacy a {
@@ -484,7 +484,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h3);
-  line-height: 1.15;
+  line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
 }
 .successH span {
@@ -493,14 +493,14 @@
 .successP {
   margin: 0;
   max-width: 40ch;
-  font-size: 16px;
+  font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--night-body);
 }
 .again {
   align-self: flex-start;
   padding: 8px 0;
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 500;
   color: var(--night-text);
   border-bottom: 1px solid var(--night-border);

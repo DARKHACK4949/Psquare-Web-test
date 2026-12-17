@@ -200,7 +200,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--fs-h2);
-  line-height: 1.02;
+  line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
 }
 @media (min-width: 1024px) {
@@ -243,7 +243,7 @@
 .pName {
   font-family: var(--font-display);
   font-size: var(--fs-item);
-  line-height: 1.2;
+  line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
   background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
   padding-bottom: 2px;
@@ -344,7 +344,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-lead);
   letter-spacing: var(--ls-title);
-  line-height: 1.2;
+  line-height: var(--lh-title);
 }
 .stepNameText {
   display: inline-block;
@@ -353,7 +353,7 @@
 .stepDesc {
   grid-area: desc;
   font-size: var(--fs-small);
-  line-height: 1.5;
+  line-height: var(--lh-small);
   color: var(--night-body);
   text-wrap: pretty;
 }

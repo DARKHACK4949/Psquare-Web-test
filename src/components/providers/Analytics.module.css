@@ -59,7 +59,7 @@
 .text {
   margin: 0;
   font-size: var(--fs-small);
-  line-height: 1.55;
+  line-height: var(--lh-small);
   color: var(--night-body);
 }
 .text a {
