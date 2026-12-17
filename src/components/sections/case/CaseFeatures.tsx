@@ -130,6 +130,7 @@ export function CaseFeatures({
             const t = tl.time();
             const at = arrive.findIndex((a) => t >= a - 0.3 && t < a + HOLD + 0.3);
             pins.forEach((p, k) => p.toggleAttribute("data-on", t >= arrive[k] - 0.3));
+            pins.forEach((p, k) => p.toggleAttribute("data-now", k === at));
             keys.forEach((n, k) => n.toggleAttribute("data-on", k === at));
           },
         });

@@ -108,7 +108,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           kind: "screen",
         },
         notes: [
-          { x: 0.33, y: 0.592, text: "Plain words: the room as you would describe it." },
+          { x: 0.216, y: 0.566, text: "Plain words: the room as you would describe it." },
           { x: 0.73, y: 0.6, text: "Or say it out loud." },
           { x: 0.762, y: 0.6, text: "Send, and three takes start." },
         ],
@@ -124,9 +124,9 @@ export const caseStudies: Record<string, CaseStudy> = {
           kind: "screen",
         },
         notes: [
-          { x: 0.886, y: 0.293, text: "The room and mood, as you chose them." },
+          { x: 0.835, y: 0.293, text: "The room and mood, as you chose them." },
           { x: 0.432, y: 0.51, text: "Three directions from one brief." },
-          { x: 0.145, y: 0.713, text: "Pick one by its version." },
+          { x: 0.105, y: 0.713, text: "Pick one by its version." },
         ],
       },
       {
@@ -294,7 +294,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         },
         notes: [
           { x: 0.354, y: 0.229, text: "Who is in, on leave or on site today." },
-          { x: 0.37, y: 0.414, text: "Filter the team by role." },
+          { x: 0.85, y: 0.413, text: "Filter the team by role." },
           { x: 0.763, y: 0.524, text: "Each person's check-in and check-out." },
         ],
       },
@@ -423,8 +423,8 @@ export const caseStudies: Record<string, CaseStudy> = {
           kind: "device",
         },
         notes: [
-          { x: 0.215, y: 0.168, text: "The next site visit, on top." },
-          { x: 0.31, y: 0.385, text: "From to do to done, as tabs." },
+          { x: 0.2, y: 0.15, text: "The next site visit, on top." },
+          { x: 0.31, y: 0.41, text: "From to do to done, as tabs." },
           { x: 0.52, y: 0.613, text: "Each task with its type and dates." },
         ],
       },
@@ -439,7 +439,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           kind: "device",
         },
         notes: [
-          { x: 0.42, y: 0.16, text: "One calendar per project." },
+          { x: 0.5, y: 0.155, text: "One calendar per project." },
           { x: 0.555, y: 0.225, text: "Pick the day." },
           { x: 0.36, y: 0.585, text: "Now, on the day's timeline." },
         ],
@@ -737,7 +737,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         notes: [
           { x: 0.74, y: 0.167, text: "Says plainly what the button does." },
           { x: 0.75, y: 0.47, text: "Press and hold to call for help." },
-          { x: 0.5, y: 0.57, text: "One large target, easy to find in a hurry." },
+          { x: 0.5, y: 0.63, text: "One large target, easy to find in a hurry." },
         ],
       },
       {

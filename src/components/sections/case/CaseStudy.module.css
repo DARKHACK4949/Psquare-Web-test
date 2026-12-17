@@ -441,17 +441,21 @@
   color: var(--night-muted);
   background: var(--win-field);
 }
-/* Numbered pins on the screen, keyed to the notes under the text. A pin keeps
-   its size while the camera zooms (--inv undoes the zoom). */
+/* Numbered pins on the screen, keyed to the notes under the text. Product
+   screens are bright, so a pin is the solid brand plum with a paper numeral
+   and a paper ring: it reads on white UI and on dark footage alike, in either
+   theme. A pin keeps its size while the camera zooms (--inv undoes the zoom). */
 .fPinDot,
 .fPinKey {
   display: inline-grid;
   place-items: center;
   border-radius: var(--r-pill);
   font-size: var(--fs-caption);
+  font-weight: 600;
+  line-height: var(--lh-solid);
   font-variant-numeric: tabular-nums;
-  color: var(--night);
-  background: var(--night-accent);
+  color: var(--paper);
+  background: var(--plum);
 }
 .fPin {
   position: absolute;
@@ -459,14 +463,51 @@
   transform: translate(-50%, -50%) scale(var(--inv, 1));
 }
 .fPinDot {
-  width: 22px;
-  height: 22px;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--night-accent) 25%, transparent);
+  position: relative;
+  width: 24px;
+  height: 24px;
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 4px 12px rgba(51, 1, 82, 0.32);
 }
+/* The pin the camera is on: a ring that slowly opens out from it. */
+.fPinDot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--plum);
+  opacity: 0;
+  pointer-events: none;
+}
+.fPin[data-now] .fPinDot::after {
+  animation: pin-ring 1.8s var(--ease) infinite;
+}
+@keyframes pin-ring {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fPin[data-now] .fPinDot::after {
+    animation: none;
+  }
+}
+/* The keys beside the notes sit on the page, not on a screen, so they take
+   the page's accent: light lavender with a dark numeral on night, plum with
+   a paper numeral on paper. */
 .fPinKey {
   flex: none;
   width: 20px;
   height: 20px;
+  color: var(--night);
+  background: var(--night-accent);
+  transform: translateY(-1px);
 }
 .fNotes {
   list-style: none;
@@ -559,7 +600,7 @@
   }
   /* The note the camera is on stays bright; the others step back. */
   .fNotes:has(li[data-on]) li:not([data-on]) {
-    opacity: 0.4;
+    opacity: 0.5;
   }
   .fList {
     gap: 0;
@@ -630,7 +671,7 @@
     transform: none;
   }
   .fNotes:has(li[data-on]) li:not([data-on]) {
-    opacity: 0.4;
+    opacity: 0.5;
   }
 }
 
