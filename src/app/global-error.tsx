@@ -7,14 +7,15 @@ import "@/app/globals.css";
 import styles from "./global-error.module.css";
 
 const KEY = "psq-recovered";
+const DELAYS = [0, 1500, 4000, 8000, 15000];
 
 /**
  * The last safety net. Almost every error that reaches it on a site like this
  * is a page opened from an older deploy asking for code the new one no longer
  * serves, which a fresh load fixes. So it reloads the page, quietly,
  * showing nothing but the page's own ground in the meantime (no message
- * flashes), and tries again twice more over a few seconds while a deploy
- * settles; only if the same page still fails within a minute does it show
+ * flashes), and tries again four more times over half a minute while a deploy
+ * settles (or the network comes back); only if the same page still fails does it show
  * this screen, in the site's theme, with a way to try again or go home.
  */
 export default function GlobalError({ error }: { error: unknown }) {
@@ -28,6 +29,22 @@ export default function GlobalError({ error }: { error: unknown }) {
   }, []);
   useEffect(() => {
     console.error(error);
+    let wait: ReturnType<typeof setTimeout> | undefined;
+    let id = 0;
+    let gone = false;
+    // Refresh the browser's copy of the page first: a tab Chrome restores
+    // after a while can come back from its cache, pointing at code an
+    // earlier deploy had, and a plain reload could serve that copy again.
+    const reload = () => {
+      fetch(location.href, { cache: "reload", credentials: "same-origin" })
+        .catch(() => {})
+        .finally(() => {
+          if (!gone) location.reload();
+        });
+    };
+    // Back from the background the phone may still be reconnecting: wait
+    // for the network instead of spending the retries while it is down.
+    const onOnline = () => reload();
     try {
       const here = location.pathname + location.search;
       const last = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as {
@@ -35,25 +52,46 @@ export default function GlobalError({ error }: { error: unknown }) {
         t: number;
         n: number;
       } | null;
-      const fresh = !last || last.p !== here || Date.now() - last.t > 60_000;
+      const fresh = !last || last.p !== here || Date.now() - last.t > 120_000;
       const tries = fresh ? 0 : (last.n ?? 1);
-      // A deploy can take a few seconds to switch over: up to three quiet
-      // reloads, each a little later, before the screen is shown.
-      if (tries < 3) {
+      if (!navigator.onLine) {
+        addEventListener("online", onOnline, { once: true });
+        id = requestAnimationFrame(() => setShown(true));
+        return () => {
+          gone = true;
+          cancelAnimationFrame(id);
+          removeEventListener("online", onOnline);
+        };
+      }
+      // A deploy can take a while to switch over: five quiet reloads, each
+      // a little later, before the screen is shown.
+      if (tries < DELAYS.length) {
         sessionStorage.setItem(
           KEY,
           JSON.stringify({ p: here, t: fresh ? Date.now() : last.t, n: tries + 1 }),
         );
-        const wait = setTimeout(() => location.reload(), [0, 1500, 4000][tries]);
-        return () => clearTimeout(wait);
+        wait = setTimeout(reload, DELAYS[tries]);
+        return () => {
+          gone = true;
+          clearTimeout(wait);
+        };
       }
     } catch {
       // Storage blocked: show the screen rather than risk a reload loop.
     }
     // Next frame: the reload above, when it happens, wins before anything shows.
-    const id = requestAnimationFrame(() => setShown(true));
+    id = requestAnimationFrame(() => setShown(true));
     return () => cancelAnimationFrame(id);
   }, [error]);
+
+  // What failed, in one small line, so a screenshot of this screen says why.
+  const detail =
+    error instanceof Error
+      ? [error.name, error.message, (error as Error & { digest?: string }).digest]
+          .filter(Boolean)
+          .join(": ")
+          .slice(0, 160)
+      : String(error).slice(0, 160);
 
   return (
     <html lang="en" className={fontVars} suppressHydrationWarning>
@@ -72,6 +110,7 @@ export default function GlobalError({ error }: { error: unknown }) {
               Home
             </a>
           </div>
+          <p className={styles.detail}>{detail}</p>
         </main>
       </body>
     </html>
