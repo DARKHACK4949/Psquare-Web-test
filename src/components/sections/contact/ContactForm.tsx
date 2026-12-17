@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "@phosphor-icons/react/dist/ssr";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -517,7 +518,7 @@ export function ContactForm({ region }: { region: Region }) {
                   onClick={() => fileRef.current?.click()}
                   className={styles.fileAdd}
                 >
-                  <span aria-hidden="true">+</span> Add a file{" "}
+                  <Plus aria-hidden="true" size="1em" className={styles.fileIcon} /> Add a file{" "}
                   <span className={styles.opt}>(optional)</span>
                 </button>
               ))}

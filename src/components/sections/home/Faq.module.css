@@ -106,32 +106,9 @@
   line-height: 1.25;
 }
 .plus {
-  position: relative;
-  width: 14px;
-  height: 14px;
+  font-size: 16px;
   align-self: center;
   justify-self: end;
-}
-.plus span {
-  position: absolute;
-  border-radius: 1px;
-  background: currentColor;
-}
-.plus span:first-child {
-  left: 0;
-  right: 0;
-  top: 6.25px;
-  height: 1.5px;
-}
-.plus span:last-child {
-  top: 0;
-  bottom: 0;
-  left: 6.25px;
-  width: 1.5px;
-  transition: transform 0.55s var(--ease);
-}
-.item[data-on] .plus span:last-child {
-  transform: rotate(90deg);
 }
 .a {
   display: grid;
@@ -165,8 +142,7 @@
 @media (prefers-reduced-motion: reduce) {
   .a,
   .a p,
-  .bar,
-  .plus span {
+  .bar {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }

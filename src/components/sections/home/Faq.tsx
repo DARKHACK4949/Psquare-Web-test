@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { PlusToggle } from "@/components/ui/PlusToggle";
 import { Words } from "@/components/ui/Words";
 import type { HomeContent } from "@/content/home";
 import { CONTACT_EMAIL } from "@/lib/site";
@@ -71,10 +72,7 @@ export function Faq({
                   >
                     <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
                     <span className={styles.qText}>{it.q}</span>
-                    <span aria-hidden="true" className={styles.plus}>
-                      <span />
-                      <span />
-                    </span>
+                    <PlusToggle open={on} className={styles.plus} />
                   </button>
                 </h3>
                 <div

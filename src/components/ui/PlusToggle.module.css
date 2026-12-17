@@ -1,0 +1,35 @@
+.toggle {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+.toggle svg {
+  grid-area: 1 / 1;
+  display: block;
+  transition:
+    transform 0.45s var(--ease),
+    opacity 0.3s var(--ease);
+}
+.minus {
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+.toggle[data-open] .plus {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+.toggle[data-open] .minus {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .toggle svg {
+    transition: opacity 0.2s linear;
+  }
+  .minus,
+  .toggle[data-open] .plus {
+    transform: none;
+  }
+}

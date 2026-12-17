@@ -23,18 +23,10 @@ import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { THEME_EVENT, ThemeToggle } from "@/components/ui/ThemeToggle";
 import styles from "./SiteNav.module.css";
 import { Glyph } from "@/components/ui/Glyph";
+import { PlusToggle } from "@/components/ui/PlusToggle";
 
 const WIDE = 1100;
 
-/** The menu triggers' plus: two equal strokes; the upright one turns flat to make a minus. */
-function Plus({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 10 10" className={className}>
-      <path d="M1 5h8" />
-      <path d="M5 1v8" data-upright="" />
-    </svg>
-  );
-}
 const SOCIAL_ICONS = {
   linkedin: LinkedinLogo,
   instagram: InstagramLogo,
@@ -248,7 +240,14 @@ export function SiteNav({
       >
         <nav aria-label="Primary" className={styles.bar}>
           <Link href={routes.home} aria-label="PSQUARE COMPANY home" className={styles.brand}>
-            <Image src="/images/psquare-mark.svg" alt="" width={34} height={34} priority data-nav-mark="" />
+            <Image
+              src="/images/psquare-mark.svg"
+              alt=""
+              width={34}
+              height={34}
+              priority
+              data-nav-mark=""
+            />
             <span>PSQUARE COMPANY</span>
           </Link>
           <span className={styles.spacer} />
@@ -284,7 +283,7 @@ export function SiteNav({
                 )}
               >
                 {m.label}
-                <Plus className={styles.plus} />
+                <PlusToggle open={open === m.key} className={styles.plus} />
                 <span aria-hidden="true" className={styles.underline} />
               </button>
             ))}
@@ -427,7 +426,7 @@ export function SiteNav({
                   className={cx(styles.mItem, styles.mTrigger, on && styles.mOn)}
                 >
                   {m.label}
-                  <Plus className={styles.mPlus} />
+                  <PlusToggle open={on} className={styles.mPlus} />
                 </button>
                 <div id={`m-${m.key}`} className={cx(styles.mPanel, on && styles.mPanelOn)}>
                   <div inert={!on}>
