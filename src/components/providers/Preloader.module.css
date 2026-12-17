@@ -52,6 +52,18 @@
   background-position: calc(-1 * var(--cl, 0px)) 0;
 }
 
+/* The hairlines: fine, in the night's text colour, never the brand light. */
+.hair {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: color-mix(in oklab, var(--night-text) 38%, transparent);
+  opacity: 0;
+  will-change: transform;
+}
+
 /* The mark, centred: everything in it is cut to the logo's own shape. */
 .box {
   position: absolute;

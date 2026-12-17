@@ -47,9 +47,10 @@ type Timeline = ReturnType<typeof gsap.timeline>;
  * On the night, a ghost of the PSQUARE mark. The brand light (the violet and
  * magenta streams of the heroes) rises inside it as the page loads, drifting
  * as it fills: the fill is the real progress (the type, and the first
- * screen's pictures and films). Full, a breath, then it opens: the Z settles away, the mark's two brackets grow into lines
- * of light the height of the screen, and they part to its edges like doors,
- * taking the night with them, while the hero's words resolve. The page cannot scroll until then.
+ * screen's pictures and films). Full, a breath, then it opens: the Z
+ * settles away, the mark's two brackets become fine hairlines the height of
+ * the screen, and they part to its edges like doors, taking the night with
+ * them, while the hero's words resolve. The page cannot scroll until then.
  *
  * Reduced motion: the mark stands filled, still, and the screen fades once loaded.
  */
@@ -84,6 +85,7 @@ export function Preloader() {
     const barL = one("[data-part=l]");
     const barR = one("[data-part=r]");
     const zed = one("[data-part=z]");
+    const [hairL, hairR] = Array.from(el.querySelectorAll<HTMLElement>("[data-pl=hair]"));
     const streams = Array.from(el.querySelectorAll<HTMLElement>("[data-pl=stream]"));
     const streamsA = streams.filter((_, i) => i % 2 === 0);
     const streamsB = streams.filter((_, i) => i % 2 === 1);
@@ -150,7 +152,7 @@ export function Preloader() {
     let exitTl: Timeline | null = null;
 
     // Open: the mark opens the page. Its Z settles away while its two
-    // brackets grow into lines of light the height of the screen; the night
+    // brackets become fine hairlines the height of the screen; the night
     // between them clears onto the page, and the brackets part to the
     // screen's edges like doors, taking the night with them (two panels of
     // it, each keeping its grain). The bar's logo fades in.
@@ -161,7 +163,6 @@ export function Preloader() {
       // The brackets' centres, from the mark's centre (in the mark's own units).
       const l = (0.5 - 811.96 / 4071.2) * s;
       const r = (3284.46 / 4071.2 - 0.5) * s;
-      const stretch = (vh * 1.04) / ((2658.1 / 4071.2) * s);
       // The doors: each panel's inner edge on its bracket, its grain held still.
       const door = (d: HTMLElement, x: number) => {
         gsap.set(d, { x });
@@ -172,11 +173,17 @@ export function Preloader() {
       el.style.setProperty("--cl", `${vw / 2 - l}px`);
       el.style.setProperty("--cw", `${l + r}px`);
       gsap.set([doorL, doorR, cover], { opacity: 1 });
+      // The brackets hand over to two hairlines, which carry the opening.
+      const barH = (2658.1 / 4071.2) * s;
+      gsap.set(hairL, { x: -l, scaleY: barH / vh, opacity: 0 });
+      gsap.set(hairR, { x: r, scaleY: barH / vh, opacity: 0 });
       const part = { duration: 1, ease: EASE };
       tl.to(halo, { opacity: 0, duration: 0.4 }, "open")
         .to(zed, { scale: 0.9, opacity: 0, duration: 0.4, ease: "power2.in" }, "open")
         .to(ghost, { opacity: 0, duration: 0.2, ease: "none" }, "open")
-        .to([barL, barR], { scaleY: stretch, scaleX: 0.35, duration: 0.6, ease: EASE }, "open")
+        .to([barL, barR], { scaleY: 1.25, opacity: 0, duration: 0.4, ease: "power2.in" }, "open")
+        .to([hairL, hairR], { opacity: 1, duration: 0.3, ease: "none" }, "open+=0.05")
+        .to([hairL, hairR], { scaleY: 1, duration: 0.6, ease: EASE }, "open+=0.05")
         // The whole night stays over the doors until the gap clears, so no seam shows.
         .set(ground, { opacity: 0 }, "open+=0.35")
         .to(cover, { opacity: 0, duration: 0.35, ease: "power1.inOut" }, "open+=0.35")
@@ -184,9 +191,9 @@ export function Preloader() {
         .addLabel("part", "open+=0.5")
         .to(doorL, { x: -vw, ...part }, "part")
         .to(doorR, { x: vw, ...part }, "part")
-        .to(barL, { x: -(vw / 2 - l), ...part }, "part")
-        .to(barR, { x: vw / 2 - r, ...part }, "part")
-        .to([barL, barR], { opacity: 0, duration: 0.3, ease: "none" }, "part+=0.75")
+        .to(hairL, { x: -vw / 2, ...part }, "part")
+        .to(hairR, { x: vw / 2 - 1, ...part }, "part")
+        .to([hairL, hairR], { opacity: 0, duration: 0.3, ease: "none" }, "part+=0.7")
         .call(unlock, [], "part+=0.5");
       if (navMark) tl.to(navMark, { opacity: 1, duration: 0.6, ease: "none" }, "part+=0.6");
     };
@@ -267,6 +274,9 @@ export function Preloader() {
         <Light part="z" />
         <Light part="r" />
       </div>
+      {/* The two hairlines the brackets become, which open the page. */}
+      <div aria-hidden="true" data-pl="hair" className={styles.hair} />
+      <div aria-hidden="true" data-pl="hair" className={styles.hair} />
     </div>
   );
 }

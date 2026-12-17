@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { whatWeDo } from "@/content/home/landing";
@@ -96,6 +96,27 @@ export function CapabilityBento({
     },
     { scope: root },
   );
+
+  // A card well out of view stops its light: the streams are large moving
+  // layers, and five of them running at once is more than a phone's memory
+  // holds (iOS Safari then drops the page and reloads it). They start again
+  // before the card comes into view, so the stop is never seen.
+  useEffect(() => {
+    const cards = root.current?.querySelectorAll<HTMLElement>("[data-b=card]");
+    if (!cards?.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const el = e.target as HTMLElement;
+          if (e.isIntersecting) delete el.dataset.asleep;
+          else el.dataset.asleep = "";
+        }
+      },
+      { rootMargin: "50% 0px" },
+    );
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, []);
 
   return (
     <section

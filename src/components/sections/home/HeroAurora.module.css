@@ -71,7 +71,6 @@
   height: 100%;
   max-width: none;
   object-fit: fill;
-  will-change: transform;
 }
 /* Trails on scroll; a margin keeps its edges off screen as it moves. */
 .lean {
@@ -79,11 +78,16 @@
   inset: -40px;
   will-change: transform;
 }
-/* One layer per stream, so each can sit at its own depth under the mouse. */
+/* One layer per stream, so each can sit at its own depth under the mouse (a
+   mouse only: phones keep the memory). */
 .depth {
   position: absolute;
   inset: 0;
-  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .depth {
+    will-change: transform;
+  }
 }
 /* Light theme draws the daylight wash instead of the streams. */
 :global(:root[data-theme="light"]) .depth {
