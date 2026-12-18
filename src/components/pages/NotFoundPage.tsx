@@ -1,6 +1,6 @@
-import { Fragment, type CSSProperties } from "react";
 import { SiteNav } from "@/components/layout/SiteNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { BlurTitle } from "@/components/ui/BlurTitle";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { notFound } from "@/content/not-found";
 import { regionPath, type Region } from "@/lib/region";
@@ -13,7 +13,6 @@ import styles from "./NotFoundPage.module.css";
  * the way back sits at the bottom right.
  */
 export function NotFoundPage({ region }: { region: Region }) {
-  let i = 0;
   return (
     <div className="page" data-night-page="">
       <SiteNav region={region} current="none" startDark />
@@ -40,19 +39,7 @@ export function NotFoundPage({ region }: { region: Region }) {
             <div className={styles.titleBlock}>
               <p className={styles.code}>{notFound.code}</p>
               <h1 id="nf-title" className={styles.h1} aria-label={notFound.title.join(" ")}>
-                {notFound.title.map((line) => (
-                  <span key={line} className={styles.line} aria-hidden="true">
-                    {line.split(" ").map((w, k, all) => (
-                      <Fragment key={w + k}>
-                        <span className={styles.word} style={{ "--i": i++ } as CSSProperties}>
-                          <span className={styles.sharp}>{w}</span>
-                          <span className={styles.soft}>{w}</span>
-                        </span>
-                        {k < all.length - 1 ? " " : null}
-                      </Fragment>
-                    ))}
-                  </span>
-                ))}
+                <BlurTitle lines={notFound.title} lineClassName={styles.line} start={0.35} />
               </h1>
             </div>
             <div className={styles.side}>

@@ -179,19 +179,6 @@
   letter-spacing: var(--ls-display);
   text-wrap: balance;
 }
-.word {
-  position: relative;
-  display: inline-block;
-}
-/* A blurred copy over the sharp word; the two cross-fade on load (see below). */
-.soft {
-  position: absolute;
-  left: 0;
-  top: 0;
-  opacity: 0;
-  filter: blur(14px);
-  pointer-events: none;
-}
 .side {
   display: flex;
   flex-direction: column;
@@ -221,44 +208,12 @@
   color: var(--night-text);
 }
 
-/* The word resolves: the blurred copy appears, then hands over to the sharp one. */
-@keyframes soft-in {
-  0% {
-    opacity: 0;
-  }
-  40% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes sharp-in {
-  0%,
-  40% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
 @keyframes fade {
   from {
     opacity: 0;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* The two copies share one clock: the blurred one comes up first, then
-     hands over to the sharp one on the same curve, so the word never shows
-     sharp and then blooms again (that read as a flicker). */
-  .sharp {
-    animation: sharp-in 1.2s var(--ease) both;
-    animation-delay: calc(0.1s + var(--i, 0) * 0.08s);
-  }
-  .soft {
-    animation: soft-in 1.2s var(--ease) both;
-    animation-delay: calc(0.1s + var(--i, 0) * 0.08s);
-  }
   .side {
     animation: fade 0.8s var(--ease) 0.6s backwards;
   }
@@ -267,9 +222,4 @@
   .field > div {
     animation: none;
   }
-}
-
-/* Light theme: the blurred copy is a pale wash of the word's own colour, never a dark smudge. */
-:global(:root[data-theme="light"]) .soft {
-  color: color-mix(in srgb, currentColor 22%, var(--night));
 }

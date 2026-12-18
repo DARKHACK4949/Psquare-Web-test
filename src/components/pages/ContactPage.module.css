@@ -83,19 +83,6 @@
 .line + .line {
   color: var(--night-body);
 }
-.word {
-  position: relative;
-  display: inline-block;
-}
-/* A blurred copy over the sharp word; the two cross-fade on arrival. */
-.soft {
-  position: absolute;
-  left: 0;
-  top: 0;
-  opacity: 0;
-  filter: blur(14px);
-  pointer-events: none;
-}
 .lead {
   margin: 0;
   max-width: 30ch;
@@ -155,17 +142,6 @@
   .bottom {
     animation: drift-bottom 24s ease-in-out infinite alternate;
   }
-  /* The two copies share one clock: the blurred one comes up first, then
-     hands over to the sharp one on the same curve, so the word never shows
-     sharp and then blooms again (that read as a flicker). */
-  .sharp {
-    animation: sharp-in 1.2s var(--ease) both;
-    animation-delay: calc(0.3s + var(--i, 0) * 0.09s);
-  }
-  .soft {
-    animation: soft-in 1.2s var(--ease) both;
-    animation-delay: calc(0.3s + var(--i, 0) * 0.09s);
-  }
   .lead,
   .email {
     animation: rise 0.9s var(--ease) 0.9s backwards;
@@ -185,26 +161,6 @@
     transform: translateY(16px);
   }
 }
-@keyframes soft-in {
-  0% {
-    opacity: 0;
-  }
-  40% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes sharp-in {
-  0%,
-  40% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
 @keyframes drift-top {
   from {
     transform: translate3d(2%, -2%, 0) rotate(2deg);
@@ -220,9 +176,4 @@
   to {
     transform: translate3d(5%, -4%, 0) rotate(3deg);
   }
-}
-
-/* Light theme: the blurred copy is a pale wash of the word's own colour, never a dark smudge. */
-:global(:root[data-theme="light"]) .soft {
-  color: color-mix(in srgb, currentColor 22%, var(--night));
 }

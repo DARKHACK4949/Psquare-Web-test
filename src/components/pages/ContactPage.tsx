@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Fragment, type CSSProperties } from "react";
 import { SiteNav } from "@/components/layout/SiteNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ContactForm } from "@/components/sections/contact/ContactForm";
@@ -9,6 +8,7 @@ import { regions, type Region } from "@/lib/region";
 import { alternates } from "@/lib/seo";
 import styles from "./ContactPage.module.css";
 import { Glyph } from "@/components/ui/Glyph";
+import { BlurTitle } from "@/components/ui/BlurTitle";
 
 const PATH = "/start-a-project";
 
@@ -33,7 +33,6 @@ export function contactMetadata(region: Region): Metadata {
  * stays beside the form on wide screens while it scrolls.
  */
 export function ContactPage({ region }: { region: Region }) {
-  let w = 0;
   return (
     <div id="psq-page" className="page" data-night-page="">
       <SiteNav region={region} current="none" startDark />
@@ -65,20 +64,7 @@ export function ContactPage({ region }: { region: Region }) {
           <div className={styles.grid}>
             <div className={styles.intro}>
               <h1 className={styles.h1} aria-label={contactHero.title.join(" ")}>
-                {contactHero.title.map((part, p) => (
-                  <span key={part} aria-hidden="true" className={styles.line}>
-                    {part.split(" ").map((word, j, arr) => (
-                      <Fragment key={j}>
-                        <span className={styles.word} style={{ "--i": w++ } as CSSProperties}>
-                          <span className={styles.sharp}>{word}</span>
-                          <span className={styles.soft}>{word}</span>
-                        </span>
-                        {j < arr.length - 1 ? " " : null}
-                      </Fragment>
-                    ))}
-                    {p < contactHero.title.length - 1 ? " " : null}
-                  </span>
-                ))}
+                <BlurTitle lines={contactHero.title} lineClassName={styles.line} start={0.3} />
               </h1>
               <p className={styles.lead}>{contactHero.lead}</p>
               <a href={`mailto:${CONTACT_EMAIL}`} className={styles.email}>

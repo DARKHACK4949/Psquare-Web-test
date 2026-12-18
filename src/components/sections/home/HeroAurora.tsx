@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useRef } from "react";
 import type { HomeContent } from "@/content/home";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
+import { BlurTitle } from "@/components/ui/BlurTitle";
 import styles from "./HeroAurora.module.css";
 
 /**
@@ -84,7 +85,6 @@ export function HeroAurora({ hero, lead }: { hero: HomeContent["hero"]; lead: st
     { scope: root },
   );
   const title = hero.lines.join(" ");
-  let i = 0;
 
   return (
     <section
@@ -122,18 +122,7 @@ export function HeroAurora({ hero, lead }: { hero: HomeContent["hero"]; lead: st
 
       <div className={styles.inner}>
         <h1 className={styles.h1} aria-label={title}>
-          {title.split(" ").map((w, j, arr) => (
-            // The space sits outside the word box: inside an inline-block it collapses.
-            // Each word is a sharp copy over a pre-blurred one; they cross-fade, so the
-            // word resolves from blur while only opacity animates.
-            <span key={j} aria-hidden="true">
-              <span className={styles.word} style={{ "--i": i++ } as CSSProperties}>
-                <span className={styles.sharp}>{w}</span>
-                <span className={styles.soft}>{w}</span>
-              </span>
-              {j < arr.length - 1 ? " " : null}
-            </span>
-          ))}
+          <BlurTitle lines={[title]} start={0.1} />
         </h1>
         <div className={styles.side}>
           <p className={styles.lead}>{lead}</p>

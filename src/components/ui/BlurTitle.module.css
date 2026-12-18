@@ -1,0 +1,55 @@
+/* A word never breaks inside; its letters sit in the text as usual. */
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.ch {
+  position: relative;
+}
+/* The blurred copy of the letter, over the sharp one. */
+.ch::after {
+  content: attr(data-c);
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  filter: blur(10px);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* One clock per letter: the blur comes up, then hands over to the sharp
+     letter on the same curve, so the two always add up to one. */
+  .sharp {
+    animation: sharp-in 0.8s var(--ease) both;
+    animation-delay: var(--d, 0s);
+  }
+  .ch::after {
+    animation: soft-in 0.8s var(--ease) both;
+    animation-delay: var(--d, 0s);
+  }
+}
+@keyframes soft-in {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sharp-in {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Light theme: the blur is a pale wash of the letter's own colour, never a dark smudge. */
+:global(:root[data-theme="light"]) .ch::after {
+  color: color-mix(in srgb, currentColor 22%, var(--night));
+}
