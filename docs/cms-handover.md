@@ -9,45 +9,54 @@ any other push.
 - Content it writes: `src/content/careers-roles.json`
 - Admin page: `src/app/keystatic/`, API: `src/app/api/keystatic/`
 
-## Editing on your own machine (works now, no setup)
+## Turning it on for the live site (one time, about 15 minutes, all in the browser)
 
-```bash
-npm install
-npm run dev
-```
+Until this is done, `/keystatic` on the live site shows "The CMS isn't set up
+on this deploy yet." The rest of the site is unaffected. Below, `<domain>` is
+the live address, e.g. `psquareweb.vercel.app`.
 
-Open http://localhost:3000/keystatic, edit, and click **Save**. That changes the
-file on disk; commit and push it as usual.
+### 1. Create a GitHub App (on github.com)
 
-## Editing on the live site (one-time setup, about 15 minutes)
+Signed in as the account that owns the repo: **Settings → Developer settings →
+GitHub Apps → New GitHub App** (for an organisation: the org's **Settings →
+Developer settings → GitHub Apps**). Fill in:
 
-Until this is done, `/keystatic` on a deploy shows "The CMS isn't set up on
-this deploy yet." The rest of the site is unaffected.
+- **GitHub App name:** e.g. `PSQUARE CMS`
+- **Homepage URL:** `https://<domain>/keystatic`
+- **Callback URL:** `https://<domain>/api/keystatic/github/oauth/callback`
+- **Request user authorization (OAuth) during installation:** ticked
+- **Webhook → Active:** unticked
+- **Repository permissions:** Contents: **Read and write**, Pull requests:
+  **Read-only** (Metadata: Read-only is added automatically)
+- **Where can this GitHub App be installed?** Only on this account
 
-1. **Point it at the repo.** In Vercel → Project → Settings → Environment
-   Variables, set:
-   - `NEXT_PUBLIC_KEYSTATIC_REPO` = `owner/repo` of the GitHub repo Vercel
-     deploys from (for example `psquare-company/website`). Without it, it uses
-     `DARKHACK4949/Psquare-Web-test`.
-2. **Create the GitHub App (Keystatic does it for you).** On your machine, with
-   the same repo name:
+Click **Create GitHub App**. On the page that opens:
 
-   ```bash
-   NEXT_PUBLIC_KEYSTATIC_STORAGE=github NEXT_PUBLIC_KEYSTATIC_REPO=owner/repo npm run dev
-   ```
+- Copy the **Client ID**.
+- Click **Generate a new client secret** and copy it (it's shown once).
+- The **slug** is the last part of the app's public link,
+  `github.com/apps/<slug>`.
+- **Install App** (left menu) → install it on **only** the website repo.
 
-   Open http://localhost:3000/keystatic and follow the steps. It creates a
-   GitHub App on the account that owns the repo, installs it on the repo, and
-   writes four values into `.env` (don't commit that file):
-   `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`,
-   `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.
+### 2. Add the keys in Vercel
 
-3. **Give the live site the keys.** Copy those four values into Vercel's
-   Environment Variables, then **redeploy**.
-4. In the GitHub App's settings, add the live callback URL:
-   `https://<your-domain>/api/keystatic/github/oauth/callback`.
+Vercel → the project → **Settings → Environment Variables**, for Production
+(and Preview if you want it there too):
 
-Then open `https://<your-domain>/keystatic` and sign in with GitHub.
+| Name                                    | Value                                                          |
+| --------------------------------------- | -------------------------------------------------------------- |
+| `KEYSTATIC_GITHUB_CLIENT_ID`            | the Client ID                                                  |
+| `KEYSTATIC_GITHUB_CLIENT_SECRET`        | the client secret                                              |
+| `KEYSTATIC_SECRET`                      | any random string of 40+ characters (use a password generator) |
+| `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | the slug                                                       |
+| `NEXT_PUBLIC_KEYSTATIC_REPO`            | `owner/repo` of the repo Vercel deploys from                   |
+
+Without `NEXT_PUBLIC_KEYSTATIC_REPO` it uses `DARKHACK4949/Psquare-Web-test`.
+
+### 3. Redeploy
+
+Vercel → **Deployments** → latest → **Redeploy**. Then open
+`https://<domain>/keystatic` and click **Sign in with GitHub**.
 
 ## Who can edit
 
@@ -58,6 +67,6 @@ teams; see keystatic.com for current limits). Switching to it is a config change
 ## Moving the site to another GitHub account
 
 Content and CMS live in the repo, so they move with it. After moving, repeat
-the setup above for the new repo: set `NEXT_PUBLIC_KEYSTATIC_REPO`, create a new
-GitHub App on the new account, put its keys in the new Vercel project, and
-redeploy. Nothing in the code changes.
+the steps above on the new account: a new GitHub App installed on the new repo,
+its keys and the new `NEXT_PUBLIC_KEYSTATIC_REPO` in the new Vercel project, and
+a redeploy. Nothing in the code changes.
