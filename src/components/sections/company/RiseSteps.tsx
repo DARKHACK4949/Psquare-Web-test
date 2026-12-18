@@ -15,9 +15,9 @@ export type RiseStep = { title: string; copy: string; top: string; meta: string 
 /**
  * Steps as a rise: columns of plum light climb across the screen, and each
  * step stands on a higher one, joined to it by a thin line. The screen holds
- * while the columns rise with the scroll: on wide screens the steps connect
- * in turn and stay; on phones they come one at a time, each on its own
- * column, so the climb stays readable.
+ * while the columns rise with the scroll and the steps connect in turn. On
+ * phones the cards dock as a deck instead, each just under the one before,
+ * so every step stays readable on one screen with the rise behind them.
  */
 export function RiseSteps({
   title,
@@ -77,34 +77,39 @@ export function RiseSteps({
         tl.to({}, { duration: 0.4 });
       });
 
-      // Phones: the same rise, but one step at a time; each lifts away as the next arrives higher up.
+      // Phones: the cards dock as a deck (CSS sticky). The columns rise behind
+      // them, and each card sinks back a little as the next one covers it.
       mm.add(PHONE, () => {
         const { el, bars, items } = parts();
-        const tl = timeline(el);
-        const STEP = 0.34;
-        // When each step arrives: a long hold on each, a short hand-over between them.
-        const arrive = items.map((_, i) => 1.2 + i * 1.4);
-        bars.forEach((b, i) => {
-          tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "power2.out" }, i * STEP);
-        });
-        items.forEach(({ line, card }, i) => {
-          const at = arrive[i];
-          tl.fromTo(line, { scaleY: 0 }, { scaleY: 1, duration: 0.2 }, at).fromTo(
-            card,
-            { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" },
-            at + 0.12,
+        const list = el.querySelector<HTMLElement>("[data-s=steps]")!;
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: { trigger: list, start: "top 70%", end: "bottom bottom", scrub: 0.6 },
+          })
+          .fromTo(
+            bars,
+            { scaleY: 0 },
+            { scaleY: 1, duration: 0.6, ease: "power2.out", stagger: 0.12 },
           );
-          if (i < items.length - 1) {
-            const out = arrive[i + 1] - 0.28;
-            tl.to(card, { opacity: 0, y: -16, duration: 0.25, ease: "power1.in" }, out).to(
-              line,
-              { opacity: 0, duration: 0.2 },
-              out,
-            );
-          }
+        const steps = gsap.utils.toArray<HTMLElement>("[data-s=step]", el);
+        items.forEach(({ card }, i) => {
+          const next = steps[i + 1];
+          if (!next || !card) return;
+          gsap
+            .timeline({
+              defaults: { ease: "none" },
+              scrollTrigger: {
+                trigger: next,
+                start: "top 90%",
+                end: () => `top ${parseFloat(getComputedStyle(next).top) || 0}px`,
+                scrub: true,
+                invalidateOnRefresh: true,
+              },
+            })
+            .to(card, { scale: 0.95 }, 0)
+            .to(card.querySelector("[data-s=shade]"), { opacity: 0.4 }, 0);
         });
-        tl.to({}, { duration: 0.6 });
       });
       return () => mm.revert();
     },
@@ -135,7 +140,7 @@ export function RiseSteps({
                 </span>
               ))}
             </div>
-            <ol className={styles.steps}>
+            <ol data-s="steps" className={styles.steps}>
               {steps.map((s, i) => (
                 <li
                   key={s.title}
@@ -146,6 +151,7 @@ export function RiseSteps({
                       "--x": `${((on[i] - 1) / BARS.length) * 100}%`,
                       "--xv": `${((on[i] - 1) / BARS.length) * 100}vw`,
                       "--h": `${BARS[on[i] - 1]}%`,
+                      "--i": i,
                     } as CSSProperties
                   }
                 >
@@ -157,6 +163,7 @@ export function RiseSteps({
                     </p>
                     <h3 className={styles.h3}>{s.title}</h3>
                     <p className={styles.copy}>{s.copy}</p>
+                    <span aria-hidden="true" data-s="shade" className={styles.shade} />
                   </div>
                 </li>
               ))}
