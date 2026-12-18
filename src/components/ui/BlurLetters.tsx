@@ -133,23 +133,47 @@ export function sweepDelays(chars: Element[]) {
   }));
 }
 
-/** Each letter's start as a share (0 to 1) of the sweep: across, then a beat per line. */
-function shares(all: Element[]) {
-  const LAG = 0.25;
+/**
+ * Each letter's start as a share (0 to 1) of the sweep. "together": across the
+ * block, each next line a beat behind (headlines, where lines stack tight).
+ * "inOrder": one line, then the next, like reading (statements and quotes,
+ * where lines that sweep together look ragged).
+ */
+export type Sweep = "together" | "inOrder";
+function shares(all: Element[], sweep: Sweep) {
   const at = sweepDelays(all);
-  const span = 1 + ((at[0]?.rows ?? 1) - 1) * LAG;
-  return at.map((p) => (p.x + p.row * LAG) / span);
+  const rows = at[0]?.rows ?? 1;
+  if (sweep === "together") {
+    const LAG = 0.25;
+    return at.map((p) => (p.x + p.row * LAG) / (1 + (rows - 1) * LAG));
+  }
+  // Within its own line, each letter's place from that line's left to right.
+  const ends = Array.from({ length: rows }, (_, r) => {
+    const xs = at.filter((p) => p.row === r).map((p) => p.x);
+    return [Math.min(...xs), Math.max(...xs)];
+  });
+  return at.map((p) => {
+    const [a, b] = ends[p.row];
+    return (p.row + (b > a ? (p.x - a) / (b - a) : 0)) / rows;
+  });
 }
 
 /**
- * Letters come into focus left to right, each next line a beat behind: the
- * first starts at `at`, the last `spread` later, and each takes `len` to go
+ * Letters come into focus left to right (lines together or in order, see
+ * `Sweep`): the first starts at `at`, the last `spread` later, and each takes `len` to go
  * from blur to sharp. The steps are linear and front-loaded, so each copy
  * fades in exactly as the one before it fades out. Returns when the last letter is sharp.
  */
-export function focusIn(tl: Timeline, scope: Element, at: number, spread: number, len: number) {
+export function focusIn(
+  tl: Timeline,
+  scope: Element,
+  at: number,
+  spread: number,
+  len: number,
+  sweep: Sweep = "inOrder",
+) {
   const all = letters(scope);
-  const share = shares(all.map((l) => l.c));
+  const share = shares(all.map((l) => l.c), sweep);
   all.forEach(({ b1, b2, b3, s }, i) => {
     const t = at + share[i] * spread;
     tl.fromTo(b1, { opacity: 0 }, { opacity: 1, duration: len * 0.16, ease: "none" }, t)
@@ -164,9 +188,16 @@ export function focusIn(tl: Timeline, scope: Element, at: number, spread: number
 }
 
 /** The reverse: sharp letters melt back through the blur steps and fade, in the same sweep. */
-export function focusOut(tl: Timeline, scope: Element, at: number, spread: number, len: number) {
+export function focusOut(
+  tl: Timeline,
+  scope: Element,
+  at: number,
+  spread: number,
+  len: number,
+  sweep: Sweep = "inOrder",
+) {
   const all = letters(scope);
-  const share = shares(all.map((l) => l.c));
+  const share = shares(all.map((l) => l.c), sweep);
   // From explicit values, so the melt never depends on what the arrival left behind.
   const from = (el: Element, a: number, b: number, d: number, t: number) =>
     tl.fromTo(el, { opacity: a }, { opacity: b, duration: d, ease: "none", immediateRender: false }, t);

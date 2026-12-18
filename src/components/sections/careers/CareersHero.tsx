@@ -76,7 +76,7 @@ export function CareersHero({
           { opacity: 1, scale: 1, duration: 2.6, ease: "psq" },
           0,
         );
-        const end = resolveWords(tl, h1, 0.45, 0.09, 0.6);
+        const end = resolveWords(tl, h1, 0.45, 0.09, 0.6, "together");
         tl.fromTo(
           after,
           { opacity: 0, y: 16 },

@@ -48,7 +48,7 @@ export function CompanyHero({
         const intro = gsap.timeline({ delay: 0.15, paused: true });
         gsap.set(lineA.querySelectorAll("[data-l=s]"), { opacity: 0 });
         intro.fromTo(light, { opacity: 0 }, { opacity: 1, duration: 2.2, ease: "psq" }, 0);
-        const end = resolveWords(intro, lineA, 0.5, 0.11, 0.6);
+        const end = resolveWords(intro, lineA, 0.5, 0.11, 0.6, "together");
         intro.fromTo(after, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, stagger: 0.12, ease: "psq" }, end - 0.4);
 
         // Scroll: line one melts, then line two resolves. The light is never scaled:

@@ -1,5 +1,5 @@
 import type { gsap as GSAP } from "gsap";
-import { BlurLetters, focusIn, focusOut } from "@/components/ui/BlurLetters";
+import { BlurLetters, focusIn, focusOut, type Sweep } from "@/components/ui/BlurLetters";
 
 /**
  * Text that resolves from a blur letter by letter (see BlurLetters). The
@@ -17,12 +17,20 @@ function wordCount(scope: Element) {
 }
 
 /**
- * Letters come into focus in reading order, one line after the next, starting
- * at `at`: the sweep lasts as long as the old word stagger (`step` per word)
- * and each letter takes a little longer than a word used to (`len`).
+ * Letters come into focus starting at `at`: the sweep lasts as long as the old
+ * word stagger (`step` per word) and each letter takes a little longer than a
+ * word used to (`len`). Lines go one after the next unless `sweep` is
+ * "together", which heroes use.
  */
-export function resolveWords(tl: Timeline, scope: Element, at = 0, step = 0.08, len = 0.22) {
-  return focusIn(tl, scope, at, Math.max(1, wordCount(scope) - 1) * step, len * 1.5);
+export function resolveWords(
+  tl: Timeline,
+  scope: Element,
+  at = 0,
+  step = 0.08,
+  len = 0.22,
+  sweep: Sweep = "inOrder",
+) {
+  return focusIn(tl, scope, at, Math.max(1, wordCount(scope) - 1) * step, len * 1.5, sweep);
 }
 
 /** The reverse: sharp letters melt back into a blur and fade, in reading order. */

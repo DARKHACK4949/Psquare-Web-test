@@ -44,7 +44,7 @@ export function IndustriesHero({
           { opacity: 1, duration: 2, ease: "psq" },
           0,
         );
-        const end = resolveWords(intro, h, 0.4, 0.1, 0.6);
+        const end = resolveWords(intro, h, 0.4, 0.1, 0.6, "together");
         intro.fromTo(
           el.querySelectorAll("[data-h=after]"),
           { opacity: 0, y: 20 },

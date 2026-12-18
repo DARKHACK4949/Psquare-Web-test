@@ -37,7 +37,7 @@ export function NightHero({
         // Paused until the preloader hands the page over.
         const intro = gsap.timeline({ delay: 0.1, paused: true });
         intro.fromTo(el.querySelector("[data-h=light]"), { opacity: 0 }, { opacity: 1, duration: 1.8, ease: "psq" }, 0);
-        const end = resolveWords(intro, h, 0.3, 0.1, 0.55);
+        const end = resolveWords(intro, h, 0.3, 0.1, 0.55, "together");
         intro.fromTo(
           el.querySelector("[data-h=side]"),
           { opacity: 0, y: 16 },
