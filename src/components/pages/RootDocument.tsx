@@ -20,7 +20,6 @@ export function rootMetadata(region: Region): Metadata {
     applicationName: SITE_NAME,
     openGraph: { type: "website", locale: ogLocale, siteName: name },
     twitter: { card: "summary_large_image" },
-    icons: { icon: "/images/psquare-mark.svg" },
   };
 }
 
