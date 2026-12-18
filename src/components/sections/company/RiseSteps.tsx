@@ -77,21 +77,10 @@ export function RiseSteps({
         tl.to({}, { duration: 0.4 });
       });
 
-      // Phones: the cards dock as a deck (CSS sticky). The columns rise behind
-      // them, and each card sinks back a little as the next one covers it.
+      // Phones: the cards dock as a deck (CSS sticky) over columns that hold
+      // still; each card sinks back a little as the next one covers it.
       mm.add(PHONE, () => {
-        const { el, bars, items } = parts();
-        const list = el.querySelector<HTMLElement>("[data-s=steps]")!;
-        gsap
-          .timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: { trigger: list, start: "top 70%", end: "bottom bottom", scrub: 0.6 },
-          })
-          .fromTo(
-            bars,
-            { scaleY: 0 },
-            { scaleY: 1, duration: 0.6, ease: "power2.out", stagger: 0.12 },
-          );
+        const { el, items } = parts();
         const steps = gsap.utils.toArray<HTMLElement>("[data-s=step]", el);
         items.forEach(({ card }, i) => {
           const next = steps[i + 1];

@@ -235,15 +235,21 @@
  * Phones: a deck. Each card slides up and docks just under the one before,
  * leaving that card's label and title in view, until all the steps sit
  * stacked on one screen over the rise. Plain CSS sticky, so it holds the
- * same with reduced motion; the script only adds depth and the columns.
+ * same with reduced motion; the script only adds depth.
  */
 @media (max-width: 899px) {
   .inner {
     gap: 24px;
   }
+  /* The rise holds still at the foot of the screen while the deck plays over it. */
   .bars {
-    top: auto;
-    height: min(100%, 70svh);
+    position: sticky;
+    top: 30svh;
+    height: 70svh;
+    margin-bottom: -70svh;
+  }
+  .steps {
+    position: relative;
   }
   /* A gap, not margins or padding: a sticky card can't use either, so they
      would cut its hold short. The empty item after the last card (one more
