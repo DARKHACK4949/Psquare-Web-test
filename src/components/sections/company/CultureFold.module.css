@@ -140,7 +140,9 @@
 }
 .tile {
   position: relative;
-  border-radius: var(--r-media);
+  /* One rounded clip for the frame and everything in it: rounding the frame's
+     background and its image separately left a light seam along the curve. */
+  clip-path: inset(0 round var(--r-media));
   overflow: hidden;
   background: var(--night-surface);
   aspect-ratio: 1;

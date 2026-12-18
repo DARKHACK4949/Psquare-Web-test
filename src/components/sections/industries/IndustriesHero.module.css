@@ -88,7 +88,9 @@
   width: 32px;
   height: 40px;
   overflow: hidden;
-  border-radius: calc(var(--r-item) / 2);
+  /* One rounded clip for the frame and everything in it: rounding the frame's
+     background and its image separately left a light seam along the curve. */
+  clip-path: inset(0 round calc(var(--r-item) / 2));
   background: var(--night-surface);
   opacity: 0.85;
   transition:

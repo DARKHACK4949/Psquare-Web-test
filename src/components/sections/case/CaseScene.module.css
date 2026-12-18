@@ -26,7 +26,9 @@
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--r-media);
+  /* One rounded clip for the frame and everything in it: rounding the frame's
+     background and its image separately left a light seam along the curve. */
+  clip-path: inset(0 round var(--r-media));
 }
 .pan {
   position: absolute;
@@ -93,7 +95,7 @@
     position: absolute;
     inset: 0;
     aspect-ratio: auto;
-    border-radius: 0;
+    clip-path: none;
   }
   .pic {
     will-change: transform;
@@ -162,7 +164,7 @@
     position: absolute;
     inset: 0;
     aspect-ratio: auto;
-    border-radius: 0;
+    clip-path: none;
   }
   .pan {
     right: auto;

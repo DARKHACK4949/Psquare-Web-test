@@ -78,7 +78,9 @@
   position: relative;
   aspect-ratio: 1;
   margin-bottom: 12px;
-  border-radius: var(--r-media);
+  /* One rounded clip for the frame and everything in it: rounding the frame's
+     background and its image separately left a light seam along the curve. */
+  clip-path: inset(0 round var(--r-media));
   overflow: hidden;
   background: var(--night-surface);
 }
@@ -116,7 +118,9 @@
   margin: 0;
   height: 100%;
   min-height: 520px;
-  border-radius: var(--r-card);
+  /* One rounded clip for the frame and everything in it: rounding the frame's
+     background and its image separately left a light seam along the curve. */
+  clip-path: inset(0 round var(--r-card));
   overflow: hidden;
   background: var(--night-surface);
 }

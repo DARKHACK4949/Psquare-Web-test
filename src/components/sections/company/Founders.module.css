@@ -19,7 +19,9 @@
   max-width: 520px;
   aspect-ratio: 9 / 16;
   max-height: 86svh;
-  border-radius: var(--r-card);
+  /* One rounded clip for the frame and everything in it: rounding the frame's
+     background and its image separately left a light seam along the curve. */
+  clip-path: inset(0 round var(--r-card));
   overflow: hidden;
   background: var(--night-surface);
   justify-self: center;

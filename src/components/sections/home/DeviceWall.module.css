@@ -135,7 +135,9 @@
   position: relative;
   flex: none;
   width: 100%;
-  border-radius: var(--r);
+  /* One rounded clip for the frame and everything in it: rounding the frame's
+     background and its image separately left a light seam along the curve. */
+  clip-path: inset(0 round var(--r));
   overflow: hidden;
   /* The page's own dark, so the tiles melt into it. */
   background: var(--night);

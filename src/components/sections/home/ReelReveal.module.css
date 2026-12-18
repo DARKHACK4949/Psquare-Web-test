@@ -16,7 +16,9 @@
   width: min(100%, calc(100vw - 2 * var(--m)), calc((100svh - 2 * var(--m)) * 16 / 9));
   margin: 0 auto;
   aspect-ratio: 16 / 9;
-  border-radius: var(--r-card);
+  /* One rounded clip for the frame and everything in it: rounding the frame's
+     background and its image separately left a light seam along the curve. */
+  clip-path: inset(0 round var(--r-card));
   overflow: hidden;
   isolation: isolate;
   background: var(--night-surface);
