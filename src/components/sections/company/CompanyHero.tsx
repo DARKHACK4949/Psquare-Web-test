@@ -49,7 +49,12 @@ export function CompanyHero({
         gsap.set(lineA.querySelectorAll("[data-l=s]"), { opacity: 0 });
         intro.fromTo(light, { opacity: 0 }, { opacity: 1, duration: 2.2, ease: "psq" }, 0);
         const end = resolveWords(intro, lineA, 0.5, 0.11, 0.6, "together");
-        intro.fromTo(after, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, stagger: 0.12, ease: "psq" }, end - 0.4);
+        intro.fromTo(
+          after,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 1, stagger: 0.12, ease: "psq" },
+          end - 0.4,
+        );
 
         // Scroll: line one melts, then line two resolves. The light is never scaled:
         // resizing a layer this large makes the browser redraw it, which flashes.
@@ -111,9 +116,17 @@ export function CompanyHero({
         <div aria-hidden="true" data-wash="" data-h="light" className={styles.light}>
           {/* Two pre-blurred streams of light (rendered from the brand gradient), drifting apart and back. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/media/company/hero-light-top.webp" alt="" className={`${styles.stream} ${styles.top}`} />
+          <img
+            src="/media/company/hero-light-top.webp"
+            alt=""
+            className={`${styles.stream} ${styles.top}`}
+          />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/media/company/hero-light-bottom.webp" alt="" className={`${styles.stream} ${styles.bottom}`} />
+          <img
+            src="/media/company/hero-light-bottom.webp"
+            alt=""
+            className={`${styles.stream} ${styles.bottom}`}
+          />
         </div>
         <div aria-hidden="true" className={styles.grain} />
         <div aria-hidden="true" className={styles.floor} />

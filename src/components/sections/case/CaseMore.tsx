@@ -18,7 +18,10 @@ function Card({ it }: { it: WorkItem }) {
   const play = () => {
     const v = video.current;
     if (!v || !window.matchMedia(HOVER).matches) return;
-    v.play().then(() => setPlaying(true), () => {});
+    v.play().then(
+      () => setPlaying(true),
+      () => {},
+    );
   };
   const stop = () => {
     video.current?.pause();
@@ -144,7 +147,12 @@ export function CaseMore({ items, label }: { items: WorkItem[]; label: string })
 
   if (!items.length) return null;
   return (
-    <section data-screen-label={label} data-nav-dark="" aria-labelledby="case-more" className={styles.more}>
+    <section
+      data-screen-label={label}
+      data-nav-dark=""
+      aria-labelledby="case-more"
+      className={styles.more}
+    >
       <div className={styles.head}>
         <div className={styles.titles}>
           <span className={styles.label}>{caseLabels.more}</span>

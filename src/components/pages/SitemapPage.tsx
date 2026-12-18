@@ -20,7 +20,13 @@ export function SitemapPage({ region }: { region: Region }) {
       <SiteNav region={region} current="none" startDark />
       <main id="main" tabIndex={-1} className={styles.night}>
         <NightHero title={page.heading} lead={page.lead} label="01 Sitemap hero" />
-        <section data-screen-label="02 Pages" data-noband="" data-nav-dark="" aria-label="All pages" className={styles.list}>
+        <section
+          data-screen-label="02 Pages"
+          data-noband=""
+          data-nav-dark=""
+          aria-label="All pages"
+          className={styles.list}
+        >
           {sitemapGroups(region).map((g, i) => (
             <div key={g.title} className={styles.row} data-reveal="">
               <h2 className={styles.head}>

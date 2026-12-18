@@ -28,7 +28,11 @@ export function ProcessSteps({ process }: { process: typeof capabilitiesProcess 
         // Plays once as the row arrives, so a reader who stops scrolling
         // never sees a step left half-drawn.
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: el.querySelector("[data-p=row]"), start: "top 80%", once: true },
+          scrollTrigger: {
+            trigger: el.querySelector("[data-p=row]"),
+            start: "top 80%",
+            once: true,
+          },
         });
         tl.fromTo(line, { scale: 0 }, { scale: 1, duration: 1.1, ease: "power2.inOut" }, 0);
         steps.forEach((s, i) => {

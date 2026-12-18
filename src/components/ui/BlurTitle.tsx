@@ -42,7 +42,10 @@ export function BlurTitle({
     const time = () => {
       const chars = Array.from(el.querySelectorAll<HTMLElement>("[data-c]"));
       sweepDelays(chars).forEach((f, i) =>
-        chars[i].style.setProperty("--d", `${(start + f.x * SWEEP + f.row * LINE_LAG).toFixed(3)}s`),
+        chars[i].style.setProperty(
+          "--d",
+          `${(start + f.x * SWEEP + f.row * LINE_LAG).toFixed(3)}s`,
+        ),
       );
     };
 

@@ -14,7 +14,9 @@ import { gsap, ScrollTrigger, useGSAP, FULL, EASE } from "@/lib/motion";
  */
 export function PageReveal() {
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>("main > section, main > div, #psq-page > footer");
+    const els = document.querySelectorAll<HTMLElement>(
+      "main > section, main > div, #psq-page > footer",
+    );
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {

@@ -37,15 +37,24 @@ export function HeroAurora({ hero, lead }: { hero: HomeContent["hero"]; lead: st
           scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
         });
         const breath = { duration: 6, yoyo: true, repeat: -1, ease: "sine.inOut" };
-        gsap.fromTo(el.querySelector("[data-a=near] img"), { opacity: 1 }, { opacity: 0.55, ...breath });
-        gsap.fromTo(el.querySelector("[data-a=far] img"), { opacity: 0.55 }, { opacity: 1, ...breath });
+        gsap.fromTo(
+          el.querySelector("[data-a=near] img"),
+          { opacity: 1 },
+          { opacity: 0.55, ...breath },
+        );
+        gsap.fromTo(
+          el.querySelector("[data-a=far] img"),
+          { opacity: 0.55 },
+          { opacity: 1, ...breath },
+        );
       });
       mm.add(`${FULL} and (hover: hover) and (pointer: fine)`, () => {
         const el = root.current!;
         const near = el.querySelector<HTMLElement>("[data-a=near]")!;
         const far = el.querySelector<HTMLElement>("[data-a=far]")!;
         const field = el.querySelector<HTMLElement>("[data-a=field]")!;
-        const to = (t: HTMLElement, p: string) => gsap.quickTo(t, p, { duration: 1.8, ease: "power3" });
+        const to = (t: HTMLElement, p: string) =>
+          gsap.quickTo(t, p, { duration: 1.8, ease: "power3" });
         const ns = to(near, "scale");
         const fs = to(far, "scale");
         const no = to(near, "opacity");

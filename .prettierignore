@@ -6,3 +6,8 @@ test-results
 src/content/capability-art.ts
 design
 src/content/projects.generated.ts
+# Written by the CMS (Keystatic) in its own format: formatting them would make
+# every CMS save show a whole-file diff.
+src/content/projects
+src/content/work-order.json
+src/content/careers-roles.json

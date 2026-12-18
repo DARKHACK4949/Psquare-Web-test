@@ -37,9 +37,19 @@ export function CareersClose({
           defaults: { ease: "none" },
           scrollTrigger: { trigger: el, start: "top 75%", end: "top 10%", scrub: 0.6 },
         });
-        tl.fromTo(el.querySelector("[data-k=light]"), { opacity: 0 }, { opacity: 1, duration: 1 }, 0);
+        tl.fromTo(
+          el.querySelector("[data-k=light]"),
+          { opacity: 0 },
+          { opacity: 1, duration: 1 },
+          0,
+        );
         const end = resolveWords(tl, h, 0.25, 0.07, 0.22);
-        tl.fromTo(el.querySelector("[data-k=side]"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, end - 0.15);
+        tl.fromTo(
+          el.querySelector("[data-k=side]"),
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.3 },
+          end - 0.15,
+        );
       });
       return () => mm.revert();
     },
@@ -56,9 +66,17 @@ export function CareersClose({
     >
       <div aria-hidden="true" data-wash="" data-k="light" className={styles.light}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/company/hero-light-top.webp" alt="" className={`${styles.stream} ${styles.top}`} />
+        <img
+          src="/media/company/hero-light-top.webp"
+          alt=""
+          className={`${styles.stream} ${styles.top}`}
+        />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/company/hero-light-bottom.webp" alt="" className={`${styles.stream} ${styles.bottom}`} />
+        <img
+          src="/media/company/hero-light-bottom.webp"
+          alt=""
+          className={`${styles.stream} ${styles.bottom}`}
+        />
       </div>
       <div aria-hidden="true" className={styles.grain} />
       <div aria-hidden="true" className={styles.fade} />

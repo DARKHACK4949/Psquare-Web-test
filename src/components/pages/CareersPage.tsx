@@ -115,11 +115,7 @@ export function CareersPage({ region }: { region: Region }) {
           voice={voice}
         />
 
-        <CareersHiring
-          title={hiring.title.join(" ")}
-          lead={hiring.lead}
-          steps={hiring.steps}
-        />
+        <CareersHiring title={hiring.title.join(" ")} lead={hiring.lead} steps={hiring.steps} />
 
         <OpenRoles />
 

@@ -735,14 +735,15 @@ export async function mountLanyard(section: HTMLElement, stage: HTMLElement, opt
     for (const p of [...rope, ...body4()]) p.z *= 0.997;
     // A soft ceiling, so a hard throw bounces under the top of the section
     // (not while the card is still dropping in from above it).
-    if (!dropping) for (const p of body4()) {
-      const top = Hs / 2 - 30;
-      if (p.y > top) {
-        const vy = p.y - p.py;
-        p.y = top;
-        p.py = top + vy * 0.4;
+    if (!dropping)
+      for (const p of body4()) {
+        const top = Hs / 2 - 30;
+        if (p.y > top) {
+          const vy = p.y - p.py;
+          p.y = top;
+          p.py = top + vy * 0.4;
+        }
       }
-    }
     for (const p of [...rope, ...body4()]) cap(p, 42);
   };
 

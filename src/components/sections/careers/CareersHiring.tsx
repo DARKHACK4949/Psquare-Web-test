@@ -63,9 +63,9 @@ export function CareersHiring({
           // The dots never leave the line: they light up in place as the fill
           // reaches them. Only the words and panes beneath them rise.
           const dots = gsap.utils.toArray<HTMLElement>("[data-h=dot]", el);
-          const items = gsap.utils.toArray<HTMLElement>("[data-h=step]", el).map((s) =>
-            s.querySelectorAll("[data-h=rise]"),
-          );
+          const items = gsap.utils
+            .toArray<HTMLElement>("[data-h=step]", el)
+            .map((s) => s.querySelectorAll("[data-h=rise]"));
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: el.querySelector("[data-h=steps]"),

@@ -34,10 +34,7 @@ export function sitemapGroups(region: Region): SitemapGroup[] {
     .filter((g) => isBuilt(g.href))
     .map((g) => ({
       ...g,
-      links: [
-        ...g.links.filter((l) => isBuilt(l.href)),
-        ...(g.href === r.work ? projects : []),
-      ],
+      links: [...g.links.filter((l) => isBuilt(l.href)), ...(g.href === r.work ? projects : [])],
     }));
 }
 
@@ -54,9 +51,7 @@ function allGroups(region: Region): SitemapGroup[] {
     {
       title: "Work",
       href: r.work,
-      links: [
-        { label: "All work", href: r.work },
-      ],
+      links: [{ label: "All work", href: r.work }],
     },
     fromMenu("sol", "Solutions", r.solutions),
     fromMenu("ind", "Industries", r.industries),

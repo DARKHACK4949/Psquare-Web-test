@@ -24,11 +24,20 @@ export function BrandLight({
       <div className={styles.light} data-still={still ? "" : undefined} {...rest}>
         {only !== "bottom" && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src="/media/company/hero-light-top.webp" alt="" fetchPriority="high" className={`${styles.stream} ${styles.top}`} />
+          <img
+            src="/media/company/hero-light-top.webp"
+            alt=""
+            fetchPriority="high"
+            className={`${styles.stream} ${styles.top}`}
+          />
         )}
         {only !== "top" && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src="/media/company/hero-light-bottom.webp" alt="" className={`${styles.stream} ${styles.bottom}`} />
+          <img
+            src="/media/company/hero-light-bottom.webp"
+            alt=""
+            className={`${styles.stream} ${styles.bottom}`}
+          />
         )}
       </div>
       <div className={styles.grain} />

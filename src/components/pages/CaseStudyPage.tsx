@@ -36,7 +36,11 @@ export function caseMetadata(region: Region, slug: string): Metadata {
   const title = `${item.name}, case study | PSQUARE COMPANY${regions[region].titleSuffix}`;
   const description = cs.statement;
   // Linked only to the editions that carry this project.
-  const alt = alternates(region, `/work/${slug}`, REGIONS.filter((r) => caseSlugs(r).includes(slug)));
+  const alt = alternates(
+    region,
+    `/work/${slug}`,
+    REGIONS.filter((r) => caseSlugs(r).includes(slug)),
+  );
   return {
     title: { absolute: title },
     description,

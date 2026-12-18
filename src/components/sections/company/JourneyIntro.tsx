@@ -61,9 +61,19 @@ function Light() {
   return (
     <div aria-hidden="true" data-j="light" className={styles.light}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img data-j="stream-top" src="/media/company/hero-light-top.webp" alt="" className={`${styles.stream} ${styles.sTop}`} />
+      <img
+        data-j="stream-top"
+        src="/media/company/hero-light-top.webp"
+        alt=""
+        className={`${styles.stream} ${styles.sTop}`}
+      />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img data-j="stream-bottom" src="/media/company/hero-light-bottom.webp" alt="" className={`${styles.stream} ${styles.sBottom}`} />
+      <img
+        data-j="stream-bottom"
+        src="/media/company/hero-light-bottom.webp"
+        alt=""
+        className={`${styles.stream} ${styles.sBottom}`}
+      />
       <div className={styles.grain} />
     </div>
   );
@@ -196,7 +206,10 @@ export function JourneyIntro() {
         const all = (s: string) => Array.from(el.querySelectorAll<HTMLElement>(s));
         const lineA = q<HTMLElement>("[data-j=a]");
         const lineB = q<HTMLElement>("[data-j=b]");
-        const dots = { top: q<SVGCircleElement>("[data-j=dot-top]"), bottom: q<SVGCircleElement>("[data-j=dot-bottom]") };
+        const dots = {
+          top: q<SVGCircleElement>("[data-j=dot-top]"),
+          bottom: q<SVGCircleElement>("[data-j=dot-bottom]"),
+        };
         const caps = all("[data-j=cap]");
         const ticks = all("[data-j=tick]");
         gsap.set(lineB.querySelectorAll("[data-l=s]"), { opacity: 0 });
@@ -204,11 +217,26 @@ export function JourneyIntro() {
 
         const tl = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: { trigger: el, start: phone ? "top 45%" : "top top", end: "bottom bottom", scrub: 0.6 },
+          scrollTrigger: {
+            trigger: el,
+            start: phone ? "top 45%" : "top top",
+            end: "bottom bottom",
+            scrub: 0.6,
+          },
         });
         tl.to({}, { duration: 0.2 })
-          .fromTo(q("[data-j=stream-top]"), { opacity: 0, xPercent: 8, yPercent: -6 }, { opacity: 1, xPercent: 0, yPercent: 0, duration: 1.6, ease: "power2.out" }, 0.5)
-          .fromTo(q("[data-j=stream-bottom]"), { opacity: 0, xPercent: -8, yPercent: 6 }, { opacity: 1, xPercent: 0, yPercent: 0, duration: 1.6, ease: "power2.out" }, 0.7)
+          .fromTo(
+            q("[data-j=stream-top]"),
+            { opacity: 0, xPercent: 8, yPercent: -6 },
+            { opacity: 1, xPercent: 0, yPercent: 0, duration: 1.6, ease: "power2.out" },
+            0.5,
+          )
+          .fromTo(
+            q("[data-j=stream-bottom]"),
+            { opacity: 0, xPercent: -8, yPercent: 6 },
+            { opacity: 1, xPercent: 0, yPercent: 0, duration: 1.6, ease: "power2.out" },
+            0.7,
+          )
           .to([dots.top, dots.bottom], { opacity: 1, duration: 0.05 }, YEAR_AT[0]);
 
         // The words change as the first year arrives.
@@ -218,19 +246,34 @@ export function JourneyIntro() {
         // The light behind the mark grows with the company, year by year.
         const light = q<HTMLElement>("[data-j=light]");
         tl.fromTo(light, { opacity: 0.22 }, { opacity: 0.22, duration: 0.01 }, 0);
-        YEAR_AT.forEach((at, i) => tl.to(light, { opacity: [0.32, 0.46, 0.6, 0.76, 1][i], duration: 0.4 }, at));
+        YEAR_AT.forEach((at, i) =>
+          tl.to(light, { opacity: [0.32, 0.46, 0.6, 0.76, 1][i], duration: 0.4 }, at),
+        );
         // The marker slides to the current year (wide screens).
         const marker = q<HTMLElement>("[data-j=marker]");
-        tl.fromTo(marker, { opacity: 0, yPercent: 0 }, { opacity: 1, duration: 0.2 }, YEAR_AT[0] + 0.1);
-        YEAR_AT.slice(1).forEach((at, i) => tl.to(marker, { yPercent: 100 * (i + 1), duration: 0.3, ease: "power2.inOut" }, at));
+        tl.fromTo(
+          marker,
+          { opacity: 0, yPercent: 0 },
+          { opacity: 1, duration: 0.2 },
+          YEAR_AT[0] + 0.1,
+        );
+        YEAR_AT.slice(1).forEach((at, i) =>
+          tl.to(marker, { yPercent: 100 * (i + 1), duration: 0.3, ease: "power2.inOut" }, at),
+        );
 
         // Each year's caption: in as its year arrives, out as the next one does.
         caps.forEach((c, i) => {
           // In only once the previous story has gone, so two never overlap.
           const at = YEAR_AT[i] + 0.2;
-          tl.fromTo(c, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, at);
+          tl.fromTo(
+            c,
+            { opacity: 0, y: 14 },
+            { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" },
+            at,
+          );
           tl.fromTo(ticks[i], { opacity: 0.32 }, { opacity: 1, duration: 0.2 }, at);
-          if (i < caps.length - 1) tl.to(c, { opacity: 0, y: -10, duration: 0.18, ease: "power1.in" }, YEAR_AT[i + 1]);
+          if (i < caps.length - 1)
+            tl.to(c, { opacity: 0, y: -10, duration: 0.18, ease: "power1.in" }, YEAR_AT[i + 1]);
         });
 
         const g = q<SVGGElement>("[data-j=mark]");
@@ -276,21 +319,35 @@ export function JourneyIntro() {
           .to([dots.top, dots.bottom], { opacity: 1, duration: 0.1 }, Y2)
           .to([dots.top, dots.bottom], { opacity: 0, duration: 0.2 }, Y2 + 0.65)
           // The finished logo resolves out of a soft blur behind its strokes.
-          .fromTo(q("[data-j=mark-soft]"), { opacity: 0 }, { opacity: 0.9, duration: 0.18 }, Y4 + 0.45)
+          .fromTo(
+            q("[data-j=mark-soft]"),
+            { opacity: 0 },
+            { opacity: 0.9, duration: 0.18 },
+            Y4 + 0.45,
+          )
           .to(q("[data-j=mark-soft]"), { opacity: 0, duration: 0.3 }, Y4 + 0.63)
-          .fromTo(q("[data-j=mark-glow]"), { opacity: 0, scale: 0.97, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35 }, Y4 + 0.53)
+          .fromTo(
+            q("[data-j=mark-glow]"),
+            { opacity: 0, scale: 0.97, transformOrigin: "50% 50%" },
+            { opacity: 1, scale: 1, duration: 0.35 },
+            Y4 + 0.53,
+          )
           .to(segs, { opacity: 0.6, duration: 0.3 }, Y4 + 0.6);
 
         // The glass has grown behind every line; the lines that built it leave,
         // so only the finished glass mark stands, and one highlight crosses it.
         const r = reveal.current;
-        tl.to(segs, { opacity: 0, duration: 0.45, ease: "power1.out" }, GLASS_AT + 0.1)
-          .fromTo(
-            r,
-            { v: 0 },
-            { v: 1, duration: GLASS_LEN, ease: "none", onUpdate: () => glass.current?.setProgress(r.v) },
-            GLASS_AT,
-          );
+        tl.to(segs, { opacity: 0, duration: 0.45, ease: "power1.out" }, GLASS_AT + 0.1).fromTo(
+          r,
+          { v: 0 },
+          {
+            v: 1,
+            duration: GLASS_LEN,
+            ease: "none",
+            onUpdate: () => glass.current?.setProgress(r.v),
+          },
+          GLASS_AT,
+        );
         tl.to({}, { duration: Math.max(0.3, END - tl.duration()) });
       });
       return () => mm.revert();
@@ -306,7 +363,13 @@ export function JourneyIntro() {
   const oy = 300 - 2035 * k;
   const drawing = (
     <svg aria-hidden="true" className={`${styles.svg} ${styles.svgMark}`} viewBox="0 0 600 600">
-      <g data-j="mark" data-k={k} data-ox={ox} data-oy={oy} transform={`translate(${ox} ${oy}) scale(${k})`}>
+      <g
+        data-j="mark"
+        data-k={k}
+        data-ox={ox}
+        data-oy={oy}
+        transform={`translate(${ox} ${oy}) scale(${k})`}
+      >
         {MARK.map((s, i) => {
           const len = Math.hypot(s.b.x - s.a.x, s.b.y - s.a.y);
           const deg = (Math.atan2(s.b.y - s.a.y, s.b.x - s.a.x) * 180) / Math.PI;
@@ -320,8 +383,24 @@ export function JourneyIntro() {
           );
         })}
       </g>
-      <image data-j="mark-soft" href={markSrc} x={ox} y={oy} width={4071 * k} height={4071 * k} className={styles.markSoft} />
-      <image data-j="mark-glow" href={markSrc} x={ox} y={oy} width={4071 * k} height={4071 * k} className={styles.markGlow} />
+      <image
+        data-j="mark-soft"
+        href={markSrc}
+        x={ox}
+        y={oy}
+        width={4071 * k}
+        height={4071 * k}
+        className={styles.markSoft}
+      />
+      <image
+        data-j="mark-glow"
+        href={markSrc}
+        x={ox}
+        y={oy}
+        width={4071 * k}
+        height={4071 * k}
+        className={styles.markGlow}
+      />
       <circle data-j="dot-top" r="5" className={styles.dot} />
       <circle data-j="dot-bottom" r="5" className={styles.dot} />
     </svg>

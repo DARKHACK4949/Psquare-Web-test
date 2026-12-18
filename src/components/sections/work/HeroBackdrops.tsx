@@ -42,7 +42,12 @@ export function CapabilityMarks() {
         const tl = gsap.timeline({ delay: 0.3, repeat: -1 });
         shots.forEach((m, i) => {
           const at = i * hold;
-          tl.fromTo(m, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1.4, ease: "psq" }, at)
+          tl.fromTo(
+            m,
+            { autoAlpha: 0, y: 24 },
+            { autoAlpha: 1, y: 0, duration: 1.4, ease: "psq" },
+            at,
+          )
             .to(m, { y: -12, duration: hold, ease: "none" }, at)
             .to(m, { autoAlpha: 0, duration: 1.2, ease: "power1.inOut" }, at + hold - 0.4);
         });

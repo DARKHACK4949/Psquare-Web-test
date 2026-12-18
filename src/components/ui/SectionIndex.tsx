@@ -114,7 +114,10 @@ export function SectionIndex({
       setMounted(true);
       const held = bar.current;
       if (held && spot.current) {
-        held.toggleAttribute("data-stuck", spot.current.getBoundingClientRect().top <= heldAt.current + 1);
+        held.toggleAttribute(
+          "data-stuck",
+          spot.current.getBoundingClientRect().top <= heldAt.current + 1,
+        );
       }
       setNight(isNight);
       const r = section.getBoundingClientRect();

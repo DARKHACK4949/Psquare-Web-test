@@ -16,6 +16,9 @@ Unmatched URLs use `src/app/global-not-found.tsx`; old `/ca` links redirect to `
 Pages in both editions: Home, Work (+ case studies), Industries, Capabilities, Company (`/about`), Careers,
 Start a project, Privacy, Terms, Sitemap.
 
+Taking the site over: [`docs/developer-handover.md`](docs/developer-handover.md). The CMS (`/keystatic`):
+[`docs/cms-handover.md`](docs/cms-handover.md).
+
 ## Stack
 
 - Next.js 16 (App Router) · React 19 · strict TypeScript · CSS Modules

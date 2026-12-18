@@ -33,13 +33,7 @@ export function LogoMoment({ logos }: { logos: Logo[] }) {
             data-bm={i < n - colsM || undefined}
           >
             <span className={styles.mark} style={{ height: `calc(${l.size} * 0.95)` }}>
-              <Image
-                src={l.src}
-                alt={l.alt}
-                width={l.w}
-                height={l.h}
-                className={styles.img}
-              />
+              <Image src={l.src} alt={l.alt} width={l.w} height={l.h} className={styles.img} />
               {l.color && (
                 <Image
                   src={l.color}

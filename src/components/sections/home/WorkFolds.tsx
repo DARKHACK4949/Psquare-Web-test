@@ -17,7 +17,6 @@ const IMMERSIVE = "(prefers-reduced-motion: no-preference)";
 /** Phones and narrow tablets play the upright cut of each film. */
 const PHONE_FILM = "(max-width: 899px)";
 
-
 /**
  * Selected work. "Built for real work." resolves out of the dark in the middle
  * of the screen (held there with CSS sticky while scroll crossfades each word

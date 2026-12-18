@@ -36,7 +36,12 @@ export function NightHero({
         const h = el.querySelector<HTMLElement>("[data-h=title]")!;
         // Paused until the preloader hands the page over.
         const intro = gsap.timeline({ delay: 0.1, paused: true });
-        intro.fromTo(el.querySelector("[data-h=light]"), { opacity: 0 }, { opacity: 1, duration: 1.8, ease: "psq" }, 0);
+        intro.fromTo(
+          el.querySelector("[data-h=light]"),
+          { opacity: 0 },
+          { opacity: 1, duration: 1.8, ease: "psq" },
+          0,
+        );
         const end = resolveWords(intro, h, 0.3, 0.1, 0.55, "together");
         intro.fromTo(
           el.querySelector("[data-h=side]"),
@@ -56,12 +61,27 @@ export function NightHero({
   );
 
   return (
-    <section ref={root} data-screen-label={label} data-noband="" data-nav-dark="" className={styles.section}>
+    <section
+      ref={root}
+      data-screen-label={label}
+      data-noband=""
+      data-nav-dark=""
+      className={styles.section}
+    >
       <div aria-hidden="true" data-wash="" data-h="light" className={styles.light}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/company/hero-light-top.webp" alt="" fetchPriority="high" className={`${styles.stream} ${styles.top}`} />
+        <img
+          src="/media/company/hero-light-top.webp"
+          alt=""
+          fetchPriority="high"
+          className={`${styles.stream} ${styles.top}`}
+        />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/company/hero-light-bottom.webp" alt="" className={`${styles.stream} ${styles.bottom}`} />
+        <img
+          src="/media/company/hero-light-bottom.webp"
+          alt=""
+          className={`${styles.stream} ${styles.bottom}`}
+        />
       </div>
       <div aria-hidden="true" className={styles.grain} />
       <div aria-hidden="true" className={styles.floor} />

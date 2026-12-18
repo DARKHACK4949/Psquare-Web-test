@@ -31,11 +31,7 @@ export const viewport: Viewport = {
 
 export function RootDocument({ region, children }: { region: Region; children: ReactNode }) {
   return (
-    <html
-      lang={regions[region].lang}
-      className={fontVars}
-      suppressHydrationWarning
-    >
+    <html lang={regions[region].lang} className={fontVars} suppressHydrationWarning>
       <body>
         {/* First in the body, before anything paints: a visitor who chose light never sees a dark flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />

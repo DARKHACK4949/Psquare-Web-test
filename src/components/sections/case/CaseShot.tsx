@@ -6,12 +6,17 @@ import styles from "./CaseStudy.module.css";
  * and a screen already set in a real device with no plate at all. */
 /** eager: fetch now, not when it nears the screen. Feature shots sit in a pinned, zooming
  * frame the browser cannot see coming, so lazy loading leaves them blank on arrival. */
-export function CaseShot({ img, sizes, eager }: { img: CaseImage; sizes: string; eager?: boolean }) {
+export function CaseShot({
+  img,
+  sizes,
+  eager,
+}: {
+  img: CaseImage;
+  sizes: string;
+  eager?: boolean;
+}) {
   return (
-    <div
-      className={styles[img.kind]}
-      style={{ "--ar": img.w / img.h } as React.CSSProperties}
-    >
+    <div className={styles[img.kind]} style={{ "--ar": img.w / img.h } as React.CSSProperties}>
       <Image
         src={img.src}
         alt={img.alt}

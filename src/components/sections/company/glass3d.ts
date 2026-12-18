@@ -157,13 +157,21 @@ function studio(upper: THREE.Color, lower: THREE.Color) {
 }
 
 export async function mountGlass(canvas: HTMLCanvasElement, o: GlassOpts): Promise<Glass> {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, premultipliedAlpha: true });
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: true,
+    premultipliedAlpha: true,
+  });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
-  const [{ geometry, centre }, lightImg] = await Promise.all([markGeometry(o.mark), loadImage(o.light)]);
+  const [{ geometry, centre }, lightImg] = await Promise.all([
+    markGeometry(o.mark),
+    loadImage(o.light),
+  ]);
 
   const { upper, lower } = streamColours(lightImg);
   const pmrem = new THREE.PMREMGenerator(renderer);

@@ -53,7 +53,12 @@ export function FooterReveal({ className, children }: { className?: string; chil
             invalidateOnRefresh: true,
           },
         });
-        tl.fromTo(el, { y: 90, scale: 0.94, transformOrigin: "50% 100%" }, { y: 0, scale: 1, duration: 1 }, 0);
+        tl.fromTo(
+          el,
+          { y: 90, scale: 0.94, transformOrigin: "50% 100%" },
+          { y: 0, scale: 1, duration: 1 },
+          0,
+        );
         if (shade) tl.fromTo(shade, { opacity: 1 }, { opacity: 0, duration: 0.9 }, 0);
       });
       // Phones and short screens: the footer is taller than the screen, so it
@@ -68,7 +73,12 @@ export function FooterReveal({ className, children }: { className?: string; chil
           defaults: { ease: "none" },
           scrollTrigger: { trigger: footer, start: "top bottom", end: "top 30%", scrub: true },
         });
-        tl.fromTo(el, { y: 70, scale: 0.94, transformOrigin: "50% 0%" }, { y: 0, scale: 1, duration: 1 }, 0);
+        tl.fromTo(
+          el,
+          { y: 70, scale: 0.94, transformOrigin: "50% 0%" },
+          { y: 0, scale: 1, duration: 1 },
+          0,
+        );
         if (shade) tl.fromTo(shade, { opacity: 0.9 }, { opacity: 0, duration: 0.8 }, 0);
       });
       return () => mm.revert();

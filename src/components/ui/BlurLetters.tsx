@@ -173,16 +173,29 @@ export function focusIn(
   sweep: Sweep = "inOrder",
 ) {
   const all = letters(scope);
-  const share = shares(all.map((l) => l.c), sweep);
+  const share = shares(
+    all.map((l) => l.c),
+    sweep,
+  );
   all.forEach(({ b1, b2, b3, s }, i) => {
     const t = at + share[i] * spread;
     tl.fromTo(b1, { opacity: 0 }, { opacity: 1, duration: len * 0.16, ease: "none" }, t)
       .to(b1, { opacity: 0, duration: len * 0.18, ease: "none" }, t + len * 0.16)
-      .fromTo(b2, { opacity: 0 }, { opacity: 1, duration: len * 0.18, ease: "none" }, t + len * 0.16)
+      .fromTo(
+        b2,
+        { opacity: 0 },
+        { opacity: 1, duration: len * 0.18, ease: "none" },
+        t + len * 0.16,
+      )
       .to(b2, { opacity: 0, duration: len * 0.2, ease: "none" }, t + len * 0.34)
       .fromTo(b3, { opacity: 0 }, { opacity: 1, duration: len * 0.2, ease: "none" }, t + len * 0.34)
       .to(b3, { opacity: 0, duration: len * 0.46, ease: "none" }, t + len * 0.54)
-      .fromTo(s, { opacity: 0 }, { opacity: 1, duration: len * 0.46, ease: "none" }, t + len * 0.54);
+      .fromTo(
+        s,
+        { opacity: 0 },
+        { opacity: 1, duration: len * 0.46, ease: "none" },
+        t + len * 0.54,
+      );
   });
   return at + spread + len;
 }
@@ -197,10 +210,18 @@ export function focusOut(
   sweep: Sweep = "inOrder",
 ) {
   const all = letters(scope);
-  const share = shares(all.map((l) => l.c), sweep);
+  const share = shares(
+    all.map((l) => l.c),
+    sweep,
+  );
   // From explicit values, so the melt never depends on what the arrival left behind.
   const from = (el: Element, a: number, b: number, d: number, t: number) =>
-    tl.fromTo(el, { opacity: a }, { opacity: b, duration: d, ease: "none", immediateRender: false }, t);
+    tl.fromTo(
+      el,
+      { opacity: a },
+      { opacity: b, duration: d, ease: "none", immediateRender: false },
+      t,
+    );
   all.forEach(({ b1, b2, b3, s }, i) => {
     const t = at + share[i] * spread;
     from(s, 1, 0, len * 0.4, t);

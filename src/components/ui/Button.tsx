@@ -22,9 +22,7 @@ function Inner({ children, arrow = true }: { children: ReactNode; arrow?: boolea
   return (
     <>
       {children}
-      {arrow && (
-        <Glyph className={styles.arrow} />
-      )}
+      {arrow && <Glyph className={styles.arrow} />}
     </>
   );
 }
