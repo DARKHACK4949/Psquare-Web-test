@@ -9,6 +9,7 @@ import { gsap, ScrollTrigger, useGSAP, FULL } from "@/lib/motion";
 import { AppLink as Link } from "@/components/ui/AppLink";
 import { SectionIndex } from "@/components/ui/SectionIndex";
 import { useNear } from "@/lib/useNear";
+import { BlurLetters, focusIn, focusOut } from "@/components/ui/BlurLetters";
 import styles from "./WorkFolds.module.css";
 
 /** Wide screens with motion: each project fills the screen behind its copy. */
@@ -16,23 +17,6 @@ const IMMERSIVE = "(prefers-reduced-motion: no-preference)";
 /** Phones and narrow tablets play the upright cut of each film. */
 const PHONE_FILM = "(max-width: 899px)";
 
-/** A word as a sharp copy over a pre-blurred one; the reveal crossfades them (opacity only). */
-function BlurWords({ text }: { text: string }) {
-  const words = text.split(" ");
-  return words.map((w, i) => (
-    <span key={i} aria-hidden="true">
-      <span className={styles.word}>
-        <span data-w="sharp" className={styles.sharp}>
-          {w}
-        </span>
-        <span data-w="soft" className={styles.soft}>
-          {w}
-        </span>
-      </span>
-      {i < words.length - 1 ? " " : null}
-    </span>
-  ));
-}
 
 /**
  * Selected work. "Built for real work." resolves out of the dark in the middle
@@ -93,8 +77,7 @@ export function WorkFolds({
         // The intro line: words resolve from a blur as the line settles in the
         // middle of the screen, hold, then soften and fade as the work arrives.
         const line = introEl.querySelector<HTMLElement>("[data-w=line]")!;
-        const sharp = gsap.utils.toArray<HTMLElement>("[data-w=sharp]", line);
-        const soft = gsap.utils.toArray<HTMLElement>("[data-w=soft]", line);
+        const lineWords = intro.split(" ").length;
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
@@ -105,21 +88,11 @@ export function WorkFolds({
           },
         });
         tl.fromTo(line, { scale: 1.12 }, { scale: 1, duration: 0.5, ease: "power2.out" }, 0);
-        sharp.forEach((s, i) => {
-          const at = 0.05 + i * 0.08;
-          tl.fromTo(soft[i], { opacity: 0 }, { opacity: 1, duration: 0.14 }, at)
-            .to(soft[i], { opacity: 0, duration: 0.2 }, at + 0.14)
-            .fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.22 }, at + 0.1);
-        });
+        focusIn(tl, line, 0.05, (lineWords - 1) * 0.08, 0.36);
         tl.to({}, { duration: 0.25 });
         const outAt = tl.duration();
         if (!phone) tl.to(line, { scale: 1.05, duration: 0.3 }, outAt);
-        if (!phone)
-          sharp.forEach((s, i) => {
-            tl.to(soft[i], { opacity: 0.8, duration: 0.1 }, outAt + i * 0.03)
-              .to(s, { opacity: 0, duration: 0.14 }, outAt + i * 0.03)
-              .to(soft[i], { opacity: 0, duration: 0.18 }, outAt + 0.1 + i * 0.03);
-          });
+        if (!phone) focusOut(tl, line, outAt, (lineWords - 1) * 0.03, 0.3);
 
         // The set (with its night base) switches on while the solid night intro
         // covers the screen, so the change is never seen; it hands back to the
@@ -180,8 +153,7 @@ export function WorkFolds({
           const media = layer.querySelector<HTMLElement>("[data-w=media]");
           const video = layer.querySelector<HTMLVideoElement>("video");
           const name = fold.querySelector<HTMLElement>("[data-w=name]")!;
-          const nSharp = gsap.utils.toArray<HTMLElement>("[data-w=sharp]", name);
-          const nSoft = gsap.utils.toArray<HTMLElement>("[data-w=soft]", name);
+          const nameWords = Math.max(2, work.items[i].name.split(" ").length);
           const meta = fold.querySelectorAll<HTMLElement>("[data-w=meta]");
 
           // The film comes up out of the dark as its copy rises into place,
@@ -218,13 +190,7 @@ export function WorkFolds({
             defaults: { ease: "none" },
             scrollTrigger: { trigger: fold, start: "top 95%", end: "top top", scrub: true },
           });
-          nSharp.forEach((s, j) => {
-            const at = j * 0.12;
-            enter
-              .fromTo(nSoft[j], { opacity: 0 }, { opacity: 1, duration: 0.25 }, at)
-              .to(nSoft[j], { opacity: 0, duration: 0.35 }, at + 0.45)
-              .fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.4 }, at + 0.4);
-          });
+          focusIn(enter, name, 0, (nameWords - 1) * 0.12, 0.8);
           enter.fromTo(
             meta,
             { opacity: 0, y: 16 },
@@ -237,19 +203,7 @@ export function WorkFolds({
             defaults: { ease: "none" },
             scrollTrigger: { trigger: fold, start: "bottom 120%", end: "bottom 60%", scrub: true },
           });
-          nSharp.forEach((s, j) => {
-            const at = j * 0.06;
-            // Explicit start values: the enter timeline owns the same properties.
-            leave
-              .fromTo(
-                nSoft[j],
-                { opacity: 0 },
-                { opacity: 0.8, duration: 0.15, immediateRender: false },
-                at,
-              )
-              .fromTo(s, { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, at)
-              .to(nSoft[j], { opacity: 0, duration: 0.3 }, at + 0.15);
-          });
+          focusOut(leave, name, 0, (nameWords - 1) * 0.06, 0.45);
           leave.fromTo(
             meta,
             { opacity: 1 },
@@ -330,7 +284,7 @@ export function WorkFolds({
       >
         <div className={styles.introStick}>
           <h2 data-w="line" className={styles.introLine} aria-label={intro}>
-            <BlurWords text={intro} />
+            <BlurLetters text={intro} />
           </h2>
         </div>
       </section>
@@ -383,7 +337,7 @@ export function WorkFolds({
                   className={styles.name}
                   aria-label={it.name}
                 >
-                  <BlurWords text={it.name} />
+                  <BlurLetters text={it.name} />
                 </h3>
               </div>
               <div data-w="meta" className={styles.bottom}>

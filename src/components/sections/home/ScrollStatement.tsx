@@ -2,12 +2,13 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP, FULL } from "@/lib/motion";
+import { BlurLetters, focusIn } from "@/components/ui/BlurLetters";
 import styles from "./ScrollStatement.module.css";
 
 /**
  * One sentence on night, held mid-screen while the page scrolls past it. Its
- * words resolve from a blur in reading order as the scroll moves through: a sharp
- * copy of each word cross-fades with a pre-blurred one (opacity only). Anything
+ * letters come into focus in reading order as the scroll moves through (the
+ * shared focus pull, opacity only). Anything
  * passed as children settles in under the line once it has resolved.
  */
 export function ScrollStatement({
@@ -30,8 +31,6 @@ export function ScrollStatement({
       const mm = gsap.matchMedia();
       mm.add(FULL, () => {
         const el = root.current!;
-        const sharp = gsap.utils.toArray<HTMLElement>("[data-w=sharp]", el);
-        const soft = gsap.utils.toArray<HTMLElement>("[data-w=soft]", el);
         const after = el.querySelector<HTMLElement>("[data-w=after]");
         const tl = gsap.timeline({
           defaults: { ease: "none" },
@@ -44,12 +43,7 @@ export function ScrollStatement({
             invalidateOnRefresh: true,
           },
         });
-        sharp.forEach((s, i) => {
-          const at = i * 0.08;
-          tl.fromTo(soft[i], { opacity: 0 }, { opacity: 1, duration: 0.14 }, at)
-            .to(soft[i], { opacity: 0, duration: 0.2 }, at + 0.14)
-            .fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.22 }, at + 0.1);
-        });
+        focusIn(tl, el, 0, (words.length - 1) * 0.08, 0.36);
         if (after) {
           tl.fromTo(
             after,
@@ -76,17 +70,7 @@ export function ScrollStatement({
     >
       <div className={styles.stick}>
         <h2 className={styles.line} aria-label={text}>
-          {words.map((w, i) => (
-            <span key={i} aria-hidden="true">
-              <span className={styles.word}>
-                <span data-w="sharp">{w}</span>
-                <span data-w="soft" className={styles.soft}>
-                  {w}
-                </span>
-              </span>
-              {i < words.length - 1 ? " " : null}
-            </span>
-          ))}
+          <BlurLetters text={text} />
         </h2>
         {children && (
           <div data-w="after" className={styles.after}>

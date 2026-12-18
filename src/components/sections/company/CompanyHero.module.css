@@ -149,8 +149,8 @@
    */
   .light,
   .side,
-  .lineA [data-w="sharp"],
-  .lineB [data-w="sharp"] {
+  .lineA [data-l="s"],
+  .lineB [data-l="s"] {
     opacity: 0;
   }
 }

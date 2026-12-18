@@ -23,7 +23,7 @@ export function CountStage() {
       mm.add(FULL, () => {
         const el = root.current!;
         const head = el.querySelector<HTMLElement>("[data-c=head]")!;
-        gsap.set(head.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
+        gsap.set(head.querySelectorAll("[data-l=s]"), { opacity: 0 });
         const words = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: { trigger: head, start: "top 85%", end: "top 45%", scrub: 0.6 },

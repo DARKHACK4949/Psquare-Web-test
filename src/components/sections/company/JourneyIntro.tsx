@@ -199,7 +199,7 @@ export function JourneyIntro() {
         const dots = { top: q<SVGCircleElement>("[data-j=dot-top]"), bottom: q<SVGCircleElement>("[data-j=dot-bottom]") };
         const caps = all("[data-j=cap]");
         const ticks = all("[data-j=tick]");
-        gsap.set(lineB.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
+        gsap.set(lineB.querySelectorAll("[data-l=s]"), { opacity: 0 });
         gsap.set([dots.top, dots.bottom], { opacity: 0 });
 
         const tl = gsap.timeline({

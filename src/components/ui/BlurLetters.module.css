@@ -1,0 +1,47 @@
+/* A word never breaks inside; its letters sit in the text as usual. */
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+/* Letters stay inline so the text keeps its flow. */
+.ch {
+  position: relative;
+}
+/* Three blurred copies of the letter over the sharp one, softest first.
+   An absolute copy starts at the top of the letter's content box, which is
+   the font's natural height; at that line height its glyph lands exactly on
+   the sharp one whatever the text's leading. Blur is in em so the focus pull
+   keeps its look at every type size. */
+.b1,
+.b2,
+.b3 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: normal; /* type-exempt: the font's own height, so each copy lands on its letter */
+  opacity: 0;
+  pointer-events: none;
+}
+.b1 {
+  filter: blur(0.2em);
+}
+.b2 {
+  filter: blur(0.09em);
+}
+.b3 {
+  filter: blur(0.03em);
+}
+/* An unbroken copy of a word, measured for kerning and removed at once. */
+.probe {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+/* Light theme: the blur is a pale wash of the letter's own colour, never a dark smudge. */
+:global(:root[data-theme="light"]) .b1 {
+  color: color-mix(in srgb, currentColor 30%, var(--night));
+}
+:global(:root[data-theme="light"]) .b2 {
+  color: color-mix(in srgb, currentColor 60%, var(--night));
+}

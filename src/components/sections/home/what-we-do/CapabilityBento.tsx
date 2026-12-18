@@ -87,7 +87,7 @@ export function CapabilityBento({
           );
           // The name resolves out of a blur once its panel has arrived.
           const title = card.querySelector<HTMLElement>("[data-b=title]")!;
-          gsap.set(title.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
+          gsap.set(title.querySelectorAll("[data-l=s]"), { opacity: 0 });
           resolveWords(tl, title, 0.25, 0.1, 0.6);
           const at = 0.35;
           animateGlyph(tl, id ?? "", shapes, at);

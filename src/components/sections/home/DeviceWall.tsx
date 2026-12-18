@@ -5,6 +5,7 @@ import type { WallContent, WallTile } from "@/content/home";
 import { LoopVideo } from "@/components/ui/LoopVideo";
 import { useTheme } from "@/components/ui/ThemeToggle";
 import { gsap, ScrollTrigger, useGSAP, FULL } from "@/lib/motion";
+import { BlurLetters, focusIn, focusOut } from "@/components/ui/BlurLetters";
 import styles from "./DeviceWall.module.css";
 
 /** Height over width of each tile shape (the CSS aspect ratios, inverted). */
@@ -59,7 +60,7 @@ const RATIO = {
  * the wall into the dark section that follows).
  *
  * Only opacity animates: the dark page is a fixed night layer, and each word's
- * blur is a pre-blurred copy cross-fading with the sharp one.
+ * blur is the shared letter-by-letter focus pull (BlurLetters).
  */
 export function DeviceWall({
   wall,
@@ -112,8 +113,8 @@ export function DeviceWall({
         const fog = el.querySelector<HTMLElement>("[data-w=fog]")!;
         const bento = el.querySelector<HTMLElement>("[data-w=bento]")!;
         const cols = q("[data-w=col]");
-        const sharp = q("[data-w=sharp]");
-        const soft = q("[data-w=soft]");
+        const head = el.querySelector<HTMLElement>("[data-w=head]")!;
+        const words = wall.title.split(" ").length;
 
         // 1) As the wall arrives, the page goes dark (unless it already is) and
         //    the columns fade in.
@@ -150,13 +151,7 @@ export function DeviceWall({
           scrollTrigger: { trigger: stage, start: "top 5%", end: "top -55%", scrub: true },
         });
         reveal.fromTo(veil, { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0);
-        sharp.forEach((s, i) => {
-          const at = i * 0.1;
-          reveal
-            .fromTo(soft[i], { opacity: 0 }, { opacity: 1, duration: 0.12 }, at)
-            .to(soft[i], { opacity: 0, duration: 0.2 }, at + 0.12)
-            .fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.2 }, at + 0.08);
-        });
+        focusIn(reveal, head, 0, (words - 1) * 0.1, 0.4);
 
         // 3) The fog takes over: the headline blurs out, then the page turns light.
         const out = gsap.timeline({
@@ -164,13 +159,7 @@ export function DeviceWall({
           scrollTrigger: { trigger: fog, start: "top 70%", end: "top 40%", scrub: true },
         });
         out.to(veil, { opacity: 0, duration: 1 }, 0);
-        sharp.forEach((s, i) => {
-          const at = i * 0.05;
-          out
-            .to(soft[i], { opacity: 0.9, duration: 0.15 }, at)
-            .to(s, { opacity: 0, duration: 0.2 }, at)
-            .to(soft[i], { opacity: 0, duration: 0.3 }, at + 0.15);
-        });
+        focusOut(out, head, 0, (words - 1) * 0.05, 0.45);
         if (exit === "dark") {
           // The tiles above the fade dissolve (on the bento, so it never fights the
           // columns' fade-in) and the page stays dark.
@@ -261,21 +250,12 @@ export function DeviceWall({
           <div data-w="veil" aria-hidden="true" className={styles.veil} />
           <div className={styles.head}>
             <h2 className={styles.h2} aria-label={wall.title}>
-              {words.map((w, i) => (
-                <span key={i} aria-hidden="true">
-                  <span
-                    className={i >= accentFrom ? `${styles.word} ${styles.accent}` : styles.word}
-                  >
-                    <span data-w="sharp" className={styles.sharp}>
-                      {w}
-                    </span>
-                    <span data-w="soft" className={styles.soft}>
-                      {w}
-                    </span>
-                  </span>
-                  {i < words.length - 1 ? " " : null}
+              <span data-w="head" aria-hidden="true">
+                <BlurLetters text={words.slice(0, accentFrom).join(" ")} />{" "}
+                <span className={styles.accent}>
+                  <BlurLetters text={words.slice(accentFrom).join(" ")} />
                 </span>
-              ))}
+              </span>
             </h2>
           </div>
         </div>

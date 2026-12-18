@@ -1,66 +1,29 @@
-/* A word never breaks inside; its letters sit in the text as usual. */
-.word {
-  display: inline-block;
-  white-space: nowrap;
-}
-/* An unbroken copy of a word, measured for kerning and removed at once. */
-.probe {
-  position: absolute;
-  visibility: hidden;
-  white-space: nowrap;
-}
-/* Letters stay inline so the font keeps its kerning across them. */
-.ch {
-  position: relative;
-}
-/* Three blurred copies of the letter over the sharp one, softest first.
-   An absolute copy starts at the top of the letter's content box, which is
-   the font's natural height; at that line height its glyph lands exactly on
-   the sharp one whatever the headline's leading. Blur is in em so the focus
-   pull keeps its look at every type size. */
-.b1,
-.b2,
-.b3 {
-  position: absolute;
-  left: 0;
-  top: 0;
-  line-height: normal; /* type-exempt: the font's own height, so each copy lands on its letter */
-  opacity: 0;
-  pointer-events: none;
-}
-.b1 {
-  filter: blur(0.2em);
-}
-.b2 {
-  filter: blur(0.09em);
-}
-.b3 {
-  filter: blur(0.03em);
+/* Before layout is timed every letter waits, so nothing starts early. */
+.title {
+  --d: 0s;
 }
 @media (prefers-reduced-motion: no-preference) {
   /* One clock per letter, linear between steps: each copy fades in exactly as
      the one before it fades out, so the letter sharpens continuously and never
      shows sharp and then blooms again. The steps are front-loaded, which gives
-     the whole pull an ease-out. */
-  .b1,
-  .b2,
-  .b3,
-  .sharp {
-    animation-duration: 1.1s;
+     the whole pull an ease-out. Paused under the preloader, like every CSS
+     animation, so the timing is set before anything plays. */
+  .title [data-l] {
+    animation-duration: 0.8s;
     animation-timing-function: linear;
     animation-fill-mode: both;
-    animation-delay: var(--d, 0s);
+    animation-delay: var(--d);
   }
-  .b1 {
+  .title [data-l="1"] {
     animation-name: step-1;
   }
-  .b2 {
+  .title [data-l="2"] {
     animation-name: step-2;
   }
-  .b3 {
+  .title [data-l="3"] {
     animation-name: step-3;
   }
-  .sharp {
+  .title [data-l="s"] {
     animation-name: step-4;
   }
 }
@@ -107,12 +70,4 @@
   100% {
     opacity: 1;
   }
-}
-
-/* Light theme: the blur is a pale wash of the letter's own colour, never a dark smudge. */
-:global(:root[data-theme="light"]) .b1 {
-  color: color-mix(in srgb, currentColor 30%, var(--night));
-}
-:global(:root[data-theme="light"]) .b2 {
-  color: color-mix(in srgb, currentColor 60%, var(--night));
 }

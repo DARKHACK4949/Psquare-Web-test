@@ -323,7 +323,7 @@
 /* The arrival's starting state, from the first paint (the script brings them in). */
 @media (prefers-reduced-motion: no-preference) {
   .card [data-b="panel"],
-  .name [data-w="sharp"] {
+  .name [data-l="s"] {
     opacity: 0;
   }
 }

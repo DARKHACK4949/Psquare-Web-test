@@ -85,25 +85,12 @@
   text-wrap: balance;
   text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45);
 }
-.word {
-  position: relative;
-  display: inline-block;
-}
 .accent {
   color: var(--wall-accent);
 }
-.sharp {
+/* The sharp letters wait for the scroll to bring them into focus. */
+.h2 [data-l="s"] {
   opacity: 0;
-  will-change: opacity;
-}
-/* A blurred copy, cross-faded with the sharp word (only opacity animates). */
-.soft {
-  position: absolute;
-  left: 0;
-  top: 0;
-  opacity: 0;
-  filter: blur(12px);
-  will-change: opacity;
 }
 
 /* Full-bleed three-column bento (31% / 38% / 31%), in normal flow. */
@@ -438,14 +425,13 @@
     background: var(--night);
   }
   .night,
-  .soft,
   .veil {
     display: none;
   }
   .navDark {
     top: 0;
   }
-  .sharp {
+  .h2 [data-l="s"] {
     opacity: 1;
   }
   .bento {
@@ -459,9 +445,6 @@
  * on paper), with no dark shadow;
  * the veil behind the headline is a wash of paper rather than night.
  */
-:global(:root[data-theme="light"]) .soft {
-  color: color-mix(in srgb, currentColor 22%, var(--night));
-}
 :global(:root[data-theme="light"]) .h2 {
   text-shadow: none;
 }

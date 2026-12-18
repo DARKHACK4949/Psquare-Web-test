@@ -27,7 +27,7 @@ export function Founders() {
         const el = root.current!;
         const quote = el.querySelector<HTMLElement>("[data-f=quote]")!;
         const card = el.querySelector<HTMLElement>("[data-f=card]")!;
-        gsap.set(quote.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
+        gsap.set(quote.querySelectorAll("[data-l=s]"), { opacity: 0 });
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: { trigger: el, start: "top 65%", end: "center 45%", scrub: 0.6 },

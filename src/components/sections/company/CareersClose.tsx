@@ -32,7 +32,7 @@ export function CareersClose({
       mm.add(FULL, () => {
         const el = root.current!;
         const h = el.querySelector<HTMLElement>("[data-k=title]")!;
-        gsap.set(h.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
+        gsap.set(h.querySelectorAll("[data-l=s]"), { opacity: 0 });
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: { trigger: el, start: "top 75%", end: "top 10%", scrub: 0.6 },

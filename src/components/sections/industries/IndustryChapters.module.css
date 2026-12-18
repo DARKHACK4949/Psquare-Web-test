@@ -364,7 +364,7 @@
   .shot,
   .card,
   .after,
-  .problem [data-w="sharp"] {
+  .problem [data-l="s"] {
     opacity: 0;
   }
   /*

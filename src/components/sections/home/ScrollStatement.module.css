@@ -27,18 +27,6 @@
   text-align: center;
   text-wrap: balance;
 }
-.word {
-  position: relative;
-  display: inline-block;
-}
-.soft {
-  position: absolute;
-  left: 0;
-  top: 0;
-  opacity: 0;
-  filter: blur(14px);
-  pointer-events: none;
-}
 .after {
   width: 100%;
   display: flex;
@@ -68,7 +56,3 @@
   }
 }
 
-/* Theme preview, light: a dark blur reads as a smudge on paper; the blurred copy is a pale wash of the word's own colour. */
-:global(:root[data-theme="light"]) .soft {
-  color: color-mix(in srgb, currentColor 22%, var(--night));
-}

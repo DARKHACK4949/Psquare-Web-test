@@ -67,7 +67,7 @@ export function CareersHero({
         const h1 = el.querySelector<HTMLElement>("[data-h=title]")!;
         const light = el.querySelector<HTMLElement>("[data-h=light]")!;
         const after = el.querySelectorAll<HTMLElement>("[data-h=after]");
-        gsap.set(h1.querySelectorAll("[data-w=sharp]"), { opacity: 0 });
+        gsap.set(h1.querySelectorAll("[data-l=s]"), { opacity: 0 });
         // Paused until the preloader hands the page over.
         const tl = gsap.timeline({ delay: 0.15, paused: true });
         tl.fromTo(

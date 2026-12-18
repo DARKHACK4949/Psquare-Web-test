@@ -267,7 +267,7 @@
   .section [data-h="light"],
   .side > [data-h="after"],
   .inner > [data-h="after"],
-  .title [data-w="sharp"] {
+  .title [data-l="s"] {
     opacity: 0;
   }
 }

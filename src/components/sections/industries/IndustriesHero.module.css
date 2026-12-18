@@ -116,7 +116,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .backs,
   .side > *,
-  .title [data-w="sharp"] {
+  .title [data-l="s"] {
     opacity: 0;
   }
 }

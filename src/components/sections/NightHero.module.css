@@ -112,7 +112,7 @@
 }
 /* Before the script runs, the sharp words wait for the arrival. */
 @media (prefers-reduced-motion: no-preference) {
-  .title [data-w="sharp"] {
+  .title [data-l="s"] {
     opacity: 0;
   }
 }
