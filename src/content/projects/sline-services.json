@@ -1,0 +1,207 @@
+{
+  "name": "Sline Services",
+  "sector": "Elevator service",
+  "title": [
+    "A lift stops.",
+    "Help is",
+    "on the way."
+  ],
+  "copy": "Breakdowns reported from a phone, the right technician dispatched, every visit on record.",
+  "palette": "sline-services",
+  "ratio": "16/9",
+  "film": {
+    "webm": "/media/projects/sline-services/film/webm.webm",
+    "mp4": "/media/projects/sline-services/film/mp4.mp4",
+    "poster": "/media/projects/sline-services/film/poster.jpg",
+    "phoneWebm": "/media/projects/sline-services/film/phoneWebm.webm",
+    "phoneMp4": "/media/projects/sline-services/film/phoneMp4.mp4"
+  },
+  "statement": "We designed and built Sline Services, the field service system that gets help to a stopped lift.",
+  "platforms": "Web, iOS and Android",
+  "services": "Strategy, design and engineering",
+  "overview": {
+    "heading": "A lift stops. Help is on the way.",
+    "body": [
+      "Breakdowns reported from a phone, the right technician dispatched, every visit on record.",
+      "Placeholder: the story of the project. How breakdowns were handled before, and what it cost."
+    ]
+  },
+  "story": {
+    "client": "Sline Elevator services the lifts it installs, in residential and commercial buildings across the city.",
+    "challenge": "When a lift stops, people call whoever they can reach. The call has to find the right technician, the technician has to find the building and the lift, and operations has to know it is being handled.",
+    "built": "Three apps that work as one: an SOS button for residents and building managers, turn-by-turn routing for technicians to the right lift, and a live map for operations with every call and visit on record."
+  },
+  "hardParts": [
+    "A stopped lift is urgent, so calling for help has to be one action, not a form.",
+    "The technician has to reach the right building and the right lift, not just the address.",
+    "Operations needs every open call live, and every visit on record afterwards."
+  ],
+  "wide": {
+    "src": "/images/work/sline-services/wide/src.webp",
+    "alt": "The live service map",
+    "kind": "screen"
+  },
+  "pair": [
+    {
+      "src": "/images/work/sline-services/pair/0/src.webp",
+      "alt": "The SOS screen in the client app",
+      "kind": "phone"
+    },
+    {
+      "src": "/images/work/sline-services/pair/1/src.webp",
+      "alt": "The client home with a live service",
+      "kind": "phone"
+    }
+  ],
+  "objectives": [
+    "Let anyone report a stopped lift in one action.",
+    "Send the right technician, with the way to the right lift.",
+    "See every call live and keep every visit on record."
+  ],
+  "features": [
+    {
+      "title": "SOS from the phone",
+      "body": "A client presses and holds, and the breakdown is logged, with the building and lift attached.",
+      "img": {
+        "src": "/images/work/sline-services/features/0/img/src.webp",
+        "alt": "The SOS button on an iPhone",
+        "kind": "device"
+      },
+      "notes": [
+        {
+          "text": "Says plainly what the button does.",
+          "x": 0.74,
+          "y": 0.167
+        },
+        {
+          "text": "Press and hold to call for help.",
+          "x": 0.75,
+          "y": 0.47
+        },
+        {
+          "text": "One large target, easy to find in a hurry.",
+          "x": 0.5,
+          "y": 0.63
+        }
+      ]
+    },
+    {
+      "title": "The nearest technician, routed",
+      "body": "The right technician gets the job and the way there, turn by turn.",
+      "img": {
+        "src": "/images/work/sline-services/features/1/img/src.webp",
+        "alt": "Technician navigation on an iPhone",
+        "kind": "device"
+      },
+      "notes": [
+        {
+          "text": "The next turn, in metres.",
+          "x": 0.53,
+          "y": 0.115
+        },
+        {
+          "text": "Time and distance to the lift.",
+          "x": 0.33,
+          "y": 0.835
+        },
+        {
+          "text": "The building and lift, from the SOS.",
+          "x": 0.62,
+          "y": 0.918
+        }
+      ]
+    },
+    {
+      "title": "Every service, live",
+      "body": "Operations sees every open job on the map and every visit on record.",
+      "img": {
+        "src": "/images/work/sline-services/features/2/img/src.webp",
+        "alt": "The live service map",
+        "kind": "screen"
+      },
+      "notes": [
+        {
+          "text": "A new SOS, live on the map.",
+          "x": 0.425,
+          "y": 0.585
+        },
+        {
+          "text": "The technician on the way, with distance and time.",
+          "x": 0.46,
+          "y": 0.707
+        },
+        {
+          "text": "SOS calls and callbacks, each with its building.",
+          "x": 0.81,
+          "y": 0.345
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "src": "/images/work/sline-services/scenes/0/src.webp",
+      "alt": "A resident holding a phone showing the Sline SOS screen in front of closed elevator doors in a building lobby at night",
+      "place": "In the lobby",
+      "line": "A stopped lift, and help called with a press and hold.",
+      "focusFrom": 0.51,
+      "focusTo": 0.68
+    },
+    {
+      "src": "/images/work/sline-services/scenes/1/src.webp",
+      "alt": "A phone in a dashboard mount in a service van at night showing Sline turn-by-turn directions to a lift",
+      "place": "On the way",
+      "line": "The technician, routed turn by turn to the right lift.",
+      "focusFrom": 0.57,
+      "focusTo": 0.73
+    },
+    {
+      "src": "/images/work/sline-services/scenes/2/src.webp",
+      "alt": "A monitor in an operations room at night showing the Sline live map of open service calls and technicians",
+      "place": "In operations",
+      "line": "Every open call and every technician, live on the map.",
+      "focusFrom": 0.15,
+      "focusTo": 0.57
+    }
+  ],
+  "filmHeading": "Sline Services from every side: the office, the client and the technician.",
+  "films": [
+    {
+      "label": "Dashboard",
+      "youtube": "DWbp2JnNgIA",
+      "poster": "/images/work/sline-services/films/0/poster.webp"
+    },
+    {
+      "label": "Client app",
+      "youtube": "wq6gBZm1K78",
+      "poster": "/images/work/sline-services/films/1/poster.webp"
+    },
+    {
+      "label": "Technician app",
+      "youtube": "IJNe9qjinG8",
+      "poster": "/images/work/sline-services/films/2/poster.webp"
+    }
+  ],
+  "quote": {
+    "text": "Placeholder: a short quote from the client about working with us.",
+    "name": "Client name",
+    "role": "Role, Company"
+  },
+  "results": [
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    }
+  ]
+}

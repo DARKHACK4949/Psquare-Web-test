@@ -1,0 +1,197 @@
+{
+  "name": "CEPPL",
+  "sector": "Automotive manufacturing",
+  "title": [
+    "Every day.",
+    "Every assembly.",
+    "Every plant."
+  ],
+  "copy": "Daily targets, part shortages and planned against actual output for every assembly.",
+  "palette": "ceppl",
+  "ratio": "16/9",
+  "film": {
+    "webm": "/media/projects/ceppl/film/webm.webm",
+    "mp4": "/media/projects/ceppl/film/mp4.mp4",
+    "poster": "/media/projects/ceppl/film/poster.jpg",
+    "phoneWebm": "/media/projects/ceppl/film/phoneWebm.webm",
+    "phoneMp4": "/media/projects/ceppl/film/phoneMp4.mp4"
+  },
+  "statement": "We designed and built PPC Lite for CEPPL, production planning for every assembly, part and plant.",
+  "platforms": "Web",
+  "services": "Strategy, design and engineering",
+  "overview": {
+    "heading": "Every day. Every assembly.",
+    "body": [
+      "Daily targets, part shortages and planned against actual output for every assembly.",
+      "Placeholder: the story of the project. How production was planned before."
+    ]
+  },
+  "story": {
+    "client": "CEPPL makes brake assemblies and parts for vehicle makers, with work spread across its own plants and outside vendors.",
+    "challenge": "Targets, shortages and stock were kept in spreadsheets, plant by plant. A missing part showed up only when an assembly stopped.",
+    "built": "PPC Lite: a daily target for every assembly, the shortage of every part in its bill of material, planned against actual output by day, and every plant and vendor on record."
+  },
+  "hardParts": [
+    "One missing part out of dozens stops an assembly.",
+    "Parts come from plants in-house and from outside vendors.",
+    "Planned and actual output drift apart, day by day, unseen."
+  ],
+  "wide": {
+    "src": "/images/work/ceppl/wide/src.webp",
+    "alt": "The PPC Lite dashboard",
+    "kind": "screen"
+  },
+  "pair": [
+    {
+      "src": "/images/work/ceppl/pair/0/src.webp",
+      "alt": "An assembly in PPC Lite",
+      "kind": "screen"
+    },
+    {
+      "src": "/images/work/ceppl/pair/1/src.webp",
+      "alt": "Plants in PPC Lite",
+      "kind": "screen"
+    }
+  ],
+  "objectives": [
+    "Set a daily target for every assembly.",
+    "See every part's shortage before it stops the line.",
+    "Track planned against actual output, plant by plant."
+  ],
+  "features": [
+    {
+      "title": "Targets and shortages, every morning",
+      "body": "Each assembly with its target for the day, and every part it is short of.",
+      "img": {
+        "src": "/images/work/ceppl/features/0/img/src.webp",
+        "alt": "The PPC Lite dashboard",
+        "kind": "screen"
+      },
+      "notes": [
+        {
+          "text": "Every assembly and its target today.",
+          "x": 0.27,
+          "y": 0.27
+        },
+        {
+          "text": "The parts the assembly needs.",
+          "x": 0.47,
+          "y": 0.26
+        },
+        {
+          "text": "How many are short.",
+          "x": 0.585,
+          "y": 0.29
+        }
+      ]
+    },
+    {
+      "title": "Planned against actual",
+      "body": "Output for each assembly, day by day, beside its stock, rejections and bill of material.",
+      "img": {
+        "src": "/images/work/ceppl/features/1/img/src.webp",
+        "alt": "An assembly in PPC Lite",
+        "kind": "screen"
+      },
+      "notes": [
+        {
+          "text": "Stock on hand, and parts rejected.",
+          "x": 0.37,
+          "y": 0.26
+        },
+        {
+          "text": "Planned against actual, by day.",
+          "x": 0.64,
+          "y": 0.36
+        },
+        {
+          "text": "Each part, short or in stock.",
+          "x": 0.28,
+          "y": 0.68
+        }
+      ]
+    },
+    {
+      "title": "Every plant on record",
+      "body": "The plants that make the parts, who runs each one, and what it makes.",
+      "img": {
+        "src": "/images/work/ceppl/features/2/img/src.webp",
+        "alt": "Plants in PPC Lite",
+        "kind": "screen"
+      },
+      "notes": [
+        {
+          "text": "Each plant and who runs it.",
+          "x": 0.2,
+          "y": 0.2
+        },
+        {
+          "text": "Child parts and sub-assemblies made there.",
+          "x": 0.47,
+          "y": 0.27
+        },
+        {
+          "text": "Where it is.",
+          "x": 0.75,
+          "y": 0.33
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "src": "/images/work/ceppl/scenes/0/src.webp",
+      "alt": "A monitor in a plant's production office showing the PPC Lite dashboard, machines on the shop floor behind the glass",
+      "place": "In the production office",
+      "line": "Every assembly's target and shortage, on one screen.",
+      "focusFrom": 0.17,
+      "focusTo": 0.53
+    },
+    {
+      "src": "/images/work/ceppl/scenes/1/src.webp",
+      "alt": "A laptop on a workbench beside a brake assembly line showing an assembly in PPC Lite, calipers in a crate beside it",
+      "place": "On the line",
+      "line": "Planned against actual, beside the line.",
+      "focusFrom": 0.35,
+      "focusTo": 0.65
+    },
+    {
+      "src": "/images/work/ceppl/scenes/2/src.webp",
+      "alt": "A wall display in a head office meeting room showing the plants in PPC Lite",
+      "place": "At head office",
+      "line": "Every plant, who runs it and what it makes.",
+      "focusFrom": 0.2,
+      "focusTo": 0.55
+    }
+  ],
+  "filmHeading": "PPC Lite, from the daily target to the plant that makes the part.",
+  "films": [
+    {
+      "label": "Web app",
+      "youtube": "OCLBF0qQPt4",
+      "poster": "/images/work/ceppl/films/0/poster.webp"
+    }
+  ],
+  "quote": {
+    "text": "Placeholder: a short quote from the client about working with us.",
+    "name": "Client name",
+    "role": "Role, Company"
+  },
+  "results": [
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    }
+  ]
+}

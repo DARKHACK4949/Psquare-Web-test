@@ -1,6 +1,7 @@
 import type { Routes } from "@/lib/site";
 import type { HomeContent } from "./types";
 import * as s from "./shared";
+import { workOrder } from "../projects";
 
 export const globalHome = (r: Routes): HomeContent => ({
   meta: {
@@ -14,17 +15,9 @@ export const globalHome = (r: Routes): HomeContent => ({
     primary: { label: "Start a project", href: r.contact },
     secondary: { label: "See our work", href: "#work" },
   },
-  work: s.work(r, ["sline", "arcgrow", "suryacon", "slineServices", "tathasthu"]),
-  allWork: s.work(r, [
-    "sline",
-    "arcgrow",
-    "suryacon",
-    "slineServices",
-    "fitx",
-    "homie",
-    "ceppl",
-    "tathasthu",
-  ]).items,
+  // The selection and order are set in the CMS (Work: order and selection).
+  work: s.work(r, workOrder.globalHome),
+  allWork: s.work(r, workOrder.globalAll).items,
   trusted: {
     ...s.trustedIntro,
     logos: [

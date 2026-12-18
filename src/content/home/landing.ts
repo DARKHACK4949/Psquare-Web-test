@@ -47,17 +47,8 @@ export const sectionIndex = {
   capabilities: "What we do",
 };
 
-/** Each project's background while it fills the screen (tokens in theme.css). */
-export const workThemes: Record<string, string> = {
-  tathasthu: "var(--work-tathasthu)",
-  sline: "var(--work-sline)",
-  arcgrow: "var(--work-arcgrow)",
-  suryacon: "var(--work-suryacon)",
-  "sline-services": "var(--work-sline-services)",
-  fitx: "var(--work-fitx)",
-  homie: "var(--work-homie)",
-  ceppl: "var(--work-ceppl)",
-};
+/** Each project's background while it fills the screen (tokens in theme.css), chosen in the CMS. */
+export { workThemes } from "../projects";
 
 export const whatWeDo = {
   statement: "From problem to production.",

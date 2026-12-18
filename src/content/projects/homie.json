@@ -1,0 +1,197 @@
+{
+  "name": "Homie",
+  "sector": "Housing societies",
+  "title": [
+    "Everything",
+    "your society needs.",
+    "One app."
+  ],
+  "copy": "Visitors approved from the phone, notices, services and a marketplace of neighbours.",
+  "palette": "homie",
+  "ratio": "16/9",
+  "film": {
+    "webm": "/media/projects/homie/film/webm.webm",
+    "mp4": "/media/projects/homie/film/mp4.mp4",
+    "poster": "/media/projects/homie/film/poster.jpg",
+    "phoneWebm": "/media/projects/homie/film/phoneWebm.webm",
+    "phoneMp4": "/media/projects/homie/film/phoneMp4.mp4"
+  },
+  "statement": "We designed and built Homie, the app that runs a housing society, from the gate to the marketplace.",
+  "platforms": "iOS and Android",
+  "services": "Strategy, design and engineering",
+  "overview": {
+    "heading": "Everything your society needs. One app.",
+    "body": [
+      "Visitors approved from the phone, notices, services and a marketplace of neighbours.",
+      "Placeholder: the story of the project. How the society ran before."
+    ]
+  },
+  "story": {
+    "client": "Homie is an app for gated housing societies, used by residents, the security desk and the society office.",
+    "challenge": "Visitors were approved with a call from the gate to the flat, notices went up on a board few people read, and things for sale were lost in a busy group chat.",
+    "built": "One app for the whole society: visitors approved from the phone, notices from the office, home services and amenity bookings, and a marketplace of neighbours with chat."
+  },
+  "hardParts": [
+    "Letting a visitor in without a call from the gate.",
+    "Reaching every resident, not only those who pass the board.",
+    "Buying and selling between neighbours, outside the group chat."
+  ],
+  "wide": {
+    "src": "/images/work/homie/wide/src.webp",
+    "alt": "The Homie home screen",
+    "kind": "phone"
+  },
+  "pair": [
+    {
+      "src": "/images/work/homie/pair/0/src.webp",
+      "alt": "Home services in Homie",
+      "kind": "phone"
+    },
+    {
+      "src": "/images/work/homie/pair/1/src.webp",
+      "alt": "Amenities to book in Homie",
+      "kind": "phone"
+    }
+  ],
+  "objectives": [
+    "Let residents approve visitors from anywhere.",
+    "Put notices, services and amenities in one place.",
+    "Give neighbours a marketplace and a way to talk."
+  ],
+  "features": [
+    {
+      "title": "The gate, from the phone",
+      "body": "Visitors waiting at the gate show up on the home screen, to let in or turn away.",
+      "img": {
+        "src": "/images/work/homie/features/0/img/src.webp",
+        "alt": "The Homie home screen on an iPhone",
+        "kind": "device"
+      },
+      "notes": [
+        {
+          "text": "Who is waiting, and how long.",
+          "x": 0.3,
+          "y": 0.43
+        },
+        {
+          "text": "Let them in, or not, in one tap.",
+          "x": 0.85,
+          "y": 0.43
+        },
+        {
+          "text": "Notices from the society office.",
+          "x": 0.26,
+          "y": 0.75
+        }
+      ]
+    },
+    {
+      "title": "Every visitor on record",
+      "body": "Guests registered ahead, entries at the gate and regular visitors saved for next time.",
+      "img": {
+        "src": "/images/work/homie/features/1/img/src.webp",
+        "alt": "Visitors in Homie on an iPhone",
+        "kind": "device"
+      },
+      "notes": [
+        {
+          "text": "A guest registered before they arrive.",
+          "x": 0.42,
+          "y": 0.33
+        },
+        {
+          "text": "Who is at the gate, and why.",
+          "x": 0.36,
+          "y": 0.49
+        },
+        {
+          "text": "Regular visitors, saved.",
+          "x": 0.36,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "title": "A marketplace of neighbours",
+      "body": "Things to buy and sell inside the society, each with the seller's flat and a chat.",
+      "img": {
+        "src": "/images/work/homie/features/2/img/src.webp",
+        "alt": "Buy and sell in Homie on an iPhone",
+        "kind": "device"
+      },
+      "notes": [
+        {
+          "text": "A listing posted in a minute.",
+          "x": 0.74,
+          "y": 0.32
+        },
+        {
+          "text": "Every seller is a neighbour, by flat.",
+          "x": 0.32,
+          "y": 0.58
+        },
+        {
+          "text": "The full listing, and a chat.",
+          "x": 0.75,
+          "y": 0.67
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "src": "/images/work/homie/scenes/0/src.webp",
+      "alt": "A man on a sofa holding a phone showing the Homie home screen with visitors waiting, apartment towers outside",
+      "place": "At home",
+      "line": "Visitors waiting at the gate, let in from the sofa.",
+      "focusFrom": 0.53,
+      "focusTo": 0.69
+    },
+    {
+      "src": "/images/work/homie/scenes/1/src.webp",
+      "alt": "A security guard at a society gate holding a phone showing the Homie visitor list, a delivery rider waiting",
+      "place": "At the gate",
+      "line": "The security desk sees who is expected, and why.",
+      "focusFrom": 0.27,
+      "focusTo": 0.43
+    },
+    {
+      "src": "/images/work/homie/scenes/2/src.webp",
+      "alt": "A hand in a society lobby holding a phone showing Homie's marketplace, an office chair by the lift",
+      "place": "In the lobby",
+      "line": "A neighbour's listing, a chat, and the chair changes flats.",
+      "focusFrom": 0.4,
+      "focusTo": 0.6
+    }
+  ],
+  "filmHeading": "Homie for residents, from the gate to the marketplace.",
+  "films": [
+    {
+      "label": "Phone app",
+      "youtube": "-si35YYjrNg",
+      "poster": "/images/work/homie/films/0/poster.webp"
+    }
+  ],
+  "quote": {
+    "text": "Placeholder: a short quote from the client about working with us.",
+    "name": "Client name",
+    "role": "Role, Company"
+  },
+  "results": [
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    }
+  ]
+}

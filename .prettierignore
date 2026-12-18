@@ -5,3 +5,4 @@ playwright-report
 test-results
 src/content/capability-art.ts
 design
+src/content/projects.generated.ts

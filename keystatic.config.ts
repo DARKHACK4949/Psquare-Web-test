@@ -1,6 +1,7 @@
 import { createElement } from "react";
 import { config, fields, singleton } from "@keystatic/core";
 import { openRoles } from "./src/content/careers";
+import { projects, workOrder } from "./src/content/cms/projects";
 
 /**
  * The CMS (Keystatic, at /keystatic). It edits files in this repo: saving
@@ -25,7 +26,7 @@ const repo = (process.env.NEXT_PUBLIC_KEYSTATIC_REPO ||
 export default config({
   storage: kind === "github" ? { kind: "github", repo } : { kind: "local" },
   ui: {
-    navigation: { Careers: ["careers"] },
+    navigation: { Work: ["projects", "workOrder"], Careers: ["careers"] },
     brand: {
       name: "PSQUARE",
       // The site's own mark, white on the dark theme.
@@ -38,7 +39,9 @@ export default config({
         }),
     },
   },
+  collections: { projects },
   singletons: {
+    workOrder,
     careers: singleton({
       label: "Careers: open roles",
       // Writes src/content/careers-roles.json, which the Careers page reads.

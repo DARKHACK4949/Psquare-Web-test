@@ -1,0 +1,197 @@
+{
+  "name": "FitX",
+  "sector": "Gym and fitness",
+  "title": [
+    "Train.",
+    "Track.",
+    "Connect."
+  ],
+  "copy": "One membership for gyms across cities, trainers to book and a feed to train with.",
+  "palette": "fitx",
+  "ratio": "16/9",
+  "film": {
+    "webm": "/media/projects/fitx/film/webm.webm",
+    "mp4": "/media/projects/fitx/film/mp4.mp4",
+    "poster": "/media/projects/fitx/film/poster.jpg",
+    "phoneWebm": "/media/projects/fitx/film/phoneWebm.webm",
+    "phoneMp4": "/media/projects/fitx/film/phoneMp4.mp4"
+  },
+  "statement": "We designed and built FitX, a gym membership, a trainer and a training feed in one app.",
+  "platforms": "iOS and Android",
+  "services": "Strategy, design and engineering",
+  "overview": {
+    "heading": "Your gym, in your pocket",
+    "body": [
+      "One membership for gyms across cities, trainers to book and a feed to train with.",
+      "Placeholder: the story of the project. How members, gyms and trainers worked before."
+    ]
+  },
+  "story": {
+    "client": "FitX sells gym memberships that work across partner gyms in several cities, alongside trainers who coach and sell courses.",
+    "challenge": "Members kept a gym card, a trainer's number and a notes app for their workouts. Gyms and trainers had no single place to reach them, and members drifted away after the first month.",
+    "built": "One app for members: their day and streak on the home screen, memberships across partner gyms, trainers and courses to book, and a feed of reels and channel updates from the people they train with."
+  },
+  "hardParts": [
+    "A membership has to work at many gyms, in many cities.",
+    "Trainers sell sessions and courses alongside the gym.",
+    "Members join, then drift after the first month."
+  ],
+  "wide": {
+    "src": "/images/work/fitx/wide/src.webp",
+    "alt": "The FitX home screen",
+    "kind": "phone"
+  },
+  "pair": [
+    {
+      "src": "/images/work/fitx/pair/0/src.webp",
+      "alt": "A FitX course and its four weeks",
+      "kind": "phone"
+    },
+    {
+      "src": "/images/work/fitx/pair/1/src.webp",
+      "alt": "Trainers on FitX",
+      "kind": "phone"
+    }
+  ],
+  "objectives": [
+    "Show members their day, their streak and today's workout at a glance.",
+    "Let them pick a membership and book a trainer in the app.",
+    "Give trainers a channel to post updates and sell courses."
+  ],
+  "features": [
+    {
+      "title": "The day at a glance",
+      "body": "The streak, today's stats and the workout planned for today, on the home screen.",
+      "img": {
+        "src": "/images/work/fitx/features/0/img/src.webp",
+        "alt": "The FitX home screen on an iPhone",
+        "kind": "device"
+      },
+      "notes": [
+        {
+          "text": "The streak, and where the week stands.",
+          "x": 0.5,
+          "y": 0.24
+        },
+        {
+          "text": "Calories, steps, heart rate and workouts today.",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "text": "Today's workout, ready to start.",
+          "x": 0.36,
+          "y": 0.79
+        }
+      ]
+    },
+    {
+      "title": "A trainer, booked in a tap",
+      "body": "Every trainer with their gym, rating, clients and speciality, and a session one tap away.",
+      "img": {
+        "src": "/images/work/fitx/features/1/img/src.webp",
+        "alt": "A trainer's profile in FitX on an iPhone",
+        "kind": "device"
+      },
+      "notes": [
+        {
+          "text": "Who they are, and the gym they work at.",
+          "x": 0.42,
+          "y": 0.17
+        },
+        {
+          "text": "Rating, clients and speciality.",
+          "x": 0.55,
+          "y": 0.32
+        },
+        {
+          "text": "A session booked in a tap.",
+          "x": 0.3,
+          "y": 0.4
+        }
+      ]
+    },
+    {
+      "title": "One membership, many gyms",
+      "body": "Plans compared by how many gyms, in how many cities, and what they cost for a year.",
+      "img": {
+        "src": "/images/work/fitx/features/2/img/src.webp",
+        "alt": "FitX membership plans on an iPhone",
+        "kind": "device"
+      },
+      "notes": [
+        {
+          "text": "A FitX pass, or a regular gym.",
+          "x": 0.25,
+          "y": 0.16
+        },
+        {
+          "text": "How many gyms, in how many cities.",
+          "x": 0.42,
+          "y": 0.34
+        },
+        {
+          "text": "The price for a year.",
+          "x": 0.8,
+          "y": 0.41
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "src": "/images/work/fitx/scenes/0/src.webp",
+      "alt": "A man on a gym bench holding a phone showing the FitX home screen with today's stats and workout",
+      "place": "Between sets",
+      "line": "Today's stats and workout, checked between sets.",
+      "focusFrom": 0.53,
+      "focusTo": 0.64
+    },
+    {
+      "src": "/images/work/fitx/scenes/1/src.webp",
+      "alt": "A phone propped against a water bottle on a plyo box, showing a trainer's profile in FitX, a trainer coaching behind",
+      "place": "On the gym floor",
+      "line": "A trainer's profile, and a session booked in a tap.",
+      "focusFrom": 0.18,
+      "focusTo": 0.34
+    },
+    {
+      "src": "/images/work/fitx/scenes/2/src.webp",
+      "alt": "A hand at a gym counter holding a phone showing FitX membership plans, treadmills by the window behind",
+      "place": "At the front desk",
+      "line": "Memberships compared before signing up.",
+      "focusFrom": 0.4,
+      "focusTo": 0.58
+    }
+  ],
+  "filmHeading": "FitX on a member's phone, from the day at a glance to a trainer's course.",
+  "films": [
+    {
+      "label": "Phone app",
+      "file": "/media/projects/fitx/films/0/file.mp4",
+      "poster": "/images/work/fitx/films/0/poster.webp"
+    }
+  ],
+  "quote": {
+    "text": "Placeholder: a short quote from the client about working with us.",
+    "name": "Client name",
+    "role": "Role, Company"
+  },
+  "results": [
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    }
+  ]
+}

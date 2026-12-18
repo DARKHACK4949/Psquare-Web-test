@@ -1,0 +1,202 @@
+{
+  "name": "Sline Sales",
+  "sector": "Elevator sales",
+  "title": [
+    "Every lead.",
+    "Every deal.",
+    "Straight to site."
+  ],
+  "copy": "A sales desk for elevator companies, from first lead to signed order to installation.",
+  "palette": "sline",
+  "ratio": "16/9",
+  "film": {
+    "webm": "/media/projects/sline/film/webm.webm",
+    "mp4": "/media/projects/sline/film/mp4.mp4",
+    "poster": "/media/projects/sline/film/poster.jpg",
+    "phoneWebm": "/media/projects/sline/film/phoneWebm.webm",
+    "phoneMp4": "/media/projects/sline/film/phoneMp4.mp4"
+  },
+  "statement": "We designed and built Sline Sales, a sales desk that follows every elevator deal from the first call to the site.",
+  "platforms": "Web, iOS and Android",
+  "services": "Strategy, design and engineering",
+  "overview": {
+    "heading": "Every lead, every deal, straight to site",
+    "body": [
+      "A sales desk for elevator companies, from first lead to signed order to installation.",
+      "Placeholder: the story of the project. How the sales team worked before, and what they needed."
+    ]
+  },
+  "story": {
+    "client": "Sline Elevator sells and installs passenger, freight and home elevators from several makers, including KONE, Mitsubishi Electric, Otis and Schindler.",
+    "challenge": "An elevator deal runs for months: from the first meeting, through shipping the lift from the maker, to installation and payments made in stages. Each step sat with a different person, so no one saw a deal whole.",
+    "built": "One sales desk on web and phone: a catalogue of models to show in the meeting, every deal followed through shipment and installation, payment milestones for each project, and each salesperson's day on their phone."
+  },
+  "hardParts": [
+    "Models, capacities and prices differ by maker, and have to be right in front of the client.",
+    "Lifts ship from abroad, so a deal can wait at port without anyone on the sales side knowing.",
+    "Payments come in stages tied to installation, and each one has to be followed up."
+  ],
+  "wide": {
+    "src": "/images/work/sline/wide/src.webp",
+    "alt": "The Sline Sales dashboard",
+    "kind": "screen"
+  },
+  "pair": [
+    {
+      "src": "/images/work/sline/pair/0/src.webp",
+      "alt": "The Sline Sales mobile home screen",
+      "kind": "phone"
+    },
+    {
+      "src": "/images/work/sline/pair/1/src.webp",
+      "alt": "The elevator catalogue used in sales conversations",
+      "kind": "screen"
+    }
+  ],
+  "objectives": [
+    "Show the right model and price in the meeting.",
+    "Follow every deal from order to installed lift.",
+    "Put each salesperson's day and targets on their phone."
+  ],
+  "features": [
+    {
+      "title": "One pipeline for the team",
+      "body": "Leads, quotes and orders in one place, with the stage of every deal visible at a glance.",
+      "img": {
+        "src": "/images/work/sline/features/0/img/src.webp",
+        "alt": "The leads pipeline board, from new lead to job won",
+        "kind": "screen"
+      },
+      "notes": [
+        {
+          "text": "Every lead starts here.",
+          "x": 0.085,
+          "y": 0.148
+        },
+        {
+          "text": "The value of each deal, on its card.",
+          "x": 0.15,
+          "y": 0.255
+        },
+        {
+          "text": "And ends here, as a job won.",
+          "x": 0.9,
+          "y": 0.148
+        }
+      ]
+    },
+    {
+      "title": "The catalogue in the conversation",
+      "body": "Elevator models, options and pricing ready to show the client during the meeting.",
+      "img": {
+        "src": "/images/work/sline/features/1/img/src.webp",
+        "alt": "The elevator catalogue",
+        "kind": "screen"
+      },
+      "notes": [
+        {
+          "text": "Models by maker: KONE, Mitsubishi Electric, Otis, Schindler.",
+          "x": 0.145,
+          "y": 0.284
+        },
+        {
+          "text": "Capacity, speed, stops and travel for each.",
+          "x": 0.354,
+          "y": 0.497
+        },
+        {
+          "text": "The price, ready to quote.",
+          "x": 0.424,
+          "y": 0.422
+        }
+      ]
+    },
+    {
+      "title": "Team performance in the field",
+      "body": "Each salesperson sees their day, their targets and their next visit on the phone.",
+      "img": {
+        "src": "/images/work/sline/features/2/img/src.webp",
+        "alt": "The team view on an iPhone",
+        "kind": "device"
+      },
+      "notes": [
+        {
+          "text": "Who is in, on leave or on site today.",
+          "x": 0.354,
+          "y": 0.229
+        },
+        {
+          "text": "Filter the team by role.",
+          "x": 0.85,
+          "y": 0.413
+        },
+        {
+          "text": "Each person's check-in and check-out.",
+          "x": 0.763,
+          "y": 0.524
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "src": "/images/work/sline/scenes/0/src.webp",
+      "alt": "A salesperson holding a phone showing the Sline Sales home screen in a building lobby beside a row of elevators",
+      "place": "At the building",
+      "line": "The week's sales, passenger and freight, in the pocket.",
+      "focusFrom": 0.55,
+      "focusTo": 0.71
+    },
+    {
+      "src": "/images/work/sline/scenes/1/src.webp",
+      "alt": "A laptop showing the Sline elevator catalogue on a meeting table between a salesperson and a client",
+      "place": "In the meeting",
+      "line": "Every model, its capacity and its price, in front of the client.",
+      "focusFrom": 0.22,
+      "focusTo": 0.55
+    },
+    {
+      "src": "/images/work/sline/scenes/2/src.webp",
+      "alt": "A monitor in the sales office showing the Sline Sales dashboard with revenue, shipments, project health and payments",
+      "place": "At the sales desk",
+      "line": "Revenue, shipments, installations and payments, on one screen.",
+      "focusFrom": 0.17,
+      "focusTo": 0.55
+    }
+  ],
+  "filmHeading": "Sline Sales at the desk and on the phone, from the first lead to the handover.",
+  "films": [
+    {
+      "label": "Dashboard",
+      "file": "/media/projects/sline/films/0/file.mp4",
+      "poster": "/images/work/sline/films/0/poster.webp"
+    },
+    {
+      "label": "Phone app",
+      "file": "/media/projects/sline/films/1/file.mp4",
+      "poster": "/images/work/sline/films/1/poster.webp"
+    }
+  ],
+  "quote": {
+    "text": "Placeholder: a short quote from the client about working with us.",
+    "name": "Client name",
+    "role": "Role, Company"
+  },
+  "results": [
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    }
+  ]
+}

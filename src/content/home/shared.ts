@@ -1,5 +1,6 @@
 import type { Routes } from "@/lib/site";
 import type { HomeContent, Logo, WorkItem } from "./types";
+import { projectItems, type ProjectItem } from "../projects";
 
 /** Copy both editions share; each region file composes its homepage from these. */
 
@@ -36,154 +37,16 @@ const workIntro = {
   lead: "A closer look at the products behind the possibilities.",
 };
 
-type Project = Omit<WorkItem, "href"> & { anchor: string };
+/** A project's chapter (from its CMS file) with its case-study link. */
+const project = (r: Routes, p: ProjectItem): WorkItem => ({ ...p, href: `${r.work}/${p.key}` });
 
-const project = (r: Routes, { anchor, ...p }: Project): WorkItem => ({
-  ...p,
-  href: `${r.work}/${anchor}`,
-});
+/** One project as a work item (its film and case-study link), by slug; undefined once it's deleted. */
+export const projectFor = (r: Routes, key: string): WorkItem | undefined =>
+  key in projectItems ? project(r, projectItems[key]) : undefined;
 
-const projects = {
-  tathasthu: {
-    key: "tathasthu",
-    anchor: "tathasthu",
-    name: "Tathasthu",
-    sector: "Interior design, AI",
-    title: ["Describe a room.", "See it designed.", "Then refine it."],
-    copy: "Describe a room in plain words. Get three design takes, then refine the one you like.",
-    bg: "oklch(0.95 0.018 75)",
-    ratio: "16/9",
-    video: {
-      webm: "/media/work-tathasthu-v3.webm",
-      mp4: "/media/work-tathasthu-v3.mp4",
-      poster: "/media/work-tathasthu-v3-poster.jpg",
-      phone: { webm: "/media/work-tathasthu-v3-m.webm", mp4: "/media/work-tathasthu-v3-m.mp4" },
-    },
-  },
-  sline: {
-    key: "sline",
-    anchor: "sline",
-    name: "Sline Sales",
-    sector: "Elevator sales",
-    title: ["Every lead.", "Every deal.", "Straight to site."],
-    copy: "A sales desk for elevator companies, from first lead to signed order to installation.",
-    bg: "oklch(0.93 0.02 255)",
-    ratio: "16/9",
-    video: {
-      webm: "/media/work-sline-sales-v3.webm",
-      mp4: "/media/work-sline-sales-v3.mp4",
-      poster: "/media/work-sline-sales-v3-poster.jpg",
-      phone: { webm: "/media/work-sline-sales-v3-m.webm", mp4: "/media/work-sline-sales-v3-m.mp4" },
-    },
-  },
-  arcgrow: {
-    key: "arcgrow",
-    anchor: "arcgrow",
-    name: "ArcGrow",
-    sector: "Design studios",
-    title: ["Every project.", "Every deadline.", "One studio."],
-    copy: "Project management for design studios: every project, team and deadline in one place.",
-    bg: "oklch(0.935 0.006 285)",
-    ratio: "16/10",
-    video: {
-      webm: "/media/work-arcgrow-v3.webm",
-      mp4: "/media/work-arcgrow-v3.mp4",
-      poster: "/media/work-arcgrow-v3-poster.jpg",
-      phone: { webm: "/media/work-arcgrow-v3-m.webm", mp4: "/media/work-arcgrow-v3-m.mp4" },
-    },
-  },
-  suryacon: {
-    key: "suryacon",
-    anchor: "suryacon",
-    name: "Suryacon",
-    sector: "Construction",
-    title: ["Sites. Stock.", "Spend.", "One system."],
-    copy: "Tasks tracked on site, requests approved at head office, stock and spend in one view.",
-    bg: "oklch(0.935 0.022 195)",
-    ratio: "16/9",
-    video: {
-      webm: "/media/work-suryacon-v3.webm",
-      mp4: "/media/work-suryacon-v3.mp4",
-      poster: "/media/work-suryacon-v3-poster.jpg",
-      phone: { webm: "/media/work-suryacon-v3-m.webm", mp4: "/media/work-suryacon-v3-m.mp4" },
-    },
-  },
-  slineServices: {
-    key: "sline-services",
-    anchor: "sline-services",
-    name: "Sline Services",
-    sector: "Elevator service",
-    title: ["A lift stops.", "Help is", "on the way."],
-    copy: "Breakdowns reported from a phone, the right technician dispatched, every visit on record.",
-    bg: "oklch(0.935 0.02 280)",
-    ratio: "16/9",
-    video: {
-      webm: "/media/work-sline-services-v3.webm",
-      mp4: "/media/work-sline-services-v3.mp4",
-      poster: "/media/work-sline-services-v3-poster.jpg",
-      phone: {
-        webm: "/media/work-sline-services-v3-m.webm",
-        mp4: "/media/work-sline-services-v3-m.mp4",
-      },
-    },
-  },
-  fitx: {
-    key: "fitx",
-    anchor: "fitx",
-    name: "FitX",
-    sector: "Gym and fitness",
-    title: ["Train.", "Track.", "Connect."],
-    copy: "One membership for gyms across cities, trainers to book and a feed to train with.",
-    bg: "oklch(0.95 0.03 125)",
-    ratio: "16/9",
-    video: {
-      webm: "/media/work-fitx-v2.webm",
-      mp4: "/media/work-fitx-v2.mp4",
-      poster: "/media/work-fitx-v2-poster.jpg",
-      phone: { webm: "/media/work-fitx-v2-m.webm", mp4: "/media/work-fitx-v2-m.mp4" },
-    },
-  },
-  homie: {
-    key: "homie",
-    anchor: "homie",
-    name: "Homie",
-    sector: "Housing societies",
-    title: ["Everything", "your society needs.", "One app."],
-    copy: "Visitors approved from the phone, notices, services and a marketplace of neighbours.",
-    bg: "oklch(0.95 0.025 85)",
-    ratio: "16/9",
-    video: {
-      webm: "/media/work-homie-v2.webm",
-      mp4: "/media/work-homie-v2.mp4",
-      poster: "/media/work-homie-v2-poster.jpg",
-      phone: { webm: "/media/work-homie-v2-m.webm", mp4: "/media/work-homie-v2-m.mp4" },
-    },
-  },
-  ceppl: {
-    key: "ceppl",
-    anchor: "ceppl",
-    name: "CEPPL",
-    sector: "Automotive manufacturing",
-    title: ["Every day.", "Every assembly.", "Every plant."],
-    copy: "Daily targets, part shortages and planned against actual output for every assembly.",
-    bg: "oklch(0.95 0.025 50)",
-    ratio: "16/9",
-    video: {
-      webm: "/media/work-ceppl-v2.webm",
-      mp4: "/media/work-ceppl-v2.mp4",
-      poster: "/media/work-ceppl-v2-poster.jpg",
-      phone: { webm: "/media/work-ceppl-v2-m.webm", mp4: "/media/work-ceppl-v2-m.mp4" },
-    },
-  },
-} satisfies Record<string, Project>;
-
-/** One project as a work item (its film and case-study link), by key. */
-export const projectFor = (r: Routes, key: keyof typeof projects): WorkItem =>
-  project(r, projects[key]);
-
-export const work = (r: Routes, keys: (keyof typeof projects)[]): HomeContent["work"] => ({
+export const work = (r: Routes, keys: string[]): HomeContent["work"] => ({
   ...workIntro,
-  items: keys.map((k) => project(r, projects[k])),
+  items: keys.filter((k) => k in projectItems).map((k) => project(r, projectItems[k])),
   all: { label: "See our work", href: r.work },
 });
 

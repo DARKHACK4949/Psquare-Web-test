@@ -1,0 +1,202 @@
+{
+  "name": "ArcGrow",
+  "sector": "Design studios",
+  "title": [
+    "Every project.",
+    "Every deadline.",
+    "One studio."
+  ],
+  "copy": "Project management for design studios: every project, team and deadline in one place.",
+  "palette": "arcgrow",
+  "ratio": "16/10",
+  "film": {
+    "webm": "/media/projects/arcgrow/film/webm.webm",
+    "mp4": "/media/projects/arcgrow/film/mp4.mp4",
+    "poster": "/media/projects/arcgrow/film/poster.jpg",
+    "phoneWebm": "/media/projects/arcgrow/film/phoneWebm.webm",
+    "phoneMp4": "/media/projects/arcgrow/film/phoneMp4.mp4"
+  },
+  "statement": "We designed and built ArcGrow, the project management studio architects use to run every project and deadline.",
+  "platforms": "Web, iOS and Android",
+  "services": "Strategy, design and engineering",
+  "overview": {
+    "heading": "Every project, every deadline, one studio",
+    "body": [
+      "Project management for design studios: every project, team and deadline in one place.",
+      "Placeholder: the story of the project. How the studio worked before, and what slowed them down."
+    ]
+  },
+  "story": {
+    "client": "ArcGrow is for architecture and interior design studios that run many projects at once, each with its own client, team and site.",
+    "challenge": "A studio's work lives in drawings, site visits, client calls and messages. Tasks, dates and decisions end up scattered across chat threads, so a deadline slips before anyone sees it.",
+    "built": "One studio on web and phone: every project and its gallery, a task board from to do to done, one calendar for site visits and reviews, and conversations kept beside the drawings they are about."
+  },
+  "hardParts": [
+    "Every project has its own client, team and consultants, and each needs a different view.",
+    "The work happens on site as much as at the desk, so the phone has to do real work.",
+    "Decisions are made in conversation and have to stay findable next to the drawings."
+  ],
+  "wide": {
+    "src": "/images/work/arcgrow/wide/src.webp",
+    "alt": "The ArcGrow project portfolio",
+    "kind": "screen"
+  },
+  "pair": [
+    {
+      "src": "/images/work/arcgrow/pair/0/src.webp",
+      "alt": "The ArcGrow task board on mobile",
+      "kind": "phone"
+    },
+    {
+      "src": "/images/work/arcgrow/pair/1/src.webp",
+      "alt": "Project conversations in ArcGrow",
+      "kind": "screen"
+    }
+  ],
+  "objectives": [
+    "Keep every project, task and deadline in one place.",
+    "Put site visits and reviews on one calendar, on the desk and on the phone.",
+    "Keep each decision next to the drawing it is about."
+  ],
+  "features": [
+    {
+      "title": "A board for every project",
+      "body": "Tasks move from to-do to done, with owners and dates the whole studio can see.",
+      "img": {
+        "src": "/images/work/arcgrow/features/0/img/src.webp",
+        "alt": "The task board on an iPhone",
+        "kind": "device"
+      },
+      "notes": [
+        {
+          "text": "The next site visit, on top.",
+          "x": 0.2,
+          "y": 0.15
+        },
+        {
+          "text": "From to do to done, as tabs.",
+          "x": 0.31,
+          "y": 0.41
+        },
+        {
+          "text": "Each task with its type and dates.",
+          "x": 0.52,
+          "y": 0.613
+        }
+      ]
+    },
+    {
+      "title": "Site visits on the calendar",
+      "body": "Visits, reviews and deadlines in one schedule, on the desk and on the phone.",
+      "img": {
+        "src": "/images/work/arcgrow/features/1/img/src.webp",
+        "alt": "The project calendar on an iPhone",
+        "kind": "device"
+      },
+      "notes": [
+        {
+          "text": "One calendar per project.",
+          "x": 0.5,
+          "y": 0.155
+        },
+        {
+          "text": "Pick the day.",
+          "x": 0.555,
+          "y": 0.225
+        },
+        {
+          "text": "Now, on the day's timeline.",
+          "x": 0.36,
+          "y": 0.585
+        }
+      ]
+    },
+    {
+      "title": "Conversations beside the work",
+      "body": "Discussions sit next to the drawings and images they are about.",
+      "img": {
+        "src": "/images/work/arcgrow/features/2/img/src.webp",
+        "alt": "Project chats with shared images",
+        "kind": "screen"
+      },
+      "notes": [
+        {
+          "text": "Who is speaking: client, PM or architect.",
+          "x": 0.28,
+          "y": 0.344
+        },
+        {
+          "text": "Revised drawings, shared in the thread.",
+          "x": 0.455,
+          "y": 0.6
+        },
+        {
+          "text": "Channels for the client, the team and the PMC.",
+          "x": 0.9,
+          "y": 0.212
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "src": "/images/work/arcgrow/scenes/0/src.webp",
+      "alt": "An architect holding a phone showing the ArcGrow task board on a concrete floor of a house under construction at dusk",
+      "place": "On site",
+      "line": "The next visit and the day's tasks, in the architect's hand.",
+      "focusFrom": 0.48,
+      "focusTo": 0.66
+    },
+    {
+      "src": "/images/work/arcgrow/scenes/1/src.webp",
+      "alt": "A monitor in an architecture studio showing an ArcGrow project gallery, beside a white scale model of a house",
+      "place": "In the studio",
+      "line": "Every project and its gallery, on one screen.",
+      "focusFrom": 0.13,
+      "focusTo": 0.55
+    },
+    {
+      "src": "/images/work/arcgrow/scenes/2/src.webp",
+      "alt": "A laptop showing an ArcGrow project conversation on a table covered in printed floor plans during a client review",
+      "place": "In the review",
+      "line": "The client's comments and the revised drawings, in one thread.",
+      "focusFrom": 0.11,
+      "focusTo": 0.42
+    }
+  ],
+  "filmHeading": "ArcGrow on the desk and on site, from the first project to the whole firm.",
+  "films": [
+    {
+      "label": "Web app",
+      "youtube": "WcfrJyFXPUc",
+      "poster": "/images/work/arcgrow/films/0/poster.webp"
+    },
+    {
+      "label": "Phone app",
+      "youtube": "ogslzZL6yF8",
+      "poster": "/images/work/arcgrow/films/1/poster.webp"
+    }
+  ],
+  "quote": {
+    "text": "Placeholder: a short quote from the client about working with us.",
+    "name": "Client name",
+    "role": "Role, Company"
+  },
+  "results": [
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    }
+  ]
+}

@@ -18,8 +18,11 @@ import { alternates } from "@/lib/seo";
 import styles from "@/components/sections/case/CaseStudy.module.css";
 
 /** Held text reads quieter, so it is never mistaken for finished copy. */
-/** Copy still to be written starts "Placeholder": it is kept out of the page until it is real. */
-const isHeld = (s: string) => s.startsWith("Placeholder");
+/**
+ * Copy still to be written starts "Placeholder", or is left empty in the CMS:
+ * either way it is kept out of the page until it is real.
+ */
+const isHeld = (s: string) => !s.trim() || s.startsWith("Placeholder");
 const real = (list: string[]) => list.filter((s) => !isHeld(s));
 
 import { caseSlugs } from "@/lib/case-slugs";

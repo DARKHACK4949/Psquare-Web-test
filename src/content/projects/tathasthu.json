@@ -1,0 +1,190 @@
+{
+  "name": "Tathasthu",
+  "sector": "Interior design, AI",
+  "title": [
+    "Describe a room.",
+    "See it designed.",
+    "Then refine it."
+  ],
+  "copy": "Describe a room in plain words. Get three design takes, then refine the one you like.",
+  "palette": "tathasthu",
+  "ratio": "16/9",
+  "film": {
+    "webm": "/media/projects/tathasthu/film/webm.webm",
+    "mp4": "/media/projects/tathasthu/film/mp4.mp4",
+    "poster": "/media/projects/tathasthu/film/poster.jpg",
+    "phoneWebm": "/media/projects/tathasthu/film/phoneWebm.webm",
+    "phoneMp4": "/media/projects/tathasthu/film/phoneMp4.mp4"
+  },
+  "statement": "We designed and built Tathasthu, an AI tool that turns a sentence about a room into finished interior designs.",
+  "platforms": "Web",
+  "services": "Strategy, design and engineering",
+  "overview": {
+    "heading": "From a sentence to a designed room",
+    "body": [
+      "Describe a room in plain words. Get three design takes, then refine the one you like.",
+      "Placeholder: the story of the project. Who the client is, what they had before, and why they came to us."
+    ]
+  },
+  "story": {
+    "client": "Tathasthu is an interior design tool for people who want to see a room before they build it, and for the designers who help them.",
+    "challenge": "Most people cannot describe a room in a designer's words, and one idea at a time makes choosing slow. A first look at a room used to mean a brief, a designer and days of drafts.",
+    "built": "A conversation that asks which room and what mood, then returns three designs side by side. Pick one and keep refining it in plain words, or start from a trending design."
+  },
+  "hardParts": [
+    "People describe rooms in feelings, not design terms, and the tool has to understand both.",
+    "Three takes have to differ enough to be a real choice.",
+    "Designs take time to generate, so the wait has to read as progress, not a stall."
+  ],
+  "wide": {
+    "src": "/images/work/tathasthu/wide/src.webp",
+    "alt": "The Tathasthu home screen, where a room is described in plain words",
+    "kind": "screen"
+  },
+  "pair": [
+    {
+      "src": "/images/work/tathasthu/pair/0/src.webp",
+      "alt": "One of the generated bedroom designs",
+      "kind": "screen"
+    },
+    {
+      "src": "/images/work/tathasthu/pair/1/src.webp",
+      "alt": "Three design takes generated from one prompt",
+      "kind": "screen"
+    }
+  ],
+  "objectives": [
+    "Turn a plain sentence into a designed room.",
+    "Show three directions at once, so choosing is quick.",
+    "Let a design be refined until the room feels right."
+  ],
+  "features": [
+    {
+      "title": "Describe the room",
+      "body": "Type or say what you want, in your own words. No design vocabulary needed.",
+      "img": {
+        "src": "/images/work/tathasthu/features/0/img/src.webp",
+        "alt": "The Tathasthu home screen with the box for describing a room",
+        "kind": "screen"
+      },
+      "notes": [
+        {
+          "text": "Plain words: the room as you would describe it.",
+          "x": 0.216,
+          "y": 0.566
+        },
+        {
+          "text": "Or say it out loud.",
+          "x": 0.73,
+          "y": 0.6
+        },
+        {
+          "text": "Send, and three takes start.",
+          "x": 0.762,
+          "y": 0.6
+        }
+      ]
+    },
+    {
+      "title": "Three takes, side by side",
+      "body": "Every prompt returns three directions, so choosing is quicker than describing again.",
+      "img": {
+        "src": "/images/work/tathasthu/features/1/img/src.webp",
+        "alt": "Three bedroom designs returned side by side in the Tathasthu chat",
+        "kind": "screen"
+      },
+      "notes": [
+        {
+          "text": "The room and mood, as you chose them.",
+          "x": 0.835,
+          "y": 0.293
+        },
+        {
+          "text": "Three directions from one brief.",
+          "x": 0.432,
+          "y": 0.51
+        },
+        {
+          "text": "Pick one by its version.",
+          "x": 0.105,
+          "y": 0.713
+        }
+      ]
+    },
+    {
+      "title": "Refine the one you like",
+      "body": "Pick a take and keep adjusting it until the room feels right.",
+      "img": {
+        "src": "/images/work/tathasthu/features/2/img/src.webp",
+        "alt": "A finished living room design open full screen in Tathasthu, with edit tools",
+        "kind": "screen"
+      },
+      "notes": [
+        {
+          "text": "Edit the design you picked.",
+          "x": 0.714,
+          "y": 0.107
+        },
+        {
+          "text": "Step through the takes.",
+          "x": 0.881,
+          "y": 0.417
+        },
+        {
+          "text": "Or generate more like it.",
+          "x": 0.502,
+          "y": 0.871
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "src": "/images/work/tathasthu/scenes/0/src.webp",
+      "alt": "A laptop showing the Tathasthu home screen on a coffee table in a living room halfway through a renovation",
+      "place": "At home",
+      "line": "A room described in plain words, before the first wall is painted.",
+      "focusFrom": 0.14,
+      "focusTo": 0.52
+    },
+    {
+      "src": "/images/work/tathasthu/scenes/1/src.webp",
+      "alt": "A wide monitor in an interior design studio showing three Tathasthu bedroom designs, beside fabric and wood samples",
+      "place": "In the studio",
+      "line": "Three takes side by side, chosen with the samples on the table.",
+      "focusFrom": 0.23,
+      "focusTo": 0.53
+    },
+    {
+      "src": "/images/work/tathasthu/scenes/2/src.webp",
+      "alt": "Hands holding a tablet showing a finished Tathasthu living room design, inside an empty room being redone",
+      "place": "In the room",
+      "line": "The chosen design, seen where it will be built.",
+      "focusFrom": 0.23,
+      "focusTo": 0.69
+    }
+  ],
+  "films": [],
+  "quote": {
+    "text": "Placeholder: a short quote from the client about working with us.",
+    "name": "Client name",
+    "role": "Role, Company"
+  },
+  "results": [
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    }
+  ]
+}

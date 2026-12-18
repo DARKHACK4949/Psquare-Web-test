@@ -1,0 +1,197 @@
+{
+  "name": "Suryacon",
+  "sector": "Construction",
+  "title": [
+    "Sites. Stock.",
+    "Spend.",
+    "One system."
+  ],
+  "copy": "Tasks tracked on site, requests approved at head office, stock and spend in one view.",
+  "palette": "suryacon",
+  "ratio": "16/9",
+  "film": {
+    "webm": "/media/projects/suryacon/film/webm.webm",
+    "mp4": "/media/projects/suryacon/film/mp4.mp4",
+    "poster": "/media/projects/suryacon/film/poster.jpg",
+    "phoneWebm": "/media/projects/suryacon/film/phoneWebm.webm",
+    "phoneMp4": "/media/projects/suryacon/film/phoneMp4.mp4"
+  },
+  "statement": "We designed and built Suryacon, one system for a construction company's sites, stock and spend.",
+  "platforms": "Web",
+  "services": "Strategy, design and engineering",
+  "overview": {
+    "heading": "Sites, stock and spend in one system",
+    "body": [
+      "Tasks tracked on site, requests approved at head office, stock and spend in one view.",
+      "Placeholder: the story of the project. How sites and head office worked together before."
+    ]
+  },
+  "story": {
+    "client": "Suryacon is a construction company running several projects at once, each site with its own crew, stock and suppliers.",
+    "challenge": "With many sites running together, stock, purchase requests and orders end up tracked site by site. Head office sees the whole picture only once someone pulls it together.",
+    "built": "One system for the whole company: every site on a map, stock per site, purchase approvals with vendors and amounts attached, and orders, deliveries and quality issues tracked against each site."
+  },
+  "hardParts": [
+    "Stock runs low on one site while another has spare.",
+    "Purchase requests wait on calls and messages before anyone signs off.",
+    "Late deliveries and quality issues surface only when work stops."
+  ],
+  "wide": {
+    "src": "/images/work/suryacon/wide/src.webp",
+    "alt": "The Suryacon dashboard",
+    "kind": "screen"
+  },
+  "pair": [
+    {
+      "src": "/images/work/suryacon/pair/0/src.webp",
+      "alt": "Low inventory across sites",
+      "kind": "screen"
+    },
+    {
+      "src": "/images/work/suryacon/pair/1/src.webp",
+      "alt": "Sites on the map",
+      "kind": "screen"
+    }
+  ],
+  "objectives": [
+    "See every site's stock in one place, before it runs out.",
+    "Get purchase requests approved without the chasing.",
+    "Track orders, deliveries and quality against each site."
+  ],
+  "features": [
+    {
+      "title": "Stock across every site",
+      "body": "Low inventory shows up per site before it stops the work.",
+      "img": {
+        "src": "/images/work/suryacon/features/0/img/src.webp",
+        "alt": "Low inventory sites",
+        "kind": "screen"
+      },
+      "notes": [
+        {
+          "text": "Five sites running low.",
+          "x": 0.48,
+          "y": 0.21
+        },
+        {
+          "text": "Each site by name and code.",
+          "x": 0.47,
+          "y": 0.33
+        },
+        {
+          "text": "How many items are low there.",
+          "x": 0.65,
+          "y": 0.355
+        }
+      ]
+    },
+    {
+      "title": "Approvals without the chasing",
+      "body": "Purchase requests reach head office with sites, vendors and amounts attached.",
+      "img": {
+        "src": "/images/work/suryacon/features/1/img/src.webp",
+        "alt": "Pending approvals",
+        "kind": "screen"
+      },
+      "notes": [
+        {
+          "text": "The vendor and its purchase order.",
+          "x": 0.395,
+          "y": 0.226
+        },
+        {
+          "text": "The amount, against the site it is for.",
+          "x": 0.585,
+          "y": 0.36
+        },
+        {
+          "text": "Approved, declined or still pending.",
+          "x": 0.8,
+          "y": 0.47
+        }
+      ]
+    },
+    {
+      "title": "Orders and quality in view",
+      "body": "Orders, deliveries and quality issues tracked against each site.",
+      "img": {
+        "src": "/images/work/suryacon/features/2/img/src.webp",
+        "alt": "The order list",
+        "kind": "screen"
+      },
+      "notes": [
+        {
+          "text": "Each order against its site.",
+          "x": 0.18,
+          "y": 0.345
+        },
+        {
+          "text": "What was ordered, and how much.",
+          "x": 0.785,
+          "y": 0.345
+        },
+        {
+          "text": "Delivery: on time, days late or upcoming.",
+          "x": 0.79,
+          "y": 0.47
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "src": "/images/work/suryacon/scenes/0/src.webp",
+      "alt": "A site engineer holding a tablet showing a Suryacon order and every item in it, on a construction site at dusk",
+      "place": "On site",
+      "line": "Every order and what is in it, checked where the work happens.",
+      "focusFrom": 0.42,
+      "focusTo": 0.84
+    },
+    {
+      "src": "/images/work/suryacon/scenes/1/src.webp",
+      "alt": "A laptop showing a Suryacon vendor record and its order history on a site office desk beside a hard hat",
+      "place": "In the site office",
+      "line": "Every vendor, its details and its orders, on the books.",
+      "focusFrom": 0.15,
+      "focusTo": 0.46
+    },
+    {
+      "src": "/images/work/suryacon/scenes/2/src.webp",
+      "alt": "A monitor at head office showing the Suryacon dashboard with inventory, budget, approvals, orders and quality issues",
+      "place": "At head office",
+      "line": "Every site, its stock, approvals and orders, on one screen.",
+      "focusFrom": 0.44,
+      "focusTo": 0.82
+    }
+  ],
+  "filmHeading": "Suryacon in the project manager's hand, from the daily report to the check-in on site.",
+  "films": [
+    {
+      "label": "Phone app",
+      "youtube": "dzBxpnBSC1c",
+      "poster": "/images/work/suryacon/films/0/poster.webp"
+    }
+  ],
+  "quote": {
+    "text": "Placeholder: a short quote from the client about working with us.",
+    "name": "Client name",
+    "role": "Role, Company"
+  },
+  "results": [
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    },
+    {
+      "value": "00",
+      "label": "Placeholder result",
+      "body": "Placeholder: what this number measures and where it comes from."
+    }
+  ]
+}

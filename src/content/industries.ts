@@ -35,7 +35,7 @@ export const industriesMeta = {
 
 export function industriesContent(region: Region) {
   const r = routesFor(region);
-  const p = (k: Parameters<typeof projectFor>[1]) => projectFor(r, k);
+  const p = (k: string) => projectFor(r, k);
 
   const architecture: IndustryChapter = {
     id: "architecture",
@@ -71,7 +71,7 @@ export function industriesContent(region: Region) {
       ["Resolve", "Record the work on site"],
       ["Review", "Keep a traceable service history"],
     ],
-    project: p("slineServices"),
+    project: p("sline-services"),
   };
 
   /* North America: only the industries its projects were built for (Sline
