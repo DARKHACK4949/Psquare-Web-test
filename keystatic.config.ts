@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import { config, fields, singleton } from "@keystatic/core";
 import { openRoles } from "./src/content/careers";
 
@@ -24,7 +25,18 @@ const repo = (process.env.NEXT_PUBLIC_KEYSTATIC_REPO ||
 export default config({
   storage: kind === "github" ? { kind: "github", repo } : { kind: "local" },
   ui: {
-    brand: { name: "PSQUARE" },
+    navigation: { Careers: ["careers"] },
+    brand: {
+      name: "PSQUARE",
+      // The site's own mark, white on the dark theme.
+      mark: ({ colorScheme }) =>
+        createElement("img", {
+          src:
+            colorScheme === "dark" ? "/images/psquare-mark-white.svg" : "/images/psquare-mark.svg",
+          alt: "",
+          height: 24,
+        }),
+    },
   },
   singletons: {
     careers: singleton({
