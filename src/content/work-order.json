@@ -1,5 +1,12 @@
 {
-  "globalHome": ["sline", "arcgrow", "suryacon", "sline-services", "tathasthu"],
+  "globalHome": [
+    "sline",
+    "arcgrow",
+    "suryacon",
+    "sline-services",
+    "tathasthu",
+    "test"
+  ],
   "globalAll": [
     "sline",
     "arcgrow",
@@ -10,6 +17,17 @@
     "ceppl",
     "tathasthu"
   ],
-  "naHome": ["sline", "arcgrow", "sline-services"],
-  "naAll": ["sline", "arcgrow", "sline-services", "fitx", "homie", "ceppl"]
+  "naHome": [
+    "sline",
+    "arcgrow",
+    "sline-services"
+  ],
+  "naAll": [
+    "sline",
+    "arcgrow",
+    "sline-services",
+    "fitx",
+    "homie",
+    "ceppl"
+  ]
 }
