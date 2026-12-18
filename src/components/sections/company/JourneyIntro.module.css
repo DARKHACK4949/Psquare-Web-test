@@ -258,6 +258,20 @@
   .section {
     height: 400svh;
   }
+  /* The light is wider than the screen is tall below the mark: fade it out
+     before the screen's foot so it never ends on a hard line. Above the
+     light, under the glass and the mark (z 2 and 3). */
+  .stage::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    height: 24svh;
+    background: linear-gradient(to top, var(--night) 16%, transparent);
+    pointer-events: none;
+  }
 }
 
 /*
