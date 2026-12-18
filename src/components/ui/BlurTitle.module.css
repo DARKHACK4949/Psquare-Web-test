@@ -3,45 +3,105 @@
   display: inline-block;
   white-space: nowrap;
 }
+/* An unbroken copy of a word, measured for kerning and removed at once. */
+.probe {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+}
+/* Letters stay inline so the font keeps its kerning across them. */
 .ch {
   position: relative;
 }
-/* The blurred copy of the letter, over the sharp one. */
-.ch::after {
-  content: attr(data-c);
+/* Three blurred copies of the letter over the sharp one, softest first.
+   An absolute copy starts at the top of the letter's content box, which is
+   the font's natural height; at that line height its glyph lands exactly on
+   the sharp one whatever the headline's leading. Blur is in em so the focus
+   pull keeps its look at every type size. */
+.b1,
+.b2,
+.b3 {
   position: absolute;
   left: 0;
   top: 0;
+  line-height: normal; /* type-exempt: the font's own height, so each copy lands on its letter */
   opacity: 0;
-  filter: blur(10px);
   pointer-events: none;
 }
+.b1 {
+  filter: blur(0.2em);
+}
+.b2 {
+  filter: blur(0.09em);
+}
+.b3 {
+  filter: blur(0.03em);
+}
 @media (prefers-reduced-motion: no-preference) {
-  /* One clock per letter: the blur comes up, then hands over to the sharp
-     letter on the same curve, so the two always add up to one. */
+  /* One clock per letter, linear between steps: each copy fades in exactly as
+     the one before it fades out, so the letter sharpens continuously and never
+     shows sharp and then blooms again. The steps are front-loaded, which gives
+     the whole pull an ease-out. */
+  .b1,
+  .b2,
+  .b3,
   .sharp {
-    animation: sharp-in 0.8s var(--ease) both;
+    animation-duration: 1.1s;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
     animation-delay: var(--d, 0s);
   }
-  .ch::after {
-    animation: soft-in 0.8s var(--ease) both;
-    animation-delay: var(--d, 0s);
+  .b1 {
+    animation-name: step-1;
+  }
+  .b2 {
+    animation-name: step-2;
+  }
+  .b3 {
+    animation-name: step-3;
+  }
+  .sharp {
+    animation-name: step-4;
   }
 }
-@keyframes soft-in {
+@keyframes step-1 {
   0% {
     opacity: 0;
   }
-  40% {
+  16% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 0;
+  }
+}
+@keyframes step-2 {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  34% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0;
+  }
+}
+@keyframes step-3 {
+  0%,
+  34% {
+    opacity: 0;
+  }
+  54% {
     opacity: 1;
   }
   100% {
     opacity: 0;
   }
 }
-@keyframes sharp-in {
+@keyframes step-4 {
   0%,
-  40% {
+  54% {
     opacity: 0;
   }
   100% {
@@ -50,6 +110,9 @@
 }
 
 /* Light theme: the blur is a pale wash of the letter's own colour, never a dark smudge. */
-:global(:root[data-theme="light"]) .ch::after {
-  color: color-mix(in srgb, currentColor 22%, var(--night));
+:global(:root[data-theme="light"]) .b1 {
+  color: color-mix(in srgb, currentColor 30%, var(--night));
+}
+:global(:root[data-theme="light"]) .b2 {
+  color: color-mix(in srgb, currentColor 60%, var(--night));
 }
