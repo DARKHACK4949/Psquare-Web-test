@@ -2,9 +2,16 @@ import rolesJson from "./careers-roles.json";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { team } from "./about";
 
-export type Role = { t: string; team: string; type: string; href?: string; posted?: string };
+// href and posted are null when left empty in the CMS.
+export type Role = {
+  t: string;
+  team: string;
+  type: string;
+  href?: string | null;
+  posted?: string | null;
+};
 
-/** Open roles are edited in careers-roles.json, no code changes needed. */
+/** Open roles are edited in the CMS (/keystatic), which writes careers-roles.json. */
 export const roles: Role[] = rolesJson.roles as Role[];
 
 const mail = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
