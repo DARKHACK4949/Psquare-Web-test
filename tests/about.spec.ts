@@ -10,7 +10,7 @@ for (const base of ["", "/na"]) {
     for (const name of [
       "Five years in. Just getting started.",
       "Five years. One idea, kept simple.",
-      "Built from the inside out.",
+      "What we believe.",
       "Two founders. One simple belief.",
       "The people who lead the work.",
       "Inside PSQUARE",

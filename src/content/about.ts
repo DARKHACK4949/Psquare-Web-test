@@ -66,23 +66,26 @@ export const journey = {
 
 export const mindset = {
   eyebrow: "Mindset",
-  title: "Built from the inside out.",
-  lead: "Our values sit at the centre. Our mission and vision grow out of them.",
+  title: "What we believe.",
+  lead: "Three beliefs behind every product we’ve built since 2022.",
   steps: [
     {
       n: "01",
-      title: "Values",
-      copy: "Innovate with integrity. Win through collaboration. Deliver work that lasts.",
+      title: "Simple is the job.",
+      copy: "Business software shouldn’t be harder than the work it supports. We keep going until a process is simple enough to work every day.",
+      meta: "Since 2022",
     },
     {
       n: "02",
-      title: "Mission",
-      copy: "We design technology that joins creativity, performance and growth, so businesses can lead their industry.",
+      title: "Start with the real work.",
+      copy: "We sit with your team and map how the work actually moves today, before anything is built.",
+      meta: "Before we build",
     },
     {
       n: "03",
-      title: "Vision",
-      copy: "Every business running on intelligent, scalable software that makes a real difference.",
+      title: "Build it to last.",
+      copy: "Intelligent, scalable software that stays fast and dependable as the business grows.",
+      meta: "Long after launch",
     },
   ],
   values: ["Integrity", "Collaboration", "Work that lasts"],
