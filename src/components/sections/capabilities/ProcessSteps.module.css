@@ -29,9 +29,58 @@
 
 .rowWrap {
   position: relative;
+  /* The height of the band the curve climbs through. */
+  --band: clamp(160px, 15vw, 224px);
 }
-/* One hairline under all four steps' numbers (phones: down their left edge). */
+/* The rise: one hairline climbing across all four steps, a faint glow under its steep middle. */
+.curveBand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--band);
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--night-glow);
+}
+.curve {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.glow {
+  transition: opacity var(--t-color) var(--ease);
+}
+.glowStep {
+  opacity: 0;
+}
+/* Hovering (or tabbing into) a step moves the light under its column. */
+.rowWrap:has(.step:hover) .glowRest,
+.rowWrap:has(.step:focus-within) .glowRest {
+  opacity: 0;
+}
+.rowWrap:has(.step:nth-child(1):is(:hover, :focus-within)) .glowStep[data-g="0"],
+.rowWrap:has(.step:nth-child(2):is(:hover, :focus-within)) .glowStep[data-g="1"],
+.rowWrap:has(.step:nth-child(3):is(:hover, :focus-within)) .glowStep[data-g="2"],
+.rowWrap:has(.step:nth-child(4):is(:hover, :focus-within)) .glowStep[data-g="3"] {
+  opacity: 1;
+}
+.stroke {
+  fill: none;
+  stroke: var(--night-text);
+  stroke-opacity: 0.7;
+  stroke-width: 1px;
+}
+/* Slides off the curve to the right as the row arrives (transform only). */
+.veil {
+  position: absolute;
+  inset: 0 -8px 0 0;
+  background: var(--night);
+}
+/* A hairline down the steps' left edge, for phones only. */
 .line {
+  display: none;
   position: absolute;
   left: 0;
   top: 0;
@@ -46,20 +95,50 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: clamp(24px, 3vw, 56px);
 }
+/* Each step is a column; its text starts just under the curve, so the four climb with it. */
 .step {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding-top: clamp(24px, 2.4vw, 32px);
+  padding: calc(var(--band) * var(--f) + 32px) clamp(24px, 2.4vw, 40px) 0;
+  isolation: isolate;
+  /* The divider hangs from the bead, so curve, bead and line read as one piece. */
+  --rule: color-mix(in srgb, var(--night-border) 70%, transparent);
+  background: linear-gradient(var(--rule), var(--rule)) no-repeat 0 calc(var(--band) * var(--f)) /
+    1px 100%;
 }
-/* Where the step sits on the line: the same bead as How we hire, ringed by the ground. */
+.step:is(:hover, :focus-within) {
+  --rule: color-mix(in srgb, var(--night-accent) 50%, transparent);
+}
+/* The hovered column's light, carried on below the curve band and fading out. */
+.step::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  top: var(--band);
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--night-glow) 24%, transparent),
+    transparent 80%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-color) var(--ease);
+}
+.step:hover::after,
+.step:focus-within::after {
+  opacity: 1;
+}
+/* Where the step meets the curve: the same bead as How we hire, ringed by the ground. */
 .step::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: -5px;
+  left: -5px;
+  top: calc(var(--band) * var(--f) - 5px);
   width: 11px;
   height: 11px;
   border-radius: var(--r-pill);
@@ -123,14 +202,18 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 64px;
   }
-  .line {
+  .curveBand,
+  .step::after {
     display: none;
   }
   .step {
+    background: none;
     border-top: 1px solid var(--night-border);
+    padding: 28px 24px 0 0;
   }
-  .step {
-    padding-top: 28px;
+  .step::before {
+    left: 0;
+    top: -6px;
   }
 }
 /* Phones: one column, the line down the left edge. */
@@ -150,7 +233,7 @@
   }
   .step {
     border-top: 0;
-    padding-top: 0;
+    padding: 0;
   }
   .step::before {
     left: -29px;
@@ -165,5 +248,10 @@
   }
   .line {
     transform: scale(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .veil {
+    display: none;
   }
 }
