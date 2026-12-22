@@ -15,7 +15,7 @@ Source of truth: `PSquare Design System.dc.html`. Use ONLY these tokens/componen
 Plum #330152 (accent, primary button, accent words) · Ink #0f0e13 · Body #4b4a52 · Muted #6a6870 · Paper #fafaf8 · Surface #fff · Chip #efedf2 · Plum tint oklch(0.95 0.02 318) · Line rgba(15,14,19,.1) · Border rgba(15,14,19,.14).
 
 ## Type
-Host Grotesk, one family for everything: headings at weight 300 (`--fw-display`), text at 400. Word spacing -.03em on all text (`--ws-text`).
+Host Grotesk, one family for everything: headings and text at weight 400 (`--fw-display` sets headings). Word spacing -.03em on all text (`--ws-text`).
 Five heading levels:
 - Mega figures clamp(64px,8vw,144px)/.9 (`--fs-mega`)
 - Display and page H1 clamp(42px,5.4vw,88px)/.98, -.035em (`--fs-display`, `--fs-h1`)

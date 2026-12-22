@@ -57,7 +57,7 @@ Each `.dc.html` file contains:
 - Border `rgba(15,14,19,.14)`
 
 **Type**
-- Fonts: Host Grotesk for everything (headings at weight 300, text at 400), from Google Fonts.
+- Fonts: Host Grotesk for everything (weight 400 for headings and text), from Google Fonts.
 - H1: `clamp(40px,4.6vw,80px)`, line-height 1.04, letter-spacing -.045em
 - H2: `clamp(36px,4vw,64px)`, line-height 1.05, letter-spacing -.045em
 - H3: `clamp(26px,2.2vw,32px)`, letter-spacing -.025em

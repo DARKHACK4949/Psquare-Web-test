@@ -59,16 +59,16 @@
   opacity: 0;
   will-change: opacity;
   background: radial-gradient(
-    ellipse 62% 48% at 50% 50%,
-    rgba(15, 14, 19, 0.82) 0%,
-    rgba(15, 14, 19, 0.55) 50%,
+    ellipse 36% 24% at 50% 50%,
+    rgba(15, 14, 19, 0.6) 0%,
+    rgba(15, 14, 19, 0.35) 60%,
     rgba(15, 14, 19, 0) 100%
   );
-  /* Frosts the devices behind the words, fading out toward the edges. */
-  -webkit-backdrop-filter: blur(28px);
-  backdrop-filter: blur(28px);
-  -webkit-mask-image: radial-gradient(ellipse 62% 48% at 50% 50%, #000 45%, transparent 100%);
-  mask-image: radial-gradient(ellipse 62% 48% at 50% 50%, #000 45%, transparent 100%);
+  /* A quiet frost held to the words' own block: unseen from afar, it keeps the devices from reading through the letters. */
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask-image: radial-gradient(ellipse 36% 24% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 36% 24% at 50% 50%, #000 55%, transparent 100%);
 }
 .head {
   position: absolute;
@@ -388,9 +388,9 @@
 /* A darker curtain behind the headline so it reads over bright screens. */
 .studio .veil {
   background: radial-gradient(
-    ellipse 62% 48% at 50% 50%,
-    color-mix(in srgb, var(--night) 84%, transparent) 0%,
-    color-mix(in srgb, var(--night) 58%, transparent) 50%,
+    ellipse 36% 24% at 50% 50%,
+    color-mix(in srgb, var(--night) 62%, transparent) 0%,
+    color-mix(in srgb, var(--night) 36%, transparent) 60%,
     color-mix(in srgb, var(--night) 0%, transparent) 100%
   );
 }

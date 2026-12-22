@@ -33,8 +33,8 @@
   /* Type */
   --font-display: var(--font-host), "Host Grotesk", system-ui, sans-serif;
   --font-sans: var(--font-host), "Host Grotesk", system-ui, sans-serif;
-  /* Heading weight: light, so large type stays refined rather than heavy. */
-  --fw-display: 300;
+  /* Heading weight: regular. Host Grotesk is sturdy, so regular holds its own at large sizes. */
+  --fw-display: 400;
   /* Host Grotesk draws a wide space; this brings words to a normal rhythm. */
   --ws-text: -0.03em;
   /* Five heading levels: mega (big figures), display (page titles, h1),
