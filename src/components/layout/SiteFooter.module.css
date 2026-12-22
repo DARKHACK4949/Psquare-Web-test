@@ -106,7 +106,7 @@
 .email {
   align-self: flex-start;
   padding: 4px 0;
-  font-size: var(--fs-body);
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--ink);
   border-bottom: 1px solid var(--border);

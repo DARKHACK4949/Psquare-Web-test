@@ -82,8 +82,8 @@
   display: none;
   align-items: center;
   gap: clamp(24px, 2.4vw, 36px);
-  font-size: var(--fs-body);
-  font-weight: 500;
+  font-size: var(--fs-ui);
+  font-weight: 400;
   letter-spacing: var(--ls-ui);
 }
 @media (min-width: 1100px) {
@@ -328,7 +328,7 @@
   opacity: 0.7;
 }
 .asideLabel {
-  font-size: var(--fs-body);
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--ink);
 }
@@ -495,7 +495,7 @@
   padding: 8px 0;
 }
 .mPanel a.mAll {
-  font-size: var(--fs-body);
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--night-accent);
   padding: 8px 0 16px;

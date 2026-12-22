@@ -49,7 +49,7 @@ iframe.video {
   padding: 0 16px;
   border-radius: var(--r-pill);
   color: #fff;
-  font-size: var(--fs-body);
+  font-size: var(--fs-ui);
   font-weight: 500;
   background: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(16px);

@@ -54,6 +54,8 @@
   --fs-item: clamp(20px, 1.6vw, 24px);
   --fs-large: 18px;
   --fs-body: 17px;
+  /* Buttons, nav, chips and other controls stay at 16px under 17px body text. */
+  --fs-ui: 16px;
   --fs-small: 14px;
   --fs-caption: 12px;
   --ls-h2: -0.03em;

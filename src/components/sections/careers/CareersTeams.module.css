@@ -129,7 +129,7 @@
   background: none;
   border: 0;
   font: inherit;
-  font-size: var(--fs-body);
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--night-muted);
   cursor: pointer;
@@ -296,7 +296,7 @@
   gap: 8px;
   margin-top: 8px;
   padding: 8px 0;
-  font-size: var(--fs-body);
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--night-text);
   background: linear-gradient(var(--night-border), var(--night-border)) no-repeat 0 100% / 100% 1px;

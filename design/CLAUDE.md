@@ -25,7 +25,7 @@ Five heading levels:
 - Lead clamp(18px,1.4vw,21px)/1.46 #4b4a52
 - Body 17px/1.6 · Small 14px · Caption 12px
 - Eyebrow 12px/600, .16em, uppercase, #330152
-- Large UI 18px (`--fs-large`)
+- Controls (buttons, nav, chips, form actions) 16px (`--fs-ui`) · Large UI 18px (`--fs-large`)
 - Line heights: solid 1 · heading 1.05 · title 1.15 · lead 1.46 · small 1.5 · body 1.6 (`--lh-*`). Letter spacing: ui -.01em · caps .04em · eyebrow .16em (`--ls-*`).
 - Every font-size, line-height and letter-spacing is a token; `npm run lint` checks it.
 

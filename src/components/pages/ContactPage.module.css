@@ -98,7 +98,7 @@
   align-items: center;
   gap: 8px;
   padding: 8px 0;
-  font-size: var(--fs-body);
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--night-text);
   background-image:
