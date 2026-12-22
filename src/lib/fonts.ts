@@ -1,19 +1,16 @@
-import { Funnel_Display, Funnel_Sans } from "next/font/google";
+import { Host_Grotesk } from "next/font/google";
 
-/** The site's two faces, shared by the root layout and the last-resort error screen. */
-const display = Funnel_Display({
+/**
+ * The site's one family, Host Grotesk (variable, 300 to 800), shared by the
+ * root layout and the last-resort error screen. Headings take their weight
+ * from --fw-display in theme.css.
+ */
+const sans = Host_Grotesk({
   subsets: ["latin"],
   weight: "variable",
-  variable: "--font-funnel-display",
-  display: "swap",
-});
-
-const sans = Funnel_Sans({
-  subsets: ["latin"],
-  weight: "variable",
-  variable: "--font-funnel-sans",
+  variable: "--font-host",
   display: "swap",
 });
 
 /** Class names that define the font variables the theme reads. */
-export const fontVars = `${display.variable} ${sans.variable}`;
+export const fontVars = sans.variable;

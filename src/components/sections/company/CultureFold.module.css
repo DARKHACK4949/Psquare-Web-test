@@ -23,7 +23,7 @@
 .h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-h2);
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
@@ -55,6 +55,7 @@
   background: none;
   font: inherit;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-item);
   letter-spacing: var(--ls-title);
   color: var(--night-muted);
@@ -121,7 +122,7 @@
 .h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-h3);
   line-height: var(--lh-title);
   letter-spacing: var(--ls-title);

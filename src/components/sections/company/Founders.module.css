@@ -132,7 +132,7 @@
 .h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-h3);
   line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
@@ -148,7 +148,7 @@
   margin: 0;
   max-width: 22ch;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-statement);
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
@@ -171,6 +171,7 @@
 .name {
   font-size: var(--fs-item);
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   letter-spacing: var(--ls-title);
 }
 .role {

@@ -64,6 +64,7 @@
   margin: 0;
   max-width: 24ch;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-h3);
   line-height: var(--lh-title);
   letter-spacing: var(--ls-title);

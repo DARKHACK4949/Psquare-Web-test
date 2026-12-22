@@ -16,7 +16,7 @@
 .h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-h2);
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
@@ -25,7 +25,7 @@
 .h3 {
   margin: 0 0 clamp(24px, 3vw, 40px);
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-h3);
   letter-spacing: var(--ls-title);
 }
@@ -250,6 +250,7 @@
   margin: 0;
   max-width: 22ch;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-item);
   line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
@@ -309,6 +310,7 @@
   margin: 0;
   max-width: 26ch;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-h3);
   line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
@@ -530,7 +532,7 @@
 .fTitle {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-h3);
   letter-spacing: var(--ls-title);
 }
@@ -689,6 +691,7 @@
   max-width: 24ch;
   text-wrap: balance;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-statement);
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
@@ -730,6 +733,7 @@
 }
 .rValue {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-mega);
   color: var(--night-accent);
   line-height: var(--lh-solid);

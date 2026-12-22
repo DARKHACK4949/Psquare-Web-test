@@ -60,7 +60,7 @@
 .statement {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-statement);
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
@@ -147,7 +147,7 @@
   right: clamp(16px, 1.6vw, 24px);
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-h3);
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-title);

@@ -109,7 +109,7 @@
 .h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-h3);
   letter-spacing: var(--ls-title);
   color: var(--night-muted);
@@ -212,7 +212,7 @@
 .name {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-display);
   line-height: var(--lh-display);
   letter-spacing: var(--ls-display);
@@ -244,6 +244,7 @@
 }
 .cardT {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-item);
   letter-spacing: var(--ls-title);
 }

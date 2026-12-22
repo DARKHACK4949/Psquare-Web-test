@@ -279,7 +279,7 @@
 .itemLabel {
   font-family: var(--font-display);
   font-size: var(--fs-large);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   letter-spacing: var(--ls-ui);
   color: var(--ink);
 }
@@ -456,7 +456,7 @@
 .mItem {
   font-family: var(--font-display);
   font-size: var(--fs-h1);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
   padding: 4px 0;

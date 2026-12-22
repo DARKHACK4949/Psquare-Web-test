@@ -41,7 +41,7 @@
   margin: 0;
   display: grid;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-h2);
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
@@ -70,6 +70,7 @@
   display: flex;
   gap: 16px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-item);
   letter-spacing: var(--ls-title);
   font-variant-numeric: tabular-nums;
@@ -97,7 +98,7 @@
 .capTitle {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-h3);
   line-height: var(--lh-title);
   letter-spacing: var(--ls-title);

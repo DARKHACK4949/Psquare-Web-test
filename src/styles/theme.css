@@ -31,28 +31,33 @@
   );
 
   /* Type */
-  --font-display: var(--font-funnel-display), "Funnel Display", sans-serif;
-  --font-sans: var(--font-funnel-sans), "Funnel Sans", system-ui, sans-serif;
-  /* Homepage redesign: one display size for the big moments (hero, work, close), one for statements. */
+  --font-display: var(--font-host), "Host Grotesk", system-ui, sans-serif;
+  --font-sans: var(--font-host), "Host Grotesk", system-ui, sans-serif;
+  /* Heading weight. Host Grotesk is sturdy, so regular is enough at large sizes. */
+  --fw-display: 400;
+  /* Host Grotesk draws a wide space; this brings words to a normal rhythm. */
+  --ws-text: -0.03em;
+  /* Five heading levels: mega (big figures), display (page titles, h1),
+     h2 (sections and statements), h3, item. Body text is 17px. */
   /* Big figures and the work hero title. */
   --fs-mega: clamp(64px, 8vw, 144px);
   --lh-mega: 0.9;
-  --fs-display: clamp(42px, 5.6vw, 96px);
-  --fs-statement: clamp(32px, 3.8vw, 64px);
+  --fs-display: clamp(42px, 5.4vw, 88px);
+  --fs-statement: var(--fs-h2);
   --lh-display: 0.98;
-  --ls-display: -0.05em;
-  --fs-h1: clamp(40px, 4.6vw, 80px);
-  --fs-h2: clamp(36px, 4vw, 64px);
-  --fs-h3: clamp(26px, 2.2vw, 32px);
+  --ls-display: -0.035em;
+  --fs-h1: var(--fs-display);
+  --fs-h2: clamp(34px, 4vw, 60px);
+  --fs-h3: clamp(26px, 2.4vw, 36px);
   --fs-lead: clamp(18px, 1.4vw, 21px);
   /* Item titles: capability cards, steps, outcomes, questions. */
-  --fs-item: clamp(20px, 1.8vw, 28px);
+  --fs-item: clamp(20px, 1.6vw, 24px);
   --fs-large: 18px;
-  --fs-body: 16px;
+  --fs-body: 17px;
   --fs-small: 14px;
   --fs-caption: 12px;
-  --ls-h2: -0.045em;
-  --ls-title: -0.025em;
+  --ls-h2: -0.03em;
+  --ls-title: -0.02em;
   --lh-lead: 1.46;
   --lh-body: 1.6;
   --lh-solid: 1; /* one-line labels and figures */

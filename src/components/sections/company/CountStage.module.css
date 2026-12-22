@@ -27,7 +27,7 @@
   margin: 0;
   max-width: 14ch;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-h2);
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
@@ -72,7 +72,7 @@
 .figure {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-mega);
   line-height: var(--lh-solid);
   letter-spacing: var(--ls-display);

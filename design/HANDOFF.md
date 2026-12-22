@@ -57,7 +57,7 @@ Each `.dc.html` file contains:
 - Border `rgba(15,14,19,.14)`
 
 **Type**
-- Fonts: Funnel Display (headings, weight 400) and Funnel Sans (UI and body), both from Google Fonts.
+- Fonts: Host Grotesk for everything (weight 400 for headings and text), from Google Fonts.
 - H1: `clamp(40px,4.6vw,80px)`, line-height 1.04, letter-spacing -.045em
 - H2: `clamp(36px,4vw,64px)`, line-height 1.05, letter-spacing -.045em
 - H3: `clamp(26px,2.2vw,32px)`, letter-spacing -.025em
@@ -149,7 +149,7 @@ Every CTA labelled "Book a demo" or "Start a project" goes to the contact page.
 2. **Bespoke only: "Your industry (optional)"**: single-select pills (40px). Clicking the selected pill clears it.
    - Options: Field service management · Architecture · Realtors & real estate · Something else.
 3. **Products only: "Which product?" (pick one or more)**: checkbox cards, 3 across when the form is at least 560px wide, otherwise one column.
-   - Card contents: eyebrow label plus a 22px tick circle on the same row, then the name (Funnel Display 22px), then a one-line description.
+   - Card contents: eyebrow label plus a 22px tick circle on the same row, then the name (Host Grotesk 22px), then a one-line description.
    - Unselected card: white with a 1px Border ring.
    - Selected card: plum-tint background, 1.5px plum ring, plum eyebrow and plum tick.
    - Products:

@@ -42,6 +42,11 @@ body {
 *::after {
   box-sizing: border-box;
 }
+/* Set on every element so the em follows each one's own font size. */
+body,
+body * {
+  word-spacing: var(--ws-text);
+}
 
 body {
   overflow-x: clip;

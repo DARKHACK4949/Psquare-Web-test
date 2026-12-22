@@ -14,7 +14,7 @@
 .statement {
   margin: 0 0 clamp(56px, 7vw, 112px);
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-statement);
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-h2);
@@ -73,7 +73,7 @@
 .title {
   margin: clamp(28px, 3vw, 44px) 0 16px;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   font-size: var(--fs-h3);
   line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
