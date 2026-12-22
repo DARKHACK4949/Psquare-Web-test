@@ -46,67 +46,29 @@
   text-wrap: pretty;
 }
 
-/* The two weeks: a line along the top of the steps (down their left on phones). */
+/* The two weeks: the shared rising line (RiseCurve) carries the steps. */
 .track {
   position: relative;
-}
-.rail {
-  position: absolute;
-  left: 5px;
-  top: 6px;
-  width: 1px;
-  height: 0;
-  background: var(--night-line);
-}
-.fill {
-  position: absolute;
-  inset: 0;
-  background: var(--night-accent);
-  transform-origin: 50% 0;
 }
 .steps {
   list-style: none;
   margin: 0;
-  padding: 0 0 0 36px;
+  padding: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 48px;
+}
+@media (min-width: 1100px) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
 }
 .step {
   position: relative;
   display: flex;
   flex-direction: column;
 }
-/*
- * A stop: a solid accent bead, set into the line with a ring of the page's
- * own ground so the line breaks around it, and a faint outer ring.
- */
-.dot {
-  position: absolute;
-  left: -36px;
-  top: 5px;
-  width: 11px;
-  height: 11px;
-  border-radius: var(--r-pill);
-  background: var(--night-accent);
-  box-shadow:
-    0 0 0 5px var(--night),
-    0 0 0 6px color-mix(in srgb, var(--night-accent) 28%, transparent);
-}
-@media (min-width: 900px) {
-  .steps {
-    padding: 0;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(24px, 3vw, 56px);
-  }
-  .dot {
-    position: relative;
-    left: 0;
-    top: 0;
-    margin: 0 0 28px;
-  }
-}
-
 /*
  * Each step, under its stop: a small label (its number, quiet, then when it
  * happens, in accent) set tight above the step's name, then what happens.
@@ -140,13 +102,4 @@
   line-height: var(--lh-body);
   color: var(--night-body);
   text-wrap: pretty;
-}
-@media (min-width: 900px) {
-  .rail {
-    width: 0;
-    height: 1px;
-  }
-  .fill {
-    transform-origin: 0 50%;
-  }
 }

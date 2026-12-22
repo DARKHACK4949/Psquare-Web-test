@@ -1,0 +1,202 @@
+/*
+ * A row of steps on a rising curve (wide screens only): each step is a
+ * column whose text starts just under the curve, a divider hangs from the
+ * bead where it meets the line, and hovering a step lights its column in
+ * the theme's glow (violet on night, lilac on paper).
+ */
+.band {
+  display: none;
+}
+
+/*
+ * Below 1100px: one line down the steps' left, filling in the accent as it is
+ * read. A bead is a hollow ring until the fill reaches it, then solid; the
+ * step at the reading line carries the column light.
+ */
+@media (max-width: 1099px) {
+  .wrap {
+    position: relative;
+    padding-left: 40px;
+  }
+  .rail {
+    position: absolute;
+    left: 5px;
+    top: 0;
+    width: 1px;
+    background: var(--night-line);
+  }
+  .fill {
+    position: absolute;
+    inset: 0;
+    background: var(--night-accent);
+    transform-origin: 50% 0;
+  }
+  .step {
+    position: relative;
+    isolation: isolate;
+  }
+  .step::before {
+    content: "";
+    position: absolute;
+    left: -40px;
+    top: 6px;
+    width: 11px;
+    height: 11px;
+    border-radius: var(--r-pill);
+    background: var(--night);
+    box-shadow:
+      0 0 0 5px var(--night),
+      inset 0 0 0 1px color-mix(in srgb, var(--night-accent) 60%, transparent);
+    transition:
+      background-color var(--t-color) var(--ease),
+      box-shadow var(--t-color) var(--ease);
+  }
+  .step[data-lit]::before {
+    background: var(--night-accent);
+    box-shadow:
+      0 0 0 5px var(--night),
+      0 0 0 6px color-mix(in srgb, var(--night-accent) 28%, transparent);
+  }
+  /* The step being read: the light from its bead, across and fading out. */
+  .step::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -24px;
+    bottom: -24px;
+    left: -40px;
+    right: 0;
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--night-glow) 22%, transparent),
+      transparent 85%
+    );
+    /* Soft top and bottom, so the light has no edge. */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      var(--night) 32px,
+      var(--night) calc(100% - 32px),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      var(--night) 32px,
+      var(--night) calc(100% - 32px),
+      transparent
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--t-color) var(--ease);
+  }
+  .step[data-on]::after {
+    opacity: 1;
+  }
+}
+@media (min-width: 1100px) {
+  .wrap {
+    position: relative;
+    /* The height of the band the curve climbs through. */
+    --band: clamp(160px, 15vw, 224px);
+  }
+  .band {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: var(--band);
+    overflow: hidden;
+    pointer-events: none;
+    color: var(--night-glow);
+  }
+  .curve {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .glow {
+    transition: opacity var(--t-color) var(--ease);
+  }
+  .glowStep {
+    opacity: 0;
+  }
+  /* Hovering (or tabbing into) a step moves the light under its column. */
+  .wrap:has(.step:is(:hover, :focus-within)) .glowRest {
+    opacity: 0;
+  }
+  .wrap:has(.step:nth-child(1):is(:hover, :focus-within)) .glowStep[data-g="0"],
+  .wrap:has(.step:nth-child(2):is(:hover, :focus-within)) .glowStep[data-g="1"],
+  .wrap:has(.step:nth-child(3):is(:hover, :focus-within)) .glowStep[data-g="2"],
+  .wrap:has(.step:nth-child(4):is(:hover, :focus-within)) .glowStep[data-g="3"] {
+    opacity: 1;
+  }
+  .stroke {
+    fill: none;
+    stroke: var(--night-text);
+    stroke-opacity: 0.7;
+    stroke-width: 1px;
+  }
+  /* Slides off the curve to the right as the row arrives. */
+  .veil {
+    position: absolute;
+    inset: 0 -8px 0 0;
+    background: var(--night);
+  }
+
+  /* Each step is a column; its text starts just under the curve, so the row climbs with it. */
+  .step {
+    position: relative;
+    padding: calc(var(--band) * var(--f) + 32px) clamp(24px, 2.4vw, 40px) 0;
+    isolation: isolate;
+    /* The divider hangs from the bead, so curve, bead and line read as one piece. */
+    --rule: color-mix(in srgb, var(--night-border) 70%, transparent);
+    background: linear-gradient(var(--rule), var(--rule)) no-repeat 0 calc(var(--band) * var(--f)) /
+      1px 100%;
+  }
+  .step:is(:hover, :focus-within) {
+    --rule: color-mix(in srgb, var(--night-accent) 50%, transparent);
+  }
+  /* Where the step meets the curve: a bead ringed by the ground. */
+  .step::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: calc(var(--band) * var(--f) - 5px);
+    width: 11px;
+    height: 11px;
+    border-radius: var(--r-pill);
+    background: var(--night-accent);
+    box-shadow:
+      0 0 0 5px var(--night),
+      0 0 0 6px color-mix(in srgb, var(--night-accent) 28%, transparent);
+  }
+  /* The hovered column's light, carried on below the curve band and fading out. */
+  .step::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: var(--band);
+    bottom: 0;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--night-glow) 24%, transparent),
+      transparent 80%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--t-color) var(--ease);
+  }
+  .step:is(:hover, :focus-within)::after {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .veil {
+    display: none;
+  }
+}
