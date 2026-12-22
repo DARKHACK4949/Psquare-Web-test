@@ -14,9 +14,9 @@ const DELAYS = [0, 1500, 4000, 8000, 15000];
  * is a page opened from an older deploy asking for code the new one no longer
  * serves, which a fresh load fixes. So it reloads the page, quietly,
  * showing nothing but the page's own ground in the meantime (no message
- * flashes), and tries again four more times over half a minute while a deploy
- * settles (or the network comes back); only if the same page still fails does it show
- * this screen, in the site's theme, with a way to try again or go home.
+ * flashes). If that reload lands here again it shows this screen, in the
+ * site's theme, with a way to try again or go home, while it tries four more
+ * times over half a minute as a deploy settles (or the network comes back).
  */
 export default function GlobalError({ error }: { error: unknown }) {
   const [shown, setShown] = useState(false);
@@ -35,13 +35,40 @@ export default function GlobalError({ error }: { error: unknown }) {
     // Refresh the browser's copy of the page first: a tab Chrome restores
     // after a while can come back from its cache, pointing at code an
     // earlier deploy had, and a plain reload could serve that copy again.
+    // Never waits on it for long, though: past 800ms the reload goes ahead,
+    // so the empty ground is on screen for a moment at most.
     const reload = () => {
+      let done = false;
+      const go = () => {
+        if (done || gone) return;
+        done = true;
+        location.reload();
+      };
+      const cap = setTimeout(go, 800);
       fetch(location.href, { cache: "reload", credentials: "same-origin" })
         .catch(() => {})
         .finally(() => {
-          if (!gone) location.reload();
+          clearTimeout(cap);
+          go();
         });
     };
+    // What failed, kept on this device, so a page that keeps failing can be
+    // diagnosed (localStorage "psq-last-error").
+    try {
+      const e = error as Error & { digest?: string };
+      localStorage.setItem(
+        "psq-last-error",
+        JSON.stringify({
+          at: new Date().toISOString(),
+          url: location.href,
+          deploy: process.env.NEXT_PUBLIC_DEPLOYMENT_ID || null,
+          name: e?.name,
+          message: String(e?.message ?? error).slice(0, 400),
+          digest: e?.digest,
+          stack: String(e?.stack ?? "").slice(0, 1200),
+        }),
+      );
+    } catch {}
     // Back from the background the phone may still be reconnecting: wait
     // for the network instead of spending the retries while it is down.
     const onOnline = () => reload();
@@ -71,9 +98,14 @@ export default function GlobalError({ error }: { error: unknown }) {
           JSON.stringify({ p: here, t: fresh ? Date.now() : last.t, n: tries + 1 }),
         );
         wait = setTimeout(reload, DELAYS[tries]);
+        // Only the first reload is quiet: if it came back to this screen, say
+        // so (with a way out) while the later tries run, rather than an
+        // empty page for half a minute.
+        if (tries > 0) id = requestAnimationFrame(() => setShown(true));
         return () => {
           gone = true;
           clearTimeout(wait);
+          cancelAnimationFrame(id);
         };
       }
     } catch {

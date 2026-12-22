@@ -1,4 +1,4 @@
-import type { Icon } from "@phosphor-icons/react";
+import type { Icon, IconWeight } from "@phosphor-icons/react";
 import { Equals, Minus, Plus, X } from "@phosphor-icons/react/dist/ssr";
 import styles from "./PlusToggle.module.css";
 
@@ -12,11 +12,14 @@ export function IconToggle({
   to: To,
   open,
   className,
+  weight,
 }: {
   from: Icon;
   to: Icon;
   open?: boolean;
   className?: string;
+  /** Heavier at small sizes, where the regular line falls under a pixel. */
+  weight?: IconWeight;
 }) {
   return (
     <span
@@ -24,14 +27,14 @@ export function IconToggle({
       data-open={open ? "" : undefined}
       className={className ? `${styles.toggle} ${className}` : styles.toggle}
     >
-      <From size="1em" className={styles.plus} />
-      <To size="1em" className={styles.minus} />
+      <From size="1em" weight={weight} className={styles.plus} />
+      <To size="1em" weight={weight} className={styles.minus} />
     </span>
   );
 }
 
 /** The open/close mark of menus and questions: plus, then minus when open. */
-export function PlusToggle(props: { open?: boolean; className?: string }) {
+export function PlusToggle(props: { open?: boolean; className?: string; weight?: IconWeight }) {
   return <IconToggle from={Plus} to={Minus} {...props} />;
 }
 

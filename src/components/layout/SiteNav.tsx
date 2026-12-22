@@ -283,7 +283,7 @@ export function SiteNav({
                 )}
               >
                 {m.label}
-                <PlusToggle open={open === m.key} className={styles.plus} />
+                <PlusToggle open={open === m.key} weight="bold" className={styles.plus} />
                 <span aria-hidden="true" className={styles.underline} />
               </button>
             ))}

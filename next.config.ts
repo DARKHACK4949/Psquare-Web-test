@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   // deploy then reloads on its next click instead of asking for code the new
   // deploy no longer has, which showed the error screen until a refresh.
   deploymentId: process.env.VERCEL_DEPLOYMENT_ID || undefined,
+  // The same id built into the page's code, for DeployWatch (Next removes
+  // its own marker from the page as it starts).
+  env: { NEXT_PUBLIC_DEPLOYMENT_ID: process.env.VERCEL_DEPLOYMENT_ID ?? "" },
   // Two root layouts (global at /, North America at /na), so unmatched URLs need a global 404.
   experimental: { globalNotFound: true },
   images: {

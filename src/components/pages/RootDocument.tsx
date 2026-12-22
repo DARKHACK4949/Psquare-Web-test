@@ -4,6 +4,7 @@ import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Preloader } from "@/components/providers/Preloader";
 import { revealBootScript } from "@/lib/reveal";
 import { Analytics } from "@/components/providers/Analytics";
+import { DeployWatch } from "@/components/providers/DeployWatch";
 import { regions, type Region } from "@/lib/region";
 import { themeBootScript } from "@/lib/theme";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -48,6 +49,8 @@ export function RootDocument({ region, children }: { region: Region; children: R
           {children}
         </SmoothScroll>
         <Analytics region={region} />
+        {/* A tab opened before a deploy loads its next page fresh instead of mixing two deploys. */}
+        <DeployWatch />
       </body>
     </html>
   );

@@ -124,8 +124,9 @@
   transform: scaleX(1);
 }
 
+/* Bold at this size, so the line lands on a full pixel and reads crisp. */
 .plus {
-  font-size: 11px; /* type-exempt: icon size */
+  font-size: 12px; /* type-exempt: icon size */
 }
 
 .cta {
