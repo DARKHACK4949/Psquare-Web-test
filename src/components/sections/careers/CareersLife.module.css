@@ -98,12 +98,13 @@
   padding: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: 24px;
 }
 @media (min-width: 900px) {
   .list {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    row-gap: clamp(48px, 12svh, 140px);
+    row-gap: clamp(32px, 8svh, 96px);
     column-gap: 24px;
   }
   .pane:nth-child(4n + 1) {
@@ -138,20 +139,12 @@
     inset 0 1px 0 color-mix(in srgb, var(--night-text) 24%, transparent),
     0 40px 80px -30px color-mix(in srgb, var(--night) 90%, transparent);
 }
+/* Each reason and what it means, read as one: the line sits right under its title. */
 .pane {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 48px;
-  min-height: clamp(200px, 30svh, 280px);
+  gap: 12px;
   padding: clamp(24px, 2.4vw, 32px);
-}
-/* Phones: a stack of panes, each only as tall as its words. */
-@media (max-width: 899px) {
-  .pane {
-    min-height: 0;
-    gap: 28px;
-  }
 }
 @media (prefers-reduced-transparency: reduce) {
   .pane,
@@ -165,7 +158,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--fs-h3);
+  font-size: var(--fs-item);
   line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
 }

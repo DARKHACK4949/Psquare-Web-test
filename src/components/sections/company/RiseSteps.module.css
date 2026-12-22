@@ -109,7 +109,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 16px 20px 20px;
+  padding: 20px 24px 24px;
   border-radius: var(--r-card);
   border: 1px solid color-mix(in srgb, var(--night-text) 14%, transparent);
   background:
@@ -145,12 +145,15 @@
 .meta {
   color: var(--night-accent);
 }
+/* Sized to the card, not the page: a title the card can hold in a line or two. */
 .h3 {
-  margin: 4px 0 0;
+  margin: 12px 0 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--fs-h3);
+  font-size: var(--fs-item);
+  line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
+  text-wrap: balance;
 }
 .copy {
   margin: 0;

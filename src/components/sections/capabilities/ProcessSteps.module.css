@@ -54,24 +54,29 @@
   flex-direction: column;
   padding-top: clamp(24px, 2.4vw, 32px);
 }
-/* Where the step sits on the line. */
+/* Where the step sits on the line: the same bead as How we hire, ringed by the ground. */
 .step::before {
   content: "";
   position: absolute;
   left: 0;
-  top: -3px;
-  width: 7px;
-  height: 7px;
+  top: -5px;
+  width: 11px;
+  height: 11px;
   border-radius: var(--r-pill);
   background: var(--night-accent);
+  box-shadow:
+    0 0 0 5px var(--night),
+    0 0 0 6px color-mix(in srgb, var(--night-accent) 28%, transparent);
 }
+/* The step's number: a small accent label set tight above its title, so the two read as one. */
 .num {
-  font-size: var(--fs-caption);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
   font-variant-numeric: tabular-nums;
-  color: var(--night-muted);
+  color: var(--night-accent);
 }
 .title {
-  margin: clamp(28px, 3vw, 44px) 0 16px;
+  margin: 8px 0 16px;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
   font-size: var(--fs-h3);
@@ -124,8 +129,8 @@
   .step {
     border-top: 1px solid var(--night-border);
   }
-  .title {
-    margin-top: 28px;
+  .step {
+    padding-top: 28px;
   }
 }
 /* Phones: one column, the line down the left edge. */
@@ -148,11 +153,8 @@
     padding-top: 0;
   }
   .step::before {
-    left: -27px;
-    top: 4px;
-  }
-  .title {
-    margin-top: 8px;
+    left: -29px;
+    top: 5px;
   }
 }
 

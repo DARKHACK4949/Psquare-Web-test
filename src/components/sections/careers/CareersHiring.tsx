@@ -120,16 +120,16 @@ export function CareersHiring({
           <ol className={styles.steps}>
             {steps.map((s, i) => (
               <li key={s.t} data-h="step" className={styles.step}>
-                <span aria-hidden="true" data-h="rise" className={styles.n}>
-                  {i + 1}
-                </span>
                 <span aria-hidden="true" data-h="dot" className={styles.dot} />
+                <span data-h="rise" className={styles.meta}>
+                  <span aria-hidden="true" className={styles.n}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className={styles.when}>{s.when}</span>
+                </span>
                 <h3 data-h="rise" className={styles.h3}>
                   {s.t}
                 </h3>
-                <span data-h="rise" className={styles.when}>
-                  {s.when}
-                </span>
                 <p data-h="rise" className={styles.p}>
                   {s.d}
                 </p>

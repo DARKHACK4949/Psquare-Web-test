@@ -5,7 +5,7 @@ import { gsap } from "@/lib/motion";
  * a meaning when its card arrives (transform only), driven by the card:
  * strategy, scattered squares turn into line; design, three circles meet;
  * engineering, layers settle into a stack; AI, rings move out from a centre;
- * brand, a shape grows step by step.
+ * brand, sharp bars grow step by step (square corners, like the other drawings).
  */
 export function Glyph({ id }: { id: string }) {
   const common = {
@@ -87,7 +87,6 @@ export function Glyph({ id }: { id: string }) {
           y={128 - h * 1.3}
           width={20}
           height={h * 1.3}
-          rx={10}
           style={{ transformOrigin: `${38 + i * 28}px 128px`, transformBox: "view-box" }}
         />
       ))}

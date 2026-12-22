@@ -96,6 +96,9 @@ export function CountStage() {
           {numbers.stats.map((s) => (
             <li key={s.label} data-c="stat" data-value={s.value} className={styles.stat}>
               <span aria-hidden="true" data-c="rule" className={styles.rule} />
+              <p data-c="fade" className={styles.label}>
+                {s.label}
+              </p>
               <p data-c="fade" className={styles.figure} aria-label={`${s.value}${s.suffix}`}>
                 <span aria-hidden="true">
                   {/* The final figure, unseen, holds the width while the count runs. */}
@@ -105,9 +108,6 @@ export function CountStage() {
                   </span>
                   <span className={styles.suffix}>{s.suffix}</span>
                 </span>
-              </p>
-              <p data-c="fade" className={styles.label}>
-                {s.label}
               </p>
             </li>
           ))}

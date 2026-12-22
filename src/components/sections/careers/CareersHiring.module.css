@@ -84,7 +84,7 @@
 .dot {
   position: absolute;
   left: -36px;
-  top: 13px;
+  top: 5px;
   width: 11px;
   height: 11px;
   border-radius: var(--r-pill);
@@ -103,38 +103,35 @@
     position: relative;
     left: 0;
     top: 0;
-    margin: 28px 0 36px;
+    margin: 0 0 28px;
   }
 }
 
 /*
- * The order of each step, in four voices: the number (large, quiet: the
- * rhythm), the step (the one strong line), when (accent, small: ties it to
- * the two weeks), what happens (body).
+ * Each step, under its stop: a small label (its number, quiet, then when it
+ * happens, in accent) set tight above the step's name, then what happens.
+ * The same step language as the Capabilities process.
  */
-.n {
-  font-family: var(--font-display);
-  font-weight: var(--fw-display);
-  font-size: var(--fs-h2);
-  line-height: var(--lh-solid);
-  letter-spacing: var(--ls-h2);
+.meta {
+  display: flex;
+  gap: 12px;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
   font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--night-text) 32%, transparent);
+}
+.n {
+  color: var(--night-muted);
+}
+.when {
+  color: var(--night-accent);
 }
 .h3 {
-  margin: 20px 0 0;
+  margin: 8px 0 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
   font-size: var(--fs-h3);
   line-height: var(--lh-title);
   letter-spacing: var(--ls-title);
-}
-.when {
-  margin-top: 8px;
-  font-size: var(--fs-small);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: var(--night-accent);
 }
 .p {
   margin: 16px 0 0;
@@ -143,11 +140,6 @@
   line-height: var(--lh-body);
   color: var(--night-body);
   text-wrap: pretty;
-}
-@media (min-width: 900px) {
-  .h3 {
-    margin-top: 0;
-  }
 }
 @media (min-width: 900px) {
   .rail {

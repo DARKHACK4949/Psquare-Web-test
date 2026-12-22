@@ -4,24 +4,28 @@
   background: var(--night);
   color: var(--night-text);
 }
+/*
+ * Wide screens: the title and its line on the left, the three figures on the
+ * right, all on one baseline. Narrower: title first, figures beneath.
+ */
 .inner {
   max-width: var(--container);
   margin: 0 auto;
   padding: var(--section) var(--gutter);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(56px, 8vw, 120px);
+  display: grid;
+  gap: clamp(56px, 7vw, 96px);
+}
+@media (min-width: 1100px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: var(--hero-gap);
+    align-items: end;
+  }
 }
 .top {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 20px;
-  align-items: end;
-}
-@media (min-width: 900px) {
-  .top {
-    grid-template-columns: minmax(0, 1fr) var(--aside-w);
-    column-gap: var(--hero-gap);
-  }
 }
 .h2 {
   margin: 0;
@@ -54,11 +58,12 @@
     gap: clamp(24px, 3vw, 48px);
   }
 }
+/* Each figure: what it counts (quiet, on top), then the number. */
 .stat {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   padding-top: clamp(20px, 2.4vw, 32px);
 }
 /* A fine rule over each figure; it draws across as the row arrives. */
@@ -73,7 +78,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--fs-mega);
+  font-size: var(--fs-display);
   line-height: var(--lh-solid);
   letter-spacing: var(--ls-display);
   font-variant-numeric: tabular-nums;
