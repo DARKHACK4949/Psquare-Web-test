@@ -49,6 +49,9 @@ export const products = [
   { k: "arcgrow", name: "ArcGrow", tag: "Architecture" },
   { k: "tathasthu", name: "Tathasthu", tag: "Interior design" },
   { k: "suryacon", name: "Suryacon", tag: "Construction" },
+  { k: "ceppl", name: "CEPPL", tag: "Automotive" },
+  { k: "fitx", name: "FitX", tag: "Gym and fitness" },
+  { k: "homie", name: "Homie", tag: "Housing societies" },
 ] as const;
 
 export const teamSizes = ["1-10", "11-50", "51-200", "200+"] as const;
