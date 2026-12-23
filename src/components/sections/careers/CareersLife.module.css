@@ -91,33 +91,35 @@
   color: var(--night-text);
 }
 
-/* The panes: down the screen in a column on phones; stepping across it on wide screens. */
+/*
+ * The panes: down the screen in a column on phones. Wide screens: two even
+ * columns on the page's edges (the same edges as her pane below), every pane
+ * the same size, the right column set half a pane lower so the four step
+ * down the screen in one steady rhythm. The step is a translate, so the
+ * reveal's own transform is left alone.
+ */
 .list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: 24px;
+  gap: 16px;
 }
 @media (min-width: 900px) {
   .list {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    row-gap: clamp(32px, 8svh, 96px);
-    column-gap: 24px;
+    --pane-h: 216px;
+    --step: calc((var(--pane-h) + 24px) / 2);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    /* Room for the lowered column, so it never runs into her pane. */
+    margin-bottom: var(--step);
   }
-  .pane:nth-child(4n + 1) {
-    grid-column: 7 / span 5;
+  .pane {
+    height: var(--pane-h);
   }
-  .pane:nth-child(4n + 2) {
-    grid-column: 2 / span 5;
-  }
-  .pane:nth-child(4n + 3) {
-    grid-column: 8 / span 5;
-  }
-  .pane:nth-child(4n + 4) {
-    grid-column: 3 / span 5;
+  .pane:nth-child(even) {
+    translate: 0 var(--step);
   }
 }
 /* Frosted glass over the photograph: the reason at the top, what it means at the foot. */
@@ -139,11 +141,12 @@
     inset 0 1px 0 color-mix(in srgb, var(--night-text) 24%, transparent),
     0 40px 80px -30px color-mix(in srgb, var(--night) 90%, transparent);
 }
-/* Each reason and what it means, read as one: the line sits right under its title. */
+/* Each reason at the top of its pane, what it means at the foot: the same in all four. */
 .pane {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 24px;
   padding: clamp(24px, 2.4vw, 32px);
 }
 @media (prefers-reduced-transparency: reduce) {

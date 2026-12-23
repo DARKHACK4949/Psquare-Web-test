@@ -5,6 +5,8 @@
  */
 .section {
   position: relative;
+  /* Rises under the numbers by the empty night above its centred title (see JourneyIntro). */
+  margin-top: min(0px, calc(var(--section) - var(--j-lift, var(--section))));
   height: 480svh;
   background: var(--night);
   color: var(--night-text);

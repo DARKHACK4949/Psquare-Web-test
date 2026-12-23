@@ -137,6 +137,25 @@ export function JourneyIntro() {
     glass.current?.setPaper(paperRef.current);
   }, [theme]);
 
+  // The held screen centres its content, which leaves empty night above the
+  // title as the screen arrives. The section rises under the numbers by that
+  // much (less one section gap), so the title comes in a normal gap after
+  // the figures (CSS: --j-lift is the title's distance from the screen's top).
+  useEffect(() => {
+    const el = root.current;
+    const stage = el?.querySelector<HTMLElement>("[data-j=stage]");
+    const title = el?.querySelector<HTMLElement>("h2");
+    if (!el || !stage || !title) return;
+    const place = () => {
+      const lift = title.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+      el.style.setProperty("--j-lift", `${Math.max(0, Math.round(lift))}px`);
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(stage);
+    return () => ro.disconnect();
+  }, []);
+
   // The glass mark, loaded once after first paint.
   useEffect(() => {
     const el = root.current;
@@ -414,7 +433,7 @@ export function JourneyIntro() {
       data-nav-dark=""
       className={styles.section}
     >
-      <div className={styles.stage}>
+      <div data-j="stage" className={styles.stage}>
         <div className={styles.inner}>
           <div className={styles.copy}>
             <Words />

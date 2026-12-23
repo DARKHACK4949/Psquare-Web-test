@@ -1,6 +1,8 @@
 /* The numbers: a chapter on the page's grid, title left, line right, the figures in a row. */
 .section {
   position: relative;
+  /* Above the journey, which rises under its foot (only empty night meets). */
+  z-index: 1;
   background: var(--night);
   color: var(--night-text);
 }
@@ -11,7 +13,8 @@
 .inner {
   max-width: var(--container);
   margin: 0 auto;
-  padding: var(--section) var(--gutter);
+  /* No foot: the journey's own space above its title is the gap. */
+  padding: var(--section) var(--gutter) 0;
   display: grid;
   gap: clamp(56px, 7vw, 96px);
 }
